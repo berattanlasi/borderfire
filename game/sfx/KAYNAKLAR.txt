@@ -1,0 +1,15 @@
+Cephe sesleri
+
+amb_near.mp3, amb_far.mp3   Kendi içinde dönen 32 saniyelik savaş ortam sesleri (yakın: sürekli tüfek atışları, yaylım ateşi,
+                            hafif makineli tüfek taramaları, ara sıra top; uzak: boğuk çıtırtı ve top gümbürtüsü). Her olay
+                            rastgele perde, konum ve uzaklık süzgeciyle; kısa bir yankı eklendi, ses düzeyi hafifçe dengelendi.
+
+  Tüfek ve otomatik silah sesleri: The Free Firearm Sound Library (Prepared SFX Library), CC0 (telif ve atıf gerektirmez).
+    Kaydedenler: Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney.
+    https://opengameart.org/content/the-free-firearm-sound-library
+    Kullanılan silahlar (yakın ve orta mesafe kayıtları): Mosin-Nagant, Arisaka, Springfield M1917, SKS, Winchester 1894
+    (tüfekler); PPŞ, Carl Gustav M45, AK-47 (otomatik).
+
+  Top ve patlama sesleri (amb_*'deki toplar, art2.mp3, art3.mp3: savaş haberi penceresinde):
+    B-Roll- Dutch recon forces sharpen gunnery skills in Senegal during African Lion 2025 (961880), ABD ordusu, kamu malı.
+    https://commons.wikimedia.org/wiki/File:B-Roll-_Dutch_recon_forces_sharpen_gunnery_skills_in_Senegal_during_African_Lion_2025_(961880).webm

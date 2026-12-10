@@ -1,0 +1,925 @@
+Araştırma resimleri: Wikimedia Commons'taki fotoğraflar (kamu malı ya da CC lisanslı).
+Her senaryonun resimleri tek bir atlas dosyasında (10 sütun, her resim 240×132 piksel; sıra, oyundaki TECH_SKEL sırası).
+Ekipman fotoğraflarının arka planı otomatik olarak ayrıldı (rembg, isnet-general-use); hepsi kırpıldı, küçültüldü ve boyandı
+(değiştirilmiş eserler; CC BY-SA olanlar aynı lisansla paylaşılır).
+
+==============================================================================
+1914 senaryosu (game/tech/1914.webp)
+==============================================================================
+
+  1. build1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, raylar üzerinde buharlı kepçe, kazanı, bacası ve toprağa dalan kovası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Toronto Steam Shovel in 1911, working on Gerrard Street.jpg)
+
+  2. build2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, yükselen betonarme iskelet, kolonlardan çıkan demirler, kalıplar, karıştırıcı ve el arabaları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: HIGH LINE CANAL, CONCRETE LINING LATERAL 30, CA. 1916. VIEW TO SOUTH. - Strawberry Valley Project, Payson, Utah County, UT HAER UTAH,25-PAYS,1-34.tif)
+
+  3. build3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, standart panelli ahşap barakalar: biri bitmiş, biri kuruluyor, istif paneller)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Nissenhütte.jpg)
+
+  4. build4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, avlu üzerinde elektrikli köprü vinci kiriş kaldırıyor, motor evi ve kablosu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Grue de la Compagnie industrielle maritime (CIM) chargeant une locomotive sur le cargo russe Magnitogorsk, quai de Floride au Havre - bd6t510680788.jpg)
+
+  5. build5  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, vadiye kurulmuş kesme taş baraj, savaktan dökülen su ve vana evi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Barton Dam under construction in 1912.jpg)
+
+  6. prod1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, çatı makasları altında mermi atölyesi, tavan milinden kayışlı tornalar, bitmiş mermi sıraları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Munition workers painting shells at the National Shell Filling Factory No.6, Chilwell, Nottinghamshire in 1917. This was one of the largest shell factories in the country. Q30016.jpg)
+
+  7. prod2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, raflarda ve paletlerde dizi dizi top mermileri, mermi arabası ve vinç kancası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: WOMEN MUNITION WORKERS IN THE SCHNEIDER BRANCH WORKSHOPS, CHALON-SUR-SAONE, c. 1915.png)
+
+  8. prod3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kendi elektrik motoruyla çalışan torna, şalter kutusu, kablosu ve işlenen mermi gövdesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Women in the production of munitions in Canada (1916) (14761339546).jpg)
+
+  9. prod4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, hat üzerinde ilerleyen otomobil şasileri, getirilen tekerlek, motor ve gövdeler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Ford assembly line - 1913.jpg)
+
+ 10. prod5  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, ölçü mastarlı tezgâh, tepsilerde birbirinin aynı tüfek parçaları ve kutular)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Optical Gauge Block OP 87710.jpg)
+
+ 11. eff1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kronometreyle ölçülen iş tezgâhı, talimat kartları ve duvarda üretim çizelgesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Frederick Winslow Taylor (1).JPG)
+
+ 12. eff2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, direk üzerinde kart basma saati, iki yanında kart rafları, vardiya tahtası ve fabrika zili)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Helen Garvine, Munitions work. Died of TNT poisoning 04 August 1917.jpg)
+
+ 13. eff3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kontrol masası, mastar halkaları, terazi, damgalı mermiler ve ret kutusu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The Arms Production in Britain in the First World War Q27867.jpg)
+
+ 14. eff4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, çubuklu ve çivili planlama panosu, sipariş defteri ve kâtip masası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Electrical and Power Equipment Section of the War Industries Board, Washington, November 11, 1918 (1923).png)
+
+ 15. lab  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kimyager tezgâhı, ocak üzerinde balonlar ve imbikler, çeker ocak ve kavanoz rafları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Students in zoology class 1915 (3191568962).jpg)
+
+ 16. lab2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kırmızı tuğla teknik okul, yüksek pencereleri, saat kulesi ve laboratuvar bacası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1895 technische hochschule charlottenburg.jpg)
+
+ 17. lab3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, fizikçi tezgâhı, kıvılcım saçan bobin, galvanometre, kavanoz piller ve teller)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Letter from Fritz Haber to Max Bredig - DPLA - cb4d0a9dc9084b819e2c35266ba5fb93.jpg)
+
+ 18. lab4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, yeşil çuhalı kurul masası, raporlar ve zil, arkada kitaplıklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Sir Ernest Rutherfords laboratory, early 20th century. (9660575343).jpg)
+
+ 19. roads  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kamyonların art arda gittiği ikmal yolu ve yol onarımcılarının çakıl yığınları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: At the Battle of Verdun - French reserves and ammunition are brought in by motorcades.png)
+
+ 20. rail  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, cepheye giden dar hat, küçük tank lokomotifi ve mermi vagonları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1914-1918 ' la Decauville ' ( train sur voie étroite ) le ravitaillement en munitions vers le front.jpg)
+
+ 21. rail2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, su kulesi, makasçı kulübesi, birleşen iki hat ve bekleyen tren)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: New South Wales D53 Class No. 5461 locomotive at the Valley Heights Depot Museum - October 2014.jpg)
+
+ 22. cg1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kâğıt iplik balyaları, tahta tabanlı ayakkabılar, kahve için meşe palamudu çuvalları ve yağ tenekeleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Productions of Italy - Coffee substitute-ersatz (Surrogato o sostituto del caffè).png)
+
+ 23. cg2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, toplanan bakır ve pirinç, kilise çanı, tencere ve kapı kolları yığını, kantar ve makbuzlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Walther Rathenau.jpg)
+
+ 24. cg3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, savaş yıllarında bakkal tezgâhı, terazi, patates ve şalgam, savaş ekmeği ve karne defteri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Child's ration book (A), Ministry of Food Wellcome L0072438.jpg)
+
+ 25. cg4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, ateş üzerinde yatay imbikler, yoğuşturucu tank, depolar ve uzakta sondaj kulesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Sun Oil Company, Oregon, Ohio (approximately 1915) - DPLA - a22a89d1920befabcdc8632059ea9ba9.jpg)
+
+ 26. inf1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, süngülü uzun sürgülü tüfek)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Gewehr 98 greyBG 04.jpg)
+
+ 27. inf2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, namlu ağzına tüfek bombası kabı takılı tüfek)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Rifle Grenade Mills No23 MkI, Musée Somme 1916, pic-042.JPG)
+
+ 28. inf3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, soğutma ceketli, tepsi şarjörlü hafif makineli tüfek)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Lewis LMG.png)
+
+ 29. inf4  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, yandan salyangoz şarjörlü erken hücum tabancası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bergmann MP18.1 noBG.png)
+
+ 30. inf5  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, iki ayaklı otomatik tüfek)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M1918 Browning Automatic Rifle (7351276550).jpg)
+
+ 31. art1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, hafif sahra topu; tahta tekerlekler, kalkan)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Canon de 75 front.jpg)
+
+ 32. art2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, palet ayaklı tekerlekli ağır kuşatma obüsü)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: BL 8 Mk 7 8-inch Howitze.JPG)
+
+ 33. art3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, raylar üstünde zırhlı demiryolu topu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: British 9.2-inch railway gun firing near Bethune Apr 1918 IWM Q 11599.jpg)
+
+ 34. art4  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, ilk paletli top taşıyıcısı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: British Gun Carrier Mark I - 60 pdr.jpg)
+
+ 35. at1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, iki ayaklı tanksavar tüfeği)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: German T-Gewehr anti-tank rifle team of Infanterie-Regiment Nr.124 of 27 Wurttemburg Infanterie-Division, France, late summer-autumn 1918.jpg)
+
+ 36. at2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, üç ayaklı hafif piyade topu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: French M1916 37mm infantry gun.jpg)
+
+ 37. at3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, presli çelik tekerlekli hafif tanksavar topu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 3-7 cm Pak 35-36 at the South African National Museum of Military History June 2026.jpg)
+
+ 38. at4  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, tank şasisi üstünde kendinden hareketli top)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: BirchGun.jpg)
+
+ 39. tank1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, eşkenar dörtgen gövdeli ilk tank, yan kuleli toplar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: British Mark I male tank Somme 25 September 1916.jpg)
+
+ 40. tank2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, döner kuleli hafif tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Belgrade Military Museum - Renault FT-17.JPG)
+
+ 41. tank3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, ağır eşkenar dörtgen tank, hendek kirişi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: WWI Tank Mark V (Male).jpg)
+
+ 42. tank4  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, hızlı orta tank, arkada sabit kule)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Whippet.jpg)
+
+ 43. tank5  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, yirmilerin orta tankı, döner kule)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Vickers Medium Mk IIA 1.jpg)
+
+ 44. motor  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, brandalı erken askerî kamyon)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: FWD Model B ammunition carrier.jpg)
+
+ 45. mech  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, döner kuleli zırhlı otomobil)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Rolls-Royce armored vehicle. British. First made in 1914 to be used in World War I. 3-crew vehicle, 6-cylinder petrol engine, 80-horsepower. Armed with Vickers 7.62mm machine gun. Royal Tank Museum, Amman, Jordan.jpg)
+
+ 46. mech2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, eşkenar dörtgen paletli taşıyıcı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Mark IX tank at the Tank Museum, Bovington; rear view.jpg)
+
+ 47. fort1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, zikzak siper hattı, siper yükseltileri, tel engeller, mermi çukurları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Mouquet Farm aerial September 1916 IWM Q 27639.jpg)
+
+ 48. fort2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, kazıklı tel engel alanı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: French listening-post amid barbed-wire entanglements at Verdun.jpg)
+
+ 49. fort3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, beton makineli tüfek yuvası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The Battle of Passchendaele, July-november 1917 Q6045.jpg)
+
+ 50. fort4  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, art arda savunma kuşakları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Operation Alberich, March, 1917.jpg)
+
+ 51. eng1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, istihkâm malzemesi: keresteler, el arabası, kum torbaları, kazma kürek)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The British Army on the Western Front, 1914-1918 Q6188.jpg)
+
+ 52. eng2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, dubalı köprü)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Pontoon bridge in Baghdad 1916.jpg)
+
+ 53. eng3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, kesitte lağım galerisi ve patlayıcı yükü)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Battle of Messines 1917 mine plan - St Eloi.jpg)
+
+ 54. med1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, çan çadırlar ve büyük çadırlı seyyar hastane)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Saline Infusion- An incident in the British Red Cross Hospital, Arc-en-barrois, 1915 Art.IWMART1918.jpg)
+
+ 55. med2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, erken arazi ambulansı (amblemsiz))
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1915 Ford Model T Ambulance .jpg)
+
+ 56. med3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, kan nakli takımı: sandık, şişeler, askı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Blood transfusion apparatus, United Kingdom Wellcome L0058184.jpg)
+
+ 57. sw1  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, siperden salınan gaz tüpleri ve gaz bulutu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Battle of Loos British attack Hohenzollern Redoubt Q 29001.jpg)
+
+ 58. sw2  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, gaz maskesi ve filtre kutusu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Germany gas mask, Model 1917 - National World War I Museum - Kansas City, MO - DSC07567.JPG)
+
+ 59. sw3  ←  Blender ile çizilmiş model (tools/tech_models_1914.py, sarı haçlı gaz mermileri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 111-SC-671 - Chemical Warfare Service - German gas shells - NARA - 55162675.jpg)
+
+ 60. mobile  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, tel örgüde açılmış gedik, bırakılmış tel makası, hazır el bombaları ve sürüklenen sis perdesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Uebung deutscher Stosstrupps im Ueberwinden von Hindernissen bei Lipica Gorna. (BildID 15729171).jpg)
+
+ 61. blitz  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, hücum takımı: çelik miğfer, el bombası torbaları, hafif makineli tüfek, kazma kürek ve siper sopası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: German stormtrooper (35390395301).png)
+
+ 62. blitz2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, arka arkaya üç siper hattı ve dayanak noktaları arasından sızan oklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The German Spring Offensive, March-july 1918 Q8619.jpg)
+
+ 63. blitz3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, son siperleri geçip açık araziye fırlayan hızlı tanklar ve zırhlı otomobiller)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The Hundred Days Offensive, August-november 1918 Q9371.jpg)
+
+ 64. fire  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kum torbalı mevzisinden ateş eden ağır makineli tüfek, şerit kutuları ve su bidonu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Canadian15inchHowitzerWWI.jpg)
+
+ 65. barrage  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, siperin önünde ilerleyen patlama duvarı ve arkada ateş eden toplar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Barrage fire on Verdun from Barancourt (February 22, 1916).png)
+
+ 66. fire2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, periskoplu ve telefonlu siper gözetleme yeri, bataryaya giden tel)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Artillery observation post on the Western front. March 1917 - NARA - 17390492.jpg)
+
+ 67. fire3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, önde ince karakol hattı, arkada beton sığınaklı ana muharebe bölgesi ve karşı taarruz sığınakları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: MG 08 noBG.png)
+
+ 68. gbp1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, kurmay masasında ateş planı, zaman çizelgeleri, haritada renkli evre çizgileri ve saat)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Fort de Douaumont - Vue aérienne du fort de Douaumont après les trois journées de lutte du 22 au 24 mai 1916 - Douaumont - Médiathèque de l'architecture et du patrimoine - APZ0002181.jpg)
+
+ 69. gbp2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, ele geçirilip ters çevrilmiş siper, öbür yana bakan yeni kum torbaları, makineli tüfek ve yeni tel)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Hill 60 Ypres Belgium 13 - 1917 deep mine crater Hill 60.JPG)
+
+ 70. gbp3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, tekerlek tekerleğe dizili toplar ve arkalarında yüksek mermi yığınları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 60pdrsBattleOfAmiens1918.jpg)
+
+ 71. gbp4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, önde tank, arkada sahra topu, üstte gözetleyen çift kanatlı uçak ve geçilen siper)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The Battle of the Ancre, November 1916 Q6415.jpg)
+
+ 72. mass1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, alayın davulu ve borusu, direkte düz renkli sancak, süngülü çatılmış tüfekler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Amis Ennemis 1914 opérations militaires Belgique et Frontiére Française de l'Est (Friends and Enemies French chart WWI uniforms recognition Allied soldiers England Belgium Axis Germany Austria) L'Illustration 1914-08-15 No known r.jpg)
+
+ 73. mass2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, siper duvarına dayanmış hücum merdivenleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: German bayonet charge near Dieuze 20 August 1914.jpg)
+
+ 74. mass3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, tebeşirle yazılmış kapalı vagonlu asker treni, peronda tüfek ve teçhizat)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Crowd and mobilization (1914).jpg)
+
+ 75. mass4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, dumanı tüten mermi fabrikası, avluda mermi yığınları ve cepheye yüklenen tren)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Soldiers of the 267th Dukhovshchinsky Infantry Regiment.jpg)
+
+ 76. train1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, süngü talimi: darağacına asılı saman çuvalları, talim siperi ve çan çadırlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Erzsébet Platz 9, Csány-Relief, 2023 Nagykanizsa.jpg)
+
+ 77. train2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, harp okulu dersliği: kale çizilmiş kara tahta, kürsü, uzun sıralar ve küre)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 25-3-28, arrivée des cadets anglais (de Sandhurst) à Paris (gare du Nord) - btv1b531974703.jpg)
+
+ 78. train3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, tel örgülü talim siperleri, el bombası atış çukuru, talim bombası sandıkları ve işaret bayrakları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Camouflage - Soldiers Training - Marine Barracks, Mare Island Naval Training Station, Cal. Group of Marines protecting the art of make-up. This form of camouflage is used by reconnoitering parties in trench raids - NARA - 20809130.jpg)
+
+ 79. train4  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, atış poligonu: set boyunca atış yerleri, uzun tüfekler ve hedef çerçeveleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Unidentified African American recruits for the 15th New York National Guard Regiment heading to Camp Upton, New York LCCN2017648706.tif)
+
+ 80. man1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, seferberlik dairesi: duvarda tren tarifeleri, kayıt defteri, divit ve çağrı belgeleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Mobilisation générale, 1 rue Royale, Paris 8e 1.jpg)
+
+ 81. man2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, depo rafları: kaputlar, kasketler, çift çift postallar, tüfek rafları ve ambar defteri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Crowd and mobilization (1914).jpg)
+
+ 82. man3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, askerlik şubesi masası, boy ölçer, terazi, kayıt defteri ve duvarda çağrı ilanı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Kitchener large.jpg)
+
+ 83. radio  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, sığınak girişinde kutulu sahra telefonu, taşıyıcılı kablo makarası ve siper boyunca çakılı kablo)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Telephone, field (AM 612801).jpg)
+
+ 84. command  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, tek direkli şemsiye anten, telsiz kulübesi ve kıvılcımlı verici)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Drawing of Marconi Poldhu wireless station 1901.png)
+
+ 85. command2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, karargâh olarak kullanılan şato, kapıda kurmay arabaları, emir motosikleti ve gelen telefon telleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Hindenburg, Kaiser, Ludendorff HD-SN-99-02150.JPG)
+
+ 86. radar  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, döner ayak üzerinde büyük dinleme boruları, mikrofon kulübesi, kayıt tamburu ve kablo)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: French sound ranging recorder.JPG)
+
+ 87. plan1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, masaya serilmiş kareli siper haritası, kırmızı ve mavi siper çizgileri, açıölçer, kalemler ve mum)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Beuvry Trench Map World War I.png)
+
+ 88. plan2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, bölgenin kum maketi: oyulmuş siper hatları, ormanlar, köy ve tabur blokları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1915 Strategic Map of Central Europe showing the International Frontiers Prepared in the War College Division, General Staff, War Department.jpg)
+
+ 89. plan3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, büyük toplantı salonu, sehpada savaş haritası, kara ve deniz kurmaylarının uzun masası ve düz bayraklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The Supreme War Council, 1917-1920 Q70015.jpg)
+
+ 90. int1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, dinleme istasyonunun alıcısı, kulaklıklar, kayıt defteri ve direkler arası uzun anten)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1918 Wireless crew of MV Lutetian.jpg)
+
+ 91. int2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, fotoğraf makinesi yanına asılı keşif uçağı ve masada siper fotoğrafları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Maj. J.N. Reynolds, pilot, Lieut, J.N. or J.H. Snyder, observer, 91st. Aero Squadron, and an unidentified man holding aerial camera next to bi-plane) - U.S. Signal Corps photo LCCN2016645666.tif)
+
+ 92. int3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, şifre çözücülerin masası, açık şifre kitapları, harf tablolu kâğıtlar, frekans sayımları ve lamba)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Zimmermann Telegram.jpeg)
+
+ 93. prop1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, gazete basan matbaa makinesi, bağlanmış gazete desteleri ve masada taze sayfalar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The War of the Nations WW1 337.jpg)
+
+ 94. prop2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, düz ve iri şekilli afişlerle kaplı duvar, tutkal kovası, fırça ve afişçi merdiveni)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: J. M. Flagg, I Want You for U.S. Army poster (1917).jpg)
+
+ 95. prop3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, el çevirmeli film kamerası, ahşap sehpası, ışığıyla projektör, film makaraları ve ara yazı kartları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The Battle of the Somme film image2.jpg)
+
+ 96. inv1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, plaja çıkmış motorlu çıkarma mavnaları, kaldırılmış baş rampaları ve arkada deniz)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Britischer X-Typ Leichter WK 1.jpg)
+
+ 97. inv2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, karaya oturtulmuş çıkarma gemisi, açık yan kapıları, sahile köprü kuran mavnalar ve kürekli sandallar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Landing of Australian troops at ANZAC Cove, 25 April 1915 slnsw.jpg)
+
+ 98. inv3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, zırhlı dümen evi ve mazgallı küpeşteli çelik çıkarma gemisi, çakıllara inmiş rampası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: SS River Clyde at Cape Helles, Gallipoli, 1915.jpg)
+
+ 99. occ1  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, konakta işgal komutanlığı: tabelası, nöbet kulübesi, asılı bildiri ve bariyer)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Germans crossing Place Charles Rogier, Brussels, Belgium, August 20, 1914 (29586658740).jpg)
+
+100. occ2  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, çalışma alanı: kazma kürekler, taş dolu el arabaları, dekovil vagonları ve bekçi kulübesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bundesarchiv Bild 183-R46093, Belgischer Zwangsarbeiter bei Siemens.jpg)
+
+101. occ3  ←  Blender ile çizilmiş model (tools/tech_models_1914b.py, el konmuş tahıl çuvallarıyla yüklü at arabaları, çan ve bakır yığını, sayım tahtası ve koşum takımları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: German soldiers buying fruit - Belgium LCCN2014698437.tif)
+
+==============================================================================
+1936 senaryosu (game/tech/1936.webp)
+==============================================================================
+
+  1. build1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, paletli traktör, dozer bıçağı ve toprak yığınları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: StateLibQld 1 136562 Steam shovel used to construct Holts Hill filters at Mount Crosby, 1931.jpg)
+
+  2. build2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, Quonset tipi oluklu sac baraka, yanında yükselen iskelet ve istif saclar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Quonset hut construction, Kitt Peak, 1958 (00172).jpg)
+
+  3. build3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, aynı evin dizi hâlinde iskelet, duvar ve bitmiş hâli)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Early Construction Oak Ridge 1944 (32369820476).jpg)
+
+  4. build4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, vadiye kurulmuş beton baraj, göl, savak kapakları ve santral)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Grand Coulee Dam no forebay.jpg)
+
+  5. build5  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, çelik iskeleti yükselen fabrika, testere dişi çatı ve baca)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Pentagon construction.jpg)
+
+  6. prod1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, montaj hattında tank gövdeleri, vinçle indirilen kule, bitmiş tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Ford Motor Company assembly line.jpg)
+
+  7. prod2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, torna tezgâhı, aynada parlak mil, kalem ve mikrometre)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A Negro bench-lathe worker 8d36016v.jpg)
+
+  8. prod3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, iki pres miğfer basıyor, aradaki konveyör ve kasa)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A woman welder at the Inglewood, Calif. plant of North American Aviation works on a sub-assembly for one of the huge... - NARA - 196382.jpg)
+
+  9. prod4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, akış hattında mermi gövdeleri, işleme makinesi ve sandıklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: B-24 Liberator Consolidated-Vultee Plant, Fort Worth Texas.jpg)
+
+ 10. prod5  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, standart parçalar: ölçü tezgâhı, istif parçalar ve raflar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Women aluminum shells wwii.jpg)
+
+ 11. eff1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kronometreli zaman etüdü masası ve iş akış çizelgesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Gold price (1992-2015).png)
+
+ 12. eff2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, freze tezgâhı, iş parçası ve talaş kutusu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: WomanFactory1940s.jpg)
+
+ 13. eff3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kalite kontrol masası, ölçü aletleri, mermiler ve ret sandığı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Working with precision and speed, inspectors in a large idwest war plant 8b07786v.jpg)
+
+ 14. eff4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, planlama panosu: iş çizelgesi ve üretim grafiği)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Production. Willow Run bomber plant. 8e11142v.jpg)
+
+ 15. lab  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, laboratuvar tezgâhı: cam kaplar, ocak, mikroskop, ölçü aleti, formüllü kara tahta)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: PHS scientists at hatmaking study 1930s.jpg)
+
+ 16. lab2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, sütunlu üniversite binası, merdivenler ve ağaçlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: King's College Toronto 1855.jpg)
+
+ 17. lab3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, siklotron: büyük mıknatıs, bakır bobinler ve ölçü masası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A Merlin Is Made- the Production of Merlin Engines at a Rolls Royce Factory, 1942 D12077.jpg)
+
+ 18. lab4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, lambalı hesap makinesi dolapları, fiş panosu ve kumanda masası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Eniac Aberdeen.jpg)
+
+ 19. roads  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, otoyol, üst geçit köprüsü, otomobil ve kamyon)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Autobahn-RAB4-03-Rudolf-Knobloch-1935.jpg)
+
+ 20. rail  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, buharlı lokomotif, tender ve vagonlar; makas ve yan hat, semafor)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Dampflokomotive ТЭ 8026, Deutsche Baureihe 52 (51538147799).jpg)
+
+ 21. rail2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, lokomotifin çektiği düz vagonlarda tanklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Schwerer Gustav (36556135981).png)
+
+ 22. cg1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kimya tesisi: kuleler, tanklar, boru köprüsü ve sentetik kauçuk balyaları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Crude-oil pipe stills, rundown tanks, and "Cat Crackers" at the Baton Rouge Esso Refinery, ca. 1945 - NARA - 535733.jpg)
+
+ 23. cg2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, merkezî planlama masası, plan grafiği, defterler ve abaküs)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Beta Sigma Phi Planning Committe for Dance Feb 13 Oak Ridge 1940s (10404763966).jpg)
+
+ 24. cg3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, karne dükkânı: tezgâh, terazi, ekmek, konserveler ve kuponlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: World War II War Rations Book No 3 Front Cover.tif)
+
+ 25. cg4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, sentetik yakıt tesisi: reaktörler, gaz tankı ve yakıt varilleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Hydrierwerk Pölitz 1942.jpg)
+
+ 26. inf1  ←  Blender ile çizilmiş model (tools/tech_blender.py, dönemin sürgülü tüfeği)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Mosin-Nagant M1891 right side.png)
+
+ 27. inf2  ←  Blender ile çizilmiş model (tools/tech_blender.py, geliştirilmiş kısa sürgülü karabina; aşağı kıvrık kurma kolu, kayış)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Short Magazine Lee-Enfield Rifle YORCM2014 79.JPG)
+
+ 28. inf3  ←  Blender ile çizilmiş model (tools/tech_blender.py, yarı otomatik tüfek; tabanca kabzası, gaz silindiri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M1 Garand rifle USA noBg.jpg)
+
+ 29. inf4  ←  Blender ile çizilmiş model (tools/tech_blender.py, tamburlu, delikli namlu ceketli hafif makineli tüfek)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Thompson submachine gun noBG.png)
+
+ 30. inf5  ←  Blender ile çizilmiş model (tools/tech_blender.py, kavisli şarjörlü, preslenmiş çelik gövdeli taarruz tüfeği)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Sturmgewehr 44-Solothurn arsenal museum Inv MAZ 5117-P5120223-black.jpg)
+
+ 31. art1  ←  Blender ile çizilmiş model (tools/tech_blender.py, açık kuyruklu, kalkanlı sahra topu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Type 38 75 mm field gun Base Borden Military Museum.jpg)
+
+ 32. art2  ←  Blender ile çizilmiş model (tools/tech_blender.py, büyük çelik tekerlekli, kalkansız ağır obüs)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Volgograd Panorama Museum 15 cm sFH 18 howitzer 2023-07-16 6608.jpg)
+
+ 33. art3  ←  Blender ile çizilmiş model (tools/tech_blender.py, kabinin üstüne uzanan raylı roketatar kamyonu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Soviet Katyusha rocket launcher, War Memorial of Korea, Seoul (1) (27259140528).jpg)
+
+ 34. art4  ←  Blender ile çizilmiş model (tools/tech_blender.py, üstü açık savaş bölmeli, bojili kundağı motorlu obüs)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M7 Priest at APG.jpg)
+
+ 35. at1  ←  Blender ile çizilmiş model (tools/tech_blender.py, telli tekerlekli hafif tanksavar topu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Moscow, Krestyanskaya Zastava Square, M-37 45 mm anti-tank gun 01.jpg)
+
+ 36. at2  ←  Blender ile çizilmiş model (tools/tech_blender.py, çift kalkanlı, namlu frenli ağır tanksavar topu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: German PaK 40 75mm anti-tank gun in Burdinne.jpg)
+
+ 37. at3  ←  Blender ile çizilmiş model (tools/tech_blender.py, omuzdan atılan roketatar ve roketi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bazookasmithsonian.jpg)
+
+ 38. at4  ←  Blender ile çizilmiş model (tools/tech_blender.py, taretsiz, eğimli kazamatlı, yan zırhlı tank avcısı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M10 Tank Destroyer.jpg)
+
+ 39. tank1  ←  Blender ile çizilmiş model (tools/tech_blender.py, otuzların ortasının hafif tankı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Volgograd Panorama Museum T-26 Mod 1933 Tank 2023-07-16 6644.jpg)
+
+ 40. tank2  ←  Blender ile çizilmiş model (tools/tech_blender.py, altı tekerlekli, köşeli taretli orta tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bovington Tank Museum, Panzer III 'Ausf N' tank - geograph.org.uk - 6647219.jpg)
+
+ 41. tank3  ←  Blender ile çizilmiş model (tools/tech_blender.py, iç içe tekerlekli, namlu frenli ağır tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bovington Tank Museum German Tiger tank.JPG)
+
+ 42. tank4  ←  Blender ile çizilmiş model (tools/tech_blender.py, eğimli zırhlı, büyük tekerlekli orta tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M4 Sherman tank at the Heeresgeschichtliches Museum in Vienna.jpg)
+
+ 43. tank5  ←  Blender ile çizilmiş model (tools/tech_blender.py, sivri burunlu, kubbe taretli ağır tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: IS-3 Tank Kiev 2007 G1.jpg)
+
+ 44. motor  ←  Blender ile çizilmiş model (tools/tech_blender.py, brandalı üç tonluk kamyon)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Opel Blitz, Museum of Retro Cars.jpg)
+
+ 45. mech  ←  Blender ile çizilmiş model (tools/tech_blender.py, yarı paletli, üstü açık zırhlı personel aracı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M3 Half Track, Thunder Over Michigan 2006.jpg)
+
+ 46. mech2  ←  Blender ile çizilmiş model (tools/tech_blender.py, eğimli zırhlı yarı paletli personel taşıyıcı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Mittlerer Schutzenpanzerwagen SdKfz 251-1 Ausf B (23637744565).jpg)
+
+ 47. fort1  ←  Blender ile çizilmiş model (tools/tech_blender.py, kesit hâlinde siper: kum torbaları, tahta destekler, dikenli tel)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Italian Soldiers in Trench World War 1.jpg)
+
+ 48. fort2  ←  Blender ile çizilmiş model (tools/tech_blender.py, beton sığınak, kum torbalı makineli tüfek yuvası, tel engel)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Duitse bunker (German pillbox) (17544210622).jpg)
+
+ 49. fort3  ←  Blender ile çizilmiş model (tools/tech_blender.py, mazgallı beton blok, çelik gözetleme kubbesi ve taret, raylı hendek)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A10 Immerhof B2, aération.jpg)
+
+ 50. fort4  ←  Blender ile çizilmiş model (tools/tech_blender.py, ejderha dişleri, çelik kirpiler, dikenli tel, uyarı levhası, mayınlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Siegfried-Line (oct.1944).jpg)
+
+ 51. eng1  ←  Blender ile çizilmiş model (tools/tech_blender.py, istihkam takımı: patlayıcı sandığı, fitil, kürek, kazma, mayın dedektörü, boru bombaları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1139th Engineer Combat Group Troops.jpg)
+
+ 52. eng2  ←  Blender ile çizilmiş model (tools/tech_blender.py, dere üstünde panel köprü)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bailey Bridge Construction Manual, Pushing Bridge Over Gap.png)
+
+ 53. eng3  ←  Blender ile çizilmiş model (tools/tech_blender.py, altı tekerlekli yüzer kamyon)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: GMC DUKW Amphibious Truck Combat Air Museum, Topeka KS.jpg)
+
+ 54. med1  ←  Blender ile çizilmiş model (tools/tech_blender.py, sahra hastanesi çadırı, sedye, sandıklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The British Army in France 1940 F3744.jpg)
+
+ 55. med2  ←  Blender ile çizilmiş model (tools/tech_blender.py, kan şişeli taşıma sandığı ve serum askısı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: SC 190593 - U.S. medics giving blood plasma to a wounded German soldier. St. Mere Eglise, Normandy, 15 June, 1944. (49622011507).jpg)
+
+ 56. med3  ←  Blender ile çizilmiş model (tools/tech_blender.py, penisilin şişecikleri, kültür şişesi, küf petrileri, şırınga)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Penicillin Past, Present and Future- the Development and Production of Penicillin, England, 1944 D17816.jpg)
+
+ 57. sw1  ←  Blender ile çizilmiş model (tools/tech_blender.py, havan topu, mermileri ve sandığı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 81 mm Mortar M1.jpg)
+
+ 58. sw2  ←  Blender ile çizilmiş model (tools/tech_blender.py, su soğutmalı ağır makineli tüfek, sehpası ve fişek kutusu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Machine gun MG 34.jpg)
+
+ 59. sw3  ←  Blender ile çizilmiş model (tools/tech_blender.py, sırt tipi alev makinesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: German soldier with flamethrower c1941.jpg)
+
+ 60. mobile  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, toz kaldırarak yolda ilerleyen hafif tank, yarı paletli ve kamyon)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The British Army in France and Belgium 1940 F4344.jpg)
+
+ 61. blitz  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, toz kaldırarak ilerleyen tanklar ve pike yapan uçak)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: PanzersJune1941.jpg)
+
+ 62. blitz2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kasabayı iki yandan saran tank kolları ve kıskaç okları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Moscow Strikes Back 24-56 Tanks and Ski Infantry attack together.jpg)
+
+ 63. blitz3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, siperi aşan orta tank ve ezilmiş tel engel)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Sherman tanks advancing towards Vire, Normandy, 2 August 1944. B8484.jpg)
+
+ 64. fire  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, sırayla ateş eden sahra topları bataryası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 17 pounder gun of 7th Anti Tank Regiment (New Zealand).jpg)
+
+ 65. barrage  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, ağır obüslerin ateşi ve ileride sıra hâlinde patlamalar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: SC 329834 - M7 105mm self-propelled howitzer of A Battery, 91st F.A. Bn., armored artillery, firing. 30 December, 1943. (52593935657).jpg)
+
+ 66. fire2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, roket kamyonlarının yaylım ateşi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The British Army in the Normandy Campaign 1944 B9174.jpg)
+
+ 67. fire3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kum torbalı tanksavar topu, makineli tüfek yuvası, tel ve beton sığınak)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1944 12 03 Mannen van het veldregiment R. A. graven zich in naast een sloot in een mijnenveld rondom Blerick.jpg)
+
+ 68. gbp1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, harita panosunda taarruz okları, uzun masa ve sandalyeler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: French soldiers on Maginot Line.jpg)
+
+ 69. gbp2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, patlama perdesinin ardından sıra hâlinde ilerleyen tanklar ve sis perdesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Original caption- This shows two staff officers consulting their maps in a country hotel. Art.IWMARTLD651.jpg)
+
+ 70. gbp3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, beton sığınak, ejderha dişleri, tel ve siper)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Area 'K' - administrative map Operation Overlord South Western Zone, 15 April 1944 LOC 2011585266.jpg)
+
+ 71. gbp4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, tank, sahra topu, yarı paletli ve uçak birlikte)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: British Sherman tanks and infantry during the advance on Caen, Normandy, 9 July 1944. B6758.jpg)
+
+ 72. mass1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, sıra sıra ilerleyen hafif tanklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Stalingrad infantry.jpg)
+
+ 73. mass2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, çatılmış tüfek sıraları, miğferler ve çadırlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Moscow Strikes Back 11-25 cheering Red Army parade, bayonets fixed.jpg)
+
+ 74. mass3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, silah dağıtım deposu: tüfek rafları, sandıklar, miğferler ve düz bayrak)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bundesarchiv Bild 183-H27757, Volkssturm, Ausbildung an Maschinenpistole (MP).jpg)
+
+ 75. mass4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, dumanı tüten fabrika, yükleme yapan tren ve çıkan tanklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Taierzhuang charge.jpg)
+
+ 76. train1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, engel parkuru, ip iskelesi ve çadırlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1 NZ General Hospital, training at Maadi. (New Zealand Army Official) 1940s.jpg)
+
+ 77. train2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, derslik: harekât çizilmiş kara tahta ve sıralar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Cadets Of The Artillery School. August 10. 1933. THE USSR.png)
+
+ 78. train3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, duman içinde tanklar, hakem bayrakları ve hedef tahtaları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Canadian Forces in the United Kingdom 1939-45 H27924.jpg)
+
+ 79. train4  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, atış poligonu, kum torbalı atış yerleri ve hedefler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: HMAS TINGIRA boy trainees on Sydney Harbour (29746770604).jpg)
+
+ 80. man1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, seferberlik masası: kart dolabı, daktilo, mühürler ve dosyalar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Sotilasrivistö takaapäin 1939 (HK19630423-70).tif)
+
+ 81. man2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, yedek deposu: miğfer ve üniforma rafları, tüfek askısı ve sandıklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Calling of reservists 1939 (Numeroimaton; JOKAHBL3B J06-1).tif)
+
+ 82. man3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, istasyonda asker treni, peron ve sandıklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Women workers checking 25-pounder artillery shells at the small arms factory of J & F Pool Ltd in Hayle, Cornwall, 1943. TR660.jpg)
+
+ 83. radio  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, sahra telsizi: ayarlı kutular, kulaklık, telgraf anahtarı, el jeneratörü, anten)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Scr300.png)
+
+ 84. command  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, sahra santrali, sahra telefonları, kablo makarası ve telgraf direği)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: German General Headquarters. General von Hindenburg, Kaiser Wilhelm, General Ludendorff, January 1917., ca. 1919 - ca. 1 - NARA - 533182.tif)
+
+ 85. command2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kamuflaj ağlı karargâh çadırı, telsiz kamyonu, kurmay arabası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Meeting of the Supreme Command, Allied Expeditionary Force, London, 1 February 1944 - IWM TR 1631.jpg)
+
+ 86. radar  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, römork üstünde döner dipol anten dizisi ve jeneratör)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 097 - 'Wurzburg C' Radar (24696524688).jpg)
+
+ 87. plan1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, harita masası: cephe çizgisi, oklar, birlik blokları, iğneli bayraklar, lamba, telefon)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The British Army in France 1940 F4578.jpg)
+
+ 88. plan2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kum masası: tepeler, nehir, birlik blokları ve bayraklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: General Douglas MacArthur Studies a Relief Map of Cape Gloucester, 14 December 1943 (9686276031).jpg)
+
+ 89. plan3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, toplantı masası, duvar haritası ve üç kuvvetin düz bayrakları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Vassilevsky, Tolbukhin, Birusov Meeting (1943).JPG)
+
+ 90. int1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, rotorlu şifre makinesi: tuşlar, lamba panosu, rotorlar ve fiş panosu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Enigma Machine at NSA.jpg)
+
+ 91. int2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, hava fotoğraf makinesi, stereoskop ve fotoğraflar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A WAAF flight officer photographic interpreter with two Canadian pilots of a photographic reconnaissance squadron, examining newly-developed 8" x 7" film at Benson, Oxfordshire, August 1943. CH10864.jpg)
+
+ 92. int3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, dönen tamburlu şifre çözme makinesi ve masası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: TuringBombeBletchleyPark.jpg)
+
+ 93. prop1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, yayın mikrofonu ve ahşap radyo)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Volksempfänger VE 301 Dyn, NG-2009-110.jpg)
+
+ 94. prop2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, film kamerası, projektör ve film makaraları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Film and Photography during the Second World War F2817.jpg)
+
+ 95. prop3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, hoparlörlü kamyon ve uçuşan bildiriler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Pacific War US Propaganda Leaflet No.401.jpg)
+
+ 96. inv1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, rampası kumsala inmiş çıkarma gemisi ve gelen ikincisi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Higgins boat - LCVP (Landing Craft Vehicle Personnel) - Flickr - Joost J. Bakker IJmuiden.jpg)
+
+ 97. inv2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, sahile çıkan amfibi paletli araçlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Into the Jaws of Death 23-0455M edit.jpg)
+
+ 98. inv3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, yüzer iskele, beton kesonlar ve gemi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: The Mulberry artificial harbour at Arromanches in Normandy, June 1944. A24675.jpg)
+
+ 99. occ1  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, kontrol noktası: bariyer, nöbet kulübesi, kum torbaları ve levha)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Germany Under Allied Occupation CL3131.jpg)
+
+100. occ2  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, belediye binası, ilan panosu, araba ve evler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A Frenchman weeps as German soldiers march into the French capital, Paris, on June 14, 1940, after the Allied armies ha - NARA - 535892.jpg)
+
+101. occ3  ←  Blender ile çizilmiş model (tools/tech_models_1936b.py, maden kuyusu kulesi, vinç binası ve cevher vagonları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Atlantikwall.png)
+
+==============================================================================
+2026 senaryosu (game/tech/modern.webp)
+==============================================================================
+
+  1. build1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, fabrikada yapılmış oda modülleri üst üste diziliyor, vinç bir sonrakini kaldırıyor)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: US Navy 030404-N-1050K-023 U.S. Navy Seabees assigned to Amphibious Construction Battalions One and Two prepare to place the next roadway section being used in the building of the Elevated Causeway System-Modular (ELCAS (M)) st.jpg)
+
+  2. build2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, kıvrımlı beton duvarı kat kat basan portal yazıcı ve yanında bitmiş ev)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Eco-sustainable 3D printed house "Tecla".jpg)
+
+  3. build3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, algılayıcı direkli kabinsiz ekskavatör sürücüsüz damperliyi yüklüyor, üstte ölçüm drone'u)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: P417a The excavator at work, digging a channel for drainage.jpg)
+
+  4. build4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, yükselen beton iskelet üzerinde kule vinç, direklerde algılayıcılar, drone ve şantiye ekranı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Drilling rig and a digger at a construction site in Tuntorp.jpg)
+
+  5. build5  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, paletli taşıyıcı üzerinde duvar ören robot kol ve yanında blok paleti)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Mobile Robots header.jpg)
+
+  6. prod1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, hat boyunca kaynak yapan robot kollar, kıvılcımlar ve hattın veri ekranları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Making a Jaguar car - Thinktank Birmingham Science Museum - robotic arms at work (8614802172).jpg)
+
+  7. prod2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, metal 3B yazıcı haznesi, toz yatağını aydınlatan lazer, tezgâhta basılmış parça ve toz varilleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 31st MXS metals shop new 3D printing capability will save man hours, money (8529135).jpg)
+
+  8. prod3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, karanlık salonda hücrelerindeki robotlar ve parça taşıyan sürücüsüz arabalar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: NREC Welding.JPG)
+
+  9. prod4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, konveyör üstünde parçaları denetleyen kamera, hatayı kırmızıyla gösteren ekran ve ayıran robot)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: KUKA Industrial Robots IR.jpg)
+
+ 10. prod5  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, konteyner içinde üretim hücresi: açık kapılar, robot ve yazıcılar, yanında güç ünitesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: TGFT25 Fadal CNC machines - Taylor Guitar Factory.jpg)
+
+ 11. eff1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, standında jet motoru ve büyük ekranda parlayan tel kafes ikizi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Sensat digital twin architecture.png)
+
+ 12. eff2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, titreşim algılayıcılarıyla donatılmış pompa ve motor, eğilimi gösteren tablet)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Maintenance checks in the hangar bay DVIDS122793.jpg)
+
+ 13. eff3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, güvenlik çiti içinde tezgâh ile parça rafı arasında dönen robot ve takım değiştirici)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Refill friction stir spot welding robot CR HR.jpg)
+
+ 14. eff4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, yüksek raflı depo, paletleri taşıyan sürücüsüz forkliftler ve arabalar, kalkan teslimat drone'u)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Ocado warehouse bots.jpg)
+
+ 15. lab  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, cam araştırma binası, yanında çatısı soğutuculu veri salonu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: MIT Computer Science and Artificial Intelligence Laboratory (CSAIL) (54960889464).jpg)
+
+ 16. lab2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, yanıp sönen ışıklı uzun siyah dolap sıraları, üstte kablo kanalları ve soğutma boruları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Pleiades supercomputer racks 3.jpg)
+
+ 17. lab3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, seyreltmeli soğutucunun altın avizesi, katları ve sarmal hatları, kaldırılmış kalkan ve kontrol dolapları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: IBM Quantum Computer Demo.jpg)
+
+ 18. lab4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, büyük veri merkezi, soğutma kuleleri sırası ve onu besleyen trafo merkezi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: BalticServers data center.jpg)
+
+ 19. roads  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, kargo aktarma merkezi, kolileri teslimat kamyonetlerine taşıyan bantlar ve çatıdan kalkan drone'lar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: LK4122 at Tsing Yi Hong Wan Rd, Tsing Ko Rd (20190304153044).jpg)
+
+ 20. rail  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, plaka hat üzerinde aerodinamik tren, direklerde katener hattı ve viyadük)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 动车组 CRH (China Railway High-speed-train ) - panoramio.jpg)
+
+ 21. rail2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, otoyolda art arda sürücüsüz tırlar, kabinlerde algılayıcılar ve öndekinin lidarı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Kodiak Robotics self-driving truck 03.jpg)
+
+ 22. cg1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, temiz oda, litografi makinesi, taşıyıcısında yonga plakası ve dizili çipler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A semiconductor wafer being removed from processing equipment.jpg)
+
+ 23. cg2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, vinç altında cevher ve siyah grafit yığınları, lityum torbaları ve mühürlü nadir toprak varilleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Mountain Pass Rare Earth Mine & Processing Facility.jpg)
+
+ 24. cg3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, kontrol odası: grafik ve harita duvarının önünde kavisli ekranlı masalar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Molten TNT is poured into 75 mm shells.jpg)
+
+ 25. cg4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, hatta sıra sıra hücreler, birleştirilen paketler, palette bitmiş paket ve hücre test cihazı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 18650 and 21700 lithium ion battery cell.jpg)
+
+ 26. inf1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, raylı gövde, nokta nişangâhlı modern karabina)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: HK416N.png)
+
+ 27. inf2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, gece görüş gözlüklü kask ve termal dürbün)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: NSB-3D NYX AE night vision goggles from Theon (2).jpg)
+
+ 28. inf3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, harita ekranlı tablet, telsiz ve kulaklık)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: IVAS CS4 Testing Alaska 1.jpg)
+
+ 29. inf4  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, akıllı dürbünlü, susturuculu nişancı tüfeği)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: GA SDMR with covered sight and bipod.jpg)
+
+ 30. inf5  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, yük taşıyan dış iskelet)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 2012 Eurosatory Exosquelette motorisé Hercule.JPG)
+
+ 31. art1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, kendinden hareketli obüs ve güdümlü mermiler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M777 Light Towed Howitzer 1.jpg)
+
+ 32. art2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, sekiz tekerlekli kamyon üstünde çok namlulu roketatar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: High Mobility Artillery Rocket System (HIMARS) Summit held on Grafenwöhr, Germany (7948249).jpg)
+
+ 33. art3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, rampası kalkık balistik füze aracı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Atacms 03.jpg)
+
+ 34. art4  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, uçuştaki hipersonik süzülme aracı ve ayrılan buster)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Emplacement of pod on long-range hypersonic weapon transporter erector launcher.jpg)
+
+ 35. at1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, üç ayaklı tanksavar güdümlü füzesi ve termal nişangâhı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: FGM-148 Javelin - ID 061024-A-0497K-004.JPEG)
+
+ 36. at2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, ateşle-unut tanksavar füzesi ve nişangâh birimi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: SPIKE ATGM.jpg)
+
+ 37. at3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, tankın tavanına dalan füze ve izi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: NLAW Kokonaisturvallisuus 2015 01 (cropped).JPG)
+
+ 38. at4  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, fırlatma tüpü ve uçuştaki küçük dolaşan tanksavar mühimmatı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Switchblade 300 launch.jpg)
+
+ 39. tank1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, üçüncü nesil ana muharebe tankı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Czech Leopard 2A4 tank 043 during NATO Days 2026, Ostrava, 20260919 0956 0635.jpg)
+
+ 40. tank2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, kama zırhlı, bloklu, kafes zırhlı modernize tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M1 Abrams noBG.jpg)
+
+ 41. tank3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, radar panelli aktif koruma sistemli tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Merkava-Mk-4M-transparent-01.png)
+
+ 42. tank4  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, insansız kuleli dördüncü nesil tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: T-14 "Armata" during "Armiya 2020" exhibition.jpg)
+
+ 43. tank5  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, insansız tank: algılayıcılar, top ve füzeler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: THeMIS 5th generation UGV.jpg)
+
+ 44. motor  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, altı tekerlekli taktik lojistik kamyonu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: JLTV (Joint Light Tactical Vehicle) (52732342060).jpg)
+
+ 45. mech  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, sekiz tekerlekli zırhlı muharebe aracı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: CV90 Mk IIIb Infantry Fighting Vehicle Norway 2.png)
+
+ 46. mech2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, uzaktan kumandalı silahlı küçük insansız kara aracı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: TypeX RCV.jpg)
+
+ 47. fort1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, toprak doldurulmuş tel sepet duvarlar, kamuflaj ağı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Fighters of the 100th Mechanised Brigade in a trench.jpg)
+
+ 48. fort2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, tanksavar mayınları, beton dişler, jiletli tel)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Dragons Teeth at Cuckmere Haven 02.jpg)
+
+ 49. fort3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, kesitte yeraltı komuta merkezi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: USS Bunker Hill hit by two Kamikazes.jpg)
+
+ 50. fort4  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, tel, tanksavar hendeği, beton dişler, mevziler ve sığınak)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Anti-tank ditch diagram.jpg)
+
+ 51. eng1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, dozer bıçaklı, kazıcı kollu zırhlı istihkâm aracı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: M728 Combat Engineer Vehicles with mine rakes.jpg)
+
+ 52. eng2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, köprü atma aracı ve derenin üstüne atılmış köprü)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Two M3 Amphibious Rigs during AOH 2022 300522.jpg)
+
+ 53. eng3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, yüzer köprü aracı, üstünde tank)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: LVTP-7 Landing Vehicle Tracked Personnel-7 (USA).jpg)
+
+ 54. med1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, sedyede sağlıkçı çantası ve ilk yardım malzemesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: US Army 52648 Combat Medic Course concludes.jpg)
+
+ 55. med2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, zırhlı ambulans (amblemsiz))
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: HH-60 MEDEVAC helicopter routine maintenance (5037003).jpg)
+
+ 56. med3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, biyoyazıcı, biyoreaktör ve hücre kültürleri)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Immunology and Regenerative Medicine Research Laboratory - University of Calcutta - Ballygunge - Kolkata 2014-02-26 3834.JPG)
+
+ 57. sw1  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, çift kuyruk kirişli taktik İHA)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Bayraktar TB2 Runway.jpg)
+
+ 58. sw2  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, direği kalkık elektronik harp kamyonu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Electronic Warfare Vehicle Provides Signal Intelligence for Sky Soldiers (4738453).jpg)
+
+ 59. sw3  ←  Blender ile çizilmiş model (tools/tech_models_modern.py, fırlatma rampasında üçgen kanatlı dolaşan mühimmat)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Shahed 136 rendering.png)
+
+ 60. mobile  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, kıyıda tank, açıkta savaş gemisi, üstte savaş uçağı ve uydu, hepsi birbirine bağlı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Multi-Domain Task Force Soldiers conduct Exercise Arcane Thunder (8001406).jpg)
+
+ 61. blitz  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, açık arazide kama düzeninde hızla ilerleyen tekerlekli zırhlılar ve arkalarında toz)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1st Armored Division pulls security during exercise Talisman Sabre 23 (7944798).jpg)
+
+ 62. blitz2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, cephe üzerinde alçaktan uçan taarruz helikopterleri ve gedikten ilerleyen zırhlılar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1st Armored Division AH-64 Apache Crews Conduct Deep Strike Training in Lithuania (9302603).jpg)
+
+ 63. blitz3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, birlikte ilerleyen küçük drone sürüsü ve arkada fırlatma kamyonu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Kilobot robot swarm.JPG)
+
+ 64. fire  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, tek bir araca dalan güdümlü mermi, işaretlenmiş hedef ve uzaktaki obüs)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: XM982 Excalibur.jpg)
+
+ 65. barrage  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, kapsülünden füze ateşleyen fırlatıcı, duman ve yükselen iz)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1-6 FAR fires GMLRS in the Artic Circle (6838441).jpg)
+
+ 66. fire2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, hedefi gören drone, radar, komuta aracı ve fırlatıcı ışıklı çizgilerle bağlı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Newly activated U S Army 2nd Multi-Domain Task Force and 41st Field Artillery Brigade test sensor to shooter capabilities during “Thunder Cloud” (6838470).jpg)
+
+ 67. fire3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, kumulların ardında kaldırılmış kıyı füze rampaları, radar direği ve kapattığı deniz)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Moscow 2012 Victory Day Parade Rehearsal, S-400, Russia.jpg)
+
+ 68. gbp1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, askerlerin tabletleri, araç ve drone'dan beslenen, düğümleri bağlı büyük taktik harita ekranı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Combined Air and Space Operations Center 151007-F-MS415-021.jpg)
+
+ 69. gbp2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, harekât alanını gösteren büyük dokunmatik masa, üzerinde kara, deniz ve hava işaretleri, etrafında koltuklar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Combined Space Operations Center (CSpOC) staff monitor workstations (9237945).jpg)
+
+ 70. gbp3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, sunucu dolapları, analist masası ve harekât seçeneklerini dallanan seçenekler olarak gösteren ekran)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: A screen capture depicts a combat situation in a digital world during a command post exercise inside the Joint Multinational Simulations Center at Joint Multinational Training Command's Camp Aachen in 120223-A-RT793-359.jpg)
+
+ 71. gbp4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, dönen radar kubbeli uçak, uydu ve yer istasyonunun çanakları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: NATO E3A AWACS Paine Field WA Jul15 DSC8405.jpg)
+
+ 72. mass1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, sivil savunma deposu: tüfek ve miğfer rafları, ilk yardım paketleri, su ve kapı üstünde sığınak levhası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Khao Chon Kai Training Camp CBRN.jpg)
+
+ 73. mass2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, depo kapısında sıra bekleyen yedek asker otobüsleri ve kamyonları, konteynerlerden teçhizat dağıtımı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Reservists to Kankaanpää 1938 (6954B; JOKAHBL3B I65-2).tif)
+
+ 74. mass3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, köydeki yerel birliğin hafif araçları, tanksavar füze rampası, cephane ve telsiz)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: UA TDF soldier DPM.jpg)
+
+ 75. mass4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, patlamaya dayanıklı kapılı sığınak, yanında fabrika, demiryolu ve hava savunma rampası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Indra 2016 (04).jpg)
+
+ 76. train1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, hareketli tabanlı mürettebat simülatörleri ve ekranlı eğitmen masası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Senior Airman Jeremy Bey operates virtual firearms training simulator, April 15, 2010.JPG)
+
+ 77. train2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, masada sanal gerçeklik başlığı ve el kumandaları, izleme kuleleri ve görüntü ekranı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Virtual Reality military training.jpg)
+
+ 78. train3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, müttefik orduların tankları ve helikopteri birlikte atış alanında, tatbikat bayrakları ve sis)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: US and British Soldiers conduct recon exercise during eFP NATO BG-P (6201131).jpg)
+
+ 79. train4  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, modern poligon: dayanaklı atış şeritleri, tüfekler, açılır hedefler ve poligon kulesi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: CG at Basic Combat Training (23643433412).jpg)
+
+ 80. man1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, ekranda yedek kayıt sistemi, yazıcıdan çıkan kimlik kartları ve teçhizat dolapları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Army Reserve soldiers shoot for top honors (15333692505).jpg)
+
+ 81. man2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, toplanma yerinde göreve alınmış sivil kamyonetler, teçhizat çantaları, tüfek sehpası ve birliğin düz bayrağı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Flickr - Government Press Office (GPO) - Volunteers marching on Allenby street in Tel Aviv in favor of enlistment into the British army.jpg)
+
+ 82. man3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, meclis salonunun sıraları ve kürsüsü, ekranlarda yasa metni ve yanan oylama panosu)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Ukrainian Liberation Army (УВВ).jpg)
+
+ 83. radio  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, asker telsizi ve dost birlikleri gösteren sağlam tablet, aracın anteni ve aralarındaki bağlantı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Central Accord 2016 160616-A-GD362-049.jpg)
+
+ 84. command  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, açılmış komuta aracı, çadırı ve ekran duvarı, antenli direk ve jeneratör)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Brigade Tactical Operations Center (9657975).jpg)
+
+ 85. command2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, gökyüzüne çevrilmiş taşınabilir çanak, üstteki uydu, aradaki ışın ve terminal çantası)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Camouflaged ground-based satellite antenna.JPG)
+
+ 86. radar  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, komutan konsolu, ortadaki ekranda parlayan yapay zekâ önerisi ve camın ardında veri merkezi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Multinational command post exercise enhances partner readiness during Justified Accord 2026 (9568284).jpg)
+
+ 87. plan1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, analistin büyük ekranında parlayan 3B arazi modeli ve yan ekranlarda harita katmanları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Vigilant Guard 2008 080422-F-9448S-006.jpg)
+
+ 88. plan2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, masa ekranında harp oyunu, kırmızı ve mavi kuvvetler, analistlerin sonuç ekranları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: MCWC-wargame-Lacey-12-cropped.png)
+
+ 89. plan3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, basamaklı konsollar üzerinde video duvarı, nöbetçi subay koltukları ve kuvvet masaları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Combined Space Operations Center (CSpOC) staff monitor workstations (9237945).jpg)
+
+ 90. int1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, toplama kamyonu üzerinde anten dizisi, operatör barınağı ve dinlenen spektrum ekranları)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Navy-Radome.jpg)
+
+ 91. int2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, dünya yüzeyi üzerinde görüntüleme uydusu, ışını ve altında üs)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: HexagonSatelliteVehicle.png)
+
+ 92. int3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, operatör masası, klavyeler ve kod gösteren üç ekran, yanında sunucu dolabı ve duvarda ağ çizimi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: U.S. Navy Cyber Defense Operations Command monitor.jpg)
+
+ 93. prop1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, sehpada gönderi gösteren telefonlar, halka ışık, kamera ve tırmanan tepki ekranı)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Social Media App Icons On The Screen of A Smartphone.jpg)
+
+ 94. prop2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, televizyon stüdyosu: ayaklı kamera, haber masası, ışıklar ve arkadaki ekran)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: World information war Collage.png)
+
+ 95. prop3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, içerik üreten sunucu dizisi ve aynı mesajın kopyalarıyla dolan ekranlar)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: DigiDoug DeepFake at TED2019.jpg)
+
+ 96. inv1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, helikopterli uçuş güverteli büyük amfibi hücum gemisi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Wasp-class Amphibious Assault Ship USS Bonhomme Richard (LHD-6).jpg)
+
+ 97. inv2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, eteği üzerinde sahile tırmanan çıkarma hoverkraftı, çevresinde serpinti ve kanallı pervaneler)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: LCAC-55 maneuvers to enter the well deck.jpg)
+
+ 98. inv3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, sıra hâlinde karaya yüzen amfibi zırhlılar, sahil işaretleri ve açıktaki gemi)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: U S Marines with 24th Marine Expeditionary Unit, conduct amphibious landing (4859224).jpg)
+
+ 99. occ1  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, yardım dağıtım noktası: çadır, su tankeri, malzeme paletleri ve seyyar mutfak)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: 1st CIMIC Battalion Soldiers Participate In Combined Resolve 18 (7780969).jpg)
+
+100. occ2  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, gabion duvarlı devriye üssü, kapısında zırhlı devriye aracı, gözetleme kulesi ve bariyer)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Indonesian MONUSCO Peacekeepers patrol a farm during operations in Ituri Province.jpg)
+
+101. occ3  ←  Blender ile çizilmiş model (tools/tech_models_modernb.py, yeniden yapılan hasarlı bina, iskele ve mobil vinç, yanında yükselen prefabrik okul ve kepçe)
+     Oyun için yapıldı; fotoğraf değil, lisans gerekmez (eski fotoğraf: Turkish Provincial Reconstruction Team.jpg)

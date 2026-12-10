@@ -1,0 +1,343 @@
+Lider portrelerinin kaynakları (Wikimedia Commons; siyah-beyaz fotoğraflar kırpılıp sıcak bir tona boyandı).
+GER.jpg: kullanıcının verdiği tablo.
+
+ALB_hoxha.jpg: https://commons.wikimedia.org/wiki/File:Enver_Hoxha_portrait_%28colour_correction%29.jpg
+ALB_noli.jpg: https://commons.wikimedia.org/wiki/File:Fan_Stilian_Noli.jpg
+ALB_verlaci.jpg: https://commons.wikimedia.org/wiki/File:Shefqet_V%C3%ABrlaci_%28portret%29.jpg
+ALB_zog.jpg: https://commons.wikimedia.org/wiki/File:King_Zog_I.jpg
+AST_blamey.jpg: https://commons.wikimedia.org/wiki/File:General_Sir_Thomas_Blamey.jpg
+AST_curtin.jpg: https://commons.wikimedia.org/wiki/File:JohnCurtin.jpg
+AST_lyons.jpg: https://commons.wikimedia.org/wiki/File:Joseph_Aloysius_Lyons_%28cropped%29.jpg
+AST_menzies.jpg: https://commons.wikimedia.org/wiki/File:Portrait_Menzies_1950s.jpg
+AST_sharkey.jpg: https://commons.wikimedia.org/wiki/File:Lance_Sharkey_1965_%28cropped%29.jpg
+AUS_koplenig.jpg: https://commons.wikimedia.org/wiki/File:Johann_Koplenig_auf_dem_VI._Parteitag_der_SED_1963.jpg
+AUS_renner.jpg: https://commons.wikimedia.org/wiki/File:Karl_Renner_1-E-901_%28cropped%29.jpg
+AUS_schuschnigg.jpg: https://commons.wikimedia.org/wiki/File:KurtVonSchuschnigg1936-3.jpg
+AUS_seyss.jpg: https://commons.wikimedia.org/wiki/File:Arthur_Seyss-Inquart_%283x4_cropped%29.jpg
+BEL_degrelle.jpg: https://commons.wikimedia.org/wiki/File:L%C3%A9on_Degrelle_portrait.jpg
+BEL_lahaut.jpg: https://commons.wikimedia.org/wiki/File:Julien_Lahaut_%28PCB%29.jpg
+BEL_leopold.jpg: https://commons.wikimedia.org/wiki/File:Leopold_III_%281934%29.jpg
+BRA_dutra.jpg: https://commons.wikimedia.org/wiki/File:GASPARDUTRA.jpg
+BRA_prestes.jpg: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-69234-0003%2C_Luis_Carlos_Prestes_%28cropped_-_3x4%29.jpg
+BRA_salgado.jpg: https://commons.wikimedia.org/wiki/File:lossy-page1-960px-Pl%C3%ADnio_Salgado%2C_1959.tif.jpg
+BRA_vargas.jpg: https://commons.wikimedia.org/wiki/File:Getulio_Vargas_%281930%29.jpg
+BUL_boris.jpg: https://commons.wikimedia.org/wiki/File:BASA-3K-7-342-28-Boris_III_of_Bulgaria.jpeg
+BUL_dimitrov.jpg: https://commons.wikimedia.org/wiki/File:Georgiy_Mihaylovich_Dimitrov_TASS_Portrait_Trim_Edit.jpg
+BUL_mushanov.jpg: https://commons.wikimedia.org/wiki/File:N.mushanov.jpg
+BUL_tsankov.jpg: https://commons.wikimedia.org/wiki/File:Aleksandar_Tsankov.png
+CAN_arcand.jpg: https://commons.wikimedia.org/wiki/File:Adrienarcand_1933.jpg
+CAN_buck.jpg: https://commons.wikimedia.org/wiki/File:TimBuck.jpg
+CAN_king.jpg: https://commons.wikimedia.org/wiki/File:William_Lyon_Mackenzie_King_1942_%28cropped%29.jpg
+CAN_mcnaughton.jpg: https://commons.wikimedia.org/wiki/File:McNaughton_E010778731-v8.jpg
+CHI_chiang.jpg: https://commons.wikimedia.org/wiki/File:%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png
+CHI_sunfo.jpg: https://commons.wikimedia.org/wiki/File:%E5%AD%AB%E7%A7%91%E9%99%A2%E9%95%B7.jpg
+CHI_wang.jpg: https://commons.wikimedia.org/wiki/File:%E6%B1%AA%E7%B2%BE%E8%A1%9B%E7%85%A7%E7%89%87.jpg
+CZE_benes.jpg: https://commons.wikimedia.org/wiki/File:Edvard_Bene%C5%A1.jpg
+CZE_gajda.jpg: https://commons.wikimedia.org/wiki/File:WP_Radola_Gajda.jpg
+CZE_gottwald.jpg: https://commons.wikimedia.org/wiki/File:3840px-Bundesarchiv_Bild_183-R90009%2C_Budapest%2C_II._Weltfestspiele%2C_Festumzug%2C_tschechische_Delegation_%28cropped_KG%29.jpg
+CZE_hacha.jpg: https://commons.wikimedia.org/wiki/File:Emil_H%C3%A1cha_5.jpg
+CZE_syrovy.jpg: https://commons.wikimedia.org/wiki/File:Jan_Syrov%C3%BD_sep..jpg
+DEN_christian.jpg: https://commons.wikimedia.org/wiki/File:3840px-Christian_X_of_Denmark_circa_1915.jpg
+DEN_clausen.jpg: https://commons.wikimedia.org/wiki/File:Frits_Clausen.jpg
+DEN_larsen.jpg: https://commons.wikimedia.org/wiki/File:Aksel_Larsen_c_1959.jpg
+DEN_scavenius.jpg: https://commons.wikimedia.org/wiki/File:Erik_Scavenius_1_%28cropped%29.jpg
+ENG_baldwin.jpg: https://commons.wikimedia.org/wiki/File:Stanley_Baldwin_1932.jpg
+ENG_chamberlain.jpg: https://commons.wikimedia.org/wiki/File:3840px-Neville-Chamberlain.jpg
+ENG_churchill.jpg: https://commons.wikimedia.org/wiki/File:3840px-Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg
+ENG_edward8.jpg: https://commons.wikimedia.org/wiki/File:HRH_The_Prince_of_Wales_No_4_%28HS85-10-36416%29.jpg
+ENG_mosley.jpg: https://commons.wikimedia.org/wiki/File:Oswald_Mosley_MP_%283x4_cropped%29.jpg
+ENG_pollitt.jpg: https://commons.wikimedia.org/wiki/File:Pollitt_Portrait_%28cropped%29.png
+EST_larka.jpg: https://commons.wikimedia.org/wiki/File:Kindralmajor_Andres_Larka_%28cropped%29.jpg
+EST_pats.jpg: https://commons.wikimedia.org/wiki/File:Konstantin_P%C3%A4ts.jpg
+EST_tonisson.jpg: https://commons.wikimedia.org/wiki/File:Jaan_Tonisson1928.jpg
+EST_vares.jpg: https://commons.wikimedia.org/wiki/File:Johannes_Vares_portrait.jpg
+ETH_imru.jpg: https://commons.wikimedia.org/wiki/File:Ras_Immiru.jpg
+ETH_selassie.jpg: https://commons.wikimedia.org/wiki/File:Haile_Selassie_in_full_dress_%283x4_cropped%29.jpg
+FIN_kallio.jpg: https://commons.wikimedia.org/wiki/File:President_of_Finland_Ky%C3%B6sti_Kallio.jpg
+FIN_kosola.jpg: https://commons.wikimedia.org/wiki/File:Iisakki_Vihtori_Kosola.jpg
+FIN_kuusinen.jpg: https://commons.wikimedia.org/wiki/File:Otto_Wille_Kuusinen.jpg
+FIN_ryti.jpg: https://commons.wikimedia.org/wiki/File:Risto_Ryti%2C_presidentti.jpg
+FIN_svinhufvud.jpg: https://commons.wikimedia.org/wiki/File:Pehr_Evind_Svinhufvud_%28cropped%29.jpg
+FIN_tanner.jpg: https://commons.wikimedia.org/wiki/File:V%C3%A4in%C3%B6_Tanner.jpg
+FRA_degaulle.jpg: https://commons.wikimedia.org/wiki/File:De_Gaulle-OWI_%28cropped%29_%28c%29%282%29.jpg
+FRA_doriot.jpg: https://commons.wikimedia.org/wiki/File:Jacques_Doriot_PPF.jpg
+FRA_lebrun.jpg: https://commons.wikimedia.org/wiki/File:Albert_Lebrun_1932_%282%29_%28cropped_2%29.jpg
+FRA_thorez.jpg: https://commons.wikimedia.org/wiki/File:Maurice_Thorez_%281900-1964%29.jpg
+GER_adenauer.jpg: https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F078072-0004%2C_Konrad_Adenauer.jpg
+GER_crownprince.jpg: https://commons.wikimedia.org/wiki/File:Kronprinz_Wilhelm_1._Leib-Husarenregiment.jpg
+GER_pieck.jpg: https://commons.wikimedia.org/wiki/File:Fotothek_df_pk_0000079_071_Crop.jpg
+GER_thalmann.jpg: https://commons.wikimedia.org/wiki/File:3840px-Pr%C3%A9sidence_du_Reich_Thalmann_Alt_Crop_Edit.png
+GER_wels.jpg: https://commons.wikimedia.org/wiki/File:Ottowelsportait.jpg
+GER_wilhelm2.jpg: https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902_%283x4_cropped%29.jpg
+GRE_metaxas.jpg: https://commons.wikimedia.org/wiki/File:Ioannis_Metaxas_1937_cropped.jpg
+GRE_sofoulis.jpg: https://commons.wikimedia.org/wiki/File:Themistoklis_Sofoulis.jpg
+GRE_zachariadis.jpg: https://commons.wikimedia.org/wiki/File:Zachariadis.jpg
+HOL_colijn.jpg: https://commons.wikimedia.org/wiki/File:Hendrik_Colijn_%281925%29.jpg
+HOL_degroot.jpg: https://commons.wikimedia.org/wiki/File:Paul_de_Groot_%28kop%29%2C_Bestanddeelnr_920-1109.jpg
+HOL_mussert.jpg: https://commons.wikimedia.org/wiki/File:Anton_Mussert.jpg
+HOL_wilhelmina.jpg: https://commons.wikimedia.org/wiki/File:3840px-Wilhelmina_of_the_Netherlands_in_1936.jpg
+HOL_winkelman.jpg: https://commons.wikimedia.org/wiki/File:Henri_Winkelman.jpg
+HUN_horthy.jpg: https://commons.wikimedia.org/wiki/File:TF_62_2304_Nr001.jpg
+HUN_karolyi.jpg: https://commons.wikimedia.org/wiki/File:K%C3%A1rolyi_Mih%C3%A1ly_k%C3%B6zt%C3%A1rsas%C3%A1gi_eln%C3%B6k.png
+HUN_kun.jpg: https://commons.wikimedia.org/wiki/File:Bela_Kun_%28cropped%29.png
+HUN_rakosi.jpg: https://commons.wikimedia.org/wiki/File:M%C3%A1ty%C3%A1s_R%C3%A1kosi_General_Secretary_of_the_Hungarian_Communist_Party_%28cropped%29.jpg
+HUN_szalasi.jpg: https://commons.wikimedia.org/wiki/File:Ferenc_Sz%C3%A1lasi.jpg
+IRE_devalera.jpg: https://commons.wikimedia.org/wiki/File:De_Valera_LCCN2016822004_%28headshot%29.jpg
+IRE_hyde.jpg: https://commons.wikimedia.org/wiki/File:Douglas_Hyde%2C_circa_1940.jpg
+IRE_odonnell.jpg: https://commons.wikimedia.org/wiki/File:Peadar_O%27Donnell%2C_1930.jpg
+IRE_oduffy.jpg: https://commons.wikimedia.org/wiki/File:O%27Duffy_portrait.jpg
+ITA_degasperi.jpg: https://commons.wikimedia.org/wiki/File:Alcide_de_Gasperi_2.jpg
+ITA_mussolini.jpg: https://commons.wikimedia.org/wiki/File:Mussolini_mezzobusto.jpg
+ITA_togliatti.jpg: https://commons.wikimedia.org/wiki/File:Palmiro-Togliatti-00504708.jpg
+ITA_victoremmanuel.jpg: https://commons.wikimedia.org/wiki/File:Vitorio_Emanuel_III_%28cropped%29.jpg
+JAP_hirohito.jpg: https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform_%28cropped%29.jpg
+JAP_shidehara.jpg: https://commons.wikimedia.org/wiki/File:Kijuro_shidehara.jpg
+JAP_tojo.jpg: https://commons.wikimedia.org/wiki/File:Hideki_Tojo_Portrait_1941_%283x4_cropped%29%282%29.jpg
+LAT_kalnins.jpg: https://commons.wikimedia.org/wiki/File:Pauls_Kalnins%2C_%C5%82otewski_polityk%2C_kandydat_w_wyborach_prezydenckich_-_fotografia_sytuacyjna.jpg
+LAT_kirhensteins.jpg: https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D1%85%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D0%B9%D0%BD%2C_%D0%90%D0%B2%D0%B3%D1%83%D1%81%D1%82_%D0%9C%D0%B0%D1%80%D1%82%D1%8B%D0%BD%D0%BE%D0%B2%D0%B8%D1%87.jpg
+LAT_ulmanis.jpg: https://commons.wikimedia.org/wiki/File:3840px-K._Ulmakis_LCCN2014712518_%28cropped%29.jpg
+LIT_grinius.jpg: https://commons.wikimedia.org/wiki/File:Kazys_Grinius.jpg
+LIT_paleckis.jpg: https://commons.wikimedia.org/wiki/File:Justas_Paleckis_1961c.jpg
+LIT_smetona.jpg: https://commons.wikimedia.org/wiki/File:Antanas_Smetona_2.jpg
+LIT_voldemaras.jpg: https://commons.wikimedia.org/wiki/File:Augustinas_Voldemaras.jpg
+MAN_puyi.jpg: https://commons.wikimedia.org/wiki/File:Puyi%2C_Manchukuo_period_%28cropped%29.jpg
+MAN_yang.jpg: https://commons.wikimedia.org/wiki/File:Yang_jingyu.jpg
+MAN_zhangjinghui.jpg: https://commons.wikimedia.org/wiki/File:Zhang_Jinghui2.JPG
+MAN_zhangxueliang.jpg: https://commons.wikimedia.org/wiki/File:Chang_Shueliang.jpg
+MEX_abascal.jpg: https://commons.wikimedia.org/wiki/File:Salvadorabascal1940.jpg
+MEX_almazan.jpg: https://commons.wikimedia.org/wiki/File:Juan_Andrew_Almaz%C3%A1n.JPG
+MEX_avila.jpg: https://commons.wikimedia.org/wiki/File:Mexican_President_Avila_Camacho_in_Monterrey%2C_Mexico_-_NARA_-_196060_%28cropped%29.jpg
+MEX_cardenas.jpg: https://commons.wikimedia.org/wiki/File:General_L%C3%A1zaro_C%C3%A1rdenas_del_R%C3%ADo_%28cropped%29.jpg
+MON_choibalsan.jpg: https://commons.wikimedia.org/wiki/File:Horloogiyn_Choybalsan.jpg
+MON_genden.jpg: https://commons.wikimedia.org/wiki/File:Genden.jpg
+NOR_furubotn.jpg: https://commons.wikimedia.org/wiki/File:Peder_Furubotn_ca1920.jpg
+NOR_haakon.jpg: https://commons.wikimedia.org/wiki/File:Portrett_av_Kong_Haakon_VII_-_King_Haakon_VII%2C_1946_%286817780248%29_%28cropped%29.jpg
+NOR_quisling.jpg: https://commons.wikimedia.org/wiki/File:Portrett_av_Vidkun_Quisling_i_sivile_kl%C3%A6r%2C_ukjent_datering_%28cropped%29.jpg
+NOR_ruge.jpg: https://commons.wikimedia.org/wiki/File:Otto_Ruge.jpg
+PER_mosaddegh.jpg: https://commons.wikimedia.org/wiki/File:Dr_Mohammad_Mosaddeq.jpg
+PER_rezashah.jpg: https://commons.wikimedia.org/wiki/File:Reza_shah_uniform.jpg
+PER_zahedi.jpg: https://commons.wikimedia.org/wiki/File:Fazlollah_zahedi.jpg
+POL_bierut.jpg: https://commons.wikimedia.org/wiki/File:PL_Boles%C5%82aw_Bierut_%281892-1956%29.jpg
+POL_mikolajczyk.jpg: https://commons.wikimedia.org/wiki/File:Mikolajczyk.jpg
+POL_moscicki.jpg: https://commons.wikimedia.org/wiki/File:Ignacy_Mo%C5%9Bcicki_%28-1934%29.jpg
+POL_piasecki.jpg: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-31684-0002%2C_Boleslaw_Piasecki.jpg
+POL_raczkiewicz.jpg: https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Raczkiewicz_1930.jpg
+POL_sikorski.jpg: https://commons.wikimedia.org/wiki/File:Wladyslaw_Sikorski_2.jpg
+POL_witos.jpg: https://commons.wikimedia.org/wiki/File:Witos_1920.jpg
+POR_cunhal.jpg: https://commons.wikimedia.org/wiki/File:Alvaro_Cunhal_%281980%29.jpg
+POR_machado.jpg: https://commons.wikimedia.org/wiki/File:Fotografia_oficial_do_Presidente_da_Rep%C3%BAblica_Bernardino_Machado.jpg
+POR_preto.jpg: https://commons.wikimedia.org/wiki/File:Francisco_Rol%C3%A3o_Preto_in_blueshirt_uniform.jpg
+POR_salazar.jpg: https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_de_Oliveira_Salazar_portrait_%28by_Manuel_Alves_San_Payo%29_%E2%80%93_Lisboa.jpg
+PRC_mao.jpg: https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_%283x4_cropped%29%282%29.jpg
+PRC_zhanglan.jpg: https://commons.wikimedia.org/wiki/File:Zhang_Lan_1955.jpg
+ROM_antonescu.jpg: https://commons.wikimedia.org/wiki/File:Ion_Antonescu_1941.jpg
+ROM_carol.jpg: https://commons.wikimedia.org/wiki/File:Carol_II_of_Romania.jpg
+ROM_codreanu.jpg: https://commons.wikimedia.org/wiki/File:Corneliu_Zelea_Codreanu.jpg
+ROM_gheorghiu.jpg: https://commons.wikimedia.org/wiki/File:Gheorghe_Gheorghiu-Dej1.jpg
+ROM_michael.jpg: https://commons.wikimedia.org/wiki/File:Mihai.jpg
+ROM_sima.jpg: https://commons.wikimedia.org/wiki/File:Horia_Sima.jpg
+SAU_faisal.jpg: https://commons.wikimedia.org/wiki/File:King_Faisal_bin_Abdulaziz_%28cropped%29%28b%29.jpg
+SAU_ibnsaud.jpg: https://commons.wikimedia.org/wiki/File:Official_Portrait_of_King_Abdulaziz.jpg
+SLO_catlos.jpg: https://commons.wikimedia.org/wiki/File:Ferdinand_%C4%8Catlo%C5%A1_%281895-1972%29.jpg
+SLO_hodza.jpg: https://commons.wikimedia.org/wiki/File:Milan_Hod%C5%BEa%2C_foto_1935.jpg
+SLO_husak.jpg: https://commons.wikimedia.org/wiki/File:Gust%C3%A1v_Hus%C3%A1k_-_o%C5%99%C3%ADznuto.JPG
+SLO_tiso.jpg: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-2010-0049%2C_Josef_Tiso.jpg
+SOV_kerensky.jpg: https://commons.wikimedia.org/wiki/File:Alexander_Kerensky_1917_Crop.jpg
+SOV_kirill.jpg: https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8C_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D0%BB_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87.jpg
+SOV_rodzaevsky.jpg: https://commons.wikimedia.org/wiki/File:KonstantinVladimirovichRodzaevsky.jpg
+SOV_stalin.jpg: https://commons.wikimedia.org/wiki/File:StalinCropped1943.jpg
+SOV_vladimir.jpg: https://commons.wikimedia.org/wiki/File:Grand-Duke-Vladimir-Kirillovich-of-Russia-in-Paris-142353660608.jpg
+SPN_franco.jpg: https://commons.wikimedia.org/wiki/File:Francisco_Franco_posed_portrait_photograph.jpg
+SPR_alfonso.jpg: https://commons.wikimedia.org/wiki/File:Rey_Alfonso_XIII_de_Espa%C3%B1a%2C_by_Kaulak.jpg
+SPR_azana.jpg: https://commons.wikimedia.org/wiki/File:Manuel_Aza%C3%B1a_cropped.jpg
+SPR_ibarruri.jpg: https://commons.wikimedia.org/wiki/File:Dolores002.jpg
+SPR_juan.jpg: https://commons.wikimedia.org/wiki/File:Juan_de_Borb%C3%B3n_portrait_%28NL-HaNA_2.24.01.09_0_901-4072_%E2%80%93_cropped%29.jpg
+SWE_furugard.jpg: https://commons.wikimedia.org/wiki/File:Furugard2.jpg
+SWE_gustaf.jpg: https://commons.wikimedia.org/wiki/File:Gustaf_V_av_Sverige.jpg
+SWE_hansson.jpg: https://commons.wikimedia.org/wiki/File:Per_Albin_Hansson%2C_statsminister%2C_portr%C3%A4ttbild_1935.jpg
+SWE_linderot.jpg: https://commons.wikimedia.org/wiki/File:Sven_Linderot.jpg
+TUR_ataturk.jpg: https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg
+TUR_atsiz.jpg: https://commons.wikimedia.org/wiki/File:Nihal_atsiz2.jpg
+TUR_bayar.jpg: https://commons.wikimedia.org/wiki/File:Celal_Bayar_%28Cropped%29.jpg
+TUR_inonu.jpg: https://commons.wikimedia.org/wiki/File:Inonu_Ismet_%28cropped%29.jpg
+TUR_nazim.jpg: https://commons.wikimedia.org/wiki/File:N%C3%A2z%C4%B1m_Hikmet%2C_Berlin_1956_%281%29.jpg
+USA_browder.jpg: https://commons.wikimedia.org/wiki/File:Box_6%2C_Folder_32_Earl_Browder%2C_circa_1930-1940_Slide_16_Edit_Crop.jpg
+USA_macarthur.jpg: https://commons.wikimedia.org/wiki/File:MacArthur_Manila_%28cropped2%29%28b%29.jpg
+USA_pelley.jpg: https://commons.wikimedia.org/wiki/File:William_Dudley_Pelley.jpg
+USA_roosevelt.jpg: https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg
+USA_truman.jpg: https://commons.wikimedia.org/wiki/File:TRUMAN_58-766-06_%28cropped%29.jpg
+VIC_petain.jpg: https://commons.wikimedia.org/wiki/File:P%C3%A9tain_-_portrait_photographique.jpg
+VIC_weygand.jpg: https://commons.wikimedia.org/wiki/File:Maxime_Weygand_-_portrait_en_pied_%28cropped%29_%282%29%28b%29.jpg
+W_ahmadshah.jpg: https://commons.wikimedia.org/wiki/File:AhmadShahQajar2.jpg
+W_albert1.jpg: https://commons.wikimedia.org/wiki/File:Portrait_of_Albert_I_of_Belgium_%28cropped%29.jpg
+W_alexander.jpg: https://commons.wikimedia.org/wiki/File:King_Alexander_of_Greece.jpg
+W_apis.jpg: https://commons.wikimedia.org/wiki/File:Dragutin_Dimitrijevi%C4%87-Apis%2C_ca._1900.jpg
+W_asquith.jpg: https://commons.wikimedia.org/wiki/File:Herbert_Henry_Asquith.jpg
+W_blagoev.jpg: https://commons.wikimedia.org/wiki/File:Dblagoev.jpg
+W_borden.jpg: https://commons.wikimedia.org/wiki/File:Sir_Robert_Borden%2C_in_the_1910%E2%80%99s_Sir_Robert_Borden%2C_dans_les_ann%C3%A9es_1910_%287196134714%29.jpg
+W_bordiga.jpg: https://commons.wikimedia.org/wiki/File:Amadeo_Bordiga_Russian_Archives_Crop.png
+W_boselli.jpg: https://commons.wikimedia.org/wiki/File:Paolo_Boselli%2C_dal_1858_al_1932_-_Accademia_delle_Scienze_di_Torino_0043_B.jpg
+W_botha.jpg: https://commons.wikimedia.org/wiki/File:Louisbotha_%28cropped%29.jpg
+W_bras.jpg: https://commons.wikimedia.org/wiki/File:Venceslau_Br%C3%A1s.jpg
+W_bratianu.jpg: https://commons.wikimedia.org/wiki/File:IonelBratianu3b40761r.jpg
+W_briand.jpg: https://commons.wikimedia.org/wiki/File:Aristide_Briand.png
+W_cachin.jpg: https://commons.wikimedia.org/wiki/File:Marcel_Cachin_b_Meurisse_1918.jpg
+W_carol1.jpg: https://commons.wikimedia.org/wiki/File:Carol_I_of_Romania_edited.jpg
+W_carranza.jpg: https://commons.wikimedia.org/wiki/File:Portrait_of_Venustiano_Carranza_%28cropped%29%28b%29.jpg
+W_chenduxiu.jpg: https://commons.wikimedia.org/wiki/File:Chen_Duxiu4.jpg
+W_clemenceau.jpg: https://commons.wikimedia.org/wiki/File:Georges_Clemenceau_par_Nadar.jpg
+W_conrad.jpg: https://commons.wikimedia.org/wiki/File:3840px-HOTZENDORF%2C_GEN._CONRAD_VON._GENERAL_STAFF%2C_GERMANY_%28cropped%29.jpg
+W_constantine.jpg: https://commons.wikimedia.org/wiki/File:3840px-Constantine_I_of_Greece_in_1914.jpg
+W_dannunzio.jpg: https://commons.wikimedia.org/wiki/File:3840px-Gabriele_D%27Annunzio_1922.jpg
+W_debs.jpg: https://commons.wikimedia.org/wiki/File:Eugene_Debs_portrait.jpeg
+W_ebert.jpg: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00015%2C_Friedrich_Ebert%28cropped%29.jpg
+W_enver.jpg: https://commons.wikimedia.org/wiki/File:Enver_Pasha_1911.jpg
+W_feng.jpg: https://commons.wikimedia.org/wiki/File:Feng-Kwo-Chang%2C_President_of_China_%289to12%29.jpg
+W_ferdinand_bul.jpg: https://commons.wikimedia.org/wiki/File:Zar_Ferdinand_Bulgarien.jpg
+W_ferdinand_rom.jpg: https://commons.wikimedia.org/wiki/File:King_Ferdinand_of_Romania.jpg
+W_fisher.jpg: https://commons.wikimedia.org/wiki/File:Andrew_Fisher_1912_%28b%26w%29.jpg
+W_franzjoseph.jpg: https://commons.wikimedia.org/wiki/File:Franz_Joseph_I_of_Austria.1910_%28cropped%29.jpg
+W_george5.jpg: https://commons.wikimedia.org/wiki/File:King_George_1923_LCCN2014715558_%28cropped%29.jpg
+W_hughes.jpg: https://commons.wikimedia.org/wiki/File:Billy_Hughes_1919.jpg
+W_iyasu.jpg: https://commons.wikimedia.org/wiki/File:Lidj_Iyasu.jpg
+W_jaures.jpg: https://commons.wikimedia.org/wiki/File:Jean_Jaur%C3%A8s%2C_1904%2C_by_Nadar.jpg
+W_joffre.jpg: https://commons.wikimedia.org/wiki/File:Portrait_de_Joseph_Joffre_%28cropped%29%28b%29.jpg
+W_karl.jpg: https://commons.wikimedia.org/wiki/File:Karl_I.%2C_Kaiser_von_%C3%96sterreich_%281887-1922%29.jpg
+W_katayama.jpg: https://commons.wikimedia.org/wiki/File:Sen_Katayama.jpg
+W_kornilov.jpg: https://commons.wikimedia.org/wiki/File:Kornilov1916.jpeg
+W_lenin.jpg: https://commons.wikimedia.org/wiki/File:Lenin_in_1920_%28cropped%29.jpg
+W_lettow.jpg: https://commons.wikimedia.org/wiki/File:General_Paul_von_Lettow-Vorbeck_LCCN2014719610b.jpg
+W_li.jpg: https://commons.wikimedia.org/wiki/File:Li-Yuan-Hung---Li-Yuanhong-FER-Mar-1925.jpg
+W_liebknecht.jpg: https://commons.wikimedia.org/wiki/File:Karl_Liebknecht_portrait_%28cropped%29.jpg
+W_lloydgeorge.jpg: https://commons.wikimedia.org/wiki/File:David_Lloyd_George.jpg
+W_ludendorff.jpg: https://commons.wikimedia.org/wiki/File:Erich_Ludendorff_1924_Portrait_%283x4_cropped%29%282%29%28b%29.jpg
+W_hitler.jpg: kullanıcının verdiği renklendirilmiş portre (1914 senaryosu, Almanya faşist lider)
+W_lvov.jpg: https://commons.wikimedia.org/wiki/File:Georgy_Lvov_1917.jpg
+W_maclean.jpg: https://commons.wikimedia.org/wiki/File:John_Maclean_1918.jpg
+W_massey.jpg: https://commons.wikimedia.org/wiki/File:William_Ferguson_Massey_1919.jpg
+W_maurras.jpg: https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_Maurras_by_Studio_Harcourt_1937_%283x4_cropped%29.jpg
+W_mehmed5.jpg: https://commons.wikimedia.org/wiki/File:Sultan_Muhammed_Chan_V.%2C_Kaiser_der_Osmanen_1915_C._Pietzner.jpg
+W_mehmed6.jpg: https://commons.wikimedia.org/wiki/File:3840px-Sultan_Mehmed_VI_of_the_Ottoman_Empire.jpg
+W_nicholas2.jpg: https://commons.wikimedia.org/wiki/File:Mikola_II_%28cropped%29-2.jpg
+W_nikola.jpg: https://commons.wikimedia.org/wiki/File:Nicholas_I_of_Montenegro.jpg
+W_okuma.jpg: https://commons.wikimedia.org/wiki/File:Shigenobu_Okuma_2_%28cropped%29.JPG
+W_orlando.jpg: https://commons.wikimedia.org/wiki/File:Vittorio_Emanuele_Orlando.jpeg
+W_pasic.jpg: https://commons.wikimedia.org/wiki/File:NikolaPasic--balkancockpitpol00pric_0191.png
+W_peter1.jpg: https://commons.wikimedia.org/wiki/File:King_Petar_Kara%C4%91or%C4%91evi%C4%87_%28cropped%29.jpg
+W_rakovsky.jpg: https://commons.wikimedia.org/wiki/File:3840px-M._Rakowski%2C_Ambassadeur_des_Soviets_%C3%A0_Paris_1925_Crop.png
+W_sabahaddin.jpg: https://commons.wikimedia.org/wiki/File:Sab%C3%A2haddin3.jpg
+W_salandra.jpg: https://commons.wikimedia.org/wiki/File:Antonio_Salandra.jpg
+W_stamboliyski.jpg: https://commons.wikimedia.org/wiki/File:STAMBOLIYSKI2.jpg
+W_sunyatsen.jpg: https://commons.wikimedia.org/wiki/File:%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg
+W_suphi.jpg: https://commons.wikimedia.org/wiki/File:Mustafa_Suphi-4.3.png
+W_taisho.jpg: https://commons.wikimedia.org/wiki/File:Emperor_Taish%C5%8D_%28cropped%29.jpg
+W_troosevelt.jpg: https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros_%284x5_cropped%29_%283%29.jpg
+W_vajiravudh.jpg: https://commons.wikimedia.org/wiki/File:Vajiravudh_of_Siam_%28cropped%29.jpg
+W_venizelos.jpg: https://commons.wikimedia.org/wiki/File:Eleftherios_Venizelos_1919_%283x4_cropped%29.jpg
+W_viviani.jpg: https://commons.wikimedia.org/wiki/File:3840px-Ren%C3%A9_Viviani%2C_1912.jpg
+W_wilson.jpg: https://commons.wikimedia.org/wiki/File:3840px-President_Woodrow_Wilson_Harris_%26_Ewing_%283x4_cropped_b%29.jpg
+W_xu.jpg: https://commons.wikimedia.org/wiki/File:Xu_Shichang.jpg
+W_yamagata.jpg: https://commons.wikimedia.org/wiki/File:Yamagata_Aritomo.jpg
+W_yuan.jpg: https://commons.wikimedia.org/wiki/File:YuanShikaiPresidente1915.jpg
+YUG_macek.jpg: https://commons.wikimedia.org/wiki/File:Vladko_Ma%C4%8Dek.jpg
+YUG_paul.jpg: https://commons.wikimedia.org/wiki/File:Prince_Paul_of_Yugoslavia.jpg
+YUG_pavelic.jpg: https://commons.wikimedia.org/wiki/File:Ante_Paveli%C4%87_StAF_%283x4_cropped%29.jpg
+YUG_peter.jpg: https://commons.wikimedia.org/wiki/File:Kralj_Petar_II.jpg
+YUG_tito.jpg: https://commons.wikimedia.org/wiki/File:Josip_Broz_Tito_uniform_portrait.jpg
+
+2026 senaryosu: hepsi tek dosyada, modern.jpg (10 sütunluk ızgara, aşağıdaki sırayla soldan sağa, yukarıdan aşağıya). Renkli fotoğraflar kırpıldı, renkleri biraz kısıldı; her satırda portrenin adı, Commons sayfası, lisans, fotoğrafçı/kaynak:
+m_ALG_tebboune.jpg: https://commons.wikimedia.org/wiki/File:Abdelmadjid_Tebboune_in_2024_(cropped).jpg · Public domain · Vlada Republike Slovenije from Ljubljana, Slovenia
+m_ARG_milei.jpg: https://commons.wikimedia.org/wiki/File:Javier_Milei_in_pull-aside_meeting_at_the_United_Nations_Headquarters_(3x4_cropped).jpg · Public domain · The White House
+m_ARM_pashinyan.jpg: https://commons.wikimedia.org/wiki/File:K%C3%A4tlemine_Armeenia_peaminister_Pashinyan%27iga_(552477480461).jpg · CC BY 4.0 · Stenbocki maja
+m_AST_albanese.jpg: https://commons.wikimedia.org/wiki/File:Anthony_Albanese_portrait_(re-crop).jpg · CC BY 4.0 · Australian Government
+m_AUS_stocker.jpg: https://commons.wikimedia.org/wiki/File:Christian_Stocker.jpg · CC BY 4.0 · Stenbocki maja
+m_AZR_aliyev.jpg: https://commons.wikimedia.org/wiki/File:Ilham_Aliyev,_December_2025_(cropped).jpg · CC BY 4.0 · Press Service of the President of the Republic of Azerbaijan
+m_BAN_yunus.jpg: https://commons.wikimedia.org/wiki/File:Muhammad_Yunus_speaking_at_Jamuna_State_Guesthouse,_Dhaka_2026-02-16_(cropped).jpg · Public domain · Press Information Department
+m_BEL_dewever.jpg: https://commons.wikimedia.org/wiki/File:Bart_De_Wever,_2025.06.26_(02).jpg · Attribution · European Union
+m_BEL_philippe.jpg: https://commons.wikimedia.org/wiki/File:King_Philippe_of_Belgium_(January_2025).jpg · European Parliament · Laurie DIEFFEMBACQ
+m_BLR_lukashenko.jpg: https://commons.wikimedia.org/wiki/File:Meeting_of_the_Supreme_State_Council_of_the_Union_State_-_February_2026_-_4_(cropped).jpg · CC BY 4.0 · kremlin.ru
+m_BLR_tsikhanouskaya.jpg: https://commons.wikimedia.org/wiki/File:Sviatlana_Tsikhanouskaya_(2025)_(cropped).jpg · Public domain · Polish presidency of the Council of the EU 2025
+m_BRA_lula.jpg: https://commons.wikimedia.org/wiki/File:Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_(mais_estreita).jpg · CC BY 2.0 · Palácio do Planalto from Brasilia, Brasil
+m_CAN_carney.jpg: https://commons.wikimedia.org/wiki/File:Mark_Carney_Argentina_v_Spain_19_July_2026-303_(3x4_close_up_cropped).jpg · CC BY-SA 4.0 · Bryan Berlin
+m_CHI_lai.jpg: https://commons.wikimedia.org/wiki/File:%E8%B3%B4%E6%B8%85%E5%BE%B7%E7%B8%BD%E7%B5%B1_(cropped_2).jpg · Attribution · 總統府
+m_CHL_boric.jpg: https://commons.wikimedia.org/wiki/File:Retrato_Oficial_Presidente_Boric_Font.jpg · CC BY 3.0 cl · Gobierno de Chile
+m_CHL_jara.jpg: https://commons.wikimedia.org/wiki/File:Jeannette_Jara_portrait.jpg · CC BY 3.0 cl · Gobierno de Chile
+m_CHL_kast.jpg: https://commons.wikimedia.org/wiki/File:Retrato_Presidente_Jos%C3%A9_Antonio_Kast.png · CC BY 3.0 cl · Unknown authorUnknown author
+m_COL_petro.jpg: https://commons.wikimedia.org/wiki/File:Foto_Oficial_Presidente_Gustavo_Petro_(3x4_cropped).jpg · CC BY 2.0 · Departamento Nacional de Planeación
+m_CUB_diazcanel.jpg: https://commons.wikimedia.org/wiki/File:Miguel_Diaz-Canel_on_July_7,_2025_(cropped).jpg · CC BY-SA 4.0 · El divo de placetas
+m_CUB_ferrer.jpg: https://commons.wikimedia.org/wiki/File:Secretary_Rubio_Meets_with_Cuban_Opposition_Leader_(cropped).jpg · Public domain · U.S. Department of State
+m_CZE_babis.jpg: https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_2025_portrait_crop.jpg · Public domain · Nebojša Tejić
+m_DEN_frederik.jpg: https://commons.wikimedia.org/wiki/File:King_Frederik_X_in_2025.jpg · CC BY 2.0 · Finnish Government
+m_DEN_frederiksen.jpg: https://commons.wikimedia.org/wiki/File:Mette_Frederiksen_by_Christian_Ursilva_(2026).jpg · CC BY-SA 4.0 · Christian Ursilva
+m_EGY_sisi.jpg: https://commons.wikimedia.org/wiki/File:AbdelFattah_Elsisi_(cropped).jpg · CC BY 4.0 · Ministry of Communications and Information Technology in Egypt
+m_ENG_charles.jpg: https://commons.wikimedia.org/wiki/File:King_Charles_III_(July_2023).jpg · Public domain · White House
+m_ENG_starmer.jpg: https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_Portrait_(cropped).jpg · OGL 3 · Prime Minister's Office
+m_ETH_abiy.jpg: https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Ethiopia_Abiy_Ahmed_Ali_(cropped).jpg · Public domain · Ethiopia Prime Minister's Office
+m_FIN_stubb.jpg: https://commons.wikimedia.org/wiki/File:Finnish_President_Alexander_Stubb_arrives_to_the_South_Portico_of_the_White_House_for_a_meeting_with_President_Donald_Trump_(54732037329)_(cropped_2).jpg · Public domain · The White House
+m_FRA_macron.jpg: https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2025_(cropped).jpg · Public domain · Nebojša Tejić
+m_FRA_roussel.jpg: https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg · CC BY-SA 4.0 · Zouhair NAKARA
+m_GEO_kobakhidze.jpg: https://commons.wikimedia.org/wiki/File:Irakli_Kobakhidze,_Georgian_Prime_Minister,_at_the_European_Commission.jpg · CC BY 4.0 · Jennifer Jacquemart / European Union
+m_GER_merz.jpg: https://commons.wikimedia.org/wiki/File:2024-08-21_Friedrich_Merz_in_Erfurt_2024_STP_3041_by_Stepro_(3x4_cropped).jpg · CC BY-SA 4.0 · Steffen Prößdorf
+m_GRE_koutsoumpas.jpg: https://commons.wikimedia.org/wiki/File:Dimitris_Koutsoumpas_in_2023.jpg · CC0 · NikosLikomitros
+m_GRE_mitsotakis.jpg: https://commons.wikimedia.org/wiki/File:Kyriakos_Mitsotakis_2026.jpg · CC BY 4.0 · Yorgos Karahalis
+m_HOL_jetten.jpg: https://commons.wikimedia.org/wiki/File:Rob_Jetten,_March_2026_-_02.jpg · European Parliament · Alexis Haulot / EP
+m_HOL_schoof.jpg: https://commons.wikimedia.org/wiki/File:Dick_Schoof_in_2025.jpg · CC BY-SA 4.0 · Ministerie van Buitenlandse Zaken
+m_HOL_willem.jpg: https://commons.wikimedia.org/wiki/File:King_Willem-Alexander_2025.jpg · Attribution · European Union
+m_HUN_orban.jpg: https://commons.wikimedia.org/wiki/File:Viktor_Orban_2025_(cropped).jpg · Public domain · The White House
+m_INS_prabowo.jpg: https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg · Public domain · Darwis Triadi &amp; Ministry of State Secretariat
+m_IRE_martin.jpg: https://commons.wikimedia.org/wiki/File:Official_Photograph_of_Taoiseach_Miche%C3%A1l_Martin_(cropped).jpg · Public domain · Unknown authorUnknown author
+m_IRQ_sudani.jpg: https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Iraq_Prime_Minister_Al-Sudani_(54266610408)_(cropped)(2).jpg · OGL 3 · Number 10
+m_ISR_netanyahu.jpg: https://commons.wikimedia.org/wiki/File:Benjamin_Netanyahu,_February_2023_(cropped)(b).jpg · CC BY-SA 3.0 · Avi Ohayon
+m_ITA_meloni.jpg: https://commons.wikimedia.org/wiki/File:Giorgia_Meloni_Official_2024_(cropped).jpg · CC BY 3.0 it · Governo Italiano
+m_JAP_naruhito.jpg: https://commons.wikimedia.org/wiki/File:Emperor_Naruhito_20250611_(54582524056,_cropped).jpg · Public domain · Presidencia de Guatemala
+m_JAP_takaichi.jpg: https://commons.wikimedia.org/wiki/File:Sanae_Takaichi_portrait_(HD)_(cropped_1).jpg · CC BY 4.0 · Unknown authorUnknown author
+m_JAP_tamura.jpg: https://commons.wikimedia.org/wiki/File:Tomoko_Tamura_2024-10-26(4)_(cropped).jpg · CC BY-SA 4.0 · Noukei314
+m_JOR_abdullah.jpg: https://commons.wikimedia.org/wiki/File:Abdullah_II_portrait_crop_3_at_10_Downing_Street_June_2025.jpg · OGL 3 · Number 10
+m_KAZ_tokayev.jpg: https://commons.wikimedia.org/wiki/File:President_Masato_Kanda_meets_with_Kazakhstan_President_Kassym-Jomart_Tokayev_(cropped).jpg · CC BY 4.0 · Masato Kanda
+m_KEN_ruto.jpg: https://commons.wikimedia.org/wiki/File:President_Ruto_Potrait_2022_(cropped).jpg · Public domain · Government of Kenya
+m_KOR_lee.jpg: https://commons.wikimedia.org/wiki/File:President_Lee_Jae_Myung_20260306.jpg · CC BY-SA 4.0 · Republic of Korea/플리커 / 대한민국 청와대
+m_MAL_anwar.jpg: https://commons.wikimedia.org/wiki/File:Anwar_Ibrahim_in_June_2026.jpg · CC BY 4.0 · Cabinet Public Relations Office of the Cabinet Secretariat
+m_MEX_sheinbaum.jpg: https://commons.wikimedia.org/wiki/File:Claudia_Sheinbaum_(2025)_(cropped).jpg · CC BY 4.0 · Eneas
+m_MOR_akhannouch.jpg: https://commons.wikimedia.org/wiki/File:Aziz_Akhannouch,_Joe_Biden,_Jill_Biden_(cropped).jpg · Public domain · United States Department of State Africa U.S.-Africa Leaders Summit: Photos and 
+m_MOR_mohammed6.jpg: https://commons.wikimedia.org/wiki/File:Pedro_S%C3%A1nchez_se_re%C3%BAne_con_el_rey_de_Marruecos,_Mohamed_VI_(1)_(cropped).jpg · Attribution · Pool Moncloa/Borja Puig de la Bellacasa
+m_NGA_tinubu.jpg: https://commons.wikimedia.org/wiki/File:Bola_Tinubu_portrait.jpg · CC BY-SA 4.0 · Nosa Asemota
+m_NOR_harald.jpg: https://commons.wikimedia.org/wiki/File:Kong_Harald_%C3%A5pner_Sametinget_1993_(cropped).jpg · CC BY 2.0 · Harry Johansen / Sámediggi Sametinget
+m_NOR_store.jpg: https://commons.wikimedia.org/wiki/File:Jonas_Gahr_St%C3%B8re_under_%C3%A5pningen_av_det_nye_regjeringskvartalet_130426_(cropped).jpg · CC BY 4.0 · Torbjørn Kjosvold/SMK
+m_NZL_luxon.jpg: https://commons.wikimedia.org/wiki/File:LUXON,_Christopher_-_Botany_(cropped).png · CC BY-SA 4.0 · New Zealand National Party
+m_PAK_sharif.jpg: https://commons.wikimedia.org/wiki/File:Economic_Cooperation_Organization_July_2025_-_1751655083_(cropped).jpg · CC BY 4.0 · Press Service of the President of the Republic of Azerbaijan
+m_PER_khamenei.jpg: https://commons.wikimedia.org/wiki/File:Ali_Khamenei_Nowruz_message_official_portrait_1397_02_(3_x_4_cropped).jpg · CC BY 4.0 · khamenei.ir
+m_PER_pahlavi.jpg: https://commons.wikimedia.org/wiki/File:%D8%B1%D8%B6%D8%A7_%D9%BE%D9%87%D9%84%D9%88%DB%8C_%D8%AF%D8%B1_%DA%AF%D9%81%D8%AA%DA%AF%D9%88_%D8%A8%D8%A7_%D8%B3%DB%8C%D8%A7%D9%85%DA%A9_%D8%AF%D9%87%D9%82%D8%A7%D9%86%D9%BE%D9%88%D8%B1_%D8%A7%D8%B2_%D8%B5%D8%AF%D8%A7%DB%8C_%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%D8%8C_%D8%AA%DB%8C%D8%B1_%DB%B1%DB%B4%DB%B0%DB%B3_02_(cropped).jpg · Public domain · VOA Farsi
+m_PHI_marcos.jpg: https://commons.wikimedia.org/wiki/File:Portrait_of_President_Ferdinand_R._Marcos,_Jr_(cropped2).jpg · Public domain · Office of the President of the Philippines
+m_POL_tusk.jpg: https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025_(2).jpg · CC BY 3.0 pl · Gov.pl
+m_POR_montenegro.jpg: https://commons.wikimedia.org/wiki/File:Lu%C3%ADs_Montenegro,_2025.06.26_(01)_(cropped).jpg · Attribution · European Union
+m_POR_raimundo.jpg: https://commons.wikimedia.org/wiki/File:Debate_com_Paulo_Raimundo,_Sic_Not%C3%ADcias,_Fev.2024_(53523469602)_(cropped).jpg · CC BY-SA 2.0 · Esquerda.net
+m_PRC_xi.jpg: https://commons.wikimedia.org/wiki/File:Chinese_Present_Xi_Jinping_Jan_2026.jpg · CC BY 4.0 · Simon Dawson / No 10 Downing Street
+m_PRK_kim.jpg: https://commons.wikimedia.org/wiki/File:Kim_Jong-un_and_Vladimir_Putin_(2023-09-13)_12_(cropped_2).jpg · CC BY 4.0 · Владимир Смирнов / ТАСС
+m_QAT_tamim.jpg: https://commons.wikimedia.org/wiki/File:Emir_of_Qatar_on_February_19,_2025_(cropped).jpg · CC BY 4.0 · Khamenei.ir
+m_RAJ_baby.jpg: https://commons.wikimedia.org/wiki/File:MA_Baby_2022_(cropped).jpg · CC BY-SA 4.0 · Kannan Shanmugam, Shanmugam Studio, Kollam
+m_RAJ_modi.jpg: https://commons.wikimedia.org/wiki/File:The_official_portrait_of_Shri_Narendra_Modi,_the_Prime_Minister_of_the_Republic_of_India.jpg · GODL-India · Prime Minister's Office
+m_ROM_dan.jpg: https://commons.wikimedia.org/wiki/File:Nicusor_Dan_in_2026.jpg · Public domain · U.S. Embassy Romania
+m_SAF_ramaphosa.jpg: https://commons.wikimedia.org/wiki/File:Cyril_Ramaphosa_e_Michel_Temer_2_(cropped).jpg · CC BY 2.0 · Cesar Itiberê/PR
+m_SAU_mbs.jpg: https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D8%B3%D9%84%D9%85%D8%A7%D9%86_%D8%A8%D9%86_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2_%D8%A2%D9%84_%D8%B3%D8%B9%D9%88%D8%AF_(%D9%85%D9%82%D8%B5%D9%88%D8%B5%D8%A9).jpg · CC BY-SA 4.0 · وكالة الأنباء السعودية
+m_SER_vucic.jpg: https://commons.wikimedia.org/wiki/File:Aleksandar_Vu%C4%8Di%C4%87_2025_(cropped).jpg · CC BY 4.0 · Oliver Bunic
+m_SIA_anutin.jpg: https://commons.wikimedia.org/wiki/File:Anutin_Charnvirakul_September_2026_(cropped).jpg · CC BY-SA 4.0 · Jonathan Mazin
+m_SIA_vajiralongkorn.jpg: https://commons.wikimedia.org/wiki/File:King_Rama_X_official_(cropped).png · CC BY 3.0 th · The Public Relations Department (กรมประชาสัมพันธ์)
+m_SNG_wong.jpg: https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Singapore_Lawrence_Wong_250530-D-PM193-4275_(2025).jpg · Public domain · U.S. Secretary of Defense
+m_SOV_navalnaya.jpg: https://commons.wikimedia.org/wiki/File:YuliaNavalnaya-byPhilipRomano.jpg · CC BY-SA 4.0 · PhilipRomanoPhoto
+m_SOV_putin.jpg: https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2026_02_23)_(cropped).jpg · CC BY 4.0 · Kremlin.ru
+m_SOV_zyuganov.jpg: https://commons.wikimedia.org/wiki/File:Gennady_Zyuganov_(18-09-2025)_(3x4_cropped).jpg · CC BY 4.0 · Пресс-служба Президента РФ
+m_SPR_felipe.jpg: https://commons.wikimedia.org/wiki/File:Daiga_Mieri%C5%86a_tiekas_ar_Sp%C4%81nijas_karali_-_53814974005_(cropped)-2.jpg · CC BY-SA 2.0 · Saeima
+m_SPR_sanchez.jpg: https://commons.wikimedia.org/wiki/File:Pedro_S%C3%A1nchez_2026_Portrait_(3x4_cropped).jpg · Attribution · Pool Moncloa/ Carlos Spottorno de las Morenas
+m_SPR_santiago.jpg: https://commons.wikimedia.org/wiki/File:(Enrique_Santiago)_(1_de_mayo_de_2018)_IMG_0416_(41134553744)_(cropped).jpg · CC BY 2.0 · Fernando Jiménez Briz
+m_SWE_carl.jpg: https://commons.wikimedia.org/wiki/File:06.11.2025_%E2%80%93_Recep%C3%A7%C3%A3o_Oficial_dos_Chefes_de_Delega%C3%A7%C3%A3o_da_C%C3%BApula_do_Clima_(54906269035)_(Carlos_XVI_Gustavo).jpg · CC BY-SA 4.0 · Lula Oficial
+m_SWE_kristersson.jpg: https://commons.wikimedia.org/wiki/File:Ulf_Kristersson_June_2025_(cropped2).jpg · CC BY 4.0 · Lowe Lilliehorn
+m_SYR_sharaa.jpg: https://commons.wikimedia.org/wiki/File:Ahmed_al-Sharaa,_President_of_Syria,_in_March_2026.jpg · CC BY 4.0 · Original photo by Foreign, Commonwealth &amp; Development Office, used under CC 
+m_TUR_erdogan.jpg: https://commons.wikimedia.org/wiki/File:Turkish_President_Recep_Tayyip_Erdo%C4%9Fan_in_January_2024_(cropped).jpg · CC BY 2.0 · Rory Arnold
+m_TUR_okuyan.jpg: https://commons.wikimedia.org/wiki/File:Kemal_Okuyan.jpg · CC BY-SA 4.0 · Authorised by the site management as follows via e-mail: Sayın Ogün Eratalay, İl
+m_UAE_mbz.jpg: https://commons.wikimedia.org/wiki/File:Mohamed_bin_Zayed_Al_Nahyan_-_2024_(cropped).jpg · CC BY 4.0 · Press Service of the President of the Republic of Azerbaijan
+m_UKR_zelensky.jpg: https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_2022_official_portrait_(cropped).jpg · CC BY 4.0 · Press Service of the President of Ukraine
+m_USA_trump.jpg: https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg · Public domain · Daniel Torok
+m_UZB_mirziyoyev.jpg: https://commons.wikimedia.org/wiki/File:Vladimir_Putin_and_Shavkat_Mirziyoyev_(2025-05-09)_(Shavkat_Mirziyoyev_1).jpg · CC BY 4.0 · Official website of the President of Russia
+m_VEN_machado.jpg: https://commons.wikimedia.org/wiki/File:Nobel_Peace_Prize_2025_-_Mar%C3%ADa_Corina_Machado_press_conference_(3x4_cropped).jpg · CC BY-SA 4.0 · Kevin Payravi
+m_VEN_maduro.jpg: https://commons.wikimedia.org/wiki/File:Nicol%C3%A1s_Maduro_official_portrait_(cropped_2).png · Public domain · Presidency of Bolivarian Republic of Venezuela
+m_VIN_tolam.jpg: https://commons.wikimedia.org/wiki/File:T%C3%B4_L%C3%A2m_20260519_(cropped).jpg · GODL-India · Ministry of Defence (India)

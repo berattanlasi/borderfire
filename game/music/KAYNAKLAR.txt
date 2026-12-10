@@ -1,0 +1,25 @@
+Oyun müziği: Wikimedia Commons'tan kamu malı (public domain), CC0 ve CC BY kayıtlar; 80 kbps MP3'e çevrildi, ses düzeyi eşitlendi.
+
+Savaş
+war_mars.mp3           Gustav Holst, Gezegenler: Mars. ABD Hava Kuvvetleri Bandosu. Kamu malı.
+                       https://commons.wikimedia.org/wiki/File:Holst-_mars.ogg
+war_valkyries.mp3      Richard Wagner, Valkürlerin Uçuşu. Yöneten: Philip Milman (https://pmmusic.pro/). CC BY 3.0.
+                       https://commons.wikimedia.org/wiki/File:Ride_of_the_Valkyries.ogg
+war_beethoven5.mp3     Ludwig van Beethoven, 5. Senfoni, I. Allegro con brio (Musopen). Kamu malı.
+                       https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg
+war_newworld.mp3       Antonín Dvořák, 9. Senfoni "Yeni Dünya", IV. Allegro con fuoco (Musopen). Kamu malı.
+                       https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg
+war_diesirae.mp3       Wolfgang Amadeus Mozart, Requiem, III. Dies irae (Josef Krips). Kamu malı.
+                       https://commons.wikimedia.org/wiki/File:Mozart_-_Requiem_(Krips)_-_III._Dies_ir%C3%A6.flac
+war_baldmountain.mp3   Modest Mussorgsky, Kel Dağda Bir Gece. Kamu malı.
+                       https://commons.wikimedia.org/wiki/File:Modest_Mussorgsky_-_night_on_bald_mountain.ogg
+
+Barış
+peace_egmont.mp3       Ludwig van Beethoven, Egmont Uvertürü, Op. 84. CC0.
+                       https://commons.wikimedia.org/wiki/File:Beethoven_EgmontOvertureOp.84_LudwigVanBeethoven-EgmontOvertureOp.84.ogg
+peace_nimrod.mp3       Edward Elgar, Enigma Varyasyonları: Nimrod. John Barbirolli, Hallé Orkestrası. Kamu malı.
+                       https://commons.wikimedia.org/wiki/File:Elgar;_Enigma_variations,_Theme_IX._Nimrod.ogg
+peace_tchaikovsky5.mp3 Pyotr İlyiç Çaykovski, 5. Senfoni, I. bölüm. Paul van Kempen, Concertgebouw Orkestrası. Kamu malı.
+                       https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Symphony_No.5,_E_minor,_Op.64_-_van_Kempen_-_Primo_movimento.oga
+
+Silah sesleri: game/sfx (KAYNAKLAR.txt). Düğme sesi oyunun içinde (Web Audio ile) sentezlenir.
