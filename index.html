@@ -2032,7 +2032,7 @@
     const out_ = [r1 + m, g1 + m, b1 + m].map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255));
     vividOf.set(key, out_); return out_;
   }
-  // Two looks of the map, picked in the Game menu. "canli" (the default; shown as "HOI4"): the colours as HOI4's map shows
+  // Two looks of the map, picked in the Game menu. "canli" (the default; shown as "Koyu"): the colours as HOI4's map shows
   // them (measured on a picture of it, 24 November 2026): dark (lightness 25-55 %), muted, under a cool blue-grey cast,
   // neighbours of too like a colour set apart; the terrain beneath darkened (terrainB) and its relief laid darkly over the
   // colours (shadeB); the original light sea (the navy of HOI4's was tried and set aside), dark coasts, light country names. (From 23 to 24 November 2026 it was a brighter,
@@ -8480,9 +8480,9 @@
         <div class="savelist" id="gList"></div>
         <div class="gfoot"><span class="note" id="gStore"></span><button class="gbtn" id="gNew"><svg class="ic"><use href="#i-new"/></svg>Yeni oyun</button></div></div>
       <div class="sec"><p class="h">Zorluk</p><p class="note"><b style="color:var(--text)">${DIFFS[difficulty].name}.</b> ${DIFF_NOTES[difficulty]}</p></div>
-      <div class="sec"><p class="h">Harita görünümü</p><div class="glook" id="gLook"><button data-l="canli">HOI4</button><button data-l="klasik">Klasik</button></div>
+      <div class="sec"><p class="h">Harita görünümü</p><div class="glook" id="gLook"><button data-l="canli">Koyu</button><button data-l="klasik">Açık</button></div>
         <div class="glook" id="gTilt" style="margin-top: 8px"><button data-t="1">Eğik kamera</button><button data-t="0">Düz kamera</button></div>
-        <p class="note">HOI4: HOI4 haritası gibi koyu, yumuşak ve birbirinden ayrışan ülke renkleri, üstte dağ rölyefi, koyu lacivert deniz. Klasik: önceki açık ve yumuşak görünüm. Eğik kamera: yakınlaştıkça kamera HOI4'teki gibi eğilir; düz kamera hep yukarıdan bakar.</p></div>
+        <p class="note">Koyu: HOI4 haritası gibi koyu, yumuşak ve birbirinden ayrışan ülke renkleri, üstte dağ rölyefi, koyu lacivert deniz. Açık: önceki açık ve yumuşak görünüm. Eğik kamera: yakınlaştıkça kamera HOI4'teki gibi eğilir; düz kamera hep yukarıdan bakar.</p></div>
       ${soundHtml()}
       <div class="sec"><p class="h">Dünya</p>${meter("Gerginlik", tension)}${meter("Tehdidiniz", player?.threat || 0)}<p class="note">Savaşlar ve fetihler ikisini de artırır, zamanla azalırlar.</p></div>
       <div class="sec"><p class="h">Kısayollar</p><div class="keys">${keysHtml()}</div></div>`;
