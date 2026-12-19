@@ -408,7 +408,7 @@
   .fl .flg small { font: 500 var(--fs-xs) var(--font-mono); color: var(--ink-2); }
   .fl .flt { font-size: var(--fs-sm); color: var(--muted); }
   .fl .flt:empty { display: none; }
-  .fl .flb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+  .fl .flb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
   .fl .flb .btn { font-size: var(--fs-xs); padding: 4px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fl .flb .btn[aria-pressed="true"] { background: var(--brass); border-color: var(--brass-hi); color: var(--brass-ink); }
   .fl .flb .btn:disabled { opacity: 0.4; cursor: default; }
@@ -723,6 +723,11 @@
   .selp .grp { display: flex; align-items: center; gap: 8px; padding: 5px 12px; font-size: var(--fs-md); border-bottom: 1px solid var(--line); }
   .selp .grp i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--ink-3); flex: none; }
   .selp .grp b { margin-left: auto; font: 500 var(--fs-sm) var(--font-mono); color: var(--muted); }
+  .selp .tpls small { display: block; padding: 7px 12px 2px; font: 600 var(--fs-2xs) var(--font-head); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-3); }
+  .selp .tpls button.grp { width: 100%; background: none; border: none; border-bottom: 1px solid var(--line); color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+  .selp .tpls button.grp:hover { background: var(--s-3); }
+  .selp .tpls button.grp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .selp .tpls .grp i.uk { height: calc(96px * var(--k)); border: none; border-radius: 0; background-color: transparent; } .selp .tpls .grp i.uk.inf { --k: 0.22; width: calc(47px * var(--k)); } .selp .tpls .grp i.uk.tank { --k: 0.16; width: calc(242px * var(--k)); }
   .selp .selst { margin: 6px 12px 0; font-size: var(--fs-sm); color: var(--muted); }
   .selp .selst:empty { display: none; }
   .selp .acts { display: flex; gap: 5px; flex-wrap: wrap; padding: 8px 10px; }
@@ -1374,6 +1379,7 @@
 <aside class="selp" id="selp" hidden aria-label="Seçili tümenler">
   <header><div class="flag" id="selFlag"></div><div><strong id="selN"></strong><small id="selMen"></small></div><button id="selX" aria-label="Seçimi bırak" title="Seçimi bırak (Esc)">×</button></header>
   <div id="selGroups"></div>
+  <div class="tpls" id="selTpls"></div>
   <div class="sellist" id="selList"></div>
   <p class="selst" id="selState"></p>
   <div class="join" id="selJoin"></div><div class="acts"><button class="btn gold" id="selArmy">Yeni ordu kur</button><button class="btn" id="selRelease">Ordudan çıkar</button><button class="btn" id="selPlan">Plana döndür</button><button class="btn" id="selInv" title="Deniz çıkarması (V): düşman kıyısında hedefe tıklayın">Deniz çıkarması</button></div>
@@ -8915,23 +8921,32 @@
     if (!player) return;
     renderArmies(valuesOnly);
     const list = el("fronts");
-    const active = [...player.fronts.entries()].filter(([b, fr]) => fr.km > 0 && player.wars.has(b));
-    const sig = active.map(([b]) => b).join(",");
+    // (and an enemy met only along an ally's border, where armies of the player's hold a line: until 18 December 2026
+    // such a front was not listed, and an army sent to defend an ally had its attack button only on its own toolbar)
+    const mineB = [...player.fronts.entries()].filter(([b, fr]) => fr.km > 0 && player.wars.has(b)).map(([b]) => b);
+    const allyB = [...player.wars].filter((b) => !mineB.includes(b) && frontArmies(b).length);
+    const active = [...mineB.map((b) => [b, false]), ...allyB.map((b) => [b, true])];
+    const sig = active.map(([b, al]) => b + (al ? "a" : "")).join(",");
     if (!valuesOnly || list.dataset.sig !== sig) {
       list.dataset.sig = sig; list.innerHTML = "";
       if (!active.length) { const d = document.createElement("div"); d.className = "empty"; d.textContent = player.wars.size ? "Düşmanla ortak sınırınız yok. Müttefiklerinizin cephesine ordu gönderebilirsiniz: bir ordu seçip Cephe (Z) ile müttefikin düşmanla sınırına tıklayın." : "Barıştasınız. Bir ülkeye tıklayıp Diplomasi panelinden savaş ilan edebilirsiniz."; list.append(d); return; }
-      for (const [b] of active) {
-        const box = document.createElement("div"); box.className = "front"; box.dataset.b = b;
+      for (const [b, al] of active) {
+        const box = document.createElement("div"); box.className = "front"; box.dataset.b = b; if (al) box.dataset.ally = "1";
         box.innerHTML = `<div class="t"><strong></strong><span class="sup"></span><span class="km"></span></div><div class="vs"><span class="mine"></span><span class="ratio"></span><span class="theirs"></span></div><div class="fa" hidden><button></button><small></small></div>`;
         box.querySelector("strong").textContent = C[b].name;
         box.querySelector(".fa button").addEventListener("click", (ev) => { ev.stopPropagation(); frontAttack(b); });
         box.title = "Tıklayın: cepheyi haritada göster";
-        box.addEventListener("click", () => { const fr = player?.fronts.get(b); if (fr?.cells?.length) flyToCells(fr.cells); });
+        box.addEventListener("click", () => {
+          const cells = al ? frontArmies(b).flatMap((r) => r.cells) : player?.fronts.get(b)?.cells;
+          if (cells?.length) flyToCells(cells);
+        });
         list.append(box);
       }
     }
     for (const box of list.querySelectorAll(".front")) {
-      const b = Number(box.dataset.b), fr = player.fronts.get(b), en = C[b].fronts.get(player.k);
+      const b = Number(box.dataset.b);
+      if (box.dataset.ally) { allyFrontBox(box, b); continue; }
+      const fr = player.fronts.get(b), en = C[b].fronts.get(player.k);
       if (!fr) continue;
       box.querySelector(".km").textContent = `${fmt.format(Math.round(fr.km))} km`;
       // (the supply of the player's side of the front, as the counters fight with it: see frontSup)
@@ -8943,6 +8958,29 @@
       const ratio = (fr.troops * quality(player)) / Math.max((en?.troops || 0) * quality(C[b]), 1);
       const r = box.querySelector(".ratio"); r.textContent = `${ratio.toFixed(1).replace(".", ",")}×`;
       r.style.color = ratio >= 1.2 ? "var(--green)" : ratio < 0.8 ? "#E07A6C" : "var(--muted)";
+      frontButton(box, b);
+    }
+  }
+  // An enemy met only along an ally's border: the line the player's armies hold there (its length), their men, and the
+  // enemy's men facing the allies along it.
+  function allyFrontBox(box, b) {
+    const rs = frontArmies(b), hosts = new Set(); let line = 0;
+    for (const r of rs) for (const i of r.cells) { line += cellKm(i); if (ctrl[i] && ctrl[i] !== player.k) hosts.add(ctrl[i]); }
+    const ids = new Set(rs.map((r) => r.id)), n = playerUnits().filter((u) => u.army && ids.has(u.army)).length;
+    const mine = n * menPerDiv(); let theirs = 0; for (const h of hosts) theirs += C[b].fronts.get(h)?.troops || 0;
+    const names = [...hosts].map((h) => C[h].name).join(", ");
+    box.querySelector(".km").textContent = `${fmt.format(Math.round(line))} km`;
+    const sp = box.querySelector(".sup"); setText(sp, "müttefik cephesi"); sp.className = "sup";
+    sp.title = `Ordularınız ${names ? `${names} sınırında` : "müttefikinizin sınırında"} ${C[b].name} ile karşı karşıya.`;
+    box.querySelector(".mine").textContent = fmt.format(Math.round(mine));
+    box.querySelector(".theirs").textContent = fmt.format(Math.round(theirs));
+    const ratio = (mine * quality(player)) / Math.max(theirs * quality(C[b]), 1), r = box.querySelector(".ratio");
+    r.textContent = `${ratio.toFixed(1).replace(".", ",")}×`;
+    r.style.color = ratio >= 1.2 ? "var(--green)" : ratio < 0.8 ? "#E07A6C" : "var(--muted)";
+    frontButton(box, b);
+  }
+  function frontButton(box, b) {
+    {
       // (every army with a front line against this enemy: attack, or stop, all at once)
       const rs = frontArmies(b), fa = box.querySelector(".fa"), btn = fa.firstElementChild;
       fa.hidden = !rs.length;
@@ -9224,7 +9262,8 @@
     for (const u of s) { by.set(u.army, (by.get(u.army) || 0) + 1); if (u.manual) hand++; if (u.path || u.sea) moving++; if (u.army) inArmy++; }
     let og = 0; for (const u of s) og += u.org ?? 1;
     const few = s.size <= 12 ? [...s].sort((p1, q1) => p1.id - q1.id) : null, stOf = (u) => unitState(u);
-    const sig = plans.armies.map((r) => r.id).join(".") + "/" + [...by].map(([a, n]) => a + ":" + n).join(",") + "|" + hand + "|" + moving + "|" + Math.round(menPerDiv() / 100) + "|" + Math.round((20 * og) / s.size)
+    const byT = new Map(); for (const u of s) byT.set(u.tpl ?? 0, (byT.get(u.tpl ?? 0) || 0) + 1);
+    const sig = plans.armies.map((r) => r.id).join(".") + "/" + [...by].map(([a, n]) => a + ":" + n).join(",") + "/" + [...byT].map(([t, n]) => t + ":" + n).join(",") + "|" + hand + "|" + moving + "|" + Math.round(menPerDiv() / 100) + "|" + Math.round((20 * og) / s.size)
               + (few ? "|" + few.map((u) => u.id + ":" + Math.round((u.org ?? 1) * 20) + ":" + stOf(u)[0]).join(",") : "");
     if (p.dataset.sig === sig) return;
     p.dataset.sig = sig;
@@ -9240,6 +9279,21 @@
       row.querySelector("span").textContent = r ? r.name : "Ordusuz";
       row.querySelector("b").textContent = `${n} tümen`;
       g.append(row);
+    }
+    // (by division design, as HOI4's list of the selected: a click keeps only those of that design, Shift+click takes them
+    // out; until 19 December 2026 a box over a front took attack and defence divisions alike, with no way to part them
+    // but one by one in a list of a dozen at most)
+    const tg = el("selTpls"); tg.innerHTML = "";
+    if (byT.size > 1) {
+      const h = document.createElement("small"); h.textContent = "Tasarıma göre seç"; tg.append(h);
+      for (const [t, n] of [...byT].sort((x, y) => y[1] - x[1])) {
+        const d = tplOf(player, t), row = document.createElement("button"); row.type = "button"; row.className = "grp";
+        row.innerHTML = `${kindIcon(player.tplKinds?.get(t) || 0)}<span></span><b></b>`;
+        row.querySelector("span").textContent = d.name; row.querySelector("b").textContent = `${n} tümen`;
+        row.title = `Yalnızca ${d.name} tasarımındaki ${n} tümeni seç · Shift+tık: bunları seçimden çıkar`;
+        row.addEventListener("click", (e) => { const keep = [...liveSel()].filter((u) => ((u.tpl ?? 0) === t) !== e.shiftKey); if (keep.length) selectUnits(keep); });
+        tg.append(row);
+      }
     }
     el("selState").textContent = [moving ? `${moving} tümen yolda` : "", hand ? `${hand} tümen elle kontrolde` : ""].filter(Boolean).join(" · ");
     // (each division on a row of its own, as HOI4's list of the selected: a click keeps only that one, so one division
@@ -10832,7 +10886,37 @@
     if (why) { f.retreat = true; if (f.k === player?.k) note(`${f.name} ${why}, onarım için ${stPortName(st)} limanına dönüyor.`, stHarb[st]); }
     return true;
   }
-  function mergeInto(a, b) { for (const t of SHIP_T) { a.n[t] += b.n[t]; a.hp[t] += b.hp[t]; } fleets = fleets.filter((x) => x !== b); if (navSel === b.id) navSel = a.id; }
+  function mergeInto(a, b) {
+    for (const t of SHIP_T) { a.n[t] += b.n[t]; a.hp[t] += b.hp[t]; } fleets = fleets.filter((x) => x !== b); if (navSel === b.id) navSel = a.id;
+    for (const x of fleets) if (x.joinTo === b.id) x.joinTo = x === a ? 0 : a.id;
+    if (b.newHere) a.newHere = true;
+  }
+  // Fleets brought together (at the player's wish, 19 December 2026: ships based or built in different ports could not
+  // be gathered, "Birleştir" merging only those in one port): a fleet told to join another sails to where that one is
+  // (its port, the zone it holds, or where it is going) and merges with it on arriving; after it if it has gone on.
+  // One fleet may take the new ships (newHere): each, as it is launched, joins it.
+  const fleetSpot = (f) => (f.at === "port" ? { st: f.st } : f.at === "sea" ? { z: f.z } : f.goal ? { ...f.goal } : null);
+  const together = (a, b) => (a.at === "port" && b.at === "port" && a.st === b.st) || (a.at === "sea" && b.at === "sea" && a.z === b.z);
+  function joinFleet(g, f) {
+    if (g === f || g.k !== f.k) return false;
+    if (together(f, g)) { mergeInto(f, g); return true; }
+    const goal = fleetSpot(f); if (!goal || !sendFleet(g, goal)) return false;
+    g.joinTo = f.id; g.task = 0; g.retreat = false; g.freeAt = hours + 24; g.fresh = false;
+    return true;
+  }
+  function joinsHourly() {
+    for (const g of [...fleets]) {
+      if (!g.joinTo || !fleets.includes(g)) continue;
+      const f = fleetById(g.joinTo);
+      if (!f || f.k !== g.k) { g.joinTo = 0; continue; }
+      if (together(f, g)) {
+        mergeInto(f, g);
+        if (f.k === player?.k) note(`${g.name} ${f.name} filosuna katıldı: ${shipsText(f.n)}.`, f.at === "port" ? stHarb[f.st] : ZN[f.z]?.c);
+        continue;
+      }
+      if (g.at !== "move") { const goal = fleetSpot(f); if (!goal || !sendFleet(g, goal)) g.joinTo = 0; }
+    }
+  }
   function splitFleet(f) {
     if (f.at !== "port" || shipsN(f) < 2) return null;
     const half = noShips(); for (const t of SHIP_T) half[t] = Math.floor(f.n[t] / 2);
@@ -10907,6 +10991,7 @@
       if (f.leg >= f.P.length - 1) arrive(f);
       else f.cz = nearZone(fleetCell(f)) || f.cz;
     }
+    joinsHourly();
   }
   // ---- every day: building, ports, repairs, battles, convoys
   function navalDaily() {
@@ -10945,6 +11030,11 @@
     let f = fleets.find((g) => g.k === c.k && g.fresh && g.at === "port" && g.st === st);
     if (!f) { f = makeFleet(c.k, "Yeni gemiler", {}, st); f.fresh = true; }
     f.n[t]++; f.hp[t] += SHIP[t].hp;
+    const to = c === player ? fleets.find((x) => x.k === c.k && x.newHere && x !== f) : null;
+    if (to) {
+      const now = together(to, f);
+      if (joinFleet(f, to)) { note(`Yeni ${shipLow(t)} denize indirildi ve ${to.name} filosuna ${now ? "katıldı" : `katılmak için ${stPortName(st)} limanından yola çıktı`}.`, stHarb[st]); return; }
+    }
     if (c === player) note(`Yeni ${shipLow(t)} denize indirildi: ${stPortName(st)} limanındaki "${f.name}" filosunda.`, stHarb[st]);
   }
   // The AI's shipyards: a mix by its dockyards (capital ships and carriers only for big navies) and its ideology.
@@ -11115,14 +11205,14 @@
   }
   const navyInitMs = Math.round(performance.now() - navyT0);
   // ---- save
-  const navySave = () => ({ next: fleetNext, dock: [...stDock], fleets: fleets.map((f) => ({ id: f.id, k: C[f.k].tag, name: f.name, n: f.n, hp: f.hp, st: f.st, at: f.at, z: ZN[fleetZone(f)]?.name || 0, i: f.at === "port" ? -1 : fleetCell(f), task: ZN[f.task]?.name || 0, goal: f.goal && (f.goal.z ? { z: ZN[f.goal.z].name } : f.goal), fresh: !!f.fresh, retreat: !!f.retreat })) });
+  const navySave = () => ({ next: fleetNext, dock: [...stDock], fleets: fleets.map((f) => ({ id: f.id, k: C[f.k].tag, name: f.name, n: f.n, hp: f.hp, st: f.st, at: f.at, z: ZN[fleetZone(f)]?.name || 0, i: f.at === "port" ? -1 : fleetCell(f), task: ZN[f.task]?.name || 0, goal: f.goal && (f.goal.z ? { z: ZN[f.goal.z].name } : f.goal), fresh: !!f.fresh, retreat: !!f.retreat, jt: f.joinTo || 0, nh: !!f.newHere })) });
   function navyLoad(d) {
     if (!d) return;                                          // (a save from before the navy: the scenario's fleets)
     if (Array.isArray(d.dock) && d.dock.length === stDock.length) stDock.set(d.dock);
     fleets = []; navSel = 0; battles.clear();
     for (const s of d.fleets || []) {
       const c = T(s.k); if (!c) continue;
-      const f = makeFleet(c.k, s.name, s.n, s.st); f.id = s.id; f.hp = { ...noShips(), ...s.hp }; f.fresh = !!s.fresh;
+      const f = makeFleet(c.k, s.name, s.n, s.st); f.id = s.id; f.hp = { ...noShips(), ...s.hp }; f.fresh = !!s.fresh; f.joinTo = s.jt || 0; f.newHere = !!s.nh;
       for (const t of SHIP_T) if (!shipOpen(t)) { f.n[t] = 0; f.hp[t] = 0; }               // (a save from before the carriers went: theirs gone)
       if (!shipsN(f)) { fleets = fleets.filter((x) => x !== f); continue; }
       // (zones by their names; a save from before 3 December 2026 has their numbers, of a list since cut finer: a task
@@ -11155,7 +11245,7 @@
     }
     if (!goal) { toast("Filoyu bir denize ya da kendi (veya müttefik) deniz üssünüze gönderin."); return true; }
     if (!sendFleet(f, goal)) { toast(`${f.name} oraya gidemiyor: deniz yolu yok ya da bir boğaz kapalı.`); return true; }
-    f.task = goal.z || 0; f.fresh = false; f.retreat = false; f.freeAt = hours + 24;   // (the player's order takes it out of a battle)
+    f.task = goal.z || 0; f.fresh = false; f.retreat = false; f.freeAt = hours + 24; f.joinTo = 0;   // (the player's order takes it out of a battle)
     const [mx, my] = goal.z ? mercOf(ZN[goal.z].c) : mercOf(stHarbW[goal.st]);
     orderFlash = { t0: performance.now(), m: [mx, my], atk: false };
     toast(goal.z ? `${f.name} ${ZN[goal.z].name} bölgesine gidiyor; orada kalıp denizi tutacak.` : `${f.name} ${stPortName(goal.st)} limanına gidiyor.`);
@@ -11623,17 +11713,22 @@
         const d = document.createElement("div"); d.className = "fl" + (f.id === navSel ? " on" : ""); d.dataset.id = f.id;
         d.innerHTML = `<div class="flh"><span class="flk"></span><b></b><em class="fst"></em></div><div class="flc"></div>
           <div class="flg"><div class="bar2"><i></i></div><small></small></div><div class="flt"></div>
-          <div class="flb"><button class="btn" data-a="sel">Seç</button><button class="btn" data-a="go">Göster</button><button class="btn" data-a="home">Limana</button><button class="btn" data-a="split">Böl</button><button class="btn" data-a="merge">Birleştir</button></div>`;
+          <div class="flb"><button class="btn" data-a="sel">Seç</button><button class="btn" data-a="go">Göster</button><button class="btn" data-a="home">Limana</button><button class="btn" data-a="split">Böl</button><button class="btn" data-a="merge" title="Bütün filolarınızı bu filoda topla: aynı yerdekiler hemen birleşir, ötekiler buraya gelip birleşir">Birleştir</button><button class="btn" data-a="newhere" title="Yeni yapılan gemiler bu filoya katılsın">Yeni gemiler</button></div>`;
         d.querySelector("b").textContent = f.name;
         d.addEventListener("click", (e) => {
           const a = e.target.closest("button")?.dataset.a;
           if (a === "go" || !a) { const [mx, my] = fleetPos(f); flyToCell(cellAtMerc(mx, my), 4); }
           if (a === "sel" || !a) { navSel = navSel === f.id && a === "sel" ? 0 : f.id; if (navSel) toast(`${f.name} seçildi: gideceği denize sağ tıklayın.`); }
-          if (a === "home") { f.task = 0; if (!goHome(f)) toast(`${f.name} için ulaşılabilir bir liman yok.`); else toast(`${f.name} limana dönüyor.`); }
+          if (a === "home") { f.task = 0; f.joinTo = 0; if (!goHome(f)) toast(`${f.name} için ulaşılabilir bir liman yok.`); else toast(`${f.name} limana dönüyor.`); }
+          if (a === "newhere") {
+            const on = !f.newHere; for (const x of mine) x.newHere = false; f.newHere = on;
+            toast(on ? `Yeni yapılan gemiler ${f.name} filosuna katılacak.` : `Yeni gemiler artık ${stPortName(mainPort(player))} limanında yeni bir filo olarak bekleyecek.`);
+          }
           if (a === "split") { const g = splitFleet(f); if (!g) toast("Bölmek için filo limanda olmalı ve en az iki gemisi olmalı."); }
           if (a === "merge") {
-            const others = mine.filter((x) => x !== f && fleets.includes(x) && x.at === "port" && f.at === "port" && x.st === f.st);
-            if (!others.length) toast("Birleştirmek için aynı limanda başka bir filonuz olmalı."); else { for (const x of others) mergeInto(f, x); toast(`${f.name}: ${shipsText(f.n)}.`); }
+            let now = 0, go = 0; const no = [];
+            for (const x of mine) { if (x === f || !fleets.includes(x)) continue; const was = together(f, x); if (joinFleet(x, f)) { if (was) now++; else go++; } else no.push(x.name); }
+            toast([now ? `${now} filo ${f.name} ile birleşti` : "", go ? `${go} filo ${f.name} filosuna katılmak için yola çıktı; varınca birleşecek` : "", no.length ? `${no.join(", ")} oraya ulaşamıyor` : ""].filter(Boolean).join(" · ") + (now || go ? `. ${f.name}: ${shipsText(f.n)}.` : "."));
           }
           refreshNavy(); map.triggerRepaint();
         });
@@ -11646,7 +11741,8 @@
       const [st, cls] = f.at === "port" ? (s < 0.99 ? [`Onarımda · ${stPortName(f.st)}`, "rep"] : [`Limanda · ${stPortName(f.st)}`, "port"])
         : fight ? [`Muharebede · ${ZN[z].name}`, "war"]
         : f.at === "sea" ? [`Denizi tutuyor · ${ZN[z].name}`, "sea"]
-        : f.retreat ? [`Çekiliyor → ${stPortName(f.goal?.st) || "liman"}`, "war"] : [`Yolda → ${f.goal?.z ? ZN[f.goal.z].name : stPortName(f.goal?.st)}`, "move"];
+        : f.retreat ? [`Çekiliyor → ${stPortName(f.goal?.st) || "liman"}`, "war"]
+        : f.joinTo && fleetById(f.joinTo) ? [`Katılıyor → ${fleetById(f.joinTo).name}`, "move"] : [`Yolda → ${f.goal?.z ? ZN[f.goal.z].name : stPortName(f.goal?.st)}`, "move"];
       const e = d.querySelector(".fst"); if (e.textContent !== st) { e.textContent = st; e.className = "fst " + cls; }
       const kind = fleetKind(f.n), ks = d.querySelector(".flk"); if (ks.dataset.t !== kind) { ks.dataset.t = kind; ks.innerHTML = shipSvg(kind); }
       const csig = SHIP_T.map((t) => f.n[t]).join(",");
@@ -11657,10 +11753,10 @@
       const bar = d.querySelector(".flg i"); bar.style.width = Math.round(s * 100) + "%"; bar.className = s > 0.75 ? "" : s > 0.5 ? "mid" : "low";
       const gs = `Güç %${Math.round(s * 100)}`, gl = d.querySelector(".flg small"); if (gl.textContent !== gs) gl.textContent = gs;
       const tx = f.task ? `Görevi: ${ZN[f.task].name} bölgesini tutmak` : ""; const t = d.querySelector(".flt"); if (t.textContent !== tx) t.textContent = tx;
-      const others = f.at === "port" && mine.some((x) => x !== f && x.at === "port" && x.st === f.st);
       d.querySelector('[data-a="sel"]').setAttribute("aria-pressed", String(f.id === navSel));
       d.querySelector('[data-a="split"]').disabled = !(f.at === "port" && shipsN(f) >= 2);
-      d.querySelector('[data-a="merge"]').disabled = !others;
+      d.querySelector('[data-a="merge"]').disabled = mine.length < 2;
+      d.querySelector('[data-a="newhere"]').setAttribute("aria-pressed", String(!!f.newHere));
       d.querySelector('[data-a="home"]').disabled = f.at === "port";
     }
   }
