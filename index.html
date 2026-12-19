@@ -1382,7 +1382,7 @@
   <div class="tpls" id="selTpls"></div>
   <div class="sellist" id="selList"></div>
   <p class="selst" id="selState"></p>
-  <div class="join" id="selJoin"></div><div class="acts"><button class="btn gold" id="selArmy">Yeni ordu kur</button><button class="btn" id="selRelease">Ordudan çıkar</button><button class="btn" id="selPlan">Plana döndür</button><button class="btn" id="selInv" title="Deniz çıkarması (V): düşman kıyısında hedefe tıklayın">Deniz çıkarması</button></div>
+  <div class="join" id="selJoin"></div><div class="acts"><button class="btn gold" id="selArmy">Yeni ordu kur</button><button class="btn" id="selRelease">Ordudan çıkar</button><button class="btn" id="selPlan">Plana döndür</button><button class="btn" id="selInv" title="Deniz çıkarması (V): düşman kıyısında hedefe tıklayın">Deniz çıkarması</button><button class="btn red" id="selDisband" title="Seçili tümenleri dağıt: askerleri insan gücüne, tüfekleri stoğa döner">Tümenleri dağıt</button></div>
   <p class="hint">Sağ tık kendi toprağınıza: oraya yürür ve bekler · düşman toprağına: saldırır, hedefe varınca ordusunun planına döner · H: emri bırak, plana dön · Shift+sürükle: kutuyla seç · Çift tık: bütün ordusu</p>
 </aside>
 <div class="tray" id="tray" hidden>
@@ -9389,6 +9389,28 @@
     for (const u of liveSel()) if (u.army) { if (!u.manual && u.path) placeUnit(u, u.cell); u.army = 0; u.role = "reserve"; }
     plans.sel = 0; retargetPlayer(); computeDensity(); renderArmies(); map.triggerRepaint();
   }
+  // Disbanding (as HOI4's): the divisions picked are gone, their men back to the manpower, their rifles to the depot,
+  // their guns, tanks and trucks staying with the rest of the army (which needs that much less). Not those at sea, in a
+  // naval invasion, or volunteers from another country. (Until 20 December 2026 a division could not be got rid of.)
+  function disbandSel() {
+    const c = player, all = player ? [...liveSel()] : []; if (!all.length) return 0;
+    const us = all.filter((u) => !u.sea && !u.voyage && !u.inv && !u.vol && u.manual?.t !== "invade");
+    if (!us.length) { toast("Denizdeki, çıkarmadaki ya da gönüllü tümenler dağıtılamaz."); return 0; }
+    let wAll = 0, wGo = 0;
+    for (const u of playerUnits()) wAll += tplMen(c, u.tpl);
+    for (const u of us) wGo += tplMen(c, u.tpl);
+    const n = Math.min(c.divs, us.length), f = wAll > 0 ? Math.min(1, wGo / wAll) : 0, men = c.troops * f, eq = c.equipment * f;
+    for (const u of us) { u.dying = true; sel.delete(u); }
+    c.divs -= n; c.troops = Math.max(0, c.troops - men);
+    c.equipment = Math.max(0, c.equipment - eq); addRifles(c, eq, c.eqS ?? 1);
+    c.manpower = manpowerOf(c);
+    refreshArmyFx(c);
+    if (!sel.size) plans.sel = 0;
+    retargetPlayer(); computeDensity(); renderArmies(); renderFronts(); updateHud(); map.triggerRepaint();
+    const left = all.length - us.length;
+    info(`${n} tümen dağıtıldı: ${fmt.format(Math.round(men / 100) * 100)} asker insan gücüne, ${fmt.format(Math.round(eq))} tüfek stoğa döndü.` + (left ? ` ${left} tümen denizde ya da çıkarmada olduğu için dağıtılmadı.` : ""));
+    return n;
+  }
   function backToPlan() {
     for (const u of liveSel()) if (u.manual?.t !== "invade" || !invasions.some((v) => v.id === u.manual.id)) { u.manual = null; if (!u.army && u.path) placeUnit(u, u.cell); }
     retargetPlayer(); computeDensity(); renderArmies(true); map.triggerRepaint();
@@ -11969,6 +11991,15 @@
   el("selArmy").addEventListener("click", (e) => openArmyDlg(e.currentTarget));
   el("selRelease").addEventListener("click", releaseSel);
   el("selPlan").addEventListener("click", backToPlan);
+  {
+    // (twice, as a new game: the first click asks)
+    let sure = 0; const b = el("selDisband");
+    b.addEventListener("click", () => {
+      if (sure) { clearTimeout(sure); sure = 0; b.textContent = "Tümenleri dağıt"; disbandSel(); return; }
+      b.textContent = `Emin misiniz? ${liveSel().size} tümen`;
+      sure = setTimeout(() => { sure = 0; b.textContent = "Tümenleri dağıt"; }, 3500);
+    });
+  }
   el("selInv").addEventListener("click", () => startTool("invade"));
   // Kept for the callers of the old map layers: rebuild the drawn lines and repaint.
   function drawPlans() { if (player) for (const r of plans.armies) buildGeo(r); map.triggerRepaint(); }
@@ -16147,7 +16178,7 @@
     flipLogOn: (on) => { flipLog = on ? [] : null; }, flipLogGet: () => { const l = flipLog; if (flipLog) flipLog = []; return l; }, flipHist: () => { const h = flipLog?.hist; if (flipLog) flipLog.hist = null; return h; }, playerDensAt: (i) => playerDens[i], enemyAt: (i) => [enemyDens[i], enemyAtk[i]],
     aiInv, aiInvasionsWeekly, planAiInvasion: (tag, foes) => { const c = T(tag), a = armies.get(c.k); planAiInvasion(c, foes.map(T), a.units.filter((u) => !u.dying && !u.sea && !u.voyage && !u.inv && ctrl[u.cell] === c.k)); return aiInv.filter((v) => v.k === c.k).map((v) => v.units.length); },
     invadeMany: (pts) => planInvasions(pts.map(([lon, lat]) => { const m = toMap(lon, lat); return invasionTarget(cellAt(m[0], fromMapLat(m[1]))); }).filter((x) => !x.err)),
-    selectArmy: (id) => { selectArmy(armyById(id)); return sel.size; }, selected: () => sel.size,
+    disbandSel: () => disbandSel(), selectArmy: (id) => { selectArmy(armyById(id)); return sel.size; }, selected: () => sel.size,
     order: (lon, lat) => { const m = toMap(lon, lat); return orderAt(cellAt(m[0], fromMapLat(m[1]))); },
     manual: () => playerUnits().filter((u) => u.manual).map((u) => [u.manual.t, u.manual.c, u.cell, !!u.path]),
     grab: (from, to, box, keep) => {            // a country's ground in [lon0, lat0, lon1, lat1] to another, but a circle [lon, lat, km]
