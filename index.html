@@ -1040,7 +1040,7 @@
   .majors small { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-xs); color: var(--muted); }
   .majors small i { width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
   .savelist { display: grid; gap: 4px; }
-  .saverow { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 7px 8px 7px 10px; border: 1px solid var(--line); border-left: 3px solid var(--brass);
+  .saverow { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; padding: 7px 8px 7px 10px; border: 1px solid var(--line); border-left: 3px solid var(--brass);
              border-radius: var(--r); background: var(--s-2); box-shadow: var(--bevel); color: var(--ink); text-align: left; }
   .saverow.auto { border-left-color: var(--line-hi); }
   .saverow button { cursor: pointer; background: none; border-radius: var(--r); }
@@ -1049,7 +1049,9 @@
   .saverow small { font-size: var(--fs-xs); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .saverow .go, .saverow .del { font: 600 var(--fs-xs) var(--font-head); letter-spacing: var(--track-caps); text-transform: uppercase; padding: 5px 9px; border: 1px solid var(--brass-lo); color: var(--brass-hi); white-space: nowrap; }
   .saverow .go:hover:not(:disabled) { background: var(--brass); color: var(--brass-ink); border-color: var(--brass-hi); }
-  .saverow .del { border-color: var(--line); color: var(--ink-3); }
+  .saverow .del, .saverow .file { border-color: var(--line); color: var(--ink-3); }
+  .saverow .file { display: grid; place-items: center; padding: 3px 5px; border: 1px solid var(--line); } .saverow .file .ic { width: 16px; height: 16px; }
+  .saverow .file:hover, .saverow .file.done { border-color: var(--brass); color: var(--brass-hi); } .saverow .file.fail { border-color: var(--bad); color: var(--bad-hi); }
   .saverow .del:hover { border-color: var(--bad); color: var(--bad-hi); }
   .saverow .del.sure { border-color: var(--bad); background: var(--bad-lo); color: #F4DCD3; }
   .saverow button:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 2px; } .saverow .go:disabled { cursor: wait; opacity: 0.7; }
@@ -1057,7 +1059,7 @@
   .gsave { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
   .gsave input { min-width: 0; padding: 6px 9px; border: 1px solid var(--line-hi); border-radius: var(--r); background: var(--s-0); color: var(--ink); font: 500 var(--fs-md) var(--font-ui); box-shadow: var(--sunk); }
   .gsave input:focus { outline: none; border-color: var(--brass); }
-  .gfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .gfoot .gbtn { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 6px 12px; }
+  .gfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .gfoot > span:last-child { display: inline-flex; gap: 6px; } .gfoot .gbtn { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 6px 12px; }
   .saveempty { margin: 0; padding: 10px 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.15); color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.45; }
   .start section.saves > .h::before { content: none; counter-increment: none; }
   .pickc { display: grid; gap: 9px; }
@@ -1298,6 +1300,7 @@
   <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6L5 19.2A1.2 1.2 0 0 0 6 21h12a1.2 1.2 0 0 0 1-1.8L13.5 9V3M7.6 15h8.8"/></symbol>
   <symbol id="i-game" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h8V4M7 20v-6.5h10V20"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 15.5v4h15v-4"/></symbol>
   <symbol id="i-load" viewBox="0 0 24 24"><path d="M3 19V5h6l2 2.5h8V10"/><path d="M3 19l3-8.5h16L19 19z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
@@ -3073,7 +3076,17 @@
       b.n = cnt * (ar?.w || 1);
     }
   }
-  function supplySwap() { const a = supplied; supplied = supSpare; supSpare = a; const b = supDist; supDist = supDistSpare; supDistSpare = b; }
+  // (cutAt: the hour each cell of land was first found out of supply, -1 while it is supplied: see cutDef)
+  const cutAt = new Int32Array(N).fill(-1);
+  function supplySwap() {
+    const a = supplied; supplied = supSpare; supSpare = a; const b = supDist; supDist = supDistSpare; supDistSpare = b;
+    for (let n = 0; n < landIdx.length; n++) { const i = landIdx[n]; if (supplied[i]) cutAt[i] = -1; else if (cutAt[i] < 0) cutAt[i] = hours; }
+  }
+  // Ground cut off from supply defends with less the longer it has been cut off, as HOI4's divisions out of supply wither:
+  // four fifths on the first day, down to CUT_DEF in CUT_RAMP days. (Until 21 December 2026 a third at once, so an army
+  // pinned against the sea or caught in a corner by a breakthrough fell in a day or two, with no time to break it out.)
+  const CUT_DEF = 0.3, CUT_RAMP = 10;
+  const cutDef = (i) => CUT_DEF + (0.8 - CUT_DEF) * Math.max(0, 1 - (cutAt[i] < 0 ? 0 : hours - cutAt[i]) / (24 * CUT_RAMP));
   function supply() { supJob = null; supAgain = false; supGen++; const j = supplyPrep(); supplyFloods(supSpare, supDistSpare, supQueue, ctrl, j); supplyBeach(supDistSpare, j); supplySwap(); }
   function supWorkerGet() {
     if (supWorker !== undefined) return supWorker;
@@ -3220,7 +3233,7 @@
         if (flags[i] & 2) sDef *= 1 + 0.6 * techFx(C[b]).river;     // (a river: less so against engineers and bridges)
         if (flags[i] & 8) sDef *= 1.3;
         if (flags[i] & 16 || i === C[a].capCell) sDef *= 1.8;
-        if (!supplied[i]) sDef *= 0.3;
+        if (!supplied[i]) sDef *= cutDef(i);
         sDef *= depthMul[a];
         // Division by division (not the historical mode's front-wide wars between AI countries): the reach of
         // supply on both sides, and the battle marked where it is fought (it wears down both sides' divisions).
@@ -4021,9 +4034,10 @@
         divs.set(capSeen[u.cell], (divs.get(capSeen[u.cell]) || 0) + w);
       }
       for (const u of cut) {
-        // (a crumb of a pocket, POCKET_CRUMB cells or less, holds three days: until 30 November 2026 three weeks, its counters
-        // left standing on a speck no army troubled to take)
-        const id = capSeen[u.cell], days = size.get(id) <= POCKET_CRUMB ? 3 : Math.min(90, CUT_DAYS + Math.floor(size.get(id) / (4 * Math.max(1, divs.get(id)))));
+        // (a crumb of a pocket, POCKET_CRUMB cells or less, holds three days with a division or two in it, ten with more:
+        // until 30 November 2026 three weeks, its counters left standing on a speck no army troubled to take; until 21
+        // December 2026 three days whatever was in it, an army caught in a corner gone before it could be relieved)
+        const id = capSeen[u.cell], days = size.get(id) <= POCKET_CRUMB ? (divs.get(id) <= 2 ? 3 : 10) : Math.min(90, CUT_DAYS + Math.floor(size.get(id) / (4 * Math.max(1, divs.get(id)))));
         if (!u.cut) { cutNew += w; holdDays = Math.max(holdDays, days); }
         if (++u.cut >= days) { u.dying = true; u.lost = true; lost += w; }
       }
@@ -4216,6 +4230,7 @@
       }
       news(`${c.name} teslim oldu`, `${c.name} direnişi sona erdi. Eyaletleri galipler arasında paylaşıldı.`, "Teslim");
     }
+    if (c !== player) seizeFleets(c, player?.alive && c.wars.has(player.k) ? player : vic);
     for (const b of c.wars) C[b].wars.delete(k);
     c.wars.clear(); c.alive = false; setArmy(c, 0); c.rifles = 0; c.cq = []; c.tq = []; c.fronts.clear();
     for (const x of C) if (x) x.fronts.delete(k);
@@ -4520,7 +4535,8 @@
     const colArr = [], colOf = (o) => colArr[o] || (colArr[o] = C[o] ? mixRgb(C[o].rgb, [34, 36, 31], 0.22) : PEACE_RGB.land);
     const lift = (c, t) => c.map((v) => v + (255 - v) * t);
     let hovKey = -1;
-    const keyAt = (i) => (i >= 0 && flags[i] & 1 && (inE[own[i]] || inM[own[i]]) ? stateOf[i] * 256 + own[i] : -1);
+    // (only states on the table: after a surrender the winners' own states are not, and hovering them must not light or tip them)
+    const keyAt = (i) => { if (i < 0 || !(flags[i] & 1)) return -1; const k = stateOf[i] * 256 + own[i]; return st.has(k) ? k : -1; };
     function draw() {
       const d = img.data, cx = new Float64Array(256), cy = new Float64Array(256), cn = new Float64Array(256);
       for (let py = 0; py < CH; py++) for (let px = 0; px < CW; px++) {
@@ -4703,6 +4719,7 @@
       const left = new Int32Array(256); for (const i of landIdx) left[own[i]]++;
       const gone = [];
       for (const y of E) if (y.alive && !left[y.k]) {
+        seizeFleets(y, player, false);
         for (const e of y.wars) C[e].wars.delete(y.k);
         y.wars.clear(); y.alive = false; setArmy(y, 0); y.rifles = 0; y.cq = []; y.tq = []; y.fronts.clear();
         for (const x of C) if (x) x.fronts.delete(y.k);
@@ -5208,8 +5225,14 @@
     return name + "'" + (vowels.includes(low[low.length - 1]) ? "y" : "") + ("aıou".includes(v) ? "a" : "e");
   }
   const members = (c) => c.faction ? C.slice(1).filter((x) => x.alive && x.faction === c.faction) : [c];
+  // (as HOI4's, where a democracy cannot go to war while world tension is low: an AI democracy does not follow an ally
+  // of another ideology into a war that ally starts until tension reaches DEM_WAR_TENSION; it still defends one attacked.
+  // Until 21 December 2026 it always followed: a non-aligned Austria-Hungary in the Entente declared war on Germany at
+  // a tension of 26 and brought in France, Britain, Italy, Switzerland, Sweden, Norway and six more)
+  const DEM_WAR_TENSION = 50;
+  const follows = (m, a) => !(m.ideo === "dem" && a.ideo !== "dem" && tension < DEM_WAR_TENSION);
   // a attacks b: b's alliance and b's guarantors (with their alliances) defend; a's alliance answers its call: its
-  // leader and the members near the target (within 3000 km of its capital).
+  // leader and the members near the target (within 3000 km of its capital), a democracy only as follows() allows.
   function defendersOf(a, b) {
     const d = new Set(members(b));
     for (const g of b.guarantors) { const gc = C[g]; if (gc?.alive) for (const m of members(gc)) d.add(m); }
@@ -5234,7 +5257,7 @@
     if (!a.alive || !b.alive || a === b || a.wars.has(b.k)) return;
     if (hasPact(a, b)) breakPact(a, b, quiet);
     const defenders = defendersOf(a, b), lead = a.faction && factionInfo.get(a.faction)?.leader;
-    let attackers = [a, ...members(a).filter((m) => m !== a && !m.exile && !defenders.has(m) && (m.k === lead || capKm(m, b) < 3000))];   // (the leader, and those near the target)
+    let attackers = [a, ...members(a).filter((m) => m !== a && !m.exile && !defenders.has(m) && (m.k === lead || capKm(m, b) < 3000) && (m === player || follows(m, a)))];   // (the leader, and those near the target; the player is asked)
     const askP = !player?.alive || a === player || b === player ? null : defenders.has(player) ? "def" : attackers.includes(player) ? "att" : null;
     if (askP === "def") defenders.delete(player);
     if (askP === "att") attackers = attackers.filter((x) => x !== player);
@@ -5351,16 +5374,35 @@
         // (a power of the player's own ideology seldom stands against it; democracies stand by democracies)
         const like = (m.ideo === player.ideo ? 0.3 : 1) * (m.ideo === "dem" && t.ideo === "dem" ? 1.5 : 1) * opF(opExtra(m, t) - opExtra(m, player), 0.5, 1.5);
         if (Math.random() >= Math.min(0.35, 0.6 * ((th - (aimed ? 15 : 30)) / 100) * (0.5 + tension / 100) * near * boost * like)) continue;
-        t.guarantors.add(m.k); gave.add(m.k);
+        t.guarantors.add(m.k); gave.add(m.k); (t.guarVsP ||= new Map()).set(m.k, hours);
         const text = `${m.name}, ${player.name} tehdidine karşı ${t.name} için bağımsızlık güvencesi verdi: ${t.name} saldırıya uğrarsa ${m.name} ${daDe(m.name)} savaşa girer.`;
         if (aimed) news(`${m.name} güvence verdi`, text, "Güvence"); else note(text);
         dipCard(m, `${m.name}, ${dative(t.name)} güvence verdi`, `${m.name}, size karşı ${t.name} için bağımsızlık güvencesi verdi: ${dative(t.name)} saldırırsanız ${m.name} ${daDe(m.name)} size savaş açar.`, "Güvence");
       }
     }
   }
+  // A guarantee a great power gave against the player's threat (guarVsP: guarantor -> the hour given) lapses once that
+  // threat has passed, as HOI4's AI drops a guarantee it no longer needs: half a year on at the least, with the player's
+  // threat under GUAR_LAPSE, no war goal of the player's on the country and the guarantor not at war with the player, one
+  // such guarantee in eight each week. (Until 21 December 2026 they stood for good, and a country guaranteed once against
+  // the player could never be attacked without the great power that guaranteed it.)
+  const GUAR_LAPSE = 15;
+  function guaranteesLapse() {
+    for (const t of C) {
+      if (!t?.alive || !t.guarVsP?.size) continue;
+      for (const [g, h] of [...t.guarVsP]) {
+        if (!t.guarantors.has(g) || !C[g]?.alive) { t.guarVsP.delete(g); continue; }
+        if ((player.threat || 0) >= GUAR_LAPSE || aimedAt(t.k) || C[g].wars.has(player.k) || hours - h < 180 * 24 || Math.random() >= 1 / 8) continue;
+        t.guarantors.delete(g); t.guarVsP.delete(g);
+        const text = `${C[g].name}, ${t.name} için verdiği bağımsızlık güvencesini geri çekti: tehdidiniz azaldı.`;
+        note(text); dipCard(C[g], `${C[g].name} güvencesini geri çekti`, text, "Güvence");
+      }
+    }
+  }
   // Every week: tension and threat calm a little; the great powers look at the countries the player aims at or borders.
   function tensionWeekly() {
     if (!player) return;
+    guaranteesLapse();
     const pk = player.k, near = new Set();
     for (const k of [...warPlans.keys(), ...goalReady.keys()]) near.add(C[k]);
     if ((player.threat || 0) >= 25) for (const i of border) if (ctrl[i] === pk) for (const d of NB) { const o = ctrl[i + d]; if (o && o !== pk) near.add(C[o]); }
@@ -5408,7 +5450,9 @@
     const was = leaderOf(c); if (was) c.keepL = { name: was.name, title: was.title, img: was.img };
     c.ideo = ideo; if (c.prop === ideo) c.prop = null; ideoFlag(c);
     if (ideo === "kom") c.purge = Math.max(c.purge || 0, 0.5);      // the new regime purges the officers
-    const fac = c.faction, left = fac && factionIdeo(fac) && factionIdeo(fac) !== ideo;
+    // (it leaves an alliance its new regime may not be in, by the rule for joining one: until 21 December 2026 any other
+    // ideology, and a Germany turned fascist in 1914 was put out of the Central Powers, which take fascists)
+    const fac = c.faction, left = fac && factionIdeo(fac) && !factionFits(ideo, factionIdeo(fac));
     if (left) leaveFaction(c);
     dirty = true;
     const text = `${c.name}: ${IDEO[old].name} yerini ${IDEO[ideo].name} yönetimine bıraktı.` + (left ? ` ${c.name} ${fac} ittifakından ayrıldı.` : "");
@@ -5679,7 +5723,11 @@
     if ([...m.wars].some((k) => C[k]?.alive && !side(C[k]))) add("Başka bir savaşla meşgul", -25);
     if (hasPact(m, en)) add(`${en.name} ile saldırmazlık paktı var`, -30);
     if (truceLeft(m, en)) add(`${en.name} ile ateşkesi var`, -40);
-    if (offensive && m.ideo === "dem") add(en.ideo === "dem" ? "Bir demokrasiye saldırmaz" : "Demokrasi: saldırı savaşına isteksiz", en.ideo === "dem" ? -60 : -20);
+    if (offensive && m.ideo === "dem") {
+      if (en.ideo === "dem") add("Bir demokrasiye saldırmaz", -60);
+      else if (!follows(m, player)) add(`Demokrasi: dünya gerginliği %${DEM_WAR_TENSION} olmadan başkasının saldırı savaşına girmez`, -60);
+      else add("Demokrasi: saldırı savaşına isteksiz", -20);
+    }
     if (opinion(m, en) >= 30) add(`${en.name} ile arası iyi`, -20);
     if (landNeighbours(m).includes(en) && might(en) > 2 * might(m)) add(`${en.name} sınırında ve ondan çok zayıf`, -15);
     const score = why.reduce((t, p) => t + p[1], 0);
@@ -5749,7 +5797,8 @@
   const reachNeighbours = (a) => { const pp = puppetsOf(a), out_ = new Set(landNeighbours(a)); for (const p of pp) for (const x of landNeighbours(p)) out_.add(x); out_.delete(a); for (const p of pp) out_.delete(p); return [...out_]; };
   function oddsOf(a, b) {
     const def = [b, ...[...defendersOf(a, b)].filter((x) => x !== b)];
-    const lead = a.faction && factionInfo.get(a.faction)?.leader, att = [a, ...members(a).filter((x) => x !== a && !def.includes(x) && (x.k === lead || capKm(x, b) < 3000)), ...puppetsOf(a).filter((x) => !def.includes(x))];
+    // (only the allies who would come: a democracy not into another's war at low tension)
+    const lead = a.faction && factionInfo.get(a.faction)?.leader, att = [a, ...members(a).filter((x) => x !== a && !def.includes(x) && (x.k === lead || capKm(x, b) < 3000) && follows(x, a)), ...puppetsOf(a).filter((x) => !def.includes(x))];
     return sideMight(att, b) / Math.max(1, sideMight(def, b));
   }
   // A country's main threat: the strongest (for its size) of its land neighbours and the powers near it (capitals within
@@ -5904,6 +5953,19 @@
     if (mt && ms.includes(mt)) return 0;
     const th = threatened(c, f);
     if (!factionFits(c.ideo, info.ideo)) return 0;
+    // (an AI country under pressure: a war being justified on it, or one it was attacked in. As HOI4's minors, a
+    // democracy or non-aligned country that is not one of the eight great powers, Switzerland or Sweden, stays out of
+    // alliances until then, a strong neighbour alone is not enough; and no AI country goes into another ideology's
+    // alliance but then, a non-aligned empire into the democracies' no more for shelter. In 1914 a great power still
+    // joins another's bloc against a rival bloc its main threat is in, the balance of the time: Russia with France
+    // against the Central Powers. Until 21 December 2026 all went in at a strong neighbour: in a 1914 game a fascist
+    // Germany found Austria-Hungary and eight small democracies in France's alliance, and at war with it.)
+    // The player asks as before; the blocs a scenario starts with, and those already in, stay.
+    if (c !== player) {
+      const pressed = [...aiPlans.values()].some((p) => p.t === c.k) || aimedAt(c.k) || [...c.wars].some((e) => C[e]?.alive && attackedBy(c, C[e]));
+      const major = topPowers(8).includes(c), balance = WW1 && major && !!mt?.faction && mt.faction !== f;
+      if (!pressed && ((c.ideo !== info.ideo && !balance) || ((c.ideo === "dem" || c.ideo === "taf") && !major))) return 0;
+    }
     let s = c.ideo === info.ideo ? 1 : WW1 && c.ideo !== "kom" && info.ideo !== "kom" ? 0.6 : th ? 0.35 : 0;   // (a non-aligned one only when threatened)
     if (!s) return 0;
     if (th) s *= 2.5;
@@ -6921,6 +6983,7 @@
     }
     if (makeCore) recomputeEffPop();
     moveArmy(a, b, troopShare); b.rifles += a.rifles * troopShare; b.mil += Math.round(a.mil * 0.7); b.civ += Math.round(a.civ * 0.7);
+    if (a !== player) seizeFleets(a, b, false);
     for (const e of a.wars) C[e].wars.delete(a.k);
     a.wars.clear(); a.alive = false; setArmy(a, 0); a.rifles = 0; a.cq = []; a.tq = []; a.fronts.clear();
     if (a === player) gameOver(b);
@@ -7379,7 +7442,7 @@
       last6h = Math.floor(hours / 6);
       const t0 = performance.now(); scanFrontier(); frontierStamp++;
       const t1 = performance.now(); updatePlans();
-      const t2 = performance.now(); allocate();
+      const t2 = performance.now(); perf.plans += t2 - t1; if (t2 - t1 > perf.plansMax) perf.plansMax = t2 - t1; allocate();
       const t3 = performance.now(); if (!rtQueue) computeEnemyDensity();
       const t4 = performance.now(); slowPart.scan += t1 - t0; slowPart.plans += t2 - t1; slowPart.alloc += t3 - t2; slowPart.dens += t4 - t3;
     }
@@ -7412,7 +7475,7 @@
       if (n) { updateDate(); updateHud(); updateArmies(); renderFronts(true); updateNames(); checkOverrun(); unitsMoving = true; }
       f2 = performance.now();
     }
-    if (rtQueue || (unitStamp !== frontierStamp && hours - unitHour >= 6 && now - unitReal > 250)) { unitReal = now; retargetStep(5); unitsMoving = true; did = "retarget"; }
+    if (rtQueue || rtForce || (unitStamp !== frontierStamp && hours - unitHour >= 6 && now - unitReal > 250)) { unitReal = now; retargetStep(5); unitsMoving = true; did = "retarget"; }
     else if (waysLeft && player) { waysLeft = false; waysGo(12); computeDensity(); unitsMoving = true; did = "ways"; }
     const f3 = performance.now();
     if (f3 - f0 > 25) {
@@ -8122,7 +8185,9 @@
     if (hasAccess(c)) lines.push(`Askerî geçiş izni: tümenleriniz onun topraklarında durabilir, geçebilir ve düşmanlarınıza oradan saldırabilir (toprak onun kalır). Size bakışı olumsuza dönerse ya da düşmanınızla bağ kurarsa izni geri alır.`);
     if (hasPact(player, c)) lines.push(`Saldırmazlık paktınız var (${dateText(pacts.get(pairKey(player.k, c.k)))} tarihinden beri).`);
     if (ally && c.overlord !== player.k) lines.push("Müttefikiniz: ona saldıran size de saldırmış olur; siz savaş ilan edince o da savaşa girer.");
-    else if (c.guarantors.has(player.k)) lines.push(`${c.name} saldırıya uğrarsa güvenceniz gereği savaşa girersiniz.`);
+    else if (c.guarantors.has(player.k)) lines.push(`${c.name} saldırıya uğrarsa güvenceniz gereği savaşa girersiniz. Ona saldırmak için önce güvenceyi yukarıdan geri çekin.`);
+    const vsP = [...(c.guarVsP || [])].filter(([g]) => c.guarantors.has(g) && C[g]?.alive);
+    if (vsP.length) lines.push(`${vsP.map(([g]) => C[g].name).join(", ")} size karşı ${c.name} için güvence verdi: ona saldırırsanız o da size savaş açar. Tehdidiniz %${GUAR_LAPSE}'in altına inerse ve ${c.name} için savaş gerekçeniz yoksa bu güvence verildikten yarım yıl sonra zamanla kalkar.`);
     done();
   }
   // The casualties of a country's wars (casPair: the men each lost to each other, from the start of the game): its
@@ -8854,14 +8919,15 @@
   // (two clicks: the first asks).
   function saveRow({ scen, slot, m }, onLoad, onGone) {
     const r = document.createElement("div"); r.className = "saverow" + (slot === "auto" ? " auto" : "");
-    r.innerHTML = `<div class="flag"></div><span class="sv"><b></b><small></small></span><button class="go"></button><button class="del" title="Kaydı sil">Sil</button>`;
+    r.innerHTML = `<div class="flag"></div><span class="sv"><b></b><small></small></span><button class="go"></button><button class="file" title="Kaydı dosyaya çıkar: yedek almak, başka bir bilgisayara ya da tarayıcıdan masaüstü programına taşımak için" aria-label="Kaydı dosyaya çıkar"><svg class="ic"><use href="#i-export"/></svg></button><button class="del" title="Kaydı sil">Sil</button>`;
     const c = m.tag && scen === SCEN ? T(m.tag) : null;
     if (c) flagEl(r.querySelector(".flag"), c); else r.querySelector(".flag").textContent = (m.tag || "?").slice(0, 3);
     r.querySelector("b").textContent = m.label || `${m.name || "Kayıt"} · ${m.date || ""}`;
     // (the kind and when first; the game date only when the name does not carry it; the scenario only when it is another)
     r.querySelector("small").textContent = [slotType(slot), m.at ? whenText(m.at) : "", m.label && m.date && !m.label.includes(m.date) ? m.date : "", scen !== SCEN ? `${SCEN_NAME[scen]} senaryosu` : ""].filter(Boolean).join(" · ");
-    const go = r.querySelector(".go"), del = r.querySelector(".del");
+    const go = r.querySelector(".go"), del = r.querySelector(".del"), file = r.querySelector(".file");
     go.textContent = scen === SCEN && player ? "Yükle" : "Devam et";
+    if (slot === "old") file.remove(); else file.addEventListener("click", async () => { const ok = await exportSave(scen, slot, m); if (ok === null) return; file.classList.add(ok ? "done" : "fail"); file.title = ok ? "Dosyaya çıkarıldı" : "Dosyaya çıkarılamadı"; setTimeout(() => file.classList.remove("done", "fail"), 3000); });
     go.addEventListener("click", async () => {
       go.disabled = true; go.textContent = "Yükleniyor…";
       if (!(await onLoad())) { go.disabled = false; go.textContent = "Açılamadı"; }
@@ -8880,7 +8946,7 @@
         <div class="gsave"><input id="gName" maxlength="40" spellcheck="false" aria-label="Kaydın adı"><button class="btn gold" id="gSave"><svg class="ic"><use href="#i-save"/></svg>Kaydet</button></div>
         <p class="note" id="gMsg"></p>
         <div class="savelist" id="gList"></div>
-        <div class="gfoot"><span class="note" id="gStore"></span><button class="gbtn" id="gNew"><svg class="ic"><use href="#i-new"/></svg>Yeni oyun</button></div></div>
+        <div class="gfoot"><span class="note" id="gStore"></span><span><button class="gbtn" id="gFile" title="Dosyaya çıkarılmış bir kaydı (.bfsave) açar"><svg class="ic"><use href="#i-load"/></svg>Dosyadan yükle</button><button class="gbtn" id="gNew"><svg class="ic"><use href="#i-new"/></svg>Yeni oyun</button></span></div></div>
       <div class="sec"><p class="h">Zorluk</p><p class="note"><b style="color:var(--text)">${DIFFS[difficulty].name}.</b> ${DIFF_NOTES[difficulty]}</p></div>
       <div class="sec"><p class="h">Harita görünümü</p><div class="glook" id="gLook"><button data-l="canli">Koyu</button><button data-l="klasik">Açık</button></div>
         <div class="glook" id="gTilt" style="margin-top: 8px"><button data-t="1">Eğik kamera</button><button data-t="0">Düz kamera</button></div>
@@ -8896,7 +8962,7 @@
     const showList = () => {
       const box = el("gList"); box.innerHTML = "";
       const list = listSaves();
-      if (!list.length) box.innerHTML = '<p class="saveempty">Bu senaryoda kayıt yok. Bir ad yazıp Kaydet\'e basın; oyun her 30 günde bir kendiliğinden de kaydeder.</p>';
+      if (!list.length) box.innerHTML = '<p class="saveempty">Bu senaryoda kayıt yok. Bir ad yazıp Kaydet\'e basın; oyun her 30 günde bir kendiliğinden de kaydeder. Dosyaya çıkarılmış bir kaydı Dosyadan yükle ile açabilirsiniz.</p>';
       for (const e of list) box.append(saveRow(e, async () => { const ok = await load(e.slot); el("gMsg").textContent = ok ? `Yüklendi: ${e.m.label || e.m.date || "kayıt"}.` : "Kayıt açılamadı."; return ok; }, () => { el("gMsg").textContent = "Kayıt silindi."; showList(); }));
       el("gStore").textContent = `${list.length} kayıt · ${storeLine()}`;
     };
@@ -8908,6 +8974,7 @@
       b.disabled = false; fillName(); showList();
     });
     el("gName").addEventListener("keydown", (e) => { if (e.key === "Enter") el("gSave").click(); e.stopPropagation(); });
+    el("gFile").addEventListener("click", () => importSave((t) => { el("gMsg").textContent = t; showList(); }));
     let sure = 0;
     el("gNew").addEventListener("click", () => {
       if (sure) { location.reload(); return; }
@@ -9504,8 +9571,10 @@
       const pts = sample(keep[0]); r.front = { enemy: keep[0], a: pts[0], b: pts[0], whole: true }; r.offense = null; r.attack = r.retreat = false; r.plan = r.planUsed = 0;
     }
     for (const u of pool) u.manual = null;
-    // (60 ms of ways at once, a click's worth: the new armies set off now, the rest frame by frame)
-    updatePlans(); retargetPlayer(null, 60); computeDensity(); allocate(); renderArmies(); renderFronts(); map.triggerRepaint();
+    // (60 ms of ways at once, a click's worth: the new armies set off now, the rest frame by frame; an army whose front
+    // went, shared out by the game itself as the day turns (handsOff), at the next frames: its plan drawn up at once took
+    // 130 ms with six armies on four fronts, until 21 December 2026)
+    updatePlans(); if (handsOff) replanSoon(); else retargetPlayer(null, 60); computeDensity(); allocate(); renderArmies(); renderFronts(); map.triggerRepaint();
     if (!quiet) toast(`${r.name} cephelere dağıtıldı: ${C[keep[0]].name} ${pool.length} tümen (${r.name})` + made.map(([r2, b, c]) => `, ${C[b].name} ${c} tümen (${r2.name})`).join("") + ".");
     return made.map(([r2]) => r2);
   }
@@ -10908,6 +10977,31 @@
     if (why) { f.retreat = true; if (f.k === player?.k) note(`${f.name} ${why}, onarım için ${stPortName(st)} limanına dönüyor.`, stHarb[st]); }
     return true;
   }
+  // A country gone (beaten, annexed): its fleets are not lost with it. As HOI4's capitulation, those at sea sail to an ally
+  // still at war with its enemies (its alliance's leader first) if it has one; the rest are taken by the country that beat
+  // it, the player if the player fought it, to its nearest port they can reach (or they wait at sea off their own until
+  // one is). (Until 21 December 2026 they were scrapped the next day: beating a country with a navy gained none of it.)
+  function seizeFleets(c, taker, flee = true) {
+    const mine = fleets.filter((f) => f.k === c.k && shipsN(f) > 0); if (!mine.length || !taker?.alive || taker === c) return;
+    const lead = c.faction && factionInfo.get(c.faction)?.leader;
+    const allies = flee ? C.slice(1).filter((x) => x.alive && x !== c && x !== taker && c.faction && x.faction === c.faction && [...c.wars].some((e) => x.wars.has(e))).sort((p, q) => (q.k === lead) - (p.k === lead)) : [];
+    const got = new Map();
+    for (const f of mine) {
+      const to = f.at !== "port" && allies.length ? allies[0] : taker;
+      const i = fleetCell(f);
+      f.k = to.k; f.task = 0; f.goal = null; f.retreat = false; f.joinTo = 0; f.newHere = false; f.freeAt = 0;
+      if (f.at !== "port" || !portUsable(to.k, f.st)) { f.P = null; f.leg = 0; f.prog = 0; f.at = "sea"; f.i = i; f.z = zoneOf[i] || nearZone(i); }
+      if (f.at === "sea") { const st = nearestPort(to.k, i); if (st) { f.st = st; sendFleet(f, { st }); } }
+      if (!f.name.includes(c.name)) f.name = `${f.name} (${c.name})`;
+      const l = got.get(to) || []; l.push(f); got.set(to, l);
+    }
+    for (const [to, l] of got) {
+      const n = l.reduce((t, f) => t + shipsN(f), 0), what = SHIP_T.map((t) => [t, l.reduce((s1, f) => s1 + f.n[t], 0)]).filter(([, v]) => v > 0).map(([t, v]) => `${v} ${shipLow(t)}`).join(", ");
+      if (to === player) news(`${c.name} donanması ele geçirildi`, `${c.name} donanmasından ${n} gemi (${what}) donanmanıza katıldı. Filoları Donanma panelinde.`, "Donanma");
+      else if (player && (player.wars.has(to.k) || friendP[to.k])) note(`${c.name} donanmasından ${n} gemi ${to.name} eline geçti.`);
+    }
+    if (navSel && !fleetById(navSel)) navSel = 0;
+  }
   function mergeInto(a, b) {
     for (const t of SHIP_T) { a.n[t] += b.n[t]; a.hp[t] += b.hp[t]; } fleets = fleets.filter((x) => x !== b); if (navSel === b.id) navSel = a.id;
     for (const x of fleets) if (x.joinTo === b.id) x.joinTo = x === a ? 0 : a.id;
@@ -11544,8 +11638,10 @@
   // The fleets: a dark plate each, as HOI4's naval counters (its flag, its ships'
   // number, its strength along the bottom), over its ships up close, else on a stem down to where it is; others'
   // fleets only at sea. The player's fleets under way: their way, faint (the selected one's bold, with an arrowhead).
+  let fleetsOff = false;                            // (tests and the trailer: the fleets not drawn)
   function drawFleets(toScreen, w, h, z, cols) {
     fleetHits.length = 0;
+    if (fleetsOff) return false;
     const frac = speed > 0 ? Math.min(1, acc) : 0, pk = player?.k, spots = new Map(), now = performance.now();
     const sc = z < 2.5 ? 0.82 : z < 4 ? 0.92 : 1, PH = Math.round(21 * sc), FW = Math.round(21 * sc), FH = Math.round(14 * sc);
     const flagOk = flagAtlas.complete && flagAtlas.naturalWidth, shipsOn = !!SHIPS && z >= SHIP_Z;
@@ -12106,6 +12202,44 @@
         const j = i + d; if (j < 0 || j >= N || seenAt[j] === st || !(pass(i + a) || pass(i + b))) continue;
         seenAt[j] = st; if (pass(j)) { parent[j] = i; walk[tail++] = j; }
       }
+    }
+    return null;
+  }
+  // The way to one cell (the cells after the start), or null: A* over passable ground, diagonals as pathBy, each step
+  // costing its length and a third of it on ground fast(j) says trains run on (as marchPace's ×3 behind the front), so a
+  // division going far along a front goes back from it, along it by rail and up to its place, not on foot along the line
+  // itself. (The estimate to go is half the straight distance, w: a little less than the shortest way, found quickly; over
+  // 1 the search goes about straight at the goal, a long way found in few cells but no longer the shortest. Ties go to
+  // the cell farthest on, so an open plain is not searched all over for one of its many equal ways.)
+  const asG = new Float32Array(N), asAt = new Int32Array(N), asDone = new Int32Array(N);
+  let asStamp = 0, asC = new Int32Array(1 << 15), asF = new Float32Array(1 << 15);
+  function wayAstar(start, goal, pass, fast, maxCells, w = 0.5) {
+    const st = ++asStamp, gx = goal % W, gy = (goal / W) | 0;
+    const h = (i) => { const dx = Math.abs((i % W) - gx), dy = Math.abs(((i / W) | 0) - gy); return w * (Math.max(dx, dy) + 0.414 * Math.min(dx, dy)); };
+    let n = 0, seen = 0;
+    const push = (c, f) => {
+      if (n >= asC.length) { const c2 = new Int32Array(n * 2), f2 = new Float32Array(n * 2); c2.set(asC); f2.set(asF); asC = c2; asF = f2; }
+      let k = n++; while (k > 0) { const q = (k - 1) >> 1; if (asF[q] <= f) break; asC[k] = asC[q]; asF[k] = asF[q]; k = q; }
+      asC[k] = c; asF[k] = f;
+    };
+    const pop = () => {
+      const top = asC[0], lc = asC[--n], lf = asF[n]; let k = 0;
+      for (;;) { let m = 2 * k + 1; if (m >= n) break; if (m + 1 < n && asF[m + 1] < asF[m]) m++; if (asF[m] >= lf) break; asC[k] = asC[m]; asF[k] = asF[m]; k = m; }
+      asC[k] = lc; asF[k] = lf; return top;
+    };
+    const relax = (i, j, len) => {
+      const g = asG[i] + len * (fast(j) ? 1 / 3 : 1);
+      if (asAt[j] === st && asG[j] <= g) return;
+      asAt[j] = st; asG[j] = g; parent[j] = i; push(j, g + h(j) - g * 1e-4);
+    };
+    asAt[start] = st; asG[start] = 0; parent[start] = -1; push(start, h(start));
+    while (n > 0 && seen < maxCells) {
+      const i = pop();
+      if (asDone[i] === st) continue;
+      asDone[i] = st; seen++;
+      if (i === goal) { const p = []; for (let j = i; j !== start; j = parent[j]) p.push(j); return p.reverse(); }
+      for (const d of NB) { const j = i + d; if (j >= 0 && j < N && asDone[j] !== st && pass(j)) relax(i, j, 1); }
+      for (const [d, a, b] of DIAG) { const j = i + d; if (j >= 0 && j < N && asDone[j] !== st && pass(j) && (pass(i + a) || pass(i + b))) relax(i, j, Math.SQRT2); }
     }
     return null;
   }
@@ -12852,22 +12986,34 @@
     for (const i of cells) lineMask[i] = 0;
     return groups;
   }
-  // The pieces of a border reached over one's own ground from the given one (a flood that stops once it has them all).
+  // The pieces of a border reached over one's own ground from the given one. Every piece floods out at once, each cell
+  // taking the piece it was reached from, and two floods that meet are one (up); a flood with no cell left to go on from
+  // can meet no other, and the search ends once one flood at most is still going, or all are one. (Until 21 December 2026
+  // one flood from the given piece until it had them all: a piece it could not reach, a pocket or an island, made it walk
+  // all the side's ground, a million cells for Germany in Russia, for every army every six game hours.)
   function linkedGroups(groups, group, pk) {
     if (groups.length < 2) return [group];
-    const gs = ++lineStamp; groups.forEach((g, n) => { for (const i of g) { lineAt[i] = gs; nearW[i] = n; } });
-    const got = new Uint8Array(groups.length), st = ++seenStamp; let left = groups.length - 1, head = 0, tail = 0;
-    got[groups.indexOf(group)] = 1;
-    for (const i of group) { seenAt[i] = st; nearQ[tail++] = i; }
-    while (head < tail && left) {
-      const i = nearQ[head++];
+    const G = groups.length, up = new Int32Array(G), cnt = new Int32Array(G), st = ++seenStamp, mine = pk === player?.k;
+    for (let n = 0; n < G; n++) up[n] = n;
+    const root = (n) => { while (up[n] !== n) n = up[n] = up[up[n]]; return n; };
+    let head = 0, tail = 0, open = 0, roots = G;
+    const join = (a1, b1) => {
+      a1 = root(a1); b1 = root(b1); if (a1 === b1) return;
+      const was = (cnt[a1] > 0) + (cnt[b1] > 0); up[a1] = b1; cnt[b1] += cnt[a1]; open += (cnt[b1] > 0) - was; roots--;
+    };
+    groups.forEach((g, n) => { for (const i of g) { if (seenAt[i] === st) { join(n, nearW[i]); continue; } seenAt[i] = st; nearW[i] = n; nearQ[tail++] = i; cnt[root(n)]++; } });
+    for (let n = 0; n < G; n++) if (up[n] === n && cnt[n] > 0) open++;
+    while (head < tail && open > 1 && roots > 1) {
+      const i = nearQ[head++], g0 = nearW[i];
       for (const d of NB) {
-        const j = i + d; if (j < 0 || j >= N || seenAt[j] === st || !(pk === player?.k ? friendP[ctrl[j]] : ctrl[j] === pk)) continue;
-        seenAt[j] = st; nearQ[tail++] = j;
-        if (lineAt[j] === gs && !got[nearW[j]]) { got[nearW[j]] = 1; left--; }
+        const j = i + d; if (j < 0 || j >= N || !(mine ? friendP[ctrl[j]] : ctrl[j] === pk)) continue;
+        if (seenAt[j] === st) { if (root(nearW[j]) !== root(g0)) join(g0, nearW[j]); continue; }
+        seenAt[j] = st; nearW[j] = g0; nearQ[tail++] = j; cnt[root(g0)]++;
       }
+      const r0 = root(g0); if (--cnt[r0] === 0) open--;
     }
-    return groups.filter((g, n) => got[n]);
+    const r = root(groups.indexOf(group));
+    return groups.filter((g, n) => root(n) === r);
   }
   // The pieces of a border that face the same piece of the enemy's ground (joined over ground it holds) as the given
   // one: an island of its off the coast, or a pocket of it left behind, is another front.
@@ -13183,16 +13329,19 @@
   }
   let waysLeft = false, waysTurn = 0;  // (an order's ways not all found yet: more each frame, see the frame loop)
   // The divisions a redeployment had no time left to send, with the way their army's plan sends them (its field and line):
-  // the next frames send them from this list while the front is the same, frontierStamp, instead of drawing up every
-  // army's plan anew for each few, 25 ms a frame for an army of 600 until 17 December 2026 (see waysGo).
-  let waysQ = [], waysQAt = -1, waysMs = 0, waysN = 0, waysMax = 12;
+  // the next frames send them from this list, instead of drawing up every army's plan anew for each few, 25 ms a frame
+  // for an army of 600 until 17 December 2026 (see waysGo). They are sent from it until the next redeployment, though the
+  // front has been looked at again since (a place no longer ours left out): until 21 December 2026 the plan was drawn up
+  // anew then, and at the top speeds the front is looked at again every few frames, so in a world war every army's plan
+  // was drawn up anew nearly every frame, 50 to 200 ms each, the game stuttering badly.
+  let waysQ = [], waysMs = 0, waysN = 0, waysMax = 12;
   const noTime = () => waysN >= WAYS_MIN && waysMs > waysMax;
   function waysGo(budgetMs) {
-    if (waysQAt !== frontierStamp || !waysQ.length) { retargetPlayer(null, budgetMs); return; }
+    if (!waysQ.length) { retargetPlayer(null, budgetMs); return; }
     waysMs = 0; waysN = 0; waysMax = budgetMs;
     const q = waysQ; waysQ = [];
     let n = 0;
-    for (; n < q.length && !noTime(); n++) { const [go, u, slot, id] = q[n]; if (!u.dying && u.army === id && !u.manual) go(u, slot); }
+    for (; n < q.length && !noTime(); n++) { const [go, u, slot, id] = q[n]; if (!u.dying && u.army === id && !u.manual && friendP[ctrl[slot]] === 1) go(u, slot); }
     if (n < q.length) waysQ.push(...q.slice(n));
     waysLeft = waysQ.length > 0;
   }
@@ -13203,7 +13352,9 @@
     return false;
   }
   const SM_FAR = 12;                   // (a division with more cells than this still to march is left out of the evening out)
-  const WAYS_MIN = 8;                  // (the fewest divisions a redeployment sends however long its ways take)
+  const LINE_WALK = 8;                 // (the farthest a division goes along the line itself to its place: farther, by the ground behind it)
+  const AS_NEAR = 24, AS_MAX = 30000, AS_FAR_W = 1.2, ASB_CELLS = 16;   // (the ways to the line: see wayTo)
+  const WAYS_MIN = 3;                  // (the fewest divisions a redeployment sends however long its ways take: 8 until 21 December 2026, when a way could take 11 ms)
   const CROWD_MAX = 4;                 // (the most divisions the line places on one cell while it has cells enough: see threatPos)
   const GAP_X = 2.0, SM_K = 3, SM_DIV = 12, SM_FIGHT = 2, COVER_R = 3, RISK_HI = 1.0, STAY_H = 24, REINF_N = 25, ACC_TOL = 1.5, ACC_K = 0.75, ACC_DIV = 3, ACC_BATTLE = 1;   // (REINF_N: a reinforcement comes from at most 25 cells along the line)      // (STAY_H: a division sent to cover or to reinforce stays there a day after it set off)
   function smoothStretch(ch, here, L, P, toN, send) {
@@ -13275,20 +13426,30 @@
       add(best.n, -1); send(best.u, ch[bx]); best.u.stay = hours + STAY_H; best.n = bx; best.moved = true; best.up = false; add(bx, 1);
     }
   }
-  function retargetPlayer(borderCells, budgetMs = 30) {
-    pieceRound = pieceId; pieceTaken.clear();
-    const c = player, a = getArmy(c.k);
-    // (whose ground is friendly first: before the first one, at the start of a game, every division would seem to
-    // stand on lost ground and be taken off the map, an army made then left empty)
-    updateFriends();
-    fallBack(c, a);
-    reconcile(c, a);
-    if (!a.init) placeAtStart(c, a, borderCells || [], 0.7);
+  // (part, from retargetStep: the armies one after another over the frames of a redeployment, { ms, order, next }, as many
+  // in a frame as fit in part.ms, one at least; false while some are left. Until 21 December 2026 every army's plan was
+  // drawn up in one frame, 60 to 240 ms for six armies on four fronts in a world war, a stutter four times a second.)
+  function retargetPlayer(borderCells, budgetMs = 30, part = null) {
+    const rp0 = performance.now(); try { return retargetPlayerIn(borderCells, budgetMs, part); } finally { const d = performance.now() - rp0; perf.rp += d; perf.rpN++; if (d > perf.rpMax) perf.rpMax = d; }
+  }
+  function retargetPlayerIn(borderCells, budgetMs, part) {
+    const c = player, a = getArmy(c.k), first = !part || !part.order;
+    if (first) {
+      pieceRound = pieceId; pieceTaken.clear();
+      // (whose ground is friendly first: before the first one, at the start of a game, every division would seem to
+      // stand on lost ground and be taken off the map, an army made then left empty)
+      updateFriends();
+      fallBack(c, a);
+      reconcile(c, a);
+      if (!a.init) placeAtStart(c, a, borderCells || [], 0.7);
+    }
     const live = a.units.filter((u) => !u.dying);
-    for (const u of live) if (!u.army) u.role = "reserve";
-    // (an invasion's order left on divisions after it was called off or came back: until 3 December 2026 they stayed out of
-    // their army's plan for good, and H, which leaves invasions alone, did not bring them back)
-    for (const u of live) if (u.manual?.t === "invade" && !invasions.some((v) => v.id === u.manual.id)) u.manual = null;
+    if (first) {
+      for (const u of live) if (!u.army) u.role = "reserve";
+      // (an invasion's order left on divisions after it was called off or came back: until 3 December 2026 they stayed out of
+      // their army's plan for good, and H, which leaves invasions alone, did not bring them back)
+      for (const u of live) if (u.manual?.t === "invade" && !invasions.some((v) => v.id === u.manual.id)) u.manual = null;
+    }
     const isOwn = (i) => friendP[ctrl[i]] === 1;
     // The ways to the line (a big army on a moving front asked for a hundred at once, each walking the whole
     // country, a stall of a tenth of a second): one field walked back from each army's line, which every division
@@ -13299,11 +13460,17 @@
     // army's ways follow is built first, and for a big army marching across a continent it took longer than a frame's
     // 12 ms itself, so every redeployment after the first sent one division and left the rest for the next, twelve times
     // an hour, the game 2 to 4 times slower in a big war and the line filling up a division at a time; until 17 December 2026)
-    waysMs = 0; waysN = 0; waysMax = budgetMs; waysQ = []; waysQAt = frontierStamp; waysLeft = false;
+    waysMs = 0; waysN = 0; waysMax = budgetMs; if (first) { waysQ = []; waysLeft = false; }
     // (the armies in turn, each time another first: the time for ways went to the first army of the list as long as it
     // had divisions to send, and an army split off it stood still for a day; until 16 December 2026)
-    const order = plans.armies.slice(); if (order.length > 1) order.push(...order.splice(0, waysTurn++ % order.length));
-    for (const r of order) {
+    let order = part?.order;
+    if (first) { order = plans.armies.slice(); if (order.length > 1) order.push(...order.splice(0, waysTurn++ % order.length)); if (part) { part.order = order; part.next = 0; } }
+    const tp0 = performance.now(), from = part ? part.next : 0;
+    for (let oi = from; oi < order.length; oi++) {
+      const r = order[oi];
+      if (part && oi > from && performance.now() - tp0 > part.ms) { part.next = oi; return false; }
+      if (part && !plans.armies.includes(r)) continue;            // (an army disbanded since the redeployment began)
+      const ta0 = performance.now();
       // Divisions under orders by hand stay out of the plan; the rest hold the front line (or, falling back
       // or with no front line, the fallback line).
       const us = live.filter((u) => u.army === r.id && !u.manual);
@@ -13332,9 +13499,9 @@
         if (w < 0 && (w = near(u.cell)) >= 0) up = true;
         if (w >= 0) on[Math.floor(w / 100000)].push({ u, n: w % 100000, up }); else free.push(u);
       }
-      let fld = 0, fr = null, lineIx = null; const noWay = new Set();
+      let fld = 0, fr = null, lineIx = null; const noWay = new Set(), asFail = new Set();
       const need = []; for (const u of us) if (!u.sea && !u.voyage) need.push(u.cell);
-      const field = () => { if (!fld || fieldStamp !== fld) { fr = buildFieldChains(chains, isOwn, need); fld = fr.st; } };
+      const field = () => { if (!fld || fieldStamp !== fld) { const tf = performance.now(); fr = buildFieldChains(chains, isOwn, need); fld = fr.st; const df = performance.now() - tf; perf.field += df; perf.fieldN++; if (df > perf.fieldMax) perf.fieldMax = df; } };
       // (whether a division can get to a stretch by land: on the same piece of ground as it)
       const byLand = (u, c) => { field(); return fieldAt[u.cell] === fld && fr.root(fieldSrc[u.cell]) === fr.root(c); };
       const wayTo = (u, slot) => {
@@ -13346,20 +13513,47 @@
         // 2026 a search of up to 20,000 cells for every division sent, a tenth of the game's time in a war on the move)
         if (!lineIx) { lineIx = new Map(); chains.forEach((ch, c) => ch.forEach((i, n) => { if (!lineIx.has(i)) lineIx.set(i, c * 100000 + n); })); }
         const ea = lineIx.get(e), sb = lineIx.get(slot);
+        let along = null;
         if (ea !== undefined && sb !== undefined && Math.floor(ea / 100000) === Math.floor(sb / 100000)) {
           const ch = chains[Math.floor(ea / 100000)], a = ea % 100000, b = sb % 100000, seg = [];
           if (a < b) for (let n = a + 1; n <= b; n++) seg.push(ch[n]); else for (let n = a - 1; n >= b; n--) seg.push(ch[n]);
           let ok = true; for (let n = 0; n < seg.length && ok; n++) { const p = n ? seg[n - 1] : e, d = Math.abs(seg[n] - p); ok = isOwn(seg[n]) && (d === 1 || d === W || d === W - 1 || d === W + 1); }
-          if (ok) return p1.concat(seg);
+          if (ok) { along = p1.concat(seg); if (seg.length <= LINE_WALK) return along; }
         }
+        // (farther along the line than LINE_WALK cells: straight to the place over the ground behind the line, by rail where
+        // it can (wayAstar). Until 21 December 2026 every division went down to the line where it was nearest and then along
+        // the line on foot: an army brought up from Germany came to the line in the middle of a front from the Baltic to the
+        // Black Sea and walked for weeks to its ends, which stood empty, the enemy walking in, while 400 divisions crowded the middle.)
+        // (a division far behind the line, AS_NEAR cells or more: a search drawn harder towards the place, AS_FAR_W, which
+        // goes about straight at it over the ground behind the line: from Germany to the far end of a front in Siberia,
+        // 300 to 550 cells, the even search gave up after 60,000 cells, 20 ms, and then a walk of 400,000 cells looked
+        // for the way, for every division sent there; until 21 December 2026. (Down the field to the line first and the
+        // search from there was tried that day: the divisions marching up as a war broke out went to the middle of the
+        // front again, and it lost a fifth more ground.) A search that gave up for a stretch from one block of the map,
+        // ASB_CELLS square, is not tried again from it this round.)
+        if (!isOwn(slot)) return null;                               // (a place the enemy has taken since it was given)
+        const far = fieldAt[u.cell] === fld && fieldDist[u.cell] > AS_NEAR;
+        const ak = ((((u.cell / W) | 0) / ASB_CELLS) | 0) * 1000 + (((u.cell % W) / ASB_CELLS) | 0) + (sb !== undefined ? Math.floor(sb / 100000) : 999) * 1e7;
+        const sameGround = sb === undefined || fr.root(fieldSrc[u.cell]) === fr.root(Math.floor(sb / 100000));
+        if (!asFail.has(ak) && sameGround) {
+          const t0 = performance.now(), pa = wayAstar(u.cell, slot, isOwn, (j) => own[j] === player.k && (fieldAt[j] !== fld || fieldDist[j] > 5), AS_MAX, far ? AS_FAR_W : 0.5), dt = performance.now() - t0;
+          if (!pa) asFail.add(ak);
+          perf.astar += dt; perf.astarN++; if (dt > perf.astarMax) perf.astarMax = dt; if (!pa) { perf.astarFail++; perf.astarFailMs += dt; }
+          if (pa) return pa;
+        }
+        if (along) return along;
+        // (a stretch on another piece of ground than the division (the field did not join them): none by land, without a
+        // walk of 400,000 cells to find so, 11 ms each, for every division of a big army each time, until 21 December 2026)
+        if (!sameGround) return null;
         // (a place found out of reach from this piece of ground once is not searched for again this round: until 30
         // November 2026 every division bound for a stretch cut off by land, as East Prussia, searched 20,000 cells and then
         // 400,000 every six hours, thousands of times in a war)
         const nk = fr.root(fieldSrc[u.cell]) * 100000 + (sb !== undefined ? Math.floor(sb / 100000) : 99999);
         if (noWay.has(nk)) return null;
-        const p2 = pathBy(e, (i) => i === slot, isOwn, 20000);
-        if (p2) return p1.concat(p2);
+        const tb = performance.now(), p2 = pathBy(e, (i) => i === slot, isOwn, 20000);
+        if (p2) { perf.bfs += performance.now() - tb; return p1.concat(p2); }
         const p3 = pathBy(u.cell, (i) => i === slot, isOwn, 400000);
+        perf.bfs += performance.now() - tb; perf.bfsN++;
         if (!p3) noWay.add(nk);
         return p3;
       };
@@ -13380,6 +13574,20 @@
       // or has just broken in, thin where it is quiet.
       const open = [], held = [];                                    // [cell] of the places no division holds; the stretches held
       field(); const lack = new Map(); chains.forEach((ch, c) => { const r = fr.root(c); lack.set(r, (lack.get(r) || 0) + Math.max(0, quota[c] - on[c].length)); });   // (the places lacking on the stretches of each piece of ground)
+      // (a stretch short of its share takes divisions from the other stretches on its ground that have more than theirs by
+      // a tenth, the nearest to it first, from within twice REINF_N cells; one with too few to cover it, one to five cells
+      // up to its share, or short of over a quarter of its share, from those with any more than theirs. Until 21 December 2026 a stretch gave up none until it had half
+      // as many again as its share, and the short pieces of a front bent by a breakthrough, the flanks of a bulge, stood
+      // empty or held by a tenth of their share while the main line next to them kept 400 divisions, a quarter over its
+      // own, and the enemy walked through them.)
+      const coverLack = new Map(), bigLack = new Map(), lackCells = new Map();
+      chains.forEach((ch, c) => {
+        if (on[c].length >= quota[c]) return;
+        const r = fr.root(c), short = Math.min(quota[c], Math.ceil(ch.length / 5)) - on[c].length, big = quota[c] - on[c].length - Math.max(2, Math.round(quota[c] / 4));
+        if (short > 0) coverLack.set(r, (coverLack.get(r) || 0) + short);
+        if (big > 0) bigLack.set(r, (bigLack.get(r) || 0) + big);
+        let l = lackCells.get(r); if (!l) lackCells.set(r, (l = [])); for (let n = 0; n < ch.length; n += 3) l.push(ch[n]);
+      });
       chains.forEach((ch, c) => {
         const q = quota[c], L = ch.length, tp = threatPos(ch, q), P = tp.P, lo = P[0], hi = P[L - 1];
         for (const o of on[c]) o.p = P[o.n];
@@ -13395,11 +13603,23 @@
         const sp = (hi - lo + 1) / Math.max(1, q), spanOf = (k, arr) => (k + 1 < arr.length ? arr[k + 1].p : hi + sp / 2) - (k ? arr[k - 1].p : lo - sp / 2);
         // (too many by more than a quarter or so: the shares follow the enemy and shift a little every time, and a
         // division sent off to another stretch walks far)
-        const keep = q + Math.max(2, Math.round(q * 0.5));
-        while (here.length > keep && (lack.get(fr.root(c)) || 0) > 0) {                                  // too many: the most crowded go
-          let bk = -1, bs = Infinity; for (let k = 0; k < here.length; k++) { const u = here[k].u; if (u.sea || u.voyage || inBattle(u)) continue; const v = spanOf(k, here) + (u.path ? sp : 0); if (v < bs) { bs = v; bk = k; } }
+        const keep = q + Math.max(2, Math.round(q * 0.5)), keepNear = q + Math.max(1, Math.round(q * 0.1)), rt = fr.root(c), to = lackCells.get(rt);
+        const crowdK = (k) => (k > 0 && here[k - 1].n === here[k].n) || (k + 1 < here.length && here[k + 1].n === here[k].n);
+        while (here.length > q && (lack.get(rt) || 0) > 0) {          // too many: the most crowded go (to a stretch short nearby: the nearest to it)
+          const far = here.length > keep, near = !far && to && (here.length > keepNear || (coverLack.get(rt) || 0) > 0 || (bigLack.get(rt) || 0) > 0);
+          if (!far && !near) break;
+          let bk = -1, bs = Infinity;
+          for (let k = 0; k < here.length; k++) {
+            const u = here[k].u; if (u.sea || u.voyage || (inBattle(u) && !(near && crowdK(k)))) continue;
+            let v;
+            if (near) { v = Infinity; for (const i of to) { const d = km(u.cell, i); if (d < v) v = d; } if (v > 2 * REINF_N * cellKm(u.cell)) continue; }
+            else v = spanOf(k, here) + (u.path ? sp : 0);
+            if (v < bs) { bs = v; bk = k; }
+          }
           if (bk < 0) break;
-          const o_ = here.splice(bk, 1)[0]; onN[o_.n]--; free.push(o_.u); lack.set(fr.root(c), lack.get(fr.root(c)) - 1);
+          const o_ = here.splice(bk, 1)[0]; onN[o_.n]--; free.push(o_.u); lack.set(rt, lack.get(rt) - 1);
+          if ((coverLack.get(rt) || 0) > 0) coverLack.set(rt, coverLack.get(rt) - 1);
+          if ((bigLack.get(rt) || 0) > 0) bigLack.set(rt, bigLack.get(rt) - 1);
         }
         const gaps = () => { const out_ = []; let prev = lo - sp / 2; for (let k = 0; k <= here.length; k++) { const next = k < here.length ? here[k].p : hi + sp / 2; const mid = tp.toN((prev + next) / 2); out_.push({ g: next - prev, mid, k }); prev = next; } return out_; };
         if (q > here.length) {                                          // too few: the widest gaps, each split in two
@@ -13412,9 +13632,11 @@
             return top;
           };
           let prev = lo - sp / 2; for (let k = 0; k <= here.length; k++) { const next = k < here.length ? here[k].p : hi + sp / 2; push(prev, next); prev = next; }
-          for (let d = q - here.length; d > 0; d--) {
+          // (the places a stretch needs to be covered at all, one to five cells, are filled before any other: see open below)
+          let need = Math.min(q, Math.ceil(L / 5)) - here.length;
+          for (let d = q - here.length; d > 0; d--, need--) {
             const w = pop(), mid = (w.a + w.b) / 2, n = roomy(tp.toN(mid)); onN[n]++;
-            open.push({ cell: ch[n], c }); here.push({ u: null, n, p: P[n] });
+            open.push({ cell: ch[n], c, pri: need > 0 ? 0 : 1 }); here.push({ u: null, n, p: P[n] });
             push(w.a, mid); push(mid, w.b);
           }
           here.sort((p1, p2) => p1.p - p2.p);
@@ -13429,6 +13651,8 @@
         // before (the accordion; a cover kept by the few to spare could not keep up, and an attack took a fifth less ground
         // and lost a third more), but one in a battle where it stands is not taken out of it, nor one off its place by less
         // than ACC_TOL cells or ACC_K of a spacing; a fourth of them at most each time)
+        // (a line held, not attacking, is not evened out so: tried on 21 December 2026, its divisions were forever on the
+        // march to places the next redeployment moved again, and it lost more ground than one that fills its gaps)
         if (here.length > 1 && r.attack && !r.retreat) {
           const m = here.length, spM = (hi - lo + 1) / m, tol = Math.max(ACC_TOL, ACC_K * spM), moves = [];
           for (let j = 0; j < m; j++) {
@@ -13455,13 +13679,14 @@
         let prev = lo - sp / 2, w = null;
         for (let k = 0; k <= here.length; k++) { const next = k < here.length ? here[k].p : hi + sp / 2, g = next - prev; if (!w || g > w.g) w = { g, mid: toN((prev + next) / 2) }; prev = next; }
         const n = best.roomy(w.mid); best.onN[n]++;
-        open.push({ cell: ch[n], c: best.c }); here.push({ u: null, n, p: P[n] }); here.sort((p1, p2) => p1.p - p2.p);
+        open.push({ cell: ch[n], c: best.c, pri: 1 }); here.push({ u: null, n, p: P[n] }); here.sort((p1, p2) => p1.p - p2.p);
       }
       // the divisions with no place to the open places: each place in turn takes the nearest free division (one that can
       // get there by land before one that would be shipped across the sea), found in a grid of 32-cell squares ring by
       // ring out from it. (The nearest of all pairs, matched one pair at a time, was a cube of the divisions: with a
       // thousand of them free a redeployment took minutes.)
       if (free.length && open.length) {
+        open.sort((a1, b1) => a1.pri - b1.pri);
         // (by the cell they stand on: those stacked in one city are weighed once)
         const GW = Math.ceil(W / 32), GH = Math.ceil(H / 32), cellsOf = new Array(GW * GH), stack = new Map();
         for (const u of free) {
@@ -13489,25 +13714,38 @@
           left--; send(u, o.cell);
         }
       }
+      const ta = performance.now() - ta0; if (ta > perf.armyMax) perf.armyMax = ta;
     }
+    return true;
   }
   // Redeployment: every country's divisions placed anew (every 6 game hours). While playing it is spread over
   // several frames, a few milliseconds of it in each (a big world late in the game would otherwise stall one
   // frame for a long moment); when it is needed at once, it is finished in one go.
-  const perf = { retarget: 0, retargetMax: 0, sea: 0, seaN: 0, enc: 0, sends: 0 };
-  let rtQueue = null, rtBorders = null, rtSpent = 0;
+  const perf = { retarget: 0, retargetMax: 0, sea: 0, seaN: 0, enc: 0, sends: 0, astar: 0, astarN: 0, astarMax: 0, astarFail: 0, astarFailMs: 0, bfs: 0, bfsN: 0, rp: 0, rpN: 0, rpMax: 0, plans: 0, plansMax: 0, armyMax: 0, field: 0, fieldN: 0, fieldMax: 0 };
+  let rtQueue = null, rtBorders = null, rtSpent = 0, rtPart = null, rtForce = false;
+  // (a redeployment asked for by the game itself, not by a click: begun at the next frame and spread over frames as the
+  // six-hourly one, see retargetStep, not the whole of it in the frame that asks)
+  function replanSoon() { rtForce = true; }
+  const RT_PART = 4, RT_WAYS = 6;
   function retargetStep(budgetMs) {
     const t0 = performance.now();
     seaSpent = 0;
     if (!rtQueue) {
-      unitStamp = frontierStamp; unitHour = hours; rtSpent = 0; seaRound++;
+      unitStamp = frontierStamp; unitHour = hours; rtSpent = 0; seaRound++; rtForce = false;
       rtBorders = new Map();                                 // land border cells of each country (peacetime garrisons)
       for (const i of border) { const k = ctrl[i]; let l = rtBorders.get(k); if (!l) rtBorders.set(k, (l = [])); l.push(i); }
       rtQueue = []; for (let k = 1; k < C.length; k++) rtQueue.push(k);
     }
     while (rtQueue.length && performance.now() - t0 < budgetMs) {
-      const k = rtQueue.shift(), c = C[k];
-      if (c.alive && c.divs > 0) { if (c === player) retargetPlayer(rtBorders.get(k), 15); else retargetAI(c, rtBorders.get(k)); }
+      const k = rtQueue[0], c = C[k];
+      if (c === player && c.alive && c.divs > 0) {
+        // (the player's armies a few at a time, RT_PART ms of their plans and RT_WAYS of their ways in a frame)
+        rtPart ||= { ms: RT_PART, order: null, next: 0 }; rtPart.ms = budgetMs === Infinity ? Infinity : RT_PART;
+        if (!retargetPlayer(rtBorders.get(k), budgetMs === Infinity ? 15 : RT_WAYS, rtPart)) break;
+        rtPart = null; rtQueue.shift(); continue;
+      }
+      rtQueue.shift();
+      if (c.alive && c.divs > 0) { const ta = performance.now(); retargetAI(c, rtBorders.get(k)); const da = performance.now() - ta; if (da > (perf.aiMax || 0)) { perf.aiMax = da; perf.aiMaxTag = c.tag; } }
       else { const a = armies.get(k); if (a) for (const u of a.units) u.dying = true; }
     }
     rtSpent += performance.now() - t0;
@@ -15232,7 +15470,7 @@
     uctx.globalAlpha = 1;
     for (let q = k - 1; q >= 0; q--) {                       // the ones behind first, up and to the right
       const fx = x0 + q * off, fy = y0 + (k - 1 - q) * off;
-      if (flagAtlas.complete && c.flag >= 0) uctx.drawImage(flagAtlas, (c.flag % cols) * FLAGS.width, Math.floor(c.flag / cols) * FLAGS.height, FLAGS.width, FLAGS.height, fx, fy, fw, fh);
+      if (flagAtlas.complete && flagAtlas.naturalWidth && c.flag >= 0) uctx.drawImage(flagAtlas, (c.flag % cols) * FLAGS.width, Math.floor(c.flag / cols) * FLAGS.height, FLAGS.width, FLAGS.height, fx, fy, fw, fh);
       else { uctx.fillStyle = c.color; uctx.fillRect(fx, fy, fw, fh); }
       if (q) { uctx.fillStyle = "rgba(0, 0, 0, 0.18)"; uctx.fillRect(fx, fy, fw, fh); }
     }
@@ -15532,7 +15770,7 @@
     const box = el("saveList"); if (!box) return;
     box.innerHTML = "";
     const list = allSaves();
-    if (!list.length) { box.innerHTML = '<p class="saveempty">Henüz kayıtlı oyun yok. Oyun sırasında Oyun menüsünden (T) kaydedebilirsiniz; her kayıt ayrı saklanır. Oyun her 30 günde bir kendiliğinden de kaydeder.</p>'; return; }
+    if (!list.length) box.innerHTML = '<p class="saveempty">Henüz kayıtlı oyun yok. Oyun sırasında Oyun menüsünden (T) kaydedebilirsiniz; her kayıt ayrı saklanır. Oyun her 30 günde bir kendiliğinden de kaydeder.</p>';
     for (const e of list) box.append(saveRow(e, async () => {
       if (e.scen !== SCEN) {
         try { localStorage.setItem("dunya-senaryo", e.scen); } catch {}
@@ -15541,7 +15779,12 @@
       }
       return load(e.slot);
     }, () => renderSaveList()));
-    const n = document.createElement("p"); n.className = "savenote"; n.textContent = `${list.length} kayıt · ${storeLine()}`; box.append(n);
+    // (a save written out to a file: read in as a save of its scenario and loaded)
+    const foot = document.createElement("div"); foot.className = "gfoot";
+    foot.innerHTML = `<span class="savenote"></span><span><button class="gbtn" title="Dosyaya çıkarılmış bir kaydı (.bfsave) açar"><svg class="ic"><use href="#i-load"/></svg>Dosyadan yükle</button></span>`;
+    const note_ = foot.querySelector(".savenote"); note_.textContent = list.length ? `${list.length} kayıt · ${storeLine()}` : "";
+    foot.querySelector("button").addEventListener("click", () => importSave((t) => { note_.textContent = t; }));
+    box.append(foot);
   }
 
   // The player takes over a country: its divisions stay where they are, unassigned, until put into armies.
@@ -15758,6 +16001,51 @@
   const rle = (a) => { const out_ = []; let i = 0; while (i < a.length) { let j = i; while (j < a.length && a[j] === a[i] && j - i < 65535) j++; out_.push(a[i], j - i); i = j; } return out_; };
   const unrle = (r, a) => { let p = 0; for (let i = 0; i < r.length; i += 2) { a.fill(r[i], p, p + r[i + 1]); p += r[i + 1]; } };
   const OLD_SAVE_KEY = "dunya1936-save-v2", OLD_H = 1395, OLD_LAT1 = 80;    // the world grid that ended at 80 N
+  // ---- saves as files: a save written out to a file of its own (.bfsave: its meta and the packed save as JSON) to keep
+  // it safe, move it between the browser and the desktop program or another computer, or give it to someone; and read
+  // back in as a new save of its scenario, loaded at once (from another scenario, that scenario opened with it). Files are
+  // outside the browser's storage, so they are not counted in its room for about five saves. (21 December 2026)
+  // (true: handed over; false: not; null: the viewer said no to it)
+  const SAVE_EXT = ".bfsave";
+  async function exportSave(scen, slot, m) {
+    let str = null; try { str = localStorage.getItem(slotKey(slot, scen)); } catch {}
+    if (!str) return false;
+    const meta = { ...(readMeta(slot, scen) || m || {}), scen };
+    const name = (meta.label || `${meta.name || "Kayıt"} · ${meta.date || ""}`).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "Borderfire";
+    const text = JSON.stringify({ borderfire: 1, meta, save: str });
+    // (in claude.ai's artifact viewer a page may not download by itself: through its downloads capability, as .json, a
+    // kind it allows, which Dosyadan yükle opens as well)
+    if (window.claude?.use) {
+      let dl = null; try { dl = await window.claude.use("downloads"); } catch {}
+      if (dl) { try { await dl.save({ filename: name + ".json", data: new Blob([text]) }); return true; } catch (e) { return e?.code === "declined" ? null : false; } }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.download = name + SAVE_EXT; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    return true;
+  }
+  // (msg(text): how it went, told where the button is)
+  function importSave(msg) {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = SAVE_EXT + ",.json";
+    inp.addEventListener("change", async () => {
+      const f = inp.files?.[0]; if (!f) return;
+      msg("Dosya okunuyor…");
+      let o = null; try { o = JSON.parse(await f.text()); } catch {}
+      const meta = o?.meta, str = o?.save;
+      if (!o || o.borderfire !== 1 || !meta || !SCEN_SAVES[meta.scen] || typeof str !== "string") { msg("Bu bir Borderfire kayıt dosyası değil."); return; }
+      let data = null; try { data = await unpackSave(str); } catch {}
+      if (!data?.countries) { msg("Kayıt dosyası bozuk, açılamadı."); return; }
+      const slot = "m" + Date.now(), key = slotKey(slot, meta.scen);
+      try { localStorage.setItem(key, str); localStorage.setItem(key + "-meta", JSON.stringify({ ...meta, at: Date.now(), slot })); }
+      catch { try { localStorage.removeItem(key); localStorage.removeItem(key + "-meta"); } catch {} msg("Depoda yer yok: eski bir kaydı silip yeniden deneyin."); return; }
+      if (meta.scen !== SCEN) {
+        try { localStorage.setItem("dunya-senaryo", meta.scen); } catch {}
+        const q = new URLSearchParams(location.search); q.set("senaryo", meta.scen); q.set("yukle", slot); location.search = q.toString(); return;
+      }
+      msg((await load(slot)) ? `Dosyadan yüklendi: ${meta.label || meta.date || "kayıt"}.` : "Kayıt açılamadı.");
+    });
+    inp.click();
+  }
   // ---- save slots (as HOI4's): every save the player makes is a save of its own (named, kept until deleted); one more
   // the game makes by itself every 30 days, over the last. Kept gzip-compressed in the browser's storage (a save is
   // about 1,5 million characters, about half a million packed; the storage holds about five); saves from before
@@ -15887,7 +16175,7 @@
           lend: c.lend ? C[c.lend].tag : null, volIn: Object.fromEntries(Object.entries(c.volIn || {}).map(([k, n]) => [C[k].tag, n])),
           pop: c.pop, law: c.law, lost: c.lost, lawDay: c.lawDay, capCell: c.capCell, capLost: !!c.capLost, exile: !!c.exile, aid: c.aid || 0, bonus: c.bonus || 1, wars: [...c.wars].map((k) => C[k].tag), faction: c.faction, alive: c.alive,
           helpTo: (c.helpTo || []).map((h) => [C[h.host].tag, C[h.enemy].tag, Math.round(h.men)]), hosts: [...(c.hosts || [])].map(([o, until]) => [C[o].tag, until]),
-          guarantors: [...c.guarantors].map((k) => C[k].tag),
+          guarantors: [...c.guarantors].map((k) => C[k].tag), guarVsP: [...(c.guarVsP || [])].map(([k, h]) => [C[k].tag, h]),
           fronts: [...c.fronts.entries()].map(([b, f]) => [C[b].tag, f.weight, f.attack, f.focus, !!f.offensive]) })) };
       return data;
     } catch (e) { console.warn("Kayıt hazırlanamadı:", e); return null; }
@@ -15942,7 +16230,7 @@
       // (an ally's front it helps to hold, and the ground it may stand on for it: see allyFrontsDaily; none in a save from before 17 December 2026)
       c.helpTo = (s.helpTo || []).filter(([h, e]) => T(h) && T(e)).map(([h, e, men]) => ({ host: T(h).k, enemy: T(e).k, men }));
       c.hosts = new Map((s.hosts || []).filter(([o]) => T(o)).map(([o, until]) => [T(o).k, until]));
-      c.wars = new Set(s.wars.map((t) => T(t).k)); c.guarantors = new Set(s.guarantors.map((t) => T(t).k)); c.fronts = new Map();
+      c.wars = new Set(s.wars.map((t) => T(t).k)); c.guarantors = new Set(s.guarantors.map((t) => T(t).k)); c.guarVsP = new Map((s.guarVsP || []).filter(([t]) => T(t)).map(([t, h]) => [T(t).k, h])); c.fronts = new Map();
       for (const [bt, w, atk, foc, off] of s.fronts) c.fronts.set(T(bt).k, { troops: 0, km: 0, cells: [], weight: w, attack: atk, focus: foc, offensive: off });
     }
     // research (a save from before it: what any country would have by then, the technologies of the years gone by)
@@ -16059,7 +16347,7 @@
   Object.assign(window.game, {
     choose: (tag) => { choose(T(tag)); start(T(tag)); },
     // (redeploying every 6 game hours, as the frames do while playing)
-    advanceDays: (d) => { supSync = true; for (let n = 0; n < d * 24; n++) { step(); if (unitStamp !== frontierStamp && hours - unitHour >= 6) retargetUnits(); for (let q = 0; waysLeft && player && q < 12; q++) { waysLeft = false; waysGo(12); computeDensity(); } if (!el("eventShade").hidden && !autoEvents) break; } supSync = false; updateDate(); updateHud(); updateArmies(true); renderFronts(true); updateNames(true); },
+    advanceDays: (d) => { supSync = true; for (let n = 0; n < d * 24; n++) { step(); if (rtForce || (unitStamp !== frontierStamp && hours - unitHour >= 6)) retargetUnits(); for (let q = 0; waysLeft && player && q < 12; q++) { waysLeft = false; waysGo(12); computeDensity(); } if (!el("eventShade").hidden && !autoEvents) break; } supSync = false; updateDate(); updateHud(); updateArmies(true); renderFronts(true); updateNames(true); },
     declareWar: (a, b) => declareWar(T(a), T(b)), warscore: (a, b) => warscore(T(a), T(b)),
     makePeace: (a, b) => makePeace(T(a), T(b), true), peaceTable: (t) => peaceConference(T(t), "peace"),
     cellScreen: (i) => { const p = map.project(toMap(cLon[i], cLat[i])); return [p.x, p.y]; },
@@ -16090,7 +16378,7 @@
     unitsOf: (t) => (armies.get(T(t).k)?.units || []).filter((u) => !u.dying).map((u) => [u.id, u.cell]), punitCells: () => playerUnits().map((u) => u.cell), armyCells: (id) => armyById(id).cells.slice(),
     jump: (lon, lat, z) => map.jumpTo({ center: toMap(lon, lat), zoom: z }),
     sound: () => ({ ambNear: +(amb.near?.g.gain.value ?? -1).toFixed(2), ambFar: +(amb.far?.g.gain.value ?? -1).toFixed(2), ctx: actx?.state, list: musicList, music: musicNow?.key, at: musicNow ? Math.round(musicNow.a.currentTime) : -1, level: +battleLevel.toFixed(2), far: +battleFar.toFixed(2), shots: shotsFired, snd }),
-    dip: { aiPlans, warSince, truces, bound: (x, y) => bound(T(x), T(y)), aiPeace: () => aiPeaceWeekly(), truceLeft: (a, b) => truceLeft(T(a), T(b)), callable: (t) => callable(T(t)).map((m) => m.tag), callAnswer: (m, t, off = true) => callAnswer(T(m), T(t), off), callAllies: (t) => callAllies(T(t)), peaceRefusal: (t) => peaceRefusal(T(t)), factionInfo, democraciesEnter, topPowers: (n) => topPowers(n).map((c) => c.tag + ":" + sizeOf(c).toFixed(2)), joinScore: (t, f) => joinScore(T(t), f), foundFaction: (t) => foundFaction(T(t)), joinFaction: (t, f) => joinFaction(T(t), f), oddsOf: (a, b) => oddsOf(T(a), T(b)), get tension() { return tension; } },
+    dip: { aiPlans, warSince, truces, bound: (x, y) => bound(T(x), T(y)), aiPeace: () => aiPeaceWeekly(), truceLeft: (a, b) => truceLeft(T(a), T(b)), callable: (t) => callable(T(t)).map((m) => m.tag), callAnswer: (m, t, off = true) => callAnswer(T(m), T(t), off), callAllies: (t) => callAllies(T(t)), peaceRefusal: (t) => peaceRefusal(T(t)), factionInfo, democraciesEnter, topPowers: (n) => topPowers(n).map((c) => c.tag + ":" + sizeOf(c).toFixed(2)), joinScore: (t, f) => joinScore(T(t), f), foundFaction: (t) => foundFaction(T(t)), joinFaction: (t, f) => joinFaction(T(t), f), oddsOf: (a, b) => oddsOf(T(a), T(b)), get tension() { return tension; }, set tension(v) { tension = v; } },
     save, load, held, coreKept, coreCells, homeCells, homeKept, homeOf, effPop, popCell, frontierNow: () => frontier, fired, setSpeed, regionCells,
     plans, playerDens, newArmy: (n) => newArmy(n)?.id, punits: () => playerUnits(), selectUnits: (us) => selectUnits(us),
     setSeg: (id, tag, lo1, la1, lo2, la2) => { const r = armyById(id), e = T(tag); const near = (lo, la) => { let b = -1, bd = Infinity; for (const i of border) if (friendP[ctrl[i]] && touches(i, e.k)) { const d = (cLon[i] - lo) ** 2 + (cLat[i] - la) ** 2; if (d < bd) { bd = d; b = i; } } return b; };
@@ -16126,6 +16414,7 @@
     supAt: (lon, lat) => { const i = geoCell(lon, lat); return { tag: C[ctrl[i]]?.tag, sup: supplied[i], dist: supDist[i], f: +supF(i).toFixed(2), mul: supMul[ctrl[i]], rough: rough[i], pDens: Math.round(playerDens[i]), eDens: Math.round(enemyDens[i]) }; },
     frontClick: (id, lon, lat) => { selectArmy(armyById(id)); tool = { type: "front", id, pts: [] }; const m = toMap(lon, lat); finishTool({ len: 0, ll: [{ lng: m[0], lat: m[1] }] }); const r = armyById(id); return r.front ? [C[ctrl[r.front.a]].tag, r.cells.length] : null; },
     saveProbe: async () => { const t0 = performance.now(), d = saveData(), t1 = performance.now(); const sizes = {}; for (const [k, v] of Object.entries(d)) sizes[k] = (JSON.stringify(v) || "").length; const t2 = performance.now(); const str = await packSave(d), t3 = performance.now(); return { saveData: Math.round(t1 - t0), stringify: Math.round(t2 - t1), pack: Math.round(t3 - t2), packed: str.length, sizes, cells: N, str }; },
+    annex: (from, to, share = 0) => annex(from, to, share),
     annexOwn: (from, to, box) => { const f = T(from).k, t = T(to).k; let n = 0; for (const i of landIdx) if (own[i] === f && ctrl[i] === t && cLon[i] >= box[0] && cLon[i] <= box[2] && cLat[i] >= box[1] && cLat[i] <= box[3]) { setOwn(i, t); n++; } return n; },
     sceneDebug: () => { const l = sceneRailPairs(); let towns = 0; for (let st = 1; st <= STATES.length; st++) if (sceneTown(st) >= 0) towns++; return { states: STATES.length, towns, pairs: l.length, tried: l.filter((r) => r.tried).length, routed: l.filter((r) => r.route).length, infra2: [...stInfra].filter((v) => v >= 2).length, cities: landIdx.filter((i) => flags[i] & 8).length }; },
     sceneFullMs: () => sceneFullMs, sceneGL: () => ({ active: sceneGL.active(), ...sceneGL.stat }), setCtrlAt: (i, t) => setCtrl(i, T(t).k), returnHeld: (t) => returnHeld(T(t), true), heldWeekly: () => heldWeekly(), stBuiltArr: () => stBuilt, redrawUnits: () => drawUnits(), pitch: () => map.getPitch(), camera: () => [+map.getZoom().toFixed(2), map.isMoving()],
@@ -16158,7 +16447,7 @@
       fleetXY: (id) => { const h = fleetHits.find((x) => x.id === id); const r = mapEl.getBoundingClientRect(); return h ? [r.left + (h.x0 + h.x1) / 2, r.top + (h.y0 + h.y1) / 2] : null; },
       zoneXY: (name) => { const [lon, lat] = [cLon[ZN[zoneByName(name)].c], cLat[ZN[zoneByName(name)].c]], p = map.project(toMap(lon, lat)), r = mapEl.getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
       selId: () => navSel, dockable: (tag) => { const k = T(tag).k, out = []; for (let st = 1; st <= STATES.length; st++) if (stateOwner[st] === k && stCoast[st] && stHarb[st] >= 0) out.push([STATES[st - 1].name, +cLon[stHarb[st]].toFixed(1), +cLat[stHarb[st]].toFixed(1), ZN[zoneOf[stHarbW[st]]]?.name]); return out; }, seaStat: () => { const r = JSON.parse(JSON.stringify(seaStat)); seaStat.calls = seaStat.seen = seaStat.fails = 0; return r; }, pathCheck: (id) => { const f = fleetById(id); if (!f?.P) return null; let bad = 0; for (let k = 1; k < f.P.length; k++) if (!seeWater(waterNear(f.P[k - 1].i), waterNear(f.P[k].i))) bad++; return { pts: f.P.length, bad, km: Math.round(f.P.reduce((a, q) => a + (q.km || 0), 0)) }; }, sendMs: (id, name) => { const t0 = performance.now(), ok = sendFleet(fleetById(id), { z: zoneByName(name) }); return [ok, Math.round(performance.now() - t0)]; },
-      zoneNames: () => ZN.slice(1).map((z) => z.name), seaZoneList: () => SEA_ZONES.map((z) => z[0]),
+      hide: (on) => { fleetsOff = !!on; }, zoneNames: () => ZN.slice(1).map((z) => z.name), seaZoneList: () => SEA_ZONES.map((z) => z[0]),
       navyTrip: (old) => { const d = JSON.parse(JSON.stringify(navySave())); if (old) for (const f of d.fleets) { f.z = 5; f.task = f.task ? 7 : 0; if (f.goal && f.goal.z) f.goal = { z: 7 }; } navyLoad(d); return fleets.map((f) => [C[f.k].tag, f.name, f.at, ZN[fleetZone(f)]?.name || null, ZN[f.task]?.name || null]); },
       fleetLL: (id) => { const c = fleetCell(fleetById(id)); return [cLon[c], cLat[c]]; },
       geoXY: (lon, lat) => { const p = map.project(toMap(lon, lat)), r = mapEl.getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
@@ -16173,6 +16462,42 @@
     startTool: (t) => startTool(t),
     invTarget: (lon, lat) => { const m = toMap(lon, lat), r = invasionTarget(cellAt(m[0], fromMapLat(m[1]))); return r.err || { t: r.t, port: r.port, portAt: [cLon[r.port], cLat[r.port]], cells: r.route.length, km: Math.round(routeKm(r.route)) }; },
     screenXY: (lon, lat) => { const p = map.project(toMap(lon, lat)), r = mapEl.getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
+    frontGaps: (tag) => {
+      const e = T(tag).k, onLine = new Map(); for (const r of plans.armies) for (const i of r.cells) onLine.set(i, r.id);
+      const us = playerUnits().filter((u) => !u.dying && !u.sea), out = { empty: 0, inLine: 0, offLine: 0, destNear: 0, unitNear: 0, far: [] };
+      for (const i of border) {
+        if (!friendP[ctrl[i]] || !touches(i, e) || playerDens[i] > 0) continue;
+        out.empty++; if (onLine.has(i)) out.inLine++; else out.offLine++;
+        let bd = 1e9, dn = 0; const x = i % W, y = (i / W) | 0;
+        for (const u of us) { const ux = u.cell % W, uy = (u.cell / W) | 0, d = Math.max(Math.abs(ux - x), Math.abs(uy - y)); if (d < bd) bd = d; const dx = u.dest % W, dy = (u.dest / W) | 0; if (Math.max(Math.abs(dx - x), Math.abs(dy - y)) <= 3) dn++; }
+        if (dn) out.destNear++; if (bd <= 6) out.unitNear++;
+        if (out.far.length < 12) out.far.push([i, onLine.get(i) || 0, bd, dn]);
+      }
+      out.moving = us.filter((u) => u.cell !== u.dest).length; out.units = us.length;
+      // (the marches: how far each still has to go along its way, against straight)
+      const mv = us.filter((u) => u.path && u.pi < u.path.length - 1).map((u) => { const x = u.cell % W, y = (u.cell / W) | 0, dx = u.dest % W, dy = (u.dest / W) | 0; return [u.path.length - 1 - u.pi, Math.max(1, Math.abs(dx - x), Math.abs(dy - y))]; });
+      const med = (a) => { const b = a.slice().sort((p, q) => p - q); return b.length ? b[b.length >> 1] : 0; };
+      out.march = { n: mv.length, left: med(mv.map((m) => m[0])), straight: med(mv.map((m) => m[1])), detour: +med(mv.map((m) => m[0] / m[1])).toFixed(2), over20: mv.filter((m) => m[0] > 20).length, detour3: mv.filter((m) => m[0] > 3 * m[1] && m[0] > 6).length };
+      out.armies = plans.armies.map((r) => [r.id, r.cells.length, r.chains.length, r.extra.length, us.filter((u) => u.army === r.id).length]);
+      // (each chain: its length, the divisions whose dest is on it, and its runs no dest covers, with the divisions at each side)
+      const cheb = (a, b) => Math.max(Math.abs((a % W) - (b % W)), Math.abs(((a / W) | 0) - ((b / W) | 0)));
+      out.chains = [];
+      for (const r of plans.armies) for (const ch of r.chains) {
+        const L = ch.length, pos = new Map(); ch.forEach((i, n) => pos.set(i, n));
+        const at = [];                                     // [n, unit] of those whose dest is on or next to the chain
+        for (const u of us) if (u.army === r.id) { let bn = -1, bd = 4; for (let n = 0; n < L; n++) { const d = cheb(u.dest, ch[n]); if (d < bd) { bd = d; bn = n; } } if (bn >= 0) at.push([bn, u]); }
+        at.sort((p, q) => p[0] - q[0]);
+        const cov = new Uint8Array(L); for (const [n] of at) for (let x = Math.max(0, n - 3); x <= Math.min(L - 1, n + 3); x++) cov[x] = 1;
+        const runs = []; for (let x = 0; x < L; ) { if (cov[x]) { x++; continue; } let y = x; while (y < L && !cov[y]) y++; runs.push([x, y - x]); x = y; }
+        const fl = (u) => (u ? [inBattle(u) ? "B" : "", u.stay > hours ? "S" : "", u.path ? "P" + (u.path.length - u.pi) : "", u.manual ? "M" : ""].join("") : "-");
+        const onN = new Map(); for (const [n] of at) onN.set(n, (onN.get(n) || 0) + 1);
+        const byDest = new Map(); for (const [n, u] of at) { const l = byDest.get(u.dest) || []; l.push(u); byDest.set(u.dest, l); }
+        const stacks = [...byDest].sort((p, q) => q[1].length - p[1].length).slice(0, 3).map(([c, l]) => ({ n: l.length, on: pos.has(c) ? pos.get(c) : -1, here: l.filter((u) => u.cell === c).length,
+          path: l.filter((u) => u.path).length, stay: l.filter((u) => u.stay > hours).length, battle: l.filter((u) => inBattle(u)).length, org: +(l.reduce((s, u) => s + (u.org ?? 1), 0) / l.length).toFixed(2), thr: +(thrS[c] || 0).toFixed(0), dens: Math.round(playerDens[c]) }));
+        out.chains.push({ L, n: at.length, maxOn: Math.max(0, ...onN.values()), stacks, runs: runs.slice(0, 6).map(([x, l]) => { const lft = at.filter((a) => a[0] < x).pop(), rgt = at.find((a) => a[0] >= x + l); return [x, l, lft ? lft[0] : -1, fl(lft?.[1]), rgt ? rgt[0] : -1, fl(rgt?.[1])]; }) });
+      }
+      return out;
+    },
     borderDivs: (at, bt) => { const c = T(at), o = T(bt); const cells = landIdx.filter((i) => ctrl[i] === c.k && touches(i, o.k)); return [cells.length, divsNear(c.k, cells)]; },
     frontInfo: (at, bt) => { const c = T(at), e = T(bt), fr = c.fronts.get(e.k), en = e.fronts.get(c.k); if (!fr) return null; const mark = new Set(); for (const i of en?.cells || []) for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) mark.add(i + y * W + x); const near = (armies.get(e.k)?.units || []).filter((u) => !u.dying && !u.sea && mark.has(u.cell)).length; const mine = (armies.get(c.k)?.units || []).filter((u) => !u.dying && !u.sea && new Set(fr.cells).has(u.cell)).length; return { attack: fr.attack, km: Math.round(fr.km), troops: Math.round(fr.troops), enTroops: Math.round(en?.troops || 0), enKm: Math.round(en?.km || 0), enDivsNear: near, myDivsOnLine: mine, enDivs: e.divs }; },
     flipLogOn: (on) => { flipLog = on ? [] : null; }, flipLogGet: () => { const l = flipLog; if (flipLog) flipLog = []; return l; }, flipHist: () => { const h = flipLog?.hist; if (flipLog) flipLog.hist = null; return h; }, playerDensAt: (i) => playerDens[i], enemyAt: (i) => [enemyDens[i], enemyAtk[i]],
