@@ -1500,7 +1500,7 @@
     <div class="body">
       <section class="saves"><p class="h">Kayıtlı oyunlar</p><div class="savelist" id="saveList"></div></section>
       <section><p class="h">Senaryo</p>
-        <div class="scen" id="scen" role="group" aria-label="Senaryo"><button data-s="1914"><b>1914</b><small>Birinci Dünya Savaşı</small></button><button data-s="1936"><b>1936</b><small>İkinci Dünya Savaşı'nın arifesi</small></button><button data-s="modern"><b>2026</b><small>Bugünün dünyası</small></button></div></section>
+        <div class="scen" id="scen" role="group" aria-label="Senaryo"><button data-s="1910"><b>1910</b><small>Büyük Savaş'a hazırlık yılları</small></button><button data-s="1936"><b>1936</b><small>İkinci Dünya Savaşı'nın arifesi</small></button><button data-s="modern"><b>2026</b><small>Bugünün dünyası</small></button></div></section>
       <section><p class="h">Zorluk</p>
         <div class="diffs" id="diffs" role="group" aria-label="Zorluk"><button data-d="kolay">Kolay</button><button data-d="normal">Normal</button><button data-d="zor">Zor</button><button data-d="cokzor">Çok zor</button></div>
         <p class="diffnote" id="diffNote"></p></section>
@@ -1529,23 +1529,24 @@
   const fresh = { cache: "no-cache" };
   const fmt = new Intl.NumberFormat("tr-TR");
   const MONTHS = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"];
-  // Scenario: 1936 (the default), 1914 (the First World War) or today's world: each has its own data, start date
-  // and saves. Picked in the address (?senaryo=1914, ?senaryo=modern) or, as last chosen on the start screen, from
-  // the browser's storage.
-  const SCENS = ["1936", "1914", "modern"];
+  // Scenario: 1936 (the default), 1910 (the years before the First World War) or today's world: each has its own data,
+  // start date and saves. Picked in the address (?senaryo=1910, ?senaryo=modern) or, as last chosen on the start screen,
+  // from the browser's storage. 1910 took the place of 1914 on 22 December 2026, at the player's wish (some years to
+  // prepare before the war); 1914 stays, off the start screen, for the games saved in it. WW1 is both of them.
+  const SCENS = ["1936", "1910", "1914", "modern"];
   const SCEN = (() => {
     const q = new URLSearchParams(location.search).get("senaryo");
     if (q) return SCENS.includes(q) ? q : "1936";
-    try { const v = localStorage.getItem("dunya-senaryo"); return SCENS.includes(v) ? v : "1936"; } catch { return "1936"; }
+    try { let v = localStorage.getItem("dunya-senaryo"); if (v === "1914") v = "1910"; return SCENS.includes(v) ? v : "1936"; } catch { return "1936"; }
   })();
-  const MODERN = SCEN === "modern", WW1 = SCEN === "1914", Y1936 = SCEN === "1936";
-  const DATA = MODERN ? "game/modern/" : WW1 ? "game/ww1/" : "game/";
+  const MODERN = SCEN === "modern", WW10 = SCEN === "1910", WW1 = WW10 || SCEN === "1914", Y1936 = SCEN === "1936";
+  const DATA = MODERN ? "game/modern/" : WW10 ? "game/ww1910/" : WW1 ? "game/ww1/" : "game/";
   // (The historical mode, in which history's events happened and the AI's wars went as they did, was taken out at the
   // player's wish (1 November 2026): the world starts as it stood and the rest is the players' and the AI's doing.
   // Its code stays, off, behind histMode.)
   let histMode = false;
 
-  const T0 = MODERN ? Date.UTC(2026, 0, 1) : WW1 ? Date.UTC(1914, 5, 28) : Date.UTC(1936, 0, 1);
+  const T0 = MODERN ? Date.UTC(2026, 0, 1) : WW10 ? Date.UTC(1910, 0, 1) : WW1 ? Date.UTC(1914, 5, 28) : Date.UTC(1936, 0, 1);
   const dateText = (h) => { const d = new Date(T0 + h * 3600e3); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
   const hourOf = (iso) => (Date.parse(iso + "T00:00Z") - T0) / 3600e3;
   const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(2).replace(".", ",") + " M" : n >= 1e4 ? fmt.format(Math.round(n / 1000)) + " B" : fmt.format(Math.round(n));
@@ -1555,7 +1556,7 @@
   let meta, coast, rivers, world, water;
   try {
     [meta, coast, rivers, world, water] = await Promise.all([get("tiles/index.json"), get("vector/coast.json"),
-                                                      get("vector/rivers.json"), get(MODERN ? "game/modern/world.json" : WW1 ? "game/ww1/world.json" : "game/world1936.json"), get("vector/water.json")]);
+                                                      get("vector/rivers.json"), get(DATA + (Y1936 ? "world1936.json" : "world.json")), get("vector/water.json")]);
   } catch (e) { return fail("Oyun verileri yüklenemedi. Sayfayı yenileyin."); }
 
   // The real outlines of the countries too small for the grid (the modern scenario's Andorra, Liechtenstein,
@@ -5383,7 +5384,8 @@
   // threat rises with its war goals, wars and conquests. The great powers answer a threatening player by
   // guaranteeing the countries it aims at or borders: an attack on one of them is war with them too.
   const warPlans = new Map(), goalReady = new Map();   // target -> the hour the war goal is ready / it lapses
-  let tension = MODERN ? 15 : WW1 ? 20 : 0;
+  const TENSION0 = MODERN ? 15 : WW10 ? 4 : WW1 ? 20 : 0;
+  let tension = TENSION0;
   const sizeOf = (c) => Math.min(1, (civOf(c) + milOf(c)) / 60);     // 0 a tiny country, 1 a great power
   const raiseTension = (v) => { tension = Math.max(0, Math.min(100, tension + v)); };
   const addThreat = (v) => { if (player) player.threat = Math.max(0, Math.min(100, (player.threat || 0) + (v > 0 ? v * fx(player).threat : v))); };
@@ -5471,6 +5473,7 @@
   // Every week: tension and threat calm a little; the great powers look at the countries the player aims at or borders.
   function tensionWeekly() {
     if (!player) return;
+    if (WW10 && hours < WAR_YEAR) tension = Math.max(tension, TENSION0 + (20 - TENSION0) * hours / WAR_YEAR);     // (the arms race)
     guaranteesLapse();
     const pk = player.k, near = new Set();
     for (const k of [...warPlans.keys(), ...goalReady.keys()]) near.add(C[k]);
@@ -5755,6 +5758,15 @@
   const AGGR = { fas: 1, kom: 0.6, taf: WW1 ? 0.8 : 0.2, dem: 0 };            // (1914: the empires' age)
   const NEED = { fas: 1.5, kom: 1.8, taf: 2.2, dem: 99 };                 // the odds a war needs: own side to the defenders'
   const AI_START = 60 * 24;                                               // the AI starts no war in the first two months
+  // 1910: the years before the war (at the player's wish, 22 December 2026). Until the summer of 1914 no AI country starts a
+  // war that would set the great powers on each other, nor one on a player who threatens no one; only small wars (as the
+  // ones over Libya and the Balkans were), one at a time, seldom, and none in the first year. The world grows tenser all
+  // the while (tensionWeekly), so the blocs form on their own. It is over early if two great powers are at war all the
+  // same: the player's doing. In 1914 the crisis over Sarajevo (EVENTS_1910) tries the peace.
+  const WAR_YEAR = WW10 ? hourOf("1914-06-28") : 0, ARMS_THREAT = 25;
+  const greatWarOn = () => { const g = topPowers(8); return g.some((a) => g.some((b) => a.wars.has(b.k))); };
+  const armsYears = () => WW10 && hours < WAR_YEAR && !greatWarOn();
+  const sparedNow = (a, b, greats) => (b === player ? (player.threat || 0) < ARMS_THREAT : false) || [b, ...defendersOf(a, b)].some((x) => x !== player && greats.includes(x));
   const FACTION_NAMES = WW1 ? { dem: "İtilaf Devletleri", taf: "İttifak Devletleri", fas: "Mihver", kom: "Komintern" }
     : { dem: "Müttefikler", fas: "Mihver", kom: "Komintern", taf: "Tarafsızlar Paktı" };
   const FACTION_RGB = { dem: [71, 121, 175], fas: [89, 89, 68], kom: [172, 98, 73], taf: WW1 ? [89, 89, 68] : [128, 110, 150] };
@@ -5894,18 +5906,21 @@
       if (!a.alive || !b.alive || a === player || a.wars.size || (a.faction && a.faction === b.faction) || b.guarantors.has(a.k) || hasPact(a, b) || truceLeft(a, b)) { aiPlans.delete(k); continue; }
       if (hours < p.ready) continue;
       aiPlans.delete(k);
-      if (oddsOf(a, b) >= NEED[a.ideo] * 0.85) { if (!(Math.random() < 0.4 && aiDemand(a, b))) declareWar(a, b); }
+      if (oddsOf(a, b) >= (p.crisis ? 0.3 : NEED[a.ideo] * 0.85)) { if (!(Math.random() < 0.4 && aiDemand(a, b))) declareWar(a, b); }
       else tell(`${a.name} geri adım attı`, `${a.name}, ${dative(b.name)} saldırmaktan vazgeçti: ${b.name} ve onu koruyanlar artık fazla güçlü.`, "Barış", a, b);
     }
     if (hours < AI_START) return;
+    const arms = armsYears(), greats = arms ? topPowers(8) : [];
+    if (arms && (hours < 365 * 24 || aiPlans.size || [...warSince.keys()].some((key) => (key / 256 | 0) !== player.k && key % 256 !== player.k))) return;
     const aimed = new Set([...aiPlans.values()].map((p) => p.t));
     for (const a of C.slice(1)) {
       if (!a.alive || a === player || a.wars.size || aiPlans.has(a.k) || a.exile || isMandate(a) || a.overlord) continue;
       const g = AGGR[a.ideo] || 0;
-      if (!g || Math.random() >= g * 0.03 * (0.6 + tension / 120) * (0.15 + sizeOf(a))) continue;
+      if (!g || Math.random() >= (arms ? 0.35 : 1) * g * 0.03 * (0.6 + tension / 120) * (0.15 + sizeOf(a))) continue;
       let best = null, bs = 0;
       for (const b of reachNeighbours(a)) {
         if (b.exile || isMandate(b) || aimed.has(b.k) || (a.faction && b.faction === a.faction) || b.guarantors.has(a.k) || b.overlord === a.k || truceLeft(a, b)) continue;
+        if (arms && sparedNow(a, b, greats)) continue;
         const odds = oddsOf(a, b); if (odds < NEED[a.ideo] * (sizeOf(b) > 0.5 ? 1.3 : 1)) continue;   // (a great power: better odds)
         if (hasPact(a, b) && !(g >= 0.6 && hours - pacts.get(pairKey(a.k, b.k)) >= 365 * 24 && odds >= NEED[a.ideo] * 1.6 && Math.random() < 0.25)) continue;
         const d = capKm(a, b), s = opF(-opExtra(a, b), 0.5, 1.6) * Math.min(odds, 6) * (b.ideo !== a.ideo ? 1.4 : 1) * Math.sqrt(coreCells[b.k] + 50) * (d < 1500 ? 1 : d < 3000 ? 0.5 : 0.15) * (0.7 + 0.6 * Math.random());   // (near ones first, not a colony's far neighbour)
@@ -6013,15 +6028,27 @@
   const factionFits = (ideo, fIdeo) => ideo === fIdeo || ideo === "taf" || (WW1 && fIdeo === "taf" && ideo !== "kom");
   // How willing a country is to join an alliance (0: never; a deal from 0.8): its ideology, being threatened, the
   // distance, the alliance's wars, the player's threat (an alliance with the player in it).
+  // 1910: the five powers of Europe lean as their treaties of the time did (the Dual Alliance of 1879, the French-Russian one
+  // of 1894, the ententes of 1904 and 1907), so the blocs of 1914 mostly come about on their own; without this Germany and
+  // Austria-Hungary went into Britain's alliance in one game of two (22 December 2026). Only between AI countries, until
+  // 1919 and while they keep their regimes: a player makes its friends as before. 1 = friends, -1 = rivals, 0 = neither.
+  const CAMP = WW10 ? { GER: 1, AUH: 1, ENG: 2, FRA: 2, RUS: 2 } : {}, CAMP_END = hourOf("1919-01-01");
+  function leanOf(a, b) {
+    const x = CAMP[a.tag], y = CAMP[b.tag];
+    if (!x || !y || hours > CAMP_END || a.ideo !== a.ideo0 || b.ideo !== b.ideo0) return 0;
+    return x === y ? 1 : -1;
+  }
   function joinScore(c, f) {
     const info = factionInfo.get(f), L = C[info?.leader];
     if (!L?.alive || L === c || c.faction === f || c.overlord) return 0;
     const ms = members(L);
     if (ms.some((m) => m.wars.has(c.k))) return 0;
     const mt = mainThreat(c);
-    if (mt && ms.includes(mt)) return 0;
+    const lean = c === player || L === player ? 0 : leanOf(c, L);
+    if (lean < 0 || (mt && ms.includes(mt) && !lean)) return 0;
     const th = threatened(c, f);
     if (!factionFits(c.ideo, info.ideo)) return 0;
+    if (lean) return (L.wars.size && ![...L.wars].some((e) => c.wars.has(e)) ? 0.6 : 2) * (th ? 1.5 : 1);
     // (an AI country under pressure: a war being justified on it, or one it was attacked in. As HOI4's minors, a
     // democracy or non-aligned country that is not one of the eight great powers, Switzerland or Sweden, stays out of
     // alliances until then, a strong neighbour alone is not enough; and no AI country goes into another ideology's
@@ -6054,13 +6081,14 @@
   // (its capital taken, or less than three fifths of its homeland held).
   function democraciesEnter() {
     if (tension < 8) return;
+    const arms = armsYears();                  // (1910: until the war's summer only against the player)
     for (const c of topPowers(10)) {
       if (c === player || c.ideo !== "dem" || c.wars.size || c.exile || c.overlord || sizeOf(c) < 0.35) continue;
       let best = null, bv = 0;
       for (const [key, w] of warSince) {
         const a = C[(key / 256) | 0], b = C[key % 256]; if (!a?.alive || !b?.alive || !a.wars.has(b.k)) continue;
         for (const [x, d] of [[a, b], [b, a]]) {
-          if (!(AGGR[x.ideo] > 0) || d.ideo !== "dem" || d === c || x === c) continue;
+          if ((arms && x !== player) || !(AGGR[x.ideo] > 0) || d.ideo !== "dem" || d === c || x === c) continue;
           if (c.faction && x.faction === c.faction) continue;
           if (truceLeft(c, x)) continue;                   // (a truce with the aggressor holds)
           const days = (hours - w.h) / 24; if (days < 120) continue;
@@ -6093,7 +6121,7 @@
       const rival = [...factionInfo.values()].some((i) => i.ideo !== m.ideo && AGGR[i.ideo] > 0);
       if (m === player || m.faction || m.overlord || tension < FOUND_TENSION[m.ideo] - (rival ? 10 : 0)) continue;
       // (1914: three blocs at most, each founded against a rival; else one an ideology)
-      if (WW1 ? factionInfo.size >= 3 || !mainThreat(m) || [...factionInfo.values()].some((i) => capKm(C[i.leader], m) < 1500 && joinScore(m, [...factionInfo].find(([, j]) => j === i)[0]) > 0.3)
+      if (WW1 ? factionInfo.size >= 3 || !mainThreat(m) || [...factionInfo.values()].some((i) => (capKm(C[i.leader], m) < 1500 || leanOf(m, C[i.leader]) > 0) && joinScore(m, [...factionInfo].find(([, j]) => j === i)[0]) > 0.3)
               : [...factionInfo.values()].some((i) => i.ideo === m.ideo)) continue;
       if (Math.random() >= 0.35) continue;
       const f = foundFaction(m);
@@ -6140,6 +6168,8 @@
   const TECH_Y0 = MODERN ? 2026 : WW1 ? 1914 : 1936, ERA = MODERN ? "modern" : WW1 ? "1914" : "1936";
   const TECH_TABS = [["ind", "Sanayi"], ["army", "Kara kuvvetleri"], ["doc", "Kara doktrini"], ["staff", "Kurmay ve lojistik"], ["spec", "Siyaset ve harekât"]];
   const TECH_YEARS = 10;          // (the scenario's first year and the nine after it)
+  // (1910: 1914's technologies from 1910 on, the first ones over the years before the war, tanks and the rest near their time)
+  const TIER_YEAR = Array.from({ length: TECH_YEARS }, (_, n) => (WW10 ? [1910, 1912, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922][n] : TECH_Y0 + n));
   const TECH_ROWS = {
     ind: ["İnşaat", "Askerî üretim", "Üretim verimi", "Bilim", "Ulaşım", "Ekonomi"],
     army: ["Piyade", "Topçu", "Tanksavar", "Zırh", "Motorlu", "Tahkimat", "İstihkam", "Sağlık", { "1914": "Kimyasal harp", "1936": "Destek silahları", modern: "İHA ve elektronik harp" }[ERA]],
@@ -6272,7 +6302,7 @@
   // The cost: 100 days of work and 20 more a year into the tree (HOI4's are of that order), 70 % more a year early.
   const TECHS = TECH_SKEL.map(([tab, id, row, pre, fx_], n) => {
     const [tier, name] = TECH_ERA[id];
-    return { tab, id, name, tier, row, pre, fx: fx_, grp: tab === "doc" && !pre ? "land" : null, year: TECH_Y0 + tier, base: 100 + 20 * tier, pic: n };
+    return { tab, id, name, tier, row, pre, fx: fx_, grp: tab === "doc" && !pre ? "land" : null, year: TIER_YEAR[tier], base: 100 + 20 * tier, pic: n };
   });
   const TECH = new Map(TECHS.map((t) => [t.id, t]));
   const DOC_ROOTS = TECHS.filter((t) => t.grp === "land");
@@ -6464,7 +6494,7 @@
   }
   // (the tree opens at this year, a year of the past to its left)
   function scrollResearchToYear() {
-    const box = el("research").querySelector(".rbox"), y = el("rGrid").querySelector(`.ryear[data-tier="${Math.max(0, Math.min(TECH_YEARS - 1, curYear() - TECH_Y0 - 1))}"]`);
+    const box = el("research").querySelector(".rbox"), y = el("rGrid").querySelector(`.ryear[data-tier="${Math.max(0, Math.min(TECH_YEARS - 1, TIER_YEAR.filter((y) => y <= curYear()).length - 2))}"]`);
     if (y) box.scrollLeft = Math.max(0, y.offsetLeft + el("rGrid").offsetLeft - 24);
   }
   // (the tree is dragged with the mouse: sideways through the years, up and down through the lines; a drag is not a click)
@@ -6552,7 +6582,7 @@
       const bgT = list.find((t) => MODEL_OF.has(t.id)) || list[0], bg = document.createElement("span");
       bg.className = "rbg"; if (TECH_ART.ready) bg.style.backgroundImage = `url("${techSrc(bgT.id)}")`; grid.append(bg);
       for (let tier = 0; tier < TECH_YEARS; tier++) {
-        const h = document.createElement("span"); h.className = "ryear" + (TECH_Y0 + tier === yr ? " now" : TECH_Y0 + tier < yr ? " past" : ""); h.dataset.tier = tier; h.style.gridColumn = tier + 1; h.textContent = TECH_Y0 + tier; grid.append(h);
+        const h = document.createElement("span"); h.className = "ryear" + (TIER_YEAR[tier] <= yr && !(TIER_YEAR[tier + 1] <= yr) ? " now" : TIER_YEAR[tier] < yr ? " past" : ""); h.dataset.tier = tier; h.style.gridColumn = tier + 1; h.textContent = TIER_YEAR[tier]; grid.append(h);
       }
       const taken = researchTab === "doc" ? docTaken(c) : null;
       rows.forEach((name, r) => {
@@ -7423,16 +7453,37 @@
   EVENTS_1914.push({ id: "versailles", date: "1919-06-28", when: () => alive("GER") && !T("GER").wars.size && fired.has("compiegne"), pic: "Versay", title: "Versay Antlaşması",
     text: "Almanya Versay'da barışı imzaladı. Sömürgeleri Milletler Cemiyeti mandası olarak galiplere bölüştürüldü: Doğu Afrika İngiltere'ye, Kamerun ve Togo Fransa'ya, Güneybatı Afrika Güney Afrika'ya, Yeni Gine Avustralya'ya.",
     auto: () => { for (const [t, to] of [["GEA", "ENG"], ["KAM", "FRA"], ["TOG", "FRA"], ["GSW", "SAF"], ["GNG", "AST"]]) if (alive(t, to)) annex(t, to, 0); } });
-  const EVENTS = WW1 ? EVENTS_1914 : EVENTS_1936;
+  // 1910 (22 December 2026): the news of the start, and the one crisis that comes whatever the world has become, if the two
+  // are there and at peace: Austria-Hungary justifies a war on Serbia for a month and Russia stands behind Serbia. It
+  // attacks unless hopelessly outmatched (three to one): with Germany for an ally it goes to war, alone it mostly backs down.
+  function sarajevo() {
+    const a = T("AUH"), s = T("SER"), r = T("RUS");
+    raiseTension(15);
+    if (r?.alive && isAI("RUS") && !r.wars.has(s.k) && !s.guarantors.has(r.k) && (!r.faction || r.faction !== a.faction) && (!s.faction || s.faction !== r.faction)) s.guarantors.add(r.k);
+    if (isAI("AUH") && !a.wars.size && !a.overlord && !truceLeft(a, s)) aiPlans.set(a.k, { t: s.k, ready: hours + 30 * 24, crisis: 1 });
+    renderAlerts();
+  }
+  const EVENTS_1910 = [
+    { id: "start1910", date: "1910-01-01", when: () => true, pic: "1910", title: "Silahlanma yarışı",
+      text: "Britanya ile Almanya birbirine dretnot yetiştiriyor, ordular her yıl büyüyor. Büyük devletler henüz savaş istemiyor, ama gerginlik her yıl artacak ve bloklar kurulacak. Fabrikalarınızı, ordunuzu ve müttefiklerinizi hazırlamak için birkaç yılınız var.", auto: () => {} },
+    { id: "sarajevo1910", date: "1914-06-28", always: true, pic: "Saraybosna", title: "Saraybosna suikastı",
+      when: () => alive("AUH", "SER") && !atWarTags("AUH", "SER") && !T("SER").overlord && !(T("AUH").faction && T("AUH").faction === T("SER").faction),
+      text: "Avusturya-Macaristan veliahdı Arşidük Franz Ferdinand ile eşi Saraybosna'da öldürüldü. Viyana, suikastın arkasında Sırbistan'ı görüyor ve hesap soruyor. Avrupa'nın barışı bir aya bağlı.",
+      player: ["AUH", "RUS"],
+      options: () => player.tag === "AUH" ? [{ label: "Sırbistan'a karşı savaşa hazırlan", run: () => { sarajevo(); prepareWar(T("SER")); } }, { label: "Krizi yatıştır", run: () => {} }]
+        : [{ label: "Sırbistan'a güvence ver", run: () => { sarajevo(); T("SER").guarantors.add(player.k); } }, { label: "Karışma", run: () => sarajevo() }],
+      auto: () => sarajevo() },
+  ];
+  const EVENTS = WW10 ? EVENTS_1910 : WW1 ? EVENTS_1914 : EVENTS_1936;
 
   const eventQueue = [];
   // Outside historical mode history does not happen: only the situation of the start date (in 1936 the war in
   // Abyssinia already under way; in 1914 the news from Sarajevo) stands; every later event is left out.
-  const START_DATE = WW1 ? "1914-06-28" : "1936-01-01";
+  const START_DATE = WW10 ? "1910-01-01" : WW1 ? "1914-06-28" : "1936-01-01";
   function checkEvents() {
     if (MODERN) return;                       // today's world: no scripted history
     for (const ev of EVENTS) {
-      if (fired.has(ev.id) || hours < hourOf(ev.date) || (!histMode && ev.date !== START_DATE)) continue;
+      if (fired.has(ev.id) || hours < hourOf(ev.date) || (!histMode && !ev.always && ev.date !== START_DATE)) continue;
       fired.add(ev.id);
       if (!ev.when()) continue;
       const involved = player && ev.options && [].concat(ev.player || []).includes(player.tag);
@@ -7641,7 +7692,7 @@
     ITA: { dem: [["Alcide De Gasperi", "Halk Partisi lideri", "ITA_degasperi", ""]], fas: [["Benito Mussolini", "Duce ve Hükümet Başkanı", "ITA_mussolini", "1943-07-25"]], kom: [["Palmiro Togliatti", "Komünist Parti genel sekreteri", "ITA_togliatti", ""]], taf: [["III. Vittorio Emanuele", "İtalya Kralı", "ITA_victoremmanuel", ""]] },
     SOV: { dem: [["Aleksandr Kerenski", "Geçici Hükümet başkanı (sürgünde)", "SOV_kerensky", ""]], fas: [["Konstantin Rodzayevski", "Rus Faşist Partisi lideri", "SOV_rodzaevsky", ""]], kom: [["Josef Stalin", "Genel Sekreter", "SOV_stalin", ""]], taf: [["Kiril Vladimiroviç", "Romanov hanedanının başı", "SOV_kirill", "1938-10-12"], ["Vladimir Kirilloviç", "Romanov hanedanının başı", "SOV_vladimir", ""]] },
     USA: { dem: [["Franklin D. Roosevelt", "Başkan", "USA_roosevelt", "1945-04-12"], ["Harry S. Truman", "Başkan", "USA_truman", ""]], fas: [["William Dudley Pelley", "Gümüş Lejyon lideri", "USA_pelley", ""]], kom: [["Earl Browder", "Komünist Parti genel sekreteri", "USA_browder", ""]], taf: [["Douglas MacArthur", "General", "USA_macarthur", ""]] },
-    JAP: { dem: [["Şidehara Kijuro", "Liberal diplomat", "JAP_shidehara", ""]], fas: [["Tōjō Hideki", "General", "JAP_tojo", ""]], taf: [["Hirohito", "Japonya İmparatoru", "JAP_hirohito", ""]] },
+    JAP: { dem: [["Şidehara Kijuro", "Liberal diplomat", "JAP_shidehara", ""]], fas: [["Tōjō Hideki", "General", "JAP_tojo", ""]], kom: [["Nosaka Sanzō", "Komünist lider (sürgünde)", "p_sanzonosaka", ""]], taf: [["Hirohito", "Japonya İmparatoru", "JAP_hirohito", ""]] },
     CHI: { dem: [["Sun Fo", "Yasama Meclisi başkanı", "CHI_sunfo", ""]], fas: [["Wang Cingvey", "Kuomintang sol kanadı lideri", "CHI_wang", ""]], kom: [["Mao Zedong", "Komünist Parti başkanı", "PRC_mao", ""]], taf: [["Çan Kay-şek", "Askerî İşler Komisyonu Başkanı", "CHI_chiang", ""]] },
     PRC: { dem: [["Zhang Lan", "Çin Demokratik Birliği başkanı", "PRC_zhanglan", ""]], fas: [["Wang Cingvey", "Kuomintang sol kanadı lideri", "CHI_wang", ""]], kom: [["Mao Zedong", "Komünist Parti Başkanı", "PRC_mao", ""]], taf: [["Çan Kay-şek", "Kuomintang lideri", "CHI_chiang", ""]] },
     MAN: { dem: [["Zhang Xueliang", "Genç Mareşal", "MAN_zhangxueliang", ""]], fas: [["Puyi", "Mançukuo İmparatoru", "MAN_puyi", ""]], kom: [["Yang Jingyu", "Kuzeydoğu Japon Karşıtı Ordu komutanı", "MAN_yang", "1940-02-23"]], taf: [["Zhang Jinghui", "Başbakan", "MAN_zhangjinghui", ""]] },
@@ -7662,7 +7713,7 @@
     DEN: { dem: [["X. Christian", "Danimarka Kralı", "DEN_christian", ""]], fas: [["Frits Clausen", "Danimarka Nazi Partisi lideri", "DEN_clausen", ""]], kom: [["Aksel Larsen", "Komünist Parti başkanı", "DEN_larsen", ""]], taf: [["Erik Scavenius", "Dışişleri bakanı", "DEN_scavenius", ""]] },
     HOL: { dem: [["Hendrikus Colijn", "Başbakan", "HOL_colijn", "1939-08-10"], ["Wilhelmina", "Hollanda Kraliçesi", "HOL_wilhelmina", ""]], fas: [["Anton Mussert", "Ulusal Sosyalist Hareket lideri", "HOL_mussert", ""]], kom: [["Paul de Groot", "Komünist Parti genel sekreteri", "HOL_degroot", ""]], taf: [["Henri Winkelman", "General", "HOL_winkelman", ""]] },
     BEL: { dem: [["III. Leopold", "Belçika Kralı", "BEL_leopold", ""]], fas: [["Léon Degrelle", "Rex Partisi lideri", "BEL_degrelle", ""]], kom: [["Julien Lahaut", "Komünist lider", "BEL_lahaut", ""]] },
-    GRE: { dem: [["Themistoklis Sofulis", "Liberal Parti lideri", "GRE_sofoulis", ""]], kom: [["Nikos Zahariadis", "Komünist Parti genel sekreteri", "GRE_zachariadis", ""]], taf: [["Ioannis Metaksas", "Başbakan", "GRE_metaxas", "1941-01-29"]] },
+    GRE: { dem: [["Themistoklis Sofulis", "Liberal Parti lideri", "GRE_sofoulis", ""]], fas: [["Georgios Kondilis", "General", "p_georgioskondylis", "1936-02-01"]], kom: [["Nikos Zahariadis", "Komünist Parti genel sekreteri", "GRE_zachariadis", ""]], taf: [["Ioannis Metaksas", "Başbakan", "GRE_metaxas", "1941-01-29"]] },
     BUL: { dem: [["Nikola Muşanov", "Demokrat Parti lideri", "BUL_mushanov", ""]], fas: [["Aleksandır Tsankov", "Ulusal Sosyal Hareket lideri", "BUL_tsankov", ""]], kom: [["Georgi Dimitrov", "Komintern genel sekreteri", "BUL_dimitrov", ""]], taf: [["III. Boris", "Bulgaristan Çarı", "BUL_boris", "1943-08-28"]] },
     ALB: { dem: [["Fan Noli", "Eski başbakan (sürgünde)", "ALB_noli", ""]], fas: [["Shefqet Vërlaci", "Başbakan", "ALB_verlaci", ""]], kom: [["Enver Hoca", "Komünist lider", "ALB_hoxha", ""]], taf: [["I. Zogu", "Arnavutluk Kralı", "ALB_zog", ""]] },
     POR: { dem: [["Bernardino Machado", "Eski cumhurbaşkanı (sürgünde)", "POR_machado", ""]], fas: [["Francisco Rolão Preto", "Ulusal Sendikalist lider", "POR_preto", ""]], kom: [["Álvaro Cunhal", "Komünist Parti lideri", "POR_cunhal", ""]], taf: [["António de Oliveira Salazar", "Başbakan", "POR_salazar", ""]] },
@@ -7671,49 +7722,129 @@
     LAT: { dem: [["Pauls Kalniņš", "Sosyal Demokrat lider", "LAT_kalnins", ""]], kom: [["Augusts Kirhenšteins", "Sol lider", "LAT_kirhensteins", ""]], taf: [["Kārlis Ulmanis", "Devlet Başkanı", "LAT_ulmanis", ""]] },
     EST: { dem: [["Jaan Tõnisson", "Ulusal Merkez Partisi lideri", "EST_tonisson", ""]], fas: [["Andres Larka", "Vaps Hareketi lideri", "EST_larka", ""]], kom: [["Johannes Vares", "Sol lider", "EST_vares", ""]], taf: [["Konstantin Päts", "Devlet Başkanı", "EST_pats", ""]] },
     CAN: { dem: [["W. L. Mackenzie King", "Başbakan", "CAN_king", ""]], fas: [["Adrien Arcand", "Ulusal Birlik Partisi lideri", "CAN_arcand", ""]], kom: [["Tim Buck", "Komünist Parti genel sekreteri", "CAN_buck", ""]], taf: [["Andrew McNaughton", "General", "CAN_mcnaughton", ""]] },
-    AST: { dem: [["Joseph Lyons", "Başbakan", "AST_lyons", "1939-04-07"], ["Robert Menzies", "Başbakan", "AST_menzies", "1941-10-07"], ["John Curtin", "Başbakan", "AST_curtin", ""]], kom: [["Lance Sharkey", "Komünist Parti genel sekreteri", "AST_sharkey", ""]], taf: [["Thomas Blamey", "General", "AST_blamey", ""]] },
+    AST: { dem: [["Joseph Lyons", "Başbakan", "AST_lyons", "1939-04-07"], ["Robert Menzies", "Başbakan", "AST_menzies", "1941-10-07"], ["John Curtin", "Başbakan", "AST_curtin", ""]], fas: [["Eric Campbell", "Yeni Muhafız lideri", "p_ericcampbell", ""]], kom: [["Lance Sharkey", "Komünist Parti genel sekreteri", "AST_sharkey", ""]], taf: [["Thomas Blamey", "General", "AST_blamey", ""]] },
     ETH: { dem: [["Ras İmru", "Naip", "ETH_imru", ""]], taf: [["Hayle Selasiye", "Habeşistan İmparatoru", "ETH_selassie", ""]] },
-    PER: { dem: [["Muhammed Musaddık", "Ulusal Cephe lideri", "PER_mosaddegh", ""]], fas: [["Fazlullah Zahidi", "General", "PER_zahedi", ""]], taf: [["Rıza Şah Pehlevi", "İran Şahı", "PER_rezashah", "1941-09-16"]] },
+    PER: { dem: [["Muhammed Musaddık", "Ulusal Cephe lideri", "PER_mosaddegh", ""]], fas: [["Fazlullah Zahidi", "General", "PER_zahedi", ""]], kom: [["Taki Arani", "Marksist grup lideri", "p_taqiarani", "1940-02-04"], ["İrec İskenderi", "Tude Partisi lideri", "p_irajeskandari", ""]], taf: [["Rıza Şah Pehlevi", "İran Şahı", "PER_rezashah", "1941-09-16"]] },
     SAU: { dem: [["Faysal bin Abdülaziz", "Prens", "SAU_faisal", ""]], taf: [["Abdülaziz bin Suud", "Suudi Arabistan Kralı", "SAU_ibnsaud", ""]] },
     BRA: { dem: [["Getúlio Vargas", "Devlet Başkanı", "BRA_vargas", ""]], fas: [["Plínio Salgado", "Brezilya Entegralist lideri", "BRA_salgado", ""]], kom: [["Luís Carlos Prestes", "Komünist Parti lideri", "BRA_prestes", ""]], taf: [["Eurico Gaspar Dutra", "General", "BRA_dutra", ""]] },
-    MEX: { dem: [["Juan Andreu Almazán", "General", "MEX_almazan", ""]], fas: [["Salvador Abascal", "Sinarkist lider", "MEX_abascal", ""]], taf: [["Lázaro Cárdenas", "Devlet Başkanı", "MEX_cardenas", "1940-12-01"], ["Manuel Ávila Camacho", "Devlet Başkanı", "MEX_avila", ""]] },
-    MON: { dem: [["Pelciddin Genden", "Eski başbakan", "MON_genden", ""]], kom: [["Horlogiyn Çoybalsan", "Başbakan", "MON_choibalsan", ""]] },
+    MEX: { dem: [["Juan Andreu Almazán", "General", "MEX_almazan", ""]], fas: [["Salvador Abascal", "Sinarkist lider", "MEX_abascal", ""]], kom: [["Vicente Lombardo Toledano", "İşçi konfederasyonu lideri", "p_vicentelombardotoledano", ""]], taf: [["Lázaro Cárdenas", "Devlet Başkanı", "MEX_cardenas", "1940-12-01"], ["Manuel Ávila Camacho", "Devlet Başkanı", "MEX_avila", ""]] },
+    MON: { dem: [["Pelciddin Genden", "Eski başbakan", "MON_genden", ""]], fas: [["Demçugdongrub", "Prens, Moğol milliyetçisi", "p_demchugdongrub", ""]], kom: [["Horlogiyn Çoybalsan", "Başbakan", "MON_choibalsan", ""]], taf: [["Anandın Amar", "Başbakan", "p_anandynamar", "1939-03-07"]] },
+    AFG: { dem: [["Amanullah Han", "Eski kral (sürgünde)", "p_amanullahkhan", ""]], taf: [["Zahir Şah", "Afganistan Kralı", "p_mohammadzahirshah", ""]] },
+    ARG: { dem: [["Marcelo T. de Alvear", "Radikal Birlik lideri", "p_marcelotorcuatodealvear", "1942-03-23"], ["Roberto María Ortiz", "Eski devlet başkanı", "p_robertomariaortiz", ""]], fas: [["Manuel Fresco", "Buenos Aires valisi", "p_manuelfresco", ""]], kom: [["Victorio Codovilla", "Komünist Parti lideri", "p_victoriocodovilla", ""]], taf: [["Agustín P. Justo", "Devlet Başkanı", "p_agustinpedrojusto", "1938-02-20"], ["Ramón Castillo", "Devlet Başkanı", "p_ramoncastillo", ""]] },
+    BHU: { taf: [["Jigme Wangchuck", "Bhutan Kralı", "p_jigmewangchuck", ""]] },
+    BOL: { dem: [["José Luis Tejada Sorzano", "Devlet Başkanı", "p_joseluistejadasorzano", "1938-10-04"], ["Hernán Siles Zuazo", "Muhalefet lideri", "p_hernansileszuazo", ""]], taf: [["David Toro", "Albay", "p_davidtoro", "1937-07-13"], ["Germán Busch", "Devlet Başkanı", "p_germanbusch", "1939-08-23"], ["Enrique Peñaranda", "General", "p_enriquepenaranda", ""]] },
+    CHL: { dem: [["Arturo Alessandri", "Devlet Başkanı", "p_arturoalessandri", "1938-12-24"], ["Pedro Aguirre Cerda", "Devlet Başkanı", "p_pedroaguirrecerda", "1941-11-25"], ["Juan Antonio Ríos", "Devlet Başkanı", "p_juanantoniorios", ""]], fas: [["Jorge González von Marées", "Şili Nasyonal Sosyalist Hareketi lideri", "p_jorgegonzalezvonmarees", ""]], kom: [["Elías Lafertte", "Komünist Parti başkanı", "p_eliaslafertte", ""]], taf: [["Carlos Ibáñez del Campo", "General, eski devlet başkanı", "p_carlosibanezdelcampo", ""]] },
+    COL: { dem: [["Alfonso López Pumarejo", "Devlet Başkanı", "p_alfonsolopezpumarejo", "1938-08-07"]], kom: [["Gilberto Vieira", "Komünist lider", "p_gilbertovieirawhite", ""]], taf: [["Laureano Gómez", "Muhafazakâr Parti lideri", "p_laureanogomez", ""]] },
+    COS: { dem: [["Ricardo Jiménez Oreamuno", "Devlet Başkanı", "p_ricardojimenezoreamuno", "1936-05-08"], ["León Cortés Castro", "Devlet Başkanı", "p_leoncortescastro", "1940-05-08"], ["Rafael Ángel Calderón Guardia", "Devlet Başkanı", "p_rafaelangelcalderonguardia", ""]], kom: [["Manuel Mora Valverde", "Komünist Parti lideri", "p_manuelmoravalverde", ""]] },
+    CUB: { dem: [["José A. Barnet", "Geçici devlet başkanı", "p_joseagripinobarnet", "1936-05-20"], ["Federico Laredo Brú", "Devlet Başkanı", "p_federicolaredobru", "1940-10-10"], ["Ramón Grau San Martín", "Autentico Partisi lideri", "p_ramongrau", ""]], kom: [["Blas Roca", "Komünist Parti genel sekreteri", "p_blasrocacalderio", ""]], taf: [["Fulgencio Batista", "Ordu komutanı", "p_fulgenciobatista", ""]] },
+    DOM: { dem: [["Juan Bosch", "Yazar, muhalefet lideri", "p_juanbosch", ""]], fas: [["Rafael Trujillo", "Generalissimo", "p_rafaeltrujillo", ""]], taf: [["Joaquín Balaguer", "Diplomat", "p_joaquinbalaguer", ""]] },
+    ECU: { dem: [["Federico Páez", "Devlet Başkanı", "p_federicopaez", "1937-10-23"], ["Carlos Arroyo del Río", "Liberal Parti lideri", "p_carlosalbertoarroyodelrio", ""]], taf: [["José María Velasco Ibarra", "Eski devlet başkanı", "p_josemariavelascoibarra", ""]] },
+    ELS: { fas: [["Maximiliano Hernández Martínez", "General, Devlet Başkanı", "p_maximilianohernandezmartinez", ""]] },
+    GUA: { dem: [["Juan José Arévalo", "Eğitimci, muhalefet lideri", "p_juanjosearevalo", ""]], taf: [["Jorge Ubico", "General, Devlet Başkanı", "p_jorgeubico", ""]] },
+    GXC: { dem: [["Li Jişen", "General, muhalefet lideri", "p_lijishen", ""]], fas: [["Bai Çongşi", "General", "p_baichongxi", ""]], taf: [["Li Zongren", "Guangxi kliği lideri", "p_lizongren", ""]] },
+    HAI: { dem: [["Sténio Vincent", "Devlet Başkanı", "p_steniovincent", "1941-05-15"], ["Élie Lescot", "Devlet Başkanı", "p_elielescot", ""]], kom: [["Jacques Roumain", "Yazar, Komünist Parti kurucusu", "p_jacquesroumain", ""]] },
+    HON: { dem: [["Tiburcio Carías Andino", "Devlet Başkanı", "p_tiburciocariasandino", ""]] },
+    ICE: { dem: [["Hermann Jónasson", "Başbakan", "p_hermannjonasson", "1942-05-16"], ["Ólafur Thors", "Başbakan", "p_olafurthors", ""]], kom: [["Brynjólfur Bjarnason", "Komünist Parti başkanı", "p_brynjolfurbjarnason", ""]] },
+    IRQ: { fas: [["Reşid Ali el-Geylani", "Eski başbakan", "p_rashidalialgaylani", ""]], kom: [["Yusuf Selman (Fehd)", "Komünist Parti genel sekreteri", "p_yusufsalmanyusuf", ""]], taf: [["I. Gazi", "Irak Kralı", "p_ghaziofiraq", "1939-04-04"], ["Abdülilah", "Naip", "p_abdalilah", ""]] },
+    JOR: { taf: [["I. Abdullah", "Maverayıürdün Emiri", "p_abdullahiofjordan", ""]] },
+    KUW: { taf: [["Ahmed el-Cabir es-Sabah", "Kuveyt Emiri", "p_ahmadaljaberalsabah", ""]] },
+    LEB: { dem: [["Émile Eddé", "Cumhurbaşkanı", "p_emileedde", "1941-04-04"], ["Bişara el-Huri", "Cumhurbaşkanı", "p_becharaelkhoury", ""]] },
+    LIB: { dem: [["Edwin Barclay", "Devlet Başkanı", "p_edwinbarclay", "1944-01-03"], ["William Tubman", "Devlet Başkanı", "p_williamtubman", ""]] },
+    LUX: { dem: [["Joseph Bech", "Başbakan", "p_josephbech", "1937-11-05"], ["Pierre Dupong", "Başbakan", "p_pierredupong", ""]], kom: [["Zénon Bernard", "Komünist Parti başkanı", "p_zenonbernard", ""]], taf: [["Charlotte", "Lüksemburg Büyük Düşesi", "p_charlotte", ""]] },
+    NEP: { dem: [["B. P. Koirala", "Demokrasi hareketi", "p_bishweshwarprasadkoirala", ""]], taf: [["Cuddha Şamşer Rana", "Başbakan", "p_juddhashumsherjungbahadurrana", "1945-11-29"], ["Tribhuvan", "Nepal Kralı", "p_tribhuvanofnepal", ""]] },
+    NIC: { taf: [["Juan Bautista Sacasa", "Devlet Başkanı", "p_juanbautistasacasa", "1936-06-09"], ["Anastasio Somoza García", "Ulusal Muhafız komutanı", "p_anastasiosomozagarcia", ""]] },
+    NZL: { dem: [["Michael Joseph Savage", "Başbakan", "p_michaeljosephsavage", "1940-03-27"], ["Peter Fraser", "Başbakan", "p_peterfraser", ""]], taf: [["Bernard Freyberg", "General", "p_bernardfreyberg", ""]] },
+    OMA: { taf: [["Said bin Teymur", "Maskat ve Umman Sultanı", "p_saidbintaimur", ""]] },
+    PAL: { taf: [["Arthur Wauchope", "Yüksek Komiser", "p_arthurgrenfellwauchope", "1938-03-03"], ["Harold MacMichael", "Yüksek Komiser", "p_haroldmacmichael", ""]] },
+    PAN: { dem: [["Harmodio Arias Madrid", "Devlet Başkanı", "p_harmodioariasmadrid", "1936-10-01"], ["Juan Demóstenes Arosemena", "Devlet Başkanı", "p_juandemostenesarosemena", "1939-12-16"], ["Ricardo de la Guardia", "Devlet Başkanı", "p_ricardoadolfodelaguardiaarango", ""]], fas: [["Arnulfo Arias", "Ulusal Devrimci Parti lideri", "p_arnulfoarias", ""]] },
+    PAR: { dem: [["Eusebio Ayala", "Devlet Başkanı", "p_eusebioayala", "1942-06-04"]], taf: [["Rafael Franco", "Albay", "p_rafaelfranco", "1937-08-13"], ["José Félix Estigarribia", "Mareşal", "p_josefelixestigarribia", "1940-09-07"], ["Higinio Morínigo", "General", "p_higiniomorinigo", ""]] },
+    PHI: { dem: [["Manuel L. Quezon", "Devlet Başkanı", "p_manuellquezon", "1944-08-01"], ["Sergio Osmeña", "Devlet Başkanı", "p_sergioosmena", ""]], fas: [["José P. Laurel", "Devlet Başkanı", "p_joseplaurel", ""]], kom: [["Luis Taruc", "Hukbalahap lideri", "p_luistaruc", ""]], taf: [["Emilio Aguinaldo", "Eski devlet başkanı, general", "p_emilioaguinaldo", ""]] },
+    PRU: { dem: [["Manuel Prado", "Demokrat siyasetçi", "p_manuelpradougarteche", ""]], fas: [["Óscar R. Benavides", "General, Devlet Başkanı", "p_oscarrbenavides", "1945-07-02"]], taf: [["Víctor Raúl Haya de la Torre", "APRA lideri", "p_victorraulhayadelatorre", ""]] },
+    RAJ: { dem: [["Cevahirlal Nehru", "Hindistan Ulusal Kongresi başkanı", "p_jawaharlalnehru", ""]], fas: [["Subhas Çandra Bose", "Özgür Hindistan hareketi", "p_subhaschandrabose", "1945-08-18"]], kom: [["P. C. Joshi", "Komünist Parti genel sekreteri", "p_pcjoshi", ""]], taf: [["Lord Willingdon", "Genel Vali", "p_freemanfreemanthomas", "1936-04-18"], ["Lord Linlithgow", "Genel Vali", "p_victorhope", "1943-10-01"], ["Archibald Wavell", "Genel Vali", "p_archibaldwavell", ""]] },
+    SAF: { dem: [["J. B. M. Hertzog", "Başbakan", "p_jbmhertzog", "1939-09-05"], ["Jan Smuts", "Başbakan", "p_jansmuts", ""]], fas: [["Oswald Pirow", "Yeni Düzen lideri", "p_oswaldpirow", ""]], taf: [["D. F. Malan", "Arındırılmış Ulusal Parti lideri", "p_dfmalan", ""]] },
+    SHX: { taf: [["Yan Şişan", "Şanşi valisi", "p_yanxishan", ""]] },
+    SIK: { kom: [["Şeng Şicay", "Sincan valisi", "p_shengshicai", ""]], taf: [["Ma Congying", "General", "p_mazhongying", ""]] },
+    SIA: { dem: [["Pridi Banomyong", "Halk Partisi lideri", "p_pridibanomyong", ""]], fas: [["Plaek Phibunsongkhram", "Mareşal", "p_plaekphibunsongkhram", ""]], taf: [["Phraya Phahon", "Başbakan", "p_phrayaphahonphonphayuhasena", "1938-12-16"], ["Ananda Mahidol (VIII. Rama)", "Siyam Kralı", "p_anandamahidol", ""]] },
+    SWI: { dem: [["Giuseppe Motta", "Federal Konsey üyesi", "p_giuseppemotta", "1940-01-23"], ["Marcel Pilet-Golaz", "Konfederasyon Başkanı", "p_marcelpiletgolaz", ""]], kom: [["Léon Nicole", "Cenevre sosyalist lideri", "p_leonnicole", ""]], taf: [["Henri Guisan", "General", "p_henriguisan", ""]] },
+    SYR: { dem: [["Haşim el-Atasi", "Ulusal Blok lideri", "p_hashimalatassi", "1939-07-07"], ["Şükrü el-Kuvvetli", "Ulusal Blok lideri", "p_shukrialquwatli", ""]], kom: [["Halid Bekdaş", "Komünist Parti lideri", "p_khalidbakdash", ""]] },
+    TIB: { taf: [["Reting Rinpoçe", "Tibet naibi", "p_jamphelyeshegyaltsen", "1941-01-17"]] },
+    URG: { dem: [["Luis Batlle Berres", "Colorado Partisi muhalefeti", "p_luisbatlleberres", ""]], taf: [["Gabriel Terra", "Devlet Başkanı", "p_gabrielterra", "1938-06-19"], ["Alfredo Baldomir", "Devlet Başkanı", "p_alfredobaldomir", ""]] },
+    VEN: { dem: [["Rómulo Betancourt", "Demokrat muhalefet lideri", "p_romulobetancourt", ""]], fas: [["Eleazar López Contreras", "General, Devlet Başkanı", "p_eleazarlopezcontreras", "1941-05-05"], ["Isaías Medina Angarita", "General, Devlet Başkanı", "p_isaiasmedinaangarita", ""]], kom: [["Gustavo Machado", "Komünist lider", "p_gustavomachadomorales", ""]] },
+    XSM: { fas: [["Ma Hongkui", "Ningxia valisi", "p_mahongkui", ""]], taf: [["Ma Bufang", "General", "p_mabufang", ""]] },
+    YEM: { taf: [["İmam Yahya", "Yemen İmamı ve Kralı", "p_yahyamuhammadhamideddin", ""]] },
+    YUN: { taf: [["Long Yun", "Yunnan valisi", "p_longyun", ""]] },
   };
+  // (1910 and 1914 alike: who led on a day follows from the dates)
   const LEADERS_1914 = {
-    GER: { dem: [["Friedrich Ebert", "Sosyal Demokrat Parti başkanı", "W_ebert", ""]], fas: [["Adolf Hitler", "Nasyonal Sosyalist lider", "W_hitler", ""]], kom: [["Karl Liebknecht", "Spartakist lider", "W_liebknecht", "1919-01-15"], ["Ernst Thälmann", "Komünist lider", "GER_thalmann", ""]], taf: [["II. Wilhelm", "Alman İmparatoru", "GER_wilhelm2", ""]] },
+    GER: { dem: [["August Bebel", "Sosyal Demokrat Parti başkanı", "o_augustbebel", "1913-08-13"], ["Friedrich Ebert", "Sosyal Demokrat Parti başkanı", "W_ebert", ""]], fas: [["Alfred von Tirpitz", "Büyük Amiral", "o_alfredvontirpitz", "1920-02-24"], ["Adolf Hitler", "Nasyonal Sosyalist lider", "W_hitler", ""]], kom: [["Karl Liebknecht", "Spartakist lider", "W_liebknecht", "1919-01-15"], ["Ernst Thälmann", "Komünist lider", "GER_thalmann", ""]], taf: [["II. Wilhelm", "Alman İmparatoru", "GER_wilhelm2", ""]] },
     AUH: { dem: [["Karl Renner", "Sosyal Demokrat lider", "AUS_renner", ""]], fas: [["Conrad von Hötzendorf", "Genelkurmay Başkanı", "W_conrad", ""]], kom: [["Béla Kun", "Komünist lider", "HUN_kun", ""]], taf: [["I. Franz Joseph", "Avusturya İmparatoru, Macaristan Kralı", "W_franzjoseph", "1916-11-21"], ["I. Karl", "Avusturya İmparatoru, Macaristan Kralı", "W_karl", ""]] },
-    RUS: { dem: [["Georgiy Lvov", "Geçici Hükümet başkanı", "W_lvov", "1917-07-21"], ["Aleksandr Kerenski", "Geçici Hükümet başkanı", "SOV_kerensky", ""]], fas: [["Lavr Kornilov", "General", "W_kornilov", ""]], kom: [["Vladimir Lenin", "Halk Komiserleri Konseyi başkanı", "W_lenin", ""]], taf: [["II. Nikolay", "Tüm Rusya'nın Çarı", "W_nicholas2", ""]] },
-    TUR: { dem: [["Prens Sabahaddin", "Ahrar Fırkası", "W_sabahaddin", ""]], fas: [["Enver Paşa", "Harbiye Nazırı", "W_enver", ""]], kom: [["Mustafa Suphi", "Türkiye Komünist Fırkası", "W_suphi", ""]], taf: [["V. Mehmed Reşad", "Osmanlı Padişahı", "W_mehmed5", "1918-07-03"], ["VI. Mehmed Vahdettin", "Osmanlı Padişahı", "W_mehmed6", ""]] },
-    ENG: { dem: [["H. H. Asquith", "Başbakan", "W_asquith", "1916-12-07"], ["David Lloyd George", "Başbakan", "W_lloydgeorge", ""]], kom: [["John Maclean", "Sosyalist lider", "W_maclean", ""]], taf: [["V. George", "Birleşik Krallık Kralı", "W_george5", ""]] },
-    FRA: { dem: [["René Viviani", "Başbakan", "W_viviani", "1915-10-29"], ["Aristide Briand", "Başbakan", "W_briand", "1917-11-16"], ["Georges Clemenceau", "Başbakan", "W_clemenceau", ""]], fas: [["Charles Maurras", "Action française", "W_maurras", ""]], kom: [["Jean Jaurès", "Sosyalist Parti lideri", "W_jaures", "1914-07-31"], ["Marcel Cachin", "Sosyalist lider", "W_cachin", ""]], taf: [["Joseph Joffre", "Başkomutan", "W_joffre", ""]] },
-    ITA: { dem: [["Antonio Salandra", "Başbakan", "W_salandra", "1916-06-18"], ["Paolo Boselli", "Başbakan", "W_boselli", "1917-10-30"], ["Vittorio Emanuele Orlando", "Başbakan", "W_orlando", ""]], fas: [["Gabriele D'Annunzio", "Milliyetçi şair", "W_dannunzio", ""]], kom: [["Amadeo Bordiga", "Sosyalist sol", "W_bordiga", ""]], taf: [["III. Vittorio Emanuele", "İtalya Kralı", "ITA_victoremmanuel", ""]] },
-    USA: { dem: [["Woodrow Wilson", "Başkan", "W_wilson", ""]], kom: [["Eugene V. Debs", "Sosyalist Parti lideri", "W_debs", ""]], taf: [["Theodore Roosevelt", "Eski başkan", "W_troosevelt", "1919-01-06"]] },
-    JAP: { dem: [["Ōkuma Şigenobu", "Başbakan", "W_okuma", ""]], fas: [["Yamagata Aritomo", "Genrō", "W_yamagata", ""]], kom: [["Katayama Sen", "Sosyalist lider", "W_katayama", ""]], taf: [["Taişo", "Japonya İmparatoru", "W_taisho", ""]] },
-    SER: { dem: [["Nikola Paşiç", "Başbakan", "W_pasic", ""]], fas: [["Dragutin Dimitriyeviç (Apis)", "Kara El", "W_apis", ""]], taf: [["I. Petar", "Sırbistan Kralı", "W_peter1", ""]] },
+    RUS: { dem: [["Pavel Milyukov", "Kadet Partisi lideri", "o_pavelmilyukov", "1917-03-15"], ["Georgiy Lvov", "Geçici Hükümet başkanı", "W_lvov", "1917-07-21"], ["Aleksandr Kerenski", "Geçici Hükümet başkanı", "SOV_kerensky", ""]], fas: [["Vladimir Purişkeviç", "Aşırı sağ lideri", "o_vladimirpurishkevich", "1917-03-15"], ["Lavr Kornilov", "General", "W_kornilov", ""]], kom: [["Vladimir Lenin", "Halk Komiserleri Konseyi başkanı", "W_lenin", ""]], taf: [["II. Nikolay", "Tüm Rusya'nın Çarı", "W_nicholas2", ""]] },
+    TUR: { dem: [["Prens Sabahaddin", "Ahrar Fırkası", "W_sabahaddin", ""]], fas: [["Enver Paşa", "İttihat ve Terakki önderi, Harbiye Nazırı", "W_enver", ""]], kom: [["Mustafa Suphi", "Türkiye Komünist Fırkası", "W_suphi", ""]], taf: [["V. Mehmed Reşad", "Osmanlı Padişahı", "W_mehmed5", "1918-07-03"], ["VI. Mehmed Vahdettin", "Osmanlı Padişahı", "W_mehmed6", ""]] },
+    ENG: { dem: [["H. H. Asquith", "Başbakan", "W_asquith", "1916-12-07"], ["David Lloyd George", "Başbakan", "W_lloydgeorge", ""]], fas: [["Lord Milner", "İmparatorluk birliği savunucusu", "o_alfredmilner", ""]], kom: [["John Maclean", "Sosyalist lider", "W_maclean", ""]], taf: [["VII. Edward", "Birleşik Krallık Kralı", "o_edwardvii", "1910-05-06"], ["V. George", "Birleşik Krallık Kralı", "W_george5", ""]] },
+    FRA: { dem: [["Aristide Briand", "Başbakan", "W_briand", "1911-03-02"], ["Joseph Caillaux", "Başbakan", "o_josephcaillaux", "1912-01-14"], ["Raymond Poincaré", "Cumhurbaşkanı", "o_raymondpoincare", "1914-06-13"], ["René Viviani", "Başbakan", "W_viviani", "1915-10-29"], ["Aristide Briand", "Başbakan", "W_briand", "1917-11-16"], ["Georges Clemenceau", "Başbakan", "W_clemenceau", ""]], fas: [["Charles Maurras", "Action française", "W_maurras", ""]], kom: [["Jean Jaurès", "Sosyalist Parti lideri", "W_jaures", "1914-07-31"], ["Marcel Cachin", "Sosyalist lider", "W_cachin", ""]], taf: [["Joseph Joffre", "Başkomutan", "W_joffre", ""]] },
+    ITA: { dem: [["Sidney Sonnino", "Başbakan", "o_sidneysonnino", "1910-03-31"], ["Luigi Luzzatti", "Başbakan", "o_luigiluzzatti", "1911-03-30"], ["Giovanni Giolitti", "Başbakan", "o_giovannigiolitti", "1914-03-21"], ["Antonio Salandra", "Başbakan", "W_salandra", "1916-06-18"], ["Paolo Boselli", "Başbakan", "W_boselli", "1917-10-30"], ["Vittorio Emanuele Orlando", "Başbakan", "W_orlando", ""]], fas: [["Gabriele D'Annunzio", "Milliyetçi şair", "W_dannunzio", ""]], kom: [["Amadeo Bordiga", "Sosyalist sol", "W_bordiga", ""]], taf: [["III. Vittorio Emanuele", "İtalya Kralı", "ITA_victoremmanuel", ""]] },
+    USA: { dem: [["William Howard Taft", "Başkan", "o_williamhowardtaft", "1913-03-04"], ["Woodrow Wilson", "Başkan", "W_wilson", ""]], kom: [["Eugene V. Debs", "Sosyalist Parti lideri", "W_debs", ""]], taf: [["Theodore Roosevelt", "Eski başkan", "W_troosevelt", "1919-01-06"]] },
+    JAP: { dem: [["Saionji Kinmochi", "Seiyūkai başkanı", "o_saionjikinmochi", "1914-04-16"], ["Ōkuma Şigenobu", "Başbakan", "W_okuma", ""]], fas: [["Yamagata Aritomo", "Genrō", "W_yamagata", ""]], kom: [["Katayama Sen", "Sosyalist lider", "W_katayama", ""]], taf: [["Meiji", "Japonya İmparatoru", "o_emperormeiji", "1912-07-30"], ["Taişo", "Japonya İmparatoru", "W_taisho", ""]] },
+    SER: { dem: [["Nikola Paşiç", "Başbakan", "W_pasic", ""]], fas: [["Dragutin Dimitriyeviç (Apis)", "Kara El", "W_apis", ""]], kom: [["Dimitriye Tutsoviç", "Sosyal Demokrat Parti lideri", "o_dimitrijetucovic", "1914-11-20"]], taf: [["I. Petar", "Sırbistan Kralı", "W_peter1", ""]] },
     MNT: { taf: [["I. Nikola", "Karadağ Kralı", "W_nikola", ""]] },
-    BUL: { dem: [["Aleksandır Stamboliyski", "Çiftçi Birliği lideri", "W_stamboliyski", ""]], kom: [["Dimitır Blagoev", "Sosyalist lider", "W_blagoev", ""]], taf: [["I. Ferdinand", "Bulgaristan Çarı", "W_ferdinand_bul", "1918-10-03"], ["III. Boris", "Bulgaristan Çarı", "BUL_boris", ""]] },
-    ROM: { dem: [["Ion I. C. Brătianu", "Başbakan", "W_bratianu", ""]], kom: [["Kristian Rakovski", "Sosyalist lider", "W_rakovsky", ""]], taf: [["I. Carol", "Romanya Kralı", "W_carol1", "1914-10-10"], ["I. Ferdinand", "Romanya Kralı", "W_ferdinand_rom", ""]] },
-    GRE: { dem: [["Elefterios Venizelos", "Başbakan", "W_venizelos", ""]], taf: [["I. Konstantinos", "Yunanistan Kralı", "W_constantine", "1917-06-11"], ["Aleksandros", "Yunanistan Kralı", "W_alexander", ""]] },
-    BEL: { dem: [["I. Albert", "Belçikalıların Kralı", "W_albert1", ""]] },
+    BUL: { dem: [["Aleksandır Stamboliyski", "Çiftçi Birliği lideri", "W_stamboliyski", ""]], fas: [["Vasil Radoslavov", "Liberal Parti lideri", "o_vasilradoslavov", ""]], kom: [["Dimitır Blagoev", "Sosyalist lider", "W_blagoev", ""]], taf: [["I. Ferdinand", "Bulgaristan Çarı", "W_ferdinand_bul", "1918-10-03"], ["III. Boris", "Bulgaristan Çarı", "BUL_boris", ""]] },
+    ROM: { dem: [["Ion I. C. Brătianu", "Başbakan", "W_bratianu", ""]], fas: [["A. C. Cuza", "Milliyetçi Demokrat Parti lideri", "o_accuza", ""]], kom: [["Kristian Rakovski", "Sosyalist lider", "W_rakovsky", ""]], taf: [["I. Carol", "Romanya Kralı", "W_carol1", "1914-10-10"], ["I. Ferdinand", "Romanya Kralı", "W_ferdinand_rom", ""]] },
+    GRE: { dem: [["Stefanos Dragumis", "Başbakan", "o_stefanosdragoumis", "1910-10-18"], ["Elefterios Venizelos", "Başbakan", "W_venizelos", ""]], kom: [["Avraam Benaroya", "Sosyalist Federasyon lideri", "o_avraambenaroya", ""]], taf: [["I. Georgios", "Yunanistan Kralı", "o_georgeiofgreece", "1913-03-18"], ["I. Konstantinos", "Yunanistan Kralı", "W_constantine", "1917-06-11"], ["Aleksandros", "Yunanistan Kralı", "W_alexander", ""]] },
+    BEL: { dem: [["I. Albert", "Belçikalıların Kralı", "W_albert1", ""]], kom: [["Émile Vandervelde", "İşçi Partisi lideri", "o_emilevandervelde", ""]], taf: [["Charles de Broqueville", "Katolik Parti lideri", "o_charlesdebroqueville", ""]] },
     CHI: { dem: [["Sun Yat-sen", "Kuomintang lideri", "W_sunyatsen", ""]], kom: [["Chen Duxiu", "Sol aydın", "W_chenduxiu", ""]], taf: [["Yuan Şikay", "Cumhurbaşkanı", "W_yuan", "1916-06-06"], ["Li Yuanhong", "Cumhurbaşkanı", "W_li", "1917-07-17"], ["Feng Guozhang", "Cumhurbaşkanı", "W_feng", "1918-10-10"], ["Xu Shichang", "Cumhurbaşkanı", "W_xu", ""]] },
-    POR: { dem: [["Bernardino Machado", "Cumhurbaşkanı", "POR_machado", ""]] },
-    SPR: { dem: [["XIII. Alfonso", "İspanya Kralı", "SPR_alfonso", ""]] },
-    SWE: { dem: [["V. Gustaf", "İsveç Kralı", "SWE_gustaf", ""]] },
-    NOR: { dem: [["VII. Haakon", "Norveç Kralı", "NOR_haakon", ""]] },
-    DEN: { dem: [["X. Christian", "Danimarka Kralı", "DEN_christian", ""]] },
-    HOL: { dem: [["Wilhelmina", "Hollanda Kraliçesi", "HOL_wilhelmina", ""]] },
+    POR: { dem: [["Teófilo Braga", "Cumhuriyetçi lider", "o_teofilobraga", "1911-08-24"], ["Manuel de Arriaga", "Cumhurbaşkanı", "o_manueldearriaga", "1915-05-26"], ["Bernardino Machado", "Cumhurbaşkanı", "POR_machado", ""]], taf: [["II. Manuel", "Portekiz Kralı", "o_manueliiofportugal", ""]] },
+    SPR: { dem: [["José Canalejas", "Başbakan", "o_josecanalejasymendez", "1912-11-12"], ["Eduardo Dato", "Başbakan", "o_eduardodato", ""]], fas: [["Antonio Maura", "Muhafazakâr lider", "o_antoniomaura", ""]], kom: [["Pablo Iglesias", "Sosyalist İşçi Partisi lideri", "o_pabloiglesiasposse", ""]], taf: [["XIII. Alfonso", "İspanya Kralı", "SPR_alfonso", ""]] },
+    SWE: { dem: [["Arvid Lindman", "Başbakan", "o_arvidlindman", "1911-10-07"], ["Karl Staaff", "Başbakan", "o_karlstaaff", "1914-02-17"], ["Hjalmar Hammarskjöld", "Başbakan", "o_hjalmarhammarskjold", "1917-03-30"], ["Hjalmar Branting", "Sosyal Demokrat lider", "o_hjalmarbranting", ""]], kom: [["Zeth Höglund", "Sol sosyalist lider", "o_zethhoglund", ""]], taf: [["V. Gustaf", "İsveç Kralı", "SWE_gustaf", ""]] },
+    NOR: { dem: [["Gunnar Knudsen", "Başbakan", "o_gunnarknudsen", ""]], kom: [["Martin Tranmæl", "Sol sosyalist lider", "o_martintranmael", ""]], taf: [["VII. Haakon", "Norveç Kralı", "NOR_haakon", ""]] },
+    DEN: { dem: [["Carl Theodor Zahle", "Başbakan", "o_carltheodorzahle", ""]], taf: [["VIII. Frederik", "Danimarka Kralı", "o_frederickviiiofdenmark", "1912-05-14"], ["X. Christian", "Danimarka Kralı", "DEN_christian", ""]] },
+    HOL: { dem: [["Theo Heemskerk", "Başbakan", "o_theoheemskerk", "1913-08-29"], ["Pieter Cort van der Linden", "Başbakan", "o_pietercortvanderlinden", ""]], kom: [["David Wijnkoop", "Sosyal Demokrat (Tribün) lider", "o_davidwijnkoop", ""]], taf: [["Wilhelmina", "Hollanda Kraliçesi", "HOL_wilhelmina", ""]] },
     NEJ: { taf: [["Abdülaziz bin Suud", "Necd Emiri", "SAU_ibnsaud", ""]] },
-    CAN: { dem: [["Robert Borden", "Başbakan", "W_borden", ""]] },
-    AST: { dem: [["Andrew Fisher", "Başbakan", "W_fisher", "1915-10-27"], ["Billy Hughes", "Başbakan", "W_hughes", ""]] },
-    NZL: { dem: [["William Massey", "Başbakan", "W_massey", ""]] },
-    SAF: { dem: [["Louis Botha", "Başbakan", "W_botha", ""]] },
-    GEA: { taf: [["Paul von Lettow-Vorbeck", "Schutztruppe komutanı", "W_lettow", ""]] },
-    PER: { taf: [["Ahmed Şah Kaçar", "İran Şahı", "W_ahmadshah", ""]] },
-    ETH: { taf: [["Lic İyasu", "Habeşistan İmparatoru", "W_iyasu", "1916-09-27"], ["Ras Tafari (Hayle Selasiye)", "Naip", "ETH_selassie", ""]] },
-    SIA: { taf: [["Vajiravudh (VI. Rama)", "Siyam Kralı", "W_vajiravudh", ""]] },
-    MEX: { taf: [["Venustiano Carranza", "Devlet Başkanı", "W_carranza", ""]] },
-    BRA: { dem: [["Venceslau Brás", "Devlet Başkanı", "W_bras", ""]] },
+    CAN: { dem: [["Wilfrid Laurier", "Başbakan", "o_wilfridlaurier", "1911-10-10"], ["Robert Borden", "Başbakan", "W_borden", ""]], kom: [["J. S. Woodsworth", "Sosyalist lider", "o_jswoodsworth", ""]] },
+    AST: { dem: [["Alfred Deakin", "Başbakan", "o_alfreddeakin", "1910-04-29"], ["Andrew Fisher", "Başbakan", "W_fisher", "1915-10-27"], ["Billy Hughes", "Başbakan", "W_hughes", ""]] },
+    NZL: { dem: [["Joseph Ward", "Başbakan", "o_josephward", "1912-03-28"], ["William Massey", "Başbakan", "W_massey", ""]], kom: [["Harry Holland", "Sosyalist lider", "o_harryholland", ""]] },
+    SAF: { dem: [["Louis Botha", "Başbakan", "W_botha", ""]], fas: [["J. B. M. Hertzog", "Boer milliyetçisi, general", "o_jbmhertzog", ""]], taf: [["Jan Smuts", "General", "o_jansmuts", ""]] },
+    GEA: { taf: [["Albrecht von Rechenberg", "Vali", "o_albrechtvonrechenberg", "1912-04-22"], ["Paul von Lettow-Vorbeck", "Schutztruppe komutanı", "W_lettow", ""]] },
+    PER: { dem: [["Settar Han", "Meşrutiyet önderi", "o_sattarkhan", "1914-11-16"]], taf: [["Ahmed Şah Kaçar", "İran Şahı", "W_ahmadshah", ""]] },
+    ETH: { taf: [["II. Menelik", "Habeşistan İmparatoru", "o_menelikii", "1913-12-12"], ["Lic İyasu", "Habeşistan İmparatoru", "W_iyasu", "1916-09-27"], ["Ras Tafari (Hayle Selasiye)", "Naip", "ETH_selassie", ""]] },
+    SIA: { taf: [["Chulalongkorn (V. Rama)", "Siyam Kralı", "o_chulalongkorn", "1910-10-23"], ["Vajiravudh (VI. Rama)", "Siyam Kralı", "W_vajiravudh", ""]] },
+    MEX: { dem: [["Francisco Madero", "Demokrat muhalefet lideri", "o_franciscoimadero", "1913-02-22"], ["Álvaro Obregón", "General", "o_alvaroobregon", ""]], kom: [["Emiliano Zapata", "Köylü devrimci", "o_emilianozapata", "1919-04-10"]], taf: [["Porfirio Díaz", "Devlet Başkanı", "o_porfiriodiaz", "1911-05-25"], ["Victoriano Huerta", "General", "o_victorianohuerta", "1914-07-15"], ["Venustiano Carranza", "Devlet Başkanı", "W_carranza", ""]] },
+    BRA: { dem: [["Nilo Peçanha", "Devlet Başkanı", "o_nilopecanha", "1910-11-15"], ["Hermes da Fonseca", "Devlet Başkanı", "o_hermesdafonseca", "1914-11-15"], ["Venceslau Brás", "Devlet Başkanı", "W_bras", ""]], taf: [["Pinheiro Machado", "Muhafazakâr Cumhuriyetçi lider", "o_josegomespinheiromachado", "1915-09-08"]] },
+    RAJ: { dem: [["Gopal Krişna Gokhale", "Hindistan Ulusal Kongresi lideri", "o_gopalkrishnagokhale", "1915-02-19"], ["Mahatma Gandi", "Hindistan Ulusal Kongresi lideri", "o_mahatmagandhi", ""]], kom: [["M. N. Roy", "Devrimci lider", "o_mnroy", ""]], taf: [["Lord Minto", "Genel Vali", "o_gilbertelliotmurraykynynmound", "1910-11-23"], ["Lord Hardinge", "Genel Vali", "o_charleshardinge", "1916-04-04"], ["Lord Chelmsford", "Genel Vali", "o_fredericthesiger", ""]] },
+    KAM: { taf: [["Theodor Seitz", "Vali", "o_theodorseitz", "1910-08-27"], ["Karl Ebermaier", "Vali", "o_karlebermaier", ""]] },
+    GSW: { taf: [["Bruno von Schuckmann", "Vali", "o_brunovonschuckmann", "1910-08-27"]] },
+    GNG: { taf: [["Albert Hahl", "Vali", "o_alberthahl", ""]] },
+    ARG: { dem: [["José Figueroa Alcorta", "Devlet Başkanı", "o_josefigueroaalcorta", "1910-10-12"], ["Roque Sáenz Peña", "Devlet Başkanı", "o_roquesaenzpena", "1914-08-09"], ["Victorino de la Plaza", "Devlet Başkanı", "o_victorinodelaplaza", "1916-10-12"], ["Hipólito Yrigoyen", "Devlet Başkanı", "o_hipolitoyrigoyen", ""]], kom: [["Juan B. Justo", "Sosyalist Parti lideri", "o_juanbjusto", ""]] },
+    CHL: { dem: [["Pedro Montt", "Devlet Başkanı", "o_pedromontt", "1910-08-16"], ["Ramón Barros Luco", "Devlet Başkanı", "o_ramonbarrosluco", "1915-12-23"], ["Juan Luis Sanfuentes", "Devlet Başkanı", "o_juanluissanfuentes", ""]], kom: [["Luis Emilio Recabarren", "Sosyalist işçi lideri", "o_luisemiliorecabarren", ""]] },
+    PRU: { dem: [["Guillermo Billinghurst", "Demokrat Parti lideri", "o_guillermobillinghurst", "1915-06-28"]], taf: [["Augusto B. Leguía", "Devlet Başkanı", "o_augustobleguia", "1912-09-24"], ["Óscar R. Benavides", "Devlet Başkanı", "o_oscarrbenavides", "1915-08-18"], ["José Pardo", "Devlet Başkanı", "o_josepardoybarreda", ""]] },
+    COL: { dem: [["Ramón González Valencia", "Devlet Başkanı", "o_ramongonzalezvalencia", "1910-08-07"], ["Carlos Eugenio Restrepo", "Devlet Başkanı", "o_carloseugeniorestrepo", "1914-08-07"], ["José Vicente Concha", "Devlet Başkanı", "o_josevicenteconcha", ""]] },
+    VEN: { taf: [["Juan Vicente Gómez", "General, Devlet Başkanı", "o_juanvicentegomez", ""]] },
+    CUB: { dem: [["José Miguel Gómez", "Devlet Başkanı", "o_josemiguelgomez", "1913-05-20"], ["Mario García Menocal", "Devlet Başkanı", "o_mariogarciamenocal", ""]] },
+    URG: { dem: [["Claudio Williman", "Devlet Başkanı", "o_claudiowilliman", "1911-03-01"], ["José Batlle y Ordóñez", "Devlet Başkanı", "o_josebatlleyordonez", ""]] },
+    BOL: { taf: [["Eliodoro Villazón", "Devlet Başkanı", "o_eliodorovillazon", "1913-08-14"], ["Ismael Montes", "Devlet Başkanı", "o_ismaelmontes", ""]] },
+    PAR: { taf: [["Eduardo Schaerer", "Liberal Parti lideri", "o_eduardoschaerer", ""]] },
+    ECU: { taf: [["Eloy Alfaro", "Devlet Başkanı", "o_eloyalfaro", "1911-08-11"], ["Leónidas Plaza", "Devlet Başkanı", "o_leonidasplaza", ""]] },
+    GUA: { taf: [["Manuel Estrada Cabrera", "Devlet Başkanı", "o_manuelestradacabrera", ""]] },
+    NIC: { taf: [["José Madriz", "Devlet Başkanı", "o_josemadriz", "1910-08-20"], ["Adolfo Díaz", "Devlet Başkanı", "o_adolfodiaz", ""]] },
+    HON: { taf: [["Miguel R. Dávila", "Devlet Başkanı", "o_miguelrdavila", "1911-03-28"], ["Manuel Bonilla", "Devlet Başkanı", "o_manuelbonilla", "1913-03-21"], ["Francisco Bertrand", "Devlet Başkanı", "o_franciscobertrand", ""]] },
+    ELS: { taf: [["Fernando Figueroa", "Devlet Başkanı", "o_fernandofigueroa", "1911-03-01"], ["Manuel Enrique Araujo", "Devlet Başkanı", "o_manuelenriquearaujo", "1913-02-09"], ["Carlos Meléndez", "Devlet Başkanı", "o_carlosmelendezramirez", ""]] },
+    COS: { dem: [["Cleto González Víquez", "Devlet Başkanı", "o_cletogonzalezviquez", "1910-05-08"], ["Ricardo Jiménez Oreamuno", "Devlet Başkanı", "o_ricardojimenezoreamuno", ""]] },
+    PAN: { dem: [["José Domingo de Obaldía", "Devlet Başkanı", "o_josedomingodeobaldia", "1910-03-01"], ["Belisario Porras", "Liberal Parti lideri", "o_belisarioporrasbarahona", ""]] },
+    HAI: { dem: [["Rosalvo Bobo", "Siyasetçi, hekim", "o_rosalvobobo", ""]], taf: [["Antoine Simon", "Devlet Başkanı", "o_francoiscantoinesimon", "1911-08-03"], ["Cincinnatus Leconte", "Devlet Başkanı", "o_cincinnatusleconte", "1912-08-08"]] },
+    DOM: { taf: [["Ramón Cáceres", "Devlet Başkanı", "o_ramoncaceres", "1911-11-19"], ["Desiderio Arias", "General", "o_desiderioarias", ""]] },
+    LIB: { dem: [["Arthur Barclay", "Devlet Başkanı", "o_arthurbarclay", "1912-01-01"], ["Daniel E. Howard", "Devlet Başkanı", "o_danieledwardhoward", ""]] },
+    AFG: { taf: [["Habibullah Han", "Afganistan Emiri", "o_habibullahkhan", "1919-02-20"], ["Amanullah Han", "Afganistan Emiri", "o_amanullahkhan", ""]] },
+    NEP: { taf: [["Çandra Şamşer Rana", "Başbakan", "o_chandrashumsherjungbahadurrana", ""]] },
+    BHU: { taf: [["Ugyen Wangchuck", "Bhutan Kralı", "o_ugyenwangchuck", ""]] },
+    TIB: { taf: [["13. Dalay Lama", "Tibet'in lideri", "o_13thdalailama", ""]] },
+    OMA: { taf: [["Faysal bin Türki", "Maskat ve Umman Sultanı", "o_faisalbinturki", "1913-10-04"], ["Teymur bin Faysal", "Maskat ve Umman Sultanı", "o_taimurbinfeisal", ""]] },
+    LUX: { dem: [["Paul Eyschen", "Başbakan", "o_pauleyschen", "1915-10-11"]], taf: [["IV. Guillaume", "Lüksemburg Büyük Dükü", "o_williamiv", "1912-02-25"], ["Marie-Adélaïde", "Lüksemburg Büyük Düşesi", "o_marieadelaide", ""]] },
+    SWI: { dem: [["Robert Comtesse", "Konfederasyon Başkanı", "o_robertcomtesse", "1912-04-04"], ["Giuseppe Motta", "Federal Konsey üyesi", "o_giuseppemotta", ""]], kom: [["Robert Grimm", "Sosyal Demokrat lider", "o_robertgrimm", ""]], taf: [["Ulrich Wille", "General", "o_ulrichwille", ""]] },
+    KOR: { dem: [["Ahn Changho", "Bağımsızlık hareketi önderi", "o_ahnchangho", ""]], kom: [["Yi Donghwi", "Bağımsızlık hareketi, sosyalist lider", "o_yitonghwi", ""]], taf: [["Sunjong", "Kore İmparatoru", "o_sunjongofkorea", ""]] },
+    MOR: { taf: [["Abdülhafız", "Fas Sultanı", "o_abdalhafidofmorocco", "1912-08-13"], ["Mevlay Yusuf", "Fas Sultanı", "o_yusefofmorocco", ""]] },
+    ALB: { dem: [["İsmail Kemal", "Bağımsızlık önderi", "o_ismailqemali", ""]], taf: [["Wilhelm zu Wied", "Arnavutluk Prensi", "o_william", "1914-09-03"], ["Esad Paşa Toptani", "General", "o_essadpashatoptani", ""]] },
   };
+  // (1910: China is still the Qing's, its regent for the child emperor; the general who became president waits)
+  if (WW10) Object.assign(LEADERS_1914.CHI, { taf: [["Prens Chun", "Naip (İmparator Puyi adına)", "o_zaifeng", ""]], fas: [["Yuan Şikay", "General", "W_yuan", "1916-06-06"]] });
   // 2026: those in office on 1 January 2026 (a successor already elected then follows by date); under another ideology
   // the one who would lead only where there is a real counterpart: the opposition's leader under a democracy, the
   // Communist Party's leader under communism, the monarch of a constitutional monarchy for a non-aligned government.
@@ -7895,8 +8026,11 @@
   };
   // (the 2026 portraits are two pictures, game/leaders/modern.jpg and modern2.jpg: grids ten across, in these orders)
   const ATLAS_COLS = 10, ATLAS = ["m_ALG_tebboune", "m_ARG_milei", "m_ARM_pashinyan", "m_AST_albanese", "m_AUS_stocker", "m_AZR_aliyev", "m_BAN_yunus", "m_BEL_dewever", "m_BEL_philippe", "m_BLR_lukashenko", "m_BLR_tsikhanouskaya", "m_BRA_lula", "m_CAN_carney", "m_CHI_lai", "m_CHL_boric", "m_CHL_jara", "m_CHL_kast", "m_COL_petro", "m_CUB_diazcanel", "m_CUB_ferrer", "m_CZE_babis", "m_DEN_frederik", "m_DEN_frederiksen", "m_EGY_sisi", "m_ENG_charles", "m_ENG_starmer", "m_ETH_abiy", "m_FIN_stubb", "m_FRA_macron", "m_FRA_roussel", "m_GEO_kobakhidze", "m_GER_merz", "m_GRE_koutsoumpas", "m_GRE_mitsotakis", "m_HOL_jetten", "m_HOL_schoof", "m_HOL_willem", "m_HUN_orban", "m_INS_prabowo", "m_IRE_martin", "m_IRQ_sudani", "m_ISR_netanyahu", "m_ITA_meloni", "m_JAP_naruhito", "m_JAP_takaichi", "m_JAP_tamura", "m_JOR_abdullah", "m_KAZ_tokayev", "m_KEN_ruto", "m_KOR_lee", "m_MAL_anwar", "m_MEX_sheinbaum", "m_MOR_akhannouch", "m_MOR_mohammed6", "m_NGA_tinubu", "m_NOR_harald", "m_NOR_store", "m_NZL_luxon", "m_PAK_sharif", "m_PER_khamenei", "m_PER_pahlavi", "m_PHI_marcos", "m_POL_tusk", "m_POR_montenegro", "m_POR_raimundo", "m_PRC_xi", "m_PRK_kim", "m_QAT_tamim", "m_RAJ_baby", "m_RAJ_modi", "m_ROM_dan", "m_SAF_ramaphosa", "m_SAU_mbs", "m_SER_vucic", "m_SIA_anutin", "m_SIA_vajiralongkorn", "m_SNG_wong", "m_SOV_navalnaya", "m_SOV_putin", "m_SOV_zyuganov", "m_SPR_felipe", "m_SPR_sanchez", "m_SPR_santiago", "m_SWE_carl", "m_SWE_kristersson", "m_SYR_sharaa", "m_TUR_erdogan", "m_TUR_okuyan", "m_UAE_mbz", "m_UKR_zelensky", "m_USA_trump", "m_UZB_mirziyoyev", "m_VEN_machado", "m_VEN_maduro", "m_VIN_tolam"];
+  // (22 December 2026: portraits added to 1910 and 1936, old1910.jpg and old1936.jpg, by the same rule)
+  const ATLAS_1910 = ["o_13thdalailama", "o_abdalhafidofmorocco", "o_accuza", "o_adolfodiaz", "o_ahnchangho", "o_alberthahl", "o_albrechtvonrechenberg", "o_alfreddeakin", "o_alfredmilner", "o_alfredvontirpitz", "o_alvaroobregon", "o_amanullahkhan", "o_antoniomaura", "o_arthurbarclay", "o_arvidlindman", "o_augustbebel", "o_augustobleguia", "o_avraambenaroya", "o_belisarioporrasbarahona", "o_brunovonschuckmann", "o_carloseugeniorestrepo", "o_carlosmelendezramirez", "o_carltheodorzahle", "o_chandrashumsherjungbahadurrana", "o_charlesdebroqueville", "o_charleshardinge", "o_chulalongkorn", "o_cincinnatusleconte", "o_claudiowilliman", "o_cletogonzalezviquez", "o_danieledwardhoward", "o_davidwijnkoop", "o_desiderioarias", "o_dimitrijetucovic", "o_eduardodato", "o_eduardoschaerer", "o_edwardvii", "o_eliodorovillazon", "o_eloyalfaro", "o_emilevandervelde", "o_emilianozapata", "o_emperormeiji", "o_essadpashatoptani", "o_faisalbinturki", "o_fernandofigueroa", "o_franciscobertrand", "o_franciscoimadero", "o_francoiscantoinesimon", "o_frederickviiiofdenmark", "o_fredericthesiger", "o_georgeiofgreece", "o_gilbertelliotmurraykynynmound", "o_giovannigiolitti", "o_giuseppemotta", "o_gopalkrishnagokhale", "o_guillermobillinghurst", "o_gunnarknudsen", "o_habibullahkhan", "o_harryholland", "o_hermesdafonseca", "o_hipolitoyrigoyen", "o_hjalmarbranting", "o_hjalmarhammarskjold", "o_ismaelmontes", "o_ismailqemali", "o_jansmuts", "o_jbmhertzog", "o_josebatlleyordonez", "o_josecanalejasymendez", "o_josedomingodeobaldia", "o_josefigueroaalcorta", "o_josegomespinheiromachado", "o_josemadriz", "o_josemiguelgomez", "o_josepardoybarreda", "o_josephcaillaux", "o_josephward", "o_josevicenteconcha", "o_jswoodsworth", "o_juanbjusto", "o_juanluissanfuentes", "o_juanvicentegomez", "o_karlebermaier", "o_karlstaaff", "o_leonidasplaza", "o_luigiluzzatti", "o_luisemiliorecabarren", "o_mahatmagandhi", "o_manuelbonilla", "o_manueldearriaga", "o_manuelenriquearaujo", "o_manuelestradacabrera", "o_manueliiofportugal", "o_marieadelaide", "o_mariogarciamenocal", "o_martintranmael", "o_menelikii", "o_miguelrdavila", "o_mnroy", "o_nilopecanha", "o_oscarrbenavides", "o_pabloiglesiasposse", "o_pauleyschen", "o_pavelmilyukov", "o_pedromontt", "o_pietercortvanderlinden", "o_porfiriodiaz", "o_ramonbarrosluco", "o_ramoncaceres", "o_ramongonzalezvalencia", "o_raymondpoincare", "o_ricardojimenezoreamuno", "o_robertcomtesse", "o_robertgrimm", "o_roquesaenzpena", "o_rosalvobobo", "o_saionjikinmochi", "o_sattarkhan", "o_sidneysonnino", "o_stefanosdragoumis", "o_sunjongofkorea", "o_taimurbinfeisal", "o_teofilobraga", "o_theodorseitz", "o_theoheemskerk", "o_ugyenwangchuck", "o_ulrichwille", "o_vasilradoslavov", "o_victorianohuerta", "o_victorinodelaplaza", "o_vladimirpurishkevich", "o_wilfridlaurier", "o_william", "o_williamhowardtaft", "o_williamiv", "o_yitonghwi", "o_yusefofmorocco", "o_zaifeng", "o_zethhoglund"];
+  const ATLAS_1936 = ["p_abdalilah", "p_abdullahiofjordan", "p_agustinpedrojusto", "p_ahmadaljaberalsabah", "p_alfonsolopezpumarejo", "p_alfredobaldomir", "p_amanullahkhan", "p_anandamahidol", "p_anandynamar", "p_anastasiosomozagarcia", "p_archibaldwavell", "p_arnulfoarias", "p_arthurgrenfellwauchope", "p_arturoalessandri", "p_baichongxi", "p_becharaelkhoury", "p_bernardfreyberg", "p_bishweshwarprasadkoirala", "p_blasrocacalderio", "p_brynjolfurbjarnason", "p_carlosalbertoarroyodelrio", "p_carlosibanezdelcampo", "p_charlotte", "p_davidtoro", "p_demchugdongrub", "p_dfmalan", "p_edwinbarclay", "p_eleazarlopezcontreras", "p_eliaslafertte", "p_elielescot", "p_emileedde", "p_emilioaguinaldo", "p_enriquepenaranda", "p_ericcampbell", "p_eusebioayala", "p_federicolaredobru", "p_federicopaez", "p_freemanfreemanthomas", "p_fulgenciobatista", "p_gabrielterra", "p_georgioskondylis", "p_germanbusch", "p_ghaziofiraq", "p_gilbertovieirawhite", "p_giuseppemotta", "p_gustavomachadomorales", "p_harmodioariasmadrid", "p_haroldmacmichael", "p_hashimalatassi", "p_henriguisan", "p_hermannjonasson", "p_hernansileszuazo", "p_higiniomorinigo", "p_irajeskandari", "p_isaiasmedinaangarita", "p_jacquesroumain", "p_jamphelyeshegyaltsen", "p_jansmuts", "p_jawaharlalnehru", "p_jbmhertzog", "p_jigmewangchuck", "p_joaquinbalaguer", "p_jorgegonzalezvonmarees", "p_jorgeubico", "p_joseagripinobarnet", "p_josefelixestigarribia", "p_joseluistejadasorzano", "p_josemariavelascoibarra", "p_josephbech", "p_joseplaurel", "p_juanantoniorios", "p_juanbautistasacasa", "p_juanbosch", "p_juandemostenesarosemena", "p_juanjosearevalo", "p_juddhashumsherjungbahadurrana", "p_khalidbakdash", "p_laureanogomez", "p_leoncortescastro", "p_leonnicole", "p_lijishen", "p_lizongren", "p_longyun", "p_luisbatlleberres", "p_luistaruc", "p_mabufang", "p_mahongkui", "p_manuelfresco", "p_manuellquezon", "p_manuelmoravalverde", "p_manuelpradougarteche", "p_marcelotorcuatodealvear", "p_marcelpiletgolaz", "p_maximilianohernandezmartinez", "p_mazhongying", "p_michaeljosephsavage", "p_mohammadzahirshah", "p_olafurthors", "p_oscarrbenavides", "p_oswaldpirow", "p_pcjoshi", "p_pedroaguirrecerda", "p_peterfraser", "p_phrayaphahonphonphayuhasena", "p_pierredupong", "p_plaekphibunsongkhram", "p_pridibanomyong", "p_rafaelangelcalderonguardia", "p_rafaelfranco", "p_rafaeltrujillo", "p_ramoncastillo", "p_ramongrau", "p_rashidalialgaylani", "p_ricardoadolfodelaguardiaarango", "p_ricardojimenezoreamuno", "p_robertomariaortiz", "p_romulobetancourt", "p_saidbintaimur", "p_sanzonosaka", "p_sergioosmena", "p_shengshicai", "p_shukrialquwatli", "p_steniovincent", "p_subhaschandrabose", "p_taqiarani", "p_tiburciocariasandino", "p_tribhuvanofnepal", "p_vicentelombardotoledano", "p_victorhope", "p_victoriocodovilla", "p_victorraulhayadelatorre", "p_williamtubman", "p_yahyamuhammadhamideddin", "p_yanxishan", "p_yusufsalmanyusuf", "p_zenonbernard"];
   const ATLAS2 = ["m_AFG_mesud", "m_ALB_rama", "m_ANG_lourenco", "m_ARG_bregman", "m_AUS_habsburg", "m_AUS_hopfgartner", "m_AZR_kerimli", "m_BAN_selim", "m_BEL_hedebouw", "m_BHR_khalifa", "m_BHR_selman", "m_BHU_tobgay", "m_BHU_wangchuck", "m_BLZ_briceno", "m_BOL_pereira", "m_BOS_kristo", "m_BOT_boko", "m_BRA_bertrand", "m_BRB_mottley", "m_BRD_ndayishimiye", "m_BRM_hlaing", "m_BRM_kyi", "m_BRN_bolkiah", "m_BUL_simeon", "m_BUL_zhelyazkov", "m_CAM_manet", "m_CAM_rainsy", "m_CAR_touadera", "m_CHA_deby", "m_CMR_bakary", "m_CMR_biya", "m_COG_tshisekedi", "m_COS_robles", "m_CRO_plenkovic", "m_CYN_erhurman", "m_CYP_christodoulides", "m_CYP_stefanu", "m_CZE_konecna", "m_DAH_talon", "m_DJI_guelleh", "m_DOM_abinader", "m_ECU_noboa", "m_EGY_tantavi", "m_ELS_bukele", "m_ENG_griffiths", "m_EQG_mbasogo", "m_ERI_afwerki", "m_EST_michal", "m_ETH_mideksa", "m_FIJ_rabuka", "m_FRA_dorleans", "m_GAB_nguema", "m_GEO_bagrationi", "m_GER_friedrich", "m_GHA_mahama", "m_GNA_doumbouya", "m_GRE_pavlos", "m_GUA_arevalo", "m_GYA_ali", "m_HON_castro", "m_HUN_thurmer", "m_ICE_frostadottir", "m_INS_hamengkubuwono", "m_IRQ_allavi", "m_IRQ_fehmi", "m_ISR_avde", "m_ITA_acerbo", "m_ITA_filiberto", "m_IVO_ouattara", "m_JAM_holness", "m_JOR_rezzaz", "m_KAZ_ablyazov", "m_KOS_kurti", "m_KUW_alsabah", "m_KUW_elberrak", "m_KYR_japarov", "m_LAO_sisoulith", "m_LAT_rinkevics", "m_LBA_almenfi", "m_LBA_basaga", "m_LEB_aoun", "m_LEB_garib", "m_LIB_boakai", "m_LIE_alois", "m_LIE_haas", "m_LIT_nauseda", "m_LSO_letsie", "m_LUX_frieden", "m_LUX_guillaume", "m_MAC_mickoski", "m_MAD_randrianirina", "m_MAL_ibrahim", "m_MCO_albert", "m_MLD_muizzu", "m_MLI_goita", "m_MLT_abela", "m_MLW_mutharika", "m_MNT_spajic", "m_MOL_sandu", "m_MOL_voronin", "m_MON_khurelsukh", "m_MRT_ghazouani", "m_MZB_chapo", "m_NEP_dahal", "m_NEP_gyanendra", "m_NEP_karki", "m_NGR_tchiani", "m_NIC_maradiaga", "m_NIC_ortega", "m_NMB_nandindaitwah", "m_NOR_martinussen", "m_OMA_tariq", "m_PAK_han", "m_PAL_abbas", "m_PAN_mulino", "m_PAR_pena", "m_PNG_marape", "m_POR_pio", "m_PRC_dan", "m_PRK_yongho", "m_PRU_cerron", "m_PRU_jeri", "m_RCG_nguesso", "m_ROM_margareta", "m_RWA_ingabire", "m_RWA_kagame", "m_SDS_mayardit", "m_SEN_faye", "m_SER_karadordevic", "m_SIE_bio", "m_SLO_fico", "m_SLV_golob", "m_SOL_abdullahi", "m_SOM_mohamud", "m_SRL_dissanayake", "m_SRL_silva", "m_SUD_alburhan", "m_SUD_hamduk", "m_SUR_geerlingssimons", "m_SWI_parmelin", "m_SWZ_iii", "m_SYR_sabra", "m_TAJ_kebiri", "m_TAJ_rahmon", "m_TML_ramoshorta", "m_TMS_berdimuhamedow", "m_TOG_gnassingbe", "m_TON_tupou", "m_TRI_persadbissessar", "m_TUN_saied", "m_TZN_hassan", "m_UGA_museveni", "m_UGA_wine", "m_UKR_simonenko", "m_URG_orsi", "m_UZB_salih", "m_VAT_xiv", "m_VEN_figuera", "m_VIN_ai", "m_VOL_traore", "m_YEM_alalimi", "m_ZAM_hichilema", "m_ZIM_chamisa", "m_ZIM_mnangagwa"];
-  const ATLAS_AT = new Map([["modern", ATLAS], ["modern2", ATLAS2]].flatMap(([pic, l]) => l.map((f, n) => [f, { pic, n, rows: Math.ceil(l.length / ATLAS_COLS) }])));
+  const ATLAS_AT = new Map([["modern", ATLAS], ["modern2", ATLAS2], ["old1910", ATLAS_1910], ["old1936", ATLAS_1936]].flatMap(([pic, l]) => l.map((f, n) => [f, { pic, n, rows: Math.ceil(l.length / ATLAS_COLS) }])));
   // (a portrait as the CSS of its box: a file of its own, or its cell of the atlas)
   function portraitCss(f) {
     const at = ATLAS_AT.get(f);
@@ -7948,10 +8082,10 @@
     BEL: { taf: "Belçika Krallığı" }, YUG: { kom: "Yugoslavya Sosyalist Cumhuriyeti", taf: "Yugoslavya Krallığı" }, CZE: { kom: "Çekoslovakya Sosyalist Cumhuriyeti" }, BUL: { taf: "Bulgar Çarlığı" }, BRA: { taf: "Brezilya İmparatorluğu" },
     ETH: { taf: "Habeş İmparatorluğu" }, AFG: { taf: "Afganistan Emirliği" }, HUN: { taf: "Macaristan Krallığı" }, LUX: { taf: "Lüksemburg Büyük Dükalığı" }, LIE: { taf: "Lihtenştayn Prensliği" }, MCO: { taf: "Monako Prensliği" },
   };
-  const NAMES = WW1 ? { TUR: { dem: "Türkiye Cumhuriyeti", kom: "Türkiye Halk Cumhuriyeti", fas: "Turan Devleti" }, GER: { ...NAMES_ALL.GER, kom: "Almanya Sosyalist Cumhuriyeti" } }
+  const NAMES = WW1 ? { KOR: { taf: "Kore İmparatorluğu" }, TUR: { dem: "Türkiye Cumhuriyeti", kom: "Türkiye Halk Cumhuriyeti", fas: "Turan Devleti" }, GER: { ...NAMES_ALL.GER, kom: "Almanya Sosyalist Cumhuriyeti" } }
     : MODERN ? { CHI: {}, CZE: {}, ETH: {}, ENG: { ...NAMES_ALL.ENG, dem: "Birleşik Krallık" }, SOV: { ...NAMES_ALL.SOV, taf: "Rusya" }, COG: { dem: "Kongo Demokratik Cumhuriyeti" } } : {};
   // (the plain name, where the one on the map is a state's title or has an epithet)
-  const NAME_BASE = { DOM: "Dominik", MAN: "Mançurya", UAE: "Emirlikler", COG: "Zaire", XSM: "Ningxia", TUR: "Türkiye", NEJ: "Necd", CAR: "Orta Afrika" };
+  const NAME_BASE = { ...(WW1 ? { KOR: "Kore" } : {}), DOM: "Dominik", MAN: "Mançurya", UAE: "Emirlikler", COG: "Zaire", XSM: "Ningxia", TUR: "Türkiye", NEJ: "Necd", CAR: "Orta Afrika" };
   function ideoName(c, ideo = c.ideo) {
     if (ideo === c.ideo0 || isMandate(c) || /^(GEA|KAM|TOG|GSW|GNG|SPN|VIC|VAT)$/.test(c.tag)) return c.name0;
     const own = (NAMES[c.tag] || NAMES_ALL[c.tag])?.[ideo]; if (own) return own;
@@ -11274,6 +11408,8 @@
       CHL: [0, 0, 8, 4, 0, 1], MEX: [0, 0, 8, 0, 0, 1], PRU: [0, 0, 7, 6, 0, 1], SAF: [0, 0, 4, 3, 0, 1], UAE: [0, 0, 6, 0, 0, 1], SNG: [0, 0, 6, 4, 0, 1], MOR: [0, 0, 5, 0, 0, 1],
       PHI: [0, 0, 4, 0, 0, 1], BAN: [0, 0, 6, 2, 0, 1], POR: [0, 0, 5, 2, 0, 1], DEN: [0, 0, 5, 0, 0, 1], FIN: [0, 0, 4, 0, 0, 1], COL: [0, 0, 4, 4, 0, 1], VEN: [0, 0, 4, 2, 0, 0] },
   }[ERA];
+  // (1910: four years of the naval race less)
+  if (WW10) for (const v of Object.values(NAVY0)) [0.8, 0.9, 0.75, 0.5, 0, 0.85].forEach((m, n) => { v[n] = v[n] && Math.max(1, Math.round(v[n] * m)); });
   for (const c of C.slice(1)) {
     c.nq = [];
     if (!c.alive) continue;
@@ -15883,7 +16019,11 @@
     el("startKick").textContent = "Büyük strateji · 2026";
     el("startSub").textContent = "1 Ocak 2026, bugünün dünyası ve sınırları. Zorluğu seçin, sonra ülkenizi.";
   }
-  if (WW1) {
+  if (WW10) {
+    document.title = "Borderfire · 1910";
+    el("startKick").textContent = "Büyük strateji · 1910";
+    el("startSub").textContent = "1 Ocak 1910: imparatorluklar silahlanıyor, büyük savaşa daha birkaç yıl var. Sanayinizi ve ordunuzu hazırlayın. Zorluğu seçin, sonra ülkenizi.";
+  } else if (WW1) {
     document.title = "Borderfire · 1914";
     el("startKick").textContent = "Büyük strateji · 1914";
     el("startSub").textContent = "28 Haziran 1914, Saraybosna suikastının günü: Avrupa'nın imparatorlukları, büyük savaşın eşiğinde. Zorluğu seçin, sonra ülkenizi.";
@@ -16006,7 +16146,7 @@
     if (!restored) { plans.armies = []; plans.next = 1; plans.deploy = c.capCell; plans.sel = 0; plans.reinforce = 0; }
     const a = armies.get(c.k);
     if (a && !restored) for (const u of a.units) { u.army = 0; u.role = "reserve"; if (u.path || u.sea) placeUnit(u, u.sea ? u.dest : u.cell); }
-    if (!restored) { invasions.length = 0; aiInv.length = 0; aiInvSaved.length = 0; beachheads.length = 0; warPlans.clear(); goalReady.clear(); truces.clear(); tension = MODERN ? 15 : WW1 ? 20 : 0; }
+    if (!restored) { invasions.length = 0; aiInv.length = 0; aiInvSaved.length = 0; beachheads.length = 0; warPlans.clear(); goalReady.clear(); truces.clear(); tension = TENSION0; }
     cancelTool(); sel.clear(); updatePlans(); renderArmies(); map.triggerRepaint();
   }
   // A new game in the free mode (no historical events): no country is in an alliance or guarantees another.
@@ -16512,7 +16652,7 @@
   applySound();
 
   // ================================================================ save / load (browser storage)
-  const SAVE_KEY = MODERN ? "dunya2026-save-v1" : WW1 ? "dunya1914-save-v2" : "dunya1936-save-v3";
+  const SAVE_KEY = MODERN ? "dunya2026-save-v1" : WW10 ? "dunya1910-save-v1" : WW1 ? "dunya1914-save-v2" : "dunya1936-save-v3";
   const rle = (a) => { const out_ = []; let i = 0; while (i < a.length) { let j = i; while (j < a.length && a[j] === a[i] && j - i < 65535) j++; out_.push(a[i], j - i); i = j; } return out_; };
   const unrle = (r, a) => { let p = 0; for (let i = 0; i < r.length; i += 2) { a.fill(r[i], p, p + r[i + 1]); p += r[i + 1]; } };
   const OLD_SAVE_KEY = "dunya1936-save-v2", OLD_H = 1395, OLD_LAT1 = 80;    // the world grid that ended at 80 N
@@ -16566,8 +16706,8 @@
   // about 1,5 million characters, about half a million packed; the storage holds about five); saves from before
   // (plain text, the single hand-made slot, the 1936 grid of old) still load. Beside each its meta: the name, the
   // country, the game date, when it was made.
-  const SCEN_SAVES = { "1936": "dunya1936-save-v3", "1914": "dunya1914-save-v2", modern: "dunya2026-save-v1" };
-  const SCEN_NAME = { "1936": "1936", "1914": "1914", modern: "2026" };
+  const SCEN_SAVES = { "1936": "dunya1936-save-v3", "1910": "dunya1910-save-v1", "1914": "dunya1914-save-v2", modern: "dunya2026-save-v1" };
+  const SCEN_NAME = { "1936": "1936", "1910": "1910", "1914": "1914", modern: "2026" };
   const STORE_CHARS = 5000000;
   // (slots: "auto"; "m<time>" for each made by hand; "manual" the one hand-made slot of before; "old" the 1936 save of the old grid)
   const slotKey = (slot, scen = SCEN) => (slot === "old" ? OLD_SAVE_KEY : SCEN_SAVES[scen] + (slot === "manual" ? "" : "-" + slot));
@@ -16673,7 +16813,7 @@
         navy: navySave(), invasions: invasions.map((v) => ({ id: v.id, port: v.port, t: v.t, start: v.start, ready: v.ready })), aiInv: aiInvData(), beach: beachheads.map((b) => [C[b.k].tag, b.cells]), ctrl: rl(ctrl), own: rl(own), home: rl(homeOf), core: rl(core), fac: rl(facHome),
         cas: [...casPair].flatMap((v, i) => (v > 0 ? [[i, Math.round(v)]] : [])), casBase: casBase && [C[casBase[0]].tag, Math.round(casBase[1]), Math.round(casBase[2])], fired: [...fired], flags: flags_,
         goals: [...warGoals.entries()], stBuilt: [...stBuilt], stInfra: [...stInfra], stFort: [...stFort], stFortDmg: [...stFortDmg].map((v) => Math.round(v * 100) / 100), stNaval: [...stNaval], stHub: [...stHub], stRail: [...stRail], railFrom: [...railFrom], railLines: railLines.map((l) => [C[l.k].tag, l.cells]), railTrack: railTrackList.filter((i) => railTrack[i]), hubReady: [...hubReady], hubHolder: [...hubHolder], warPlans: [...warPlans].map(([k, h]) => [C[k].tag, h]), goalReady: [...goalReady].map(([k, h]) => [C[k].tag, h]), tension,
-        aiPlans: [...aiPlans].map(([k, p]) => [C[k].tag, C[p.t].tag, p.ready]), truces: [...truces].filter(([, h]) => h > hours).map(([key, h]) => [C[(key / 256) | 0].tag, C[key % 256].tag, h]), warSince: [...warSince].map(([key, w]) => [C[(key / 256) | 0].tag, C[key % 256].tag, w.h, w.s ?? null, w.prev ?? null, w.at ?? null, w.atk ? C[w.atk].tag : null]),
+        aiPlans: [...aiPlans].map(([k, p]) => [C[k].tag, C[p.t].tag, p.ready, p.crisis]), truces: [...truces].filter(([, h]) => h > hours).map(([key, h]) => [C[(key / 256) | 0].tag, C[key % 256].tag, h]), warSince: [...warSince].map(([key, w]) => [C[(key / 256) | 0].tag, C[key % 256].tag, w.h, w.s ?? null, w.prev ?? null, w.at ?? null, w.atk ? C[w.atk].tag : null]),
         factions: [...factionInfo].map(([f, i]) => [f, C[i.leader].tag, i.ideo, i.rgb, i.askedAt || 0]),
         rel: { mod: [...opMod].map(([key, m]) => [C[(key / 256) | 0].tag, C[key % 256].tag, m]), imp: [...opImp].map(([k, v]) => [C[k].tag, v]), improving: [...improving].map((k) => C[k].tag),
                pacts: [...pacts].map(([key, h]) => [C[(key / 256) | 0].tag, C[key % 256].tag, h]), napAt: C.slice(1).flatMap((c) => (c._napAt > hours ? [[c.tag, c._napAt]] : [])),
@@ -16705,7 +16845,7 @@
     if (data.fac) put(data.fac, facHome); else facHome.set(own);
     // 1914 saves from before the map fix: Memel and East Prussia's spits were Russia's. Such ground Russia still holds as
     // the old map had it goes to Germany (an annexation or a war would have changed own, ctrl or the factories' home).
-    if (WW1 && data.core) {
+    if (WW1 && !WW10 && data.core) {
       const a0 = cellAt(19.3, 55.95), a1 = cellAt(22.6, 54.3), R = T("RUS")?.k, Gk = T("GER")?.k, moved = [];
       for (let y = Math.floor(a0 / W); a0 >= 0 && a1 >= 0 && y <= Math.floor(a1 / W); y++) for (let x = a0 % W; x <= a1 % W; x++) {
         const i = y * W + x;
@@ -16788,7 +16928,7 @@
     warPlans.clear(); for (const [t, h] of data.warPlans || []) if (T(t)) warPlans.set(T(t).k, h);
     goalReady.clear(); for (const [t, h] of data.goalReady || []) if (T(t)) goalReady.set(T(t).k, h);
     tension = data.tension ?? 0;
-    aiPlans.clear(); for (const [a, t, h] of data.aiPlans || []) if (T(a) && T(t)) aiPlans.set(T(a).k, { t: T(t).k, ready: h });
+    aiPlans.clear(); for (const [a, t, h, crisis] of data.aiPlans || []) if (T(a) && T(t)) aiPlans.set(T(a).k, { t: T(t).k, ready: h, crisis });
     truces.clear(); for (const [a, b, h] of data.truces || []) if (T(a) && T(b)) truces.set(pairKey(T(a).k, T(b).k), h);
     warSince.clear(); for (const [a, b, h, s_, pv, at, ak] of data.warSince || []) if (T(a) && T(b)) warSince.set(pairKey(T(a).k, T(b).k), { h, s: s_ ?? undefined, prev: pv ?? undefined, at: at ?? undefined, atk: ak && T(ak) ? T(ak).k : undefined });
     for (const c of C.slice(1)) for (const e of c.wars) if (!warSince.has(pairKey(c.k, e))) warSince.set(pairKey(c.k, e), { h: data.hours });   // (a save from before)
@@ -16857,6 +16997,7 @@
     return true;
   }
 
+  if (WW10 && T("KOR")?.alive && T("JAP")?.alive) { makePuppet(T("KOR"), T("JAP")); T("KOR").patron = T("JAP").k; }      // (its protectorate since 1905)
   if (Y1936 && T("MAN")?.alive && T("JAP")?.alive) { makePuppet(T("MAN"), T("JAP")); T("MAN").patron = T("JAP").k; }
   startOver = overNow();
 
@@ -16898,7 +17039,7 @@
     unitsOf: (t) => (armies.get(T(t).k)?.units || []).filter((u) => !u.dying).map((u) => [u.id, u.cell]), punitCells: () => playerUnits().map((u) => u.cell), armyCells: (id) => armyById(id).cells.slice(),
     jump: (lon, lat, z) => map.jumpTo({ center: toMap(lon, lat), zoom: z }),
     sound: () => ({ ambNear: +(amb.near?.g.gain.value ?? -1).toFixed(2), ambFar: +(amb.far?.g.gain.value ?? -1).toFixed(2), ctx: actx?.state, list: musicList, music: musicNow?.key, at: musicNow ? Math.round(musicNow.a.currentTime) : -1, level: +battleLevel.toFixed(2), far: +battleFar.toFixed(2), shots: shotsFired, snd }),
-    dip: { aiPlans, warSince, truces, bound: (x, y) => bound(T(x), T(y)), aiPeace: () => aiPeaceWeekly(), truceLeft: (a, b) => truceLeft(T(a), T(b)), callable: (t) => callable(T(t)).map((m) => m.tag), callAnswer: (m, t, off = true) => callAnswer(T(m), T(t), off), callAllies: (t) => callAllies(T(t)), peaceRefusal: (t) => peaceRefusal(T(t)), factionInfo, democraciesEnter, topPowers: (n) => topPowers(n).map((c) => c.tag + ":" + sizeOf(c).toFixed(2)), joinScore: (t, f) => joinScore(T(t), f), foundFaction: (t) => foundFaction(T(t)), joinFaction: (t, f) => joinFaction(T(t), f), oddsOf: (a, b) => oddsOf(T(a), T(b)), get tension() { return tension; }, set tension(v) { tension = v; } },
+    dip: { aiPlans, warSince, truces, bound: (x, y) => bound(T(x), T(y)), aiPeace: () => aiPeaceWeekly(), truceLeft: (a, b) => truceLeft(T(a), T(b)), callable: (t) => callable(T(t)).map((m) => m.tag), callAnswer: (m, t, off = true) => callAnswer(T(m), T(t), off), callAllies: (t) => callAllies(T(t)), peaceRefusal: (t) => peaceRefusal(T(t)), factionInfo, tagOf: (k) => C[k]?.tag, blocs: () => [...factionInfo].map(([f, i]) => [f, C[i.leader].tag, C.slice(1).filter((c) => c.alive && c.faction === f).map((c) => c.tag)]), democraciesEnter, topPowers: (n) => topPowers(n).map((c) => c.tag + ":" + sizeOf(c).toFixed(2)), joinScore: (t, f) => joinScore(T(t), f), foundFaction: (t) => foundFaction(T(t)), joinFaction: (t, f) => joinFaction(T(t), f), oddsOf: (a, b) => oddsOf(T(a), T(b)), get tension() { return tension; }, set tension(v) { tension = v; } },
     save, load, held, coreKept, coreCells, homeCells, homeKept, homeOf, effPop, popCell, frontierNow: () => frontier, fired, setSpeed, regionCells,
     plans, playerDens, newArmy: (n) => newArmy(n)?.id, punits: () => playerUnits(), selectUnits: (us) => selectUnits(us),
     setSeg: (id, tag, lo1, la1, lo2, la2) => { const r = armyById(id), e = T(tag); const near = (lo, la) => { let b = -1, bd = Infinity; for (const i of border) if (friendP[ctrl[i]] && touches(i, e.k)) { const d = (cLon[i] - lo) ** 2 + (cLat[i] - la) ** 2; if (d < bd) { bd = d; b = i; } } return b; };
