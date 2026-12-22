@@ -433,6 +433,7 @@
   .pdist .pdh span { font-size: var(--fs-sm); color: var(--muted); }
   .pdist .pbar { display: flex; height: 12px; border-radius: var(--r); overflow: hidden; gap: 2px; background: var(--s-3); }
   .pdist .pbar i { display: block; height: 100%; min-width: 3px; }
+  .pdist i.idle { background: repeating-linear-gradient(135deg, var(--ink-3) 0 3px, transparent 3px 6px); } .pdist .pdh span.idle { color: var(--warn); }
   .pdist .pleg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-sm); color: var(--muted); }
   .pdist .pleg span { display: inline-flex; align-items: center; gap: 6px; } .pdist .pleg b { color: var(--text); font: 500 var(--fs-sm) var(--font-mono); }
   .pdist .pleg i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
@@ -472,7 +473,8 @@
   .pline .pchips b { font: 500 var(--fs-sm) var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pline .pchips .pneed.ok b { color: var(--ok-hi); } .pline .pchips .pneed.warn b { color: var(--warn); } .pline .pchips .pneed.bad b { color: var(--bad-hi); }
   .pline .ppips { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: 10px; }
-  .pline .ppips i { width: 9px; height: 9px; background: var(--lc); clip-path: polygon(0 100%, 0 42%, 33% 0, 33% 42%, 66% 0, 66% 42%, 100% 0, 100% 100%); }
+  .pline .ppips i.free { background: var(--ink-3); opacity: 0.45; } .pline .ppips i:hover { filter: brightness(1.4); opacity: 1; }
+  .pline .ppips i { width: 13px; height: 13px; cursor: pointer; background: var(--lc); clip-path: polygon(0 100%, 0 42%, 33% 0, 33% 42%, 66% 0, 66% 42%, 100% 0, 100% 100%); }
   .pline .ppips em { margin-left: 3px; font: 500 var(--fs-2xs) var(--font-mono); font-style: normal; color: var(--ink-2); }
   .pline .ppips .none { font-size: var(--fs-xs); color: var(--ink-3); }
   .pline.locked .pchips, .pline.locked .ppips, .pline.locked .prow { display: none; }
@@ -493,8 +495,8 @@
   .tinfo .trole.atk { color: var(--bad-hi); border-color: var(--bad); } .tinfo .trole.def { color: var(--info); border-color: var(--info); } .tinfo .trole.bal { color: var(--brass-hi); border-color: var(--brass-lo); }
   .tbtn { display: flex; gap: 4px; } .tbtn .btn { padding: 4px 9px; font-size: var(--fs-xs); }
   .dvbox { width: min(1240px, 100%); }
-  .dvbody { display: grid; grid-template-columns: 220px minmax(0, 1fr) 290px; gap: 0; min-height: 600px; }
-  .dvbody > * { padding: 14px 16px; min-width: 0; }
+  .dvbody { display: grid; grid-template-columns: 220px minmax(0, 1fr) 310px; gap: 0; height: min(680px, calc(100vh - 156px)); }      /* (one height: the window must not move under the pointer) */
+  .dvbody > * { padding: 14px 16px; min-width: 0; min-height: 0; overflow-y: auto; }
   .dvmain { position: relative; display: grid; align-content: start; gap: 10px; }
   .dvlist { border-right: 1px solid var(--rim); display: grid; align-content: start; gap: 7px; background: rgba(0, 0, 0, 0.15); }
   .dvh { margin: 4px 0 2px; font: 500 var(--fs-xs) var(--font-head); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); } .dvh small { text-transform: none; letter-spacing: 0; font-family: inherit; }
@@ -535,13 +537,23 @@
   .dvstats dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: var(--fs-sm); }
   .dvstats dt { color: var(--muted); } .dvstats dd { margin: 0; font-family: var(--font-mono); text-align: right; }
   .dvstats dd.short { color: var(--brass-hi); }
+  .dvbody > .dvstats { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; overflow: hidden; }
+  #dvNums { display: grid; align-content: start; gap: 10px; overflow-y: auto; margin-right: -8px; padding-right: 8px; scrollbar-gutter: stable; scrollbar-width: thin; }
+  .dvcmp { padding: 5px 8px; border-left: 2px solid var(--line-hi); background: var(--s-2); } .dvcmp.try { border-color: var(--gold); color: var(--gold); }
+  .dvbar { display: grid; grid-template-columns: 1fr auto minmax(64px, auto); gap: 4px 8px; align-items: baseline; font-size: var(--fs-sm); }
+  .dvbar b { font: 500 var(--fs-lg) var(--font-mono); text-align: right; white-space: nowrap; }
+  .dvbar > div { grid-column: 1 / -1; position: relative; height: 7px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); }
+  .dvbar i { position: absolute; top: 0; bottom: 0; left: 0; background: var(--brass); } .dvbar i.up { background: var(--ok-hi); } .dvbar i.dn { background: var(--bad); } .dvbar i.eq { background: var(--ink-2); }
+  .dvstats em { font: 500 var(--fs-sm) var(--font-mono); text-align: right; } .dvstats em.up { color: var(--ok-hi); } .dvstats em.dn { color: var(--bad-hi); } .dvstats em.eq { color: var(--muted); }
+  .dvsay { margin: 0; min-height: 4.2em; font-size: var(--fs-sm); line-height: 1.4; }
+  .dvmore summary { cursor: pointer; color: var(--brass); font-size: var(--fs-sm); } .dvmore dl { margin: 8px 0; grid-template-columns: 1fr auto minmax(52px, auto); }
   .dvstats .note { font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; margin: 0; }
   .dvstats .note.warn { color: var(--brass-hi); border-left: 2px solid var(--brass-hi); padding-left: 7px; }
   .dvstats .acts { display: grid; gap: 6px; margin-top: 4px; } .dvstats .acts .btn { width: 100%; }
   .tcomp .tcols { display: flex; gap: 2px; align-items: flex-start; } .tcomp .tcols > span { display: grid; gap: 2px; }
   .tcomp .tcols i { display: block; width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
   .tcomp .tsup { display: flex; gap: 2px; margin-top: 3px; } .tcomp .tsup i { display: block; width: 10px; height: 4px; border-radius: 1px; background: var(--ink); }
-  @media (max-width: 960px) { .dvbody { grid-template-columns: 1fr; } .dvlist, .dvstats { border: 0; } .dvgrid { grid-template-columns: 1fr; } .dvsupcol #dvSup { grid-template-columns: repeat(5, 1fr); } }
+  @media (max-width: 960px) { .dvbody { grid-template-columns: 1fr; height: auto; } .dvlist, .dvstats { border: 0; } .dvgrid { grid-template-columns: 1fr; } .dvsupcol #dvSup { grid-template-columns: repeat(5, 1fr); } }
   .eqs { display: grid; gap: 6px; }
   .eqs .eqr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; font-size: var(--fs-sm); } .eqs .eqr .bar2 { grid-column: 1 / -1; height: 5px; }
   .eqs .eqr span { color: var(--muted); } .eqs .eqr b { font: 500 var(--fs-xs) var(--font-mono); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3527,7 +3539,7 @@
       if (lent) addRifles(C[c.lend], lent, rs_);
       produceLines(c);                                     // guns, anti-tank guns, tanks, trucks
       if (c !== player && Math.floor(hours / 24) % 7 === (k + 3) % 7) { dayMark("countries"); aiLines(c); dayMark("aiLines"); }
-      if (c === player && c.autoLines && Math.floor(hours / 24) % 7 === 5) { const p = planLines(c); if (p && applyLines(c, p.want, true)) logOnly("Otomatik dağıtım: askerî fabrikalar eksiklere göre yeniden dağıtıldı."); }
+      if (c === player && c.autoLines && (Math.floor(hours / 24) % 7 === 5 || idleFac(c))) { const p = planLines(c); if (p && applyLines(c, p.want, true)) logOnly("Otomatik dağıtım: askerî fabrikalar eksiklere göre yeniden dağıtıldı."); }
       construct(c);
       // Recruiting: slow in peace, fast at war; recruits need equipment.
       // Manpower (HOI4): the share of the population the conscription law allows, less the men already
@@ -6645,7 +6657,8 @@
 
   // ================================================================ production lines (as HOI4's): equipment, its models, the factories on each line
   // Military factories work on lines: infantry equipment (rifles), artillery, anti-tank guns, tanks and trucks. The
-  // player gives each line its factories (the rifle line takes the rest); the AI shares its own out. A line makes the
+  // player gives each line its factories, the rifles' like any other, and those on no line stand idle, as HOI4's (since 23
+  // December 2026; before, the rifle line took whatever the others left); the AI shares its own out, the rest to rifles. A line makes the
   // model it is set to: research opens newer models (stronger, dearer), and moving a line to one costs efficiency
   // (to 40 %), which comes back over two or three months. The depot keeps every model; the army uses the best
   // first. In battle: the rifles' model the strength of the divisions; artillery their attack (a little their
@@ -6684,7 +6697,8 @@
       ["İlk yardım setleri", null, 1.0, 0.04, "med1"], ["Sahra hastanesi donanımı", "med1", 1.3, 0.05, "med1"], ["Kan nakli setleri", "med2", 1.6, 0.06, "med2"], ["Penisilin", "med3", 2.0, 0.07, "med3"]] },
   ].map((l) => ({ ...l, models: l.models.map(([name, tech, sv, cost, pic], n) => ({ name: MODEL_NAMES[l.id]?.[n] || name, tech, s: sv, cost: l.id === "inf" ? cost / RIFLES_PER_FACTORY : cost, pic })) }));
   const LINE = Object.fromEntries(LINES.map((l) => [l.id, l]));
-  const LINE_IDS = ["art", "at", "tank", "truck", "med"];   // (the rifle line takes the factories the others leave)
+  const LINE_IDS = ["art", "at", "tank", "truck", "med"];   // (all but the rifles': an AI country's rifle line takes the factories these leave)
+  const LINE_ALL = ["inf", ...LINE_IDS];
   const MODEL_OF = new Map(); for (const l of LINES) l.models.forEach((m, n) => { if (m.tech) MODEL_OF.set(m.tech, [l, n]); });
   const modelOpen = (c, m) => !m.tech || !!c.tech?.has(m.tech);
   function bestModel(c, id) { const ms = LINE[id].models; for (let n = ms.length - 1; n >= 0; n--) if (modelOpen(c, ms[n])) return n; return -1; }
@@ -6693,13 +6707,17 @@
   const lineStock = (c, id) => (c.stock?.[id] || []).reduce((a, v) => a + v, 0);
   function lineFac(c, id) {
     if (!c.lines) return id === "inf" ? milOf(c) : 0;
-    if (id !== "inf") return c.lines[id] || 0;
+    if (id !== "inf" || (c === player && c.lines.inf != null)) return c.lines[id] || 0;
     let o = 0; for (const x of LINE_IDS) o += c.lines[x] || 0;
     return Math.max(0, milOf(c) - o);
   }
+  // The player's military factories on no line (new ones, as HOI4's), and the rifles' count made its own (a country just
+  // taken over, or a save from before it was: what the other lines left).
+  const idleFac = (c) => { if (!c?.lines) return 0; let o = 0; for (const x of LINE_ALL) o += lineFac(c, x); return Math.max(0, milOf(c) - o); };
+  const ownLines = (c, anew = false) => { if (c.lines && (anew || c.lines.inf == null)) { c.lines.inf = null; c.lines.inf = lineFac(c, "inf"); } };
   // The army's equipment of a line, the best models first, against what it needs: 0 (none) up to the best model's strength.
-  function linePower(c, id) {
-    const need = lineNeed(c, id), st = c.stock?.[id]; if (!st || need <= 0) return 0;
+  function linePower(c, id, need = lineNeed(c, id)) {
+    const st = c.stock?.[id]; if (!st || need <= 0) return 0;
     const ms = LINE[id].models, order = ms.map((m, n) => n).sort((a, b) => ms[b].s - ms[a].s);
     let left = need, p = 0;
     for (const n of order) { const u = Math.min(left, st[n] || 0); p += u * ms[n].s; left -= u; if (left <= 0) break; }
@@ -6713,8 +6731,15 @@
   // Factories moved onto a line work at half efficiency at first (their share of the line's efficiency).
   function dilute(c, id, had, add) { if (add > 0) c.lineE[id] = had > 0 ? (had * c.lineE[id] + add * LINE_EFF_NEW) / (had + add) : LINE_EFF_NEW; }
   function setLineFac(c, id, n) {
-    if (id === "inf" || !c.lines) return;
+    if (!c.lines || (id === "inf" && c !== player)) return;
     if (bestModel(c, id) < 0) n = 0;
+    if (c === player) {                                    // (from the idle ones, and back to them)
+      ownLines(c);
+      const was = c.lines[id]; n = Math.max(0, Math.min(Math.round(n), was + idleFac(c)));
+      if (n > was) dilute(c, id, was, n - was);
+      if (n !== was) { c.lines[id] = n; c.lineOwe = null; }
+      return;
+    }
     const others = LINE_IDS.reduce((a, x) => a + (x === id ? 0 : c.lines[x]), 0);
     n = Math.max(0, Math.min(Math.round(n), milOf(c) - others));
     const was = c.lines[id]; if (n === was) return;
@@ -6722,10 +6747,19 @@
     if (n > was) dilute(c, id, was, n - was); else dilute(c, "inf", inf, was - n);
     c.lines[id] = n;
   }
-  // (fewer military factories than the lines hold, after a loss: each line gives some back)
+  // (fewer military factories than the lines hold, after a loss: each line gives some back. The player's: one at a time
+  // from the longest line, which gets it back when the factories come back, unless the lines were changed by hand since)
   function fitLines(c) {
+    const m = milOf(c);
+    if (c === player) {
+      ownLines(c);
+      let o = 0; for (const x of LINE_ALL) o += c.lines[x];
+      for (; o > m; o--) { const x = LINE_ALL.reduce((a, y) => (c.lines[y] > c.lines[a] ? y : a)); c.lines[x]--; (c.lineOwe ||= {})[x] = (c.lineOwe[x] || 0) + 1; }
+      if (c.lineOwe) { for (const x of LINE_ALL) while (o < m && c.lineOwe[x] > 0) { c.lineOwe[x]--; c.lines[x]++; o++; } if (!LINE_ALL.some((x) => c.lineOwe[x] > 0)) c.lineOwe = null; }
+      return;
+    }
     let o = 0; for (const x of LINE_IDS) o += c.lines[x];
-    const m = milOf(c); if (o <= m) return;
+    if (o <= m) return;
     const f = m / o; for (const x of LINE_IDS) c.lines[x] = Math.floor(c.lines[x] * f);
   }
   function switchModel(c, id, n) {
@@ -6774,58 +6808,77 @@
   }
   // The player's "share out by what is missing": each open line's shortfall in factory-days (what the divisions and the
   // training queue need, with a tenth over for losses, less what the divisions and the depot hold), the factories shared
-  // out in proportion so that every shortfall closes about the same day; the rifle line takes what is left.
+  // out in proportion so that every shortfall closes about the same day; what is left by what new divisions need.
   const LINE_RESERVE = 1.1;
   function lineGap(c, id) {
     let q = 0;
     for (const x of c.tq) q += id === "inf" ? Math.max(0, qMen(x) - (x.eq || 0)) : c.tplStatic?.get(tplOf(c, x.tpl).id)?.eq[id] || 0;
-    if (id === "inf") return Math.max(0, c.troops * LINE_RESERVE + q - c.equipment - c.rifles);
+    if (id === "inf") return Math.max(0, c.troops * (c.wars.size ? LINE_RESERVE : 1) + q - c.equipment - c.rifles);
     if (bestModel(c, id) < 0) return 0;
     return Math.max(0, (lineNeed(c, id) + q) * LINE_RESERVE - lineStock(c, id));
   }
   // (a factory's day on a line at full efficiency)
   const lineRate = (c, id) => { const mi = c.lineM?.[id] ?? -1; return mi < 0 ? 0 : lineBase(c) * prodMul(c) / LINE[id].models[mi].cost * (id === "inf" ? eraMul.rif : 1); };
-  // The share-out: the factories each line would get, and the days till every shortfall is closed (then and now).
+  // The share-out: the factories each line would get, and the days till every shortfall is closed (then and now). No more on
+  // a line than closes its shortfall in a month, or than it has; what is over goes by what a new division of the first
+  // template takes to arm. The rifles, which every new division needs most of, keep a quarter at least.
   function planLines(c) {
-    const m = milOf(c), ids = ["inf", ...LINE_IDS], F = {}, want = {};
+    const m = milOf(c), F = {}, want = {}, mix = {}, idle = idleFac(c);
     let sum = 0, now = 0;
-    for (const id of ids) {
-      const r = lineRate(c, id), g = lineGap(c, id); F[id] = r > 0 ? g / r : 0; sum += F[id];
+    const eq = c.tplStatic?.get(c.tpls[0].id);
+    for (const id of LINE_ALL) {
+      const r = lineRate(c, id), g = lineGap(c, id); F[id] = r > 0 ? g / r : 0; sum += F[id]; want[id] = 0;
+      mix[id] = r > 0 && eq ? (id === "inf" ? eq.men : eq.eq[id] || 0) / r : id === "inf" ? 1 : 0;
       if (g > 0.5) now = Math.max(now, lineFac(c, id) > 0 && r > 0 ? F[id] / lineFac(c, id) : Infinity);
     }
-    if (!c.lines || sum <= 0 || m <= 0) return null;
-    let left = m;
-    for (const id of ids) { want[id] = Math.floor(m * F[id] / sum); left -= want[id]; }
-    const order = ids.filter((id) => F[id] > 0).map((id) => [id, m * F[id] / sum - want[id]]).sort((a, b) => b[1] - a[1]);
-    for (let i = 0; left > 0; i++, left--) want[order[i % order.length][0]]++;
-    // (a line with a shortfall gets at least one factory, taken from the line with most)
-    for (const id of ids) if (F[id] > 0 && !want[id]) { const d = ids.reduce((a, x) => (want[x] > want[a] ? x : a), ids[0]); if (want[d] > 1) { want[d]--; want[id] = 1; } }
-    // (no more on a line than closes its shortfall in a month, or than it has: a small one does not draw them all; the rest to rifles)
-    for (const id of LINE_IDS) { const cap = Math.max(Math.ceil(F[id] / 30), Math.min(c.lines[id], want[id])); if (want[id] > cap) { want.inf += want[id] - cap; want[id] = cap; } }
-    return { want, days: Math.ceil(Math.max(...ids.map((id) => (F[id] > 0 ? F[id] / Math.max(1, want[id]) : 0)))), now: isFinite(now) ? Math.ceil(now) : Infinity };
+    if (!c.lines || m <= 0 || (sum <= 0 && !idle)) return null;
+    // (n factories in the proportions of W, the largest remainders first)
+    const share = (n, W) => {
+      const t = LINE_ALL.reduce((a, x) => a + W[x], 0); if (!(t > 0) || n <= 0) return;
+      const add = LINE_ALL.map((id) => [id, (n * W[id]) / t]); let left = n;
+      for (const [id, v] of add) { want[id] += Math.floor(v); left -= Math.floor(v); }
+      for (const [id] of add.filter(([, v]) => v > 0).sort((a, b) => (b[1] % 1) - (a[1] % 1)).slice(0, left)) want[id]++;
+    };
+    const most = () => LINE_ALL.reduce((a, x) => (want[x] > want[a] ? x : a));
+    if (sum > 0) {
+      share(m, F);
+      for (const id of LINE_ALL) if (F[id] > 0 && !want[id]) { const d = most(); if (want[d] > 1) { want[d]--; want[id] = 1; } }   // (a shortfall gets one factory at least)
+      let over = 0;
+      for (const id of LINE_ALL) { const cap = Math.max(Math.ceil(F[id] / 30), Math.min(lineFac(c, id), want[id])); if (want[id] > cap) { over += want[id] - cap; want[id] = cap; } }
+      share(over, mix);
+      while (want.inf < Math.floor(m / 4)) { const d = most(); if (d === "inf") break; want[d]--; want.inf++; }
+    } else { for (const id of LINE_ALL) want[id] = lineFac(c, id); share(idle, mix); }
+    return { want, idle, gap: sum > 0, days: Math.ceil(Math.max(...LINE_ALL.map((id) => (F[id] > 0 ? F[id] / Math.max(1, want[id]) : 0)))), now: isFinite(now) ? Math.ceil(now) : Infinity };
   }
   // (put it in place: the lines that give first, then those that take; gently when done by itself every week: a line
-  // moves only by two factories or a sixth of its own, since moved factories start at half efficiency)
+  // moves only by two factories or a sixth of its own, since moved factories start at half efficiency; idle ones all go)
   function applyLines(c, want, gentle) {
     const tgt = {}; let moved = 0;
-    for (const id of LINE_IDS) { const was = c.lines[id]; tgt[id] = gentle && Math.abs(want[id] - was) < Math.max(2, was / 6) ? was : want[id]; }
-    for (const take of [false, true]) for (const id of LINE_IDS) {
-      const was = c.lines[id]; if (take ? tgt[id] > was : tgt[id] < was) { setLineFac(c, id, tgt[id]); moved += Math.abs(c.lines[id] - was); }
-    }
+    const put = (id, n) => { const was = lineFac(c, id); setLineFac(c, id, n); moved += Math.abs(lineFac(c, id) - was); };
+    for (const id of LINE_ALL) { const was = lineFac(c, id); tgt[id] = gentle && Math.abs(want[id] - was) < Math.max(2, was / 6) ? was : want[id]; }
+    for (const take of [false, true]) for (const id of LINE_ALL) if (take ? tgt[id] > lineFac(c, id) : tgt[id] < lineFac(c, id)) put(id, tgt[id]);
+    for (let n = idleFac(c); n > 0; n--) { const id = LINE_ALL.reduce((a, x) => (want[x] - lineFac(c, x) > want[a] - lineFac(c, a) ? x : a)); put(id, lineFac(c, id) + 1); }
     return moved;
   }
-  // The start: old guns for half the army's needs, trucks for a third, the tanks the data gives; the AI's share of
+  // (a new game: the player's lines shared out by what its army lacks, running at full efficiency; from then on its own)
+  function presetLines(c) {
+    if (!c.lines) return;
+    ownLines(c, true); c.lineOwe = null;
+    const e = { ...c.lineE }; for (const id of LINE_ALL) { c.lines[id] = 0; c.lineE[id] = 1; }
+    const p = planLines(c); if (p) for (const id of LINE_ALL) c.lines[id] = p.want[id]; else { c.lines.inf = null; ownLines(c); c.lineE = e; }
+  }
+  // The start: old guns for four fifths of the army's needs (half until 23 December 2026), trucks for a third, the tanks the data gives; the AI's share of
   // factories for every country (the player's to change); every line at full efficiency.
   function initLines(c) {
     c.lines = { art: 0, at: 0, tank: 0, truck: 0, med: 0 };
     c.lineE = Object.fromEntries(LINES.map((l) => [l.id, 1]));
     c.lineM = Object.fromEntries(LINES.map((l) => [l.id, bestModel(c, l.id)]));
     c.stock = Object.fromEntries(LINE_IDS.map((id) => [id, LINE[id].models.map(() => 0)]));
-    // (in the divisions at the start: old guns for half of them; the tanks the data gives, in armoured divisions of 4 tank
+    // (in the divisions at the start: old guns for four fifths of them; the tanks the data gives, in armoured divisions of 4 tank
     // battalions (200 tanks) with their trucks; nothing in the depots)
     c.tpls ||= defaultTpls(); c.tplNext ??= c.tpls.length; indexTpls(c);
     c._armLeft = Math.min(Math.floor((c.tanks || 0) / 200), Math.floor(c.divs * 0.2));
-    c.stock.art[0] = c.divs * 24 * 0.5; c.stock.tank[0] = c._armLeft * 200; c.stock.truck[0] = c._armLeft * 500;
+    c.stock.art[0] = c.divs * 24 * 0.8; c.stock.tank[0] = c._armLeft * 200; c.stock.truck[0] = c._armLeft * 500;
     c.rifS = c.rifS ?? 1; c.eqS = c.eqS ?? 1;
     aiLines(c);
     for (const l of LINES) c.lineE[l.id] = 1;
@@ -6886,23 +6939,25 @@
     let sup = Array.isArray(t.sup) ? t.sup.filter((x, i, a) => SUP[x] && a.indexOf(x) === i) : t.med ? ["hos"] : [];
     return { id: t.id, name: String(t.name || "Tümen").slice(0, 28), cols: out.slice(0, TPL_COLS).filter((c) => c.length), sup: sup.slice(0, TPL_SUP) };
   }
-  const eqF = (c, line) => (c ? 0.25 + 0.75 * Math.min(2.5, eqPow(c)[line] ?? 0) : 1);     // (to the best model's strength: the main battle tank's 2.2)
+  const eqF = (c, line, pw = c && eqPow(c)) => (c ? 0.25 + 0.75 * Math.min(2.5, pw[line] ?? 0) : 1);     // (to the best model's strength: the main battle tank's 2.2)
   const lineCov = (c, id) => { const nd = lineNeed(c, id); return nd > 0 ? Math.min(1, lineStock(c, id) / nd) : 0; };
-  // A template's numbers, as the designer shows them; with c, the army's equipment counts (without: fully armed).
-  function tplStats(c, t) {
+  // A template's numbers, as the designer shows them; with c, the army's equipment counts (without: fully armed);
+  // with a kit { pow, cov }, that equipment instead of what the army has now (the designer's).
+  function tplStats(c, t, kit = null) {
+    const cov = (l) => (kit ? kit.cov[l] ?? 1 : lineCov(c, l));
     const n = tplCount(t), dT = c ? techFx(c).tank : 1, eq = { inf: 0, art: 0, at: 0, tank: 0, truck: 0, med: 0 };
     // (heavy weapons need the line battalions in front of them: those beyond one for each infantry, motorised or tank
     // battalion fight at 40 %)
     const hv = n.art + n.at, ln = n.inf + n.mot + n.tank, cover = hv > ln ? (ln + HVY_BARE * (hv - ln)) / hv : 1;
     let men = 0, S = 0, H = 0, D = 0, B = 0, org = 0, nb = 0, W = 0, M = 0, spd = Infinity;
     for (const id of tplBns(t)) {
-      const b = BN[id], f = (b.line ? eqF(c, b.line) : 1) * (b.grp === "hvy" ? cover : 1), ft = id === "tank" ? f * dT : f;
+      const b = BN[id], f = (b.line ? eqF(c, b.line, kit?.pow) : 1) * (b.grp === "hvy" ? cover : 1), ft = id === "tank" ? f * dT : f;
       men += b.men; S += b.soft * ft; H += b.hard * ft; D += b.def * f; B += b.brk * ft; org += b.org; nb++; W += b.w;
       if (id === "tank" || id === "mot") M += b.soft * ft + 0.8 * b.brk * ft + 0.3 * b.hard * ft;
-      if (b.spd) spd = Math.min(spd, id === "mot" ? 4 + 8 * (c ? lineCov(c, "truck") : 1) : id === "tank" ? 4 + 4 * (c ? lineCov(c, "tank") : 1) : b.spd);
+      if (b.spd) spd = Math.min(spd, id === "mot" ? 4 + 8 * (c ? cov("truck") : 1) : id === "tank" ? 4 + 4 * (c ? cov("tank") : 1) : b.spd);
       if (b.line) eq[b.line] += b.n;
     }
-    for (const id of t.sup) { const x = SUP[id], f = x.line ? eqF(c, x.line) : 1; men += x.men; S += (x.soft || 0) * f; H += (x.hard || 0) * f; D += (x.def || 0) * f; B += (x.brk || 0) * f; if (x.line) eq[x.line] += x.n; }
+    for (const id of t.sup) { const x = SUP[id], f = x.line ? eqF(c, x.line, kit?.pow) : 1; men += x.men; S += (x.soft || 0) * f; H += (x.hard || 0) * f; D += (x.def || 0) * f; B += (x.brk || 0) * f; if (x.line) eq[x.line] += x.n; }
     eq.inf = men;                                          // (every man a rifle)
     if (!isFinite(spd)) spd = 4;
     const per = Math.max(1, men);
@@ -8105,17 +8160,18 @@
     if (player?.alive) for (const [k, p] of aiPlans) if (p.t === player.k && C[k].alive && !alertSeen.has(`${k}:${p.ready}`)) list.push([C[k], p]);
     const idle = player?.alive ? player.rs.filter((x) => !x).length : 0, canTech = idle && TECHS.some((t) => !techBlock(player, t));
     const opens = player?.alive ? openFronts.filter((o) => !alertSeen.has(o.key)).slice(0, 2) : [];
-    // (a line making an older model than research has opened: the rifles always, the others with factories on them)
-    const ups = player?.alive && player.lineM ? LINES.filter((l) => { const b = bestModel(player, l.id); return b > player.lineM[l.id] && (l.id === "inf" || lineFac(player, l.id) > 0) && !alertSeen.has(`model:${l.id}:${b}`); }) : [];
+    // (a line at work making an older model than research has opened)
+    const ups = player?.alive && player.lineM ? LINES.filter((l) => { const b = bestModel(player, l.id); return b > player.lineM[l.id] && lineFac(player, l.id) > 0 && !alertSeen.has(`model:${l.id}:${b}`); }) : [];
+    const facs = player?.alive && !player.autoLines ? idleFac(player) : 0;       // (military factories on no line, as HOI4's alert)
     const cards = player?.alive ? dipCards.slice(0, DIP_CARDS_SHOWN) : [];
     // (a front whose supply is under half: its divisions there defend and attack at that share of their strength, which
     // the player saw only by pointing at a cell of it; shown again once it has come back over 70 % and dropped anew)
     const lowSup = [];
     if (player?.alive) for (const [b, fr] of activeFronts()) { const v = frontSup(fr, player.k), key = `sup:${b}`; if (v >= 0.7) alertSeen.delete(key); else if (v < 0.5 && !alertSeen.has(key)) lowSup.push({ b, fr, v: Math.round(100 * v), key }); }
-    const sig = list.map(([c, p]) => `${c.k}:${Math.max(0, Math.ceil((p.ready - hours) / 24))}`).join(",") + `|r${canTech ? idle : 0}|` + opens.map((o) => o.key + o.km).join(",") + "|m" + ups.map((l) => l.id + bestModel(player, l.id)).join(",") + "|d" + cards.map((x) => x.id).join(",") + ":" + dipCards.length + "|s" + lowSup.map((x) => x.b + ":" + Math.round(x.v / 10)).join(",");
+    const sig = list.map(([c, p]) => `${c.k}:${Math.max(0, Math.ceil((p.ready - hours) / 24))}`).join(",") + `|r${canTech ? idle : 0}|f${facs}|` + opens.map((o) => o.key + o.km).join(",") + "|m" + ups.map((l) => l.id + bestModel(player, l.id)).join(",") + "|d" + cards.map((x) => x.id).join(",") + ":" + dipCards.length + "|s" + lowSup.map((x) => x.b + ":" + Math.round(x.v / 10)).join(",");
     if (box.dataset.sig === sig) return;
     box.dataset.sig = sig; box.innerHTML = "";
-    document.body.classList.toggle("has-alerts", list.length > 0 || !!canTech || opens.length > 0 || ups.length > 0 || cards.length > 0 || lowSup.length > 0);
+    document.body.classList.toggle("has-alerts", list.length > 0 || !!canTech || facs > 0 || opens.length > 0 || ups.length > 0 || cards.length > 0 || lowSup.length > 0);
     for (const x of lowSup) {
       const c = C[x.b], b = document.createElement("button");
       b.title = "Cepheyi haritada göster ve demiryolu inşaatını aç";
@@ -8172,6 +8228,13 @@
       b.querySelector("b").textContent = ups.length > 1 ? `${ups.length} üretim hattına yeni model` : `Yeni model: ${ups[0].name}`;
       b.querySelector("small").textContent = (ups.length > 1 ? ups.map((l) => l.models[bestModel(player, l.id)].name).join(", ") : ups[0].models[bestModel(player, ups[0].id)].name) + " · Üretim panelinden geçin";
       b.addEventListener("click", () => { for (const l of ups) alertSeen.add(`model:${l.id}:${bestModel(player, l.id)}`); prodTab = "prod"; openPanel("production"); renderAlerts(); });
+      box.append(b);
+    }
+    if (facs) {
+      const b = document.createElement("button"); b.className = "info"; b.title = "Üretim panelini aç";
+      b.innerHTML = `<svg class="ic"><use href="#i-prod"/></svg><span><b></b><small>Bir üretim hattına verin</small></span>`;
+      b.querySelector("b").textContent = `${facs} askerî fabrika boşta`;
+      b.addEventListener("click", () => { prodTab = "prod"; openPanel("production"); });
       box.append(b);
     }
     if (canTech) {
@@ -8237,7 +8300,7 @@
       ["Askere alınabilir", short(manPool(c))], ["Dünden bugüne", signed(dMan)]]) + `<p>Yeni tümenler ve cephedeki kayıpların yerine gelenler buradan çıkar. Tıklayın: Askere alma sekmesi.</p>`;
     if (key === "fac") return `<h6>Fabrikalar</h6>` + kv([["Sivil fabrika", civOf(c)], ["Tüketim mallarına giden", consumerGoods(c)], ["İnşaatta çalışabilecek", freeCiv(c)], ["Askerî fabrika", milOf(c)],
       ...(c.occCiv || c.occMil ? [["İşgal ve ilhaktan", `+${c.occCiv || 0} sivil, +${c.occMil || 0} askerî`]] : []), ["İnşaat kuyruğu", `${c.cq.length} proje`]]) + `<p>Sivil fabrikalar inşaat yapar, askerî fabrikalar tüfek üretir. Tıklayın: İnşaat sekmesi.</p>`;
-    if (key === "eq") return `<h6>Tüfek</h6>` + kv([["Depoda", fmt.format(Math.round(c.rifles))], ["Günlük üretim", fmt.format(Math.round(rifleOutput(c)))],
+    if (key === "eq") return `<h6>Tüfek</h6>` + kv([["Depoda", fmt.format(Math.round(c.rifles))], ["Haftalık üretim", fmt.format(Math.round(rifleOutput(c) * 7))],
       ...(c.lend ? [[`Silah yardımı (${C[c.lend].name})`, `üretimin %${LEND_SHARE * 100}'i`]] : []), ["Tüfeksiz asker", fmt.format(Math.round(Math.max(0, c.troops - c.equipment)))], ["Dünden bugüne", signed(dRifles)]]) + `<p>Tıklayın: Üretim sekmesi.</p>`;
     return `<h6>Dünya</h6>` + kv([["Dünya gerginliği", "%" + Math.round(tension)], ["Tehdidiniz", "%" + Math.round(c.threat || 0)]]) +
       `<p>Savaşlar ve fetihler ikisini de artırır, zamanla azalırlar. Gerginlik arttıkça savaş gerekçesi daha çabuk hazırlanır; tehdidiniz arttıkça büyük güçler komşularınıza ve hedeflerinize güvence verir.</p>`;
@@ -8718,7 +8781,7 @@
     } else if (prodTab === "prod") {
       tab.innerHTML = `<div class="pdist" id="pdist"><div class="pdh"><b id="pF"></b><span id="pFx"></span></div><div class="pbar" id="pbar"></div><div class="pleg" id="pleg"></div>
         <div class="pplan"><button class="btn gold" id="pPlan" title="Fabrikaları hatların eksiğine göre dağıtır: tümenlerin ve eğitimdeki tümenlerin ihtiyacı, kayıplar için %10 fazlasıyla; her eksik aşağı yukarı aynı günde kapanır. Fabrika alan hattın verimi bir süre düşer.">Eksiklere göre dağıt</button><button class="btn" id="pAuto" aria-pressed="false" title="Açıkken fabrikalar her hafta kendiliğinden eksiklere göre dağıtılır (verim düşmesin diye yalnız belirgin farklarda). Elle − / + yaparsanız kapanır.">Otomatik</button><small id="pPlanX"></small></div></div>
-        <details class="help"><summary>Üretim nasıl işler?</summary><p>Askerî fabrikalarınızı hatlara dağıtın (− / +, Shift ile 5); tüfek hattı geri kalanını alır. «Eksiklere göre dağıt» fabrikaları hatların eksiğine göre bölüştürür (tümenlerin ve eğitimdeki tümenlerin ihtiyacı, kayıplar için %10 fazlası); «Otomatik» açıkken bunu her hafta kendisi yapar. Araştırma yeni modeller açar: yeni modele geçen hattın verimi %40'a düşer, iki üç ayda toparlanır; bir hatta yeni eklenen fabrikalar da yarı verimle başlar. Üretilenler önce tümenlerin eksiğini kapatır, fazlası depoda bekler; tümenler önce en iyi modeli kullanır. Ne kadar ekipman gerektiği tümen şablonlarınızdaki taburlardan gelir (Tümenler sekmesi): topçu taburu 12 top, tanksavar taburu 12 tanksavar, tank taburu 50 tank, motorlu tabur 100 kamyon, sağlık bölüğü 50 sağlık seti ister. Savaşta tüfeğin modeli tümenlerin gücünü, taburların ekipmanı da kendi etkisini artırır; sağlık bölükleri yaralıların bir kısmını geri getirir. Ekipman kaybedilen askerle birlikte kaybolur. Sert askere alma yasaları üretimi düşürür (şimdi: <span id="pL"></span>).</p></details>
+        <details class="help"><summary>Üretim nasıl işler?</summary><p>Askerî fabrikalarınızı hatlara siz dağıtırsınız: − / + (Shift ile 5) ya da fabrika kutularına tıklayarak. Yeni yapılan ya da bir hattan çıkarılan fabrika boşta bekler, bir hatta verilene kadar üretmez. «Eksiklere göre dağıt» fabrikaları hatların eksiğine göre bölüştürür (tümenlerin ve eğitimdeki tümenlerin ihtiyacı, kayıplar için %10 fazlası); «Otomatik» açıkken bunu her hafta kendisi yapar. Araştırma yeni modeller açar: yeni modele geçen hattın verimi %40'a düşer, iki üç ayda toparlanır; bir hatta yeni eklenen fabrikalar da yarı verimle başlar. Üretilenler önce tümenlerin eksiğini kapatır, fazlası depoda bekler; tümenler önce en iyi modeli kullanır. Ne kadar ekipman gerektiği tümen şablonlarınızdaki taburlardan gelir (Tümenler sekmesi): topçu taburu 12 top, tanksavar taburu 12 tanksavar, tank taburu 50 tank, motorlu tabur 100 kamyon, sağlık bölüğü 50 sağlık seti ister. Savaşta tüfeğin modeli tümenlerin gücünü, taburların ekipmanı da kendi etkisini artırır; sağlık bölükleri yaralıların bir kısmını geri getirir. Ekipman kaybedilen askerle birlikte kaybolur. Sert askere alma yasaları üretimi düşürür (şimdi: <span id="pL"></span>).</p></details>
         <div class="plines" id="plines"></div>
         <div class="stats">
           <div class="stat"><small>Depoda</small><b id="pS"></b><em>tüfek</em></div>
@@ -8803,22 +8866,23 @@
     });
     for (const l of LINES) {
       const d = document.createElement("div"); d.className = "pline"; d.dataset.l = l.id; d.style.setProperty("--lc", LINE_COLOR[l.id]);
-      const fix = l.id === "inf";
       d.innerHTML = `<div class="ppic"><img alt="" loading="lazy"><span></span></div>
         <div class="pmain"><div class="ptop"><b></b><em class="pst"></em><span class="peff" title="Üretim verimi: yeni modele geçen ya da yeni fabrika alan hat düşük verimle başlar, yavaşça toparlanır"><small>Verim</small><span class="pe"><i></i></span><b></b></span></div>
           <div class="prow"><small>Tümenlerde</small><div class="bar2"><i></i></div><b class="ph"></b></div>
-          <div class="pchips"><span><small>Depoda</small><b class="pd"></b></span><span><small>Günde</small><b class="po"></b></span><span class="pneed"><small>Eksik</small><b class="pn"></b></span></div>
+          <div class="pchips"><span><small>Depoda</small><b class="pd"></b></span><span><small>Haftada</small><b class="po"></b></span><span class="pneed"><small>Eksik</small><b class="pn"></b></span></div>
           <div class="ppips"></div>
           <div class="pmeta"></div><button class="btn gold pup" hidden></button></div>
-        <div class="pfac">${fix ? "" : '<button class="p" title="Fabrika ekle (Shift: 5)">+</button>'}<b class="n"></b><small>${fix ? "kalan" : "fabrika"}</small>${fix ? "" : '<button class="m" title="Fabrika çıkar (Shift: 5)">−</button>'}</div>`;
+        <div class="pfac"><button class="p">+</button><b class="n"></b><small>fabrika</small><button class="m" title="Fabrika çıkar (Shift: 5): boşta bekler">−</button></div>`;
       d.querySelector(".ptop b").textContent = l.name;
       const step = (e, dn) => {
-        const c = player; setLineFac(c, l.id, c.lines[l.id] + dn * (e.shiftKey ? 5 : 1));
+        const c = player; setLineFac(c, l.id, lineFac(c, l.id) + (Math.abs(dn) > 1 ? dn : dn * (e.shiftKey ? 5 : 1)));
         if (c.autoLines) { c.autoLines = false; info("Otomatik dağıtım kapatıldı: fabrikaları elle dağıtıyorsunuz."); }
         refreshLines();
       };
-      d.querySelector(".m")?.addEventListener("click", (e) => step(e, -1));
-      d.querySelector(".p")?.addEventListener("click", (e) => step(e, 1));
+      d.querySelector(".m").addEventListener("click", (e) => step(e, -1));
+      d.querySelector(".p").addEventListener("click", (e) => step(e, 1));
+      // (as HOI4's row of factories: a click on a place fills the line up to it; on its last factory, takes that one off)
+      d.querySelector(".ppips").addEventListener("click", (e) => { const i = [...e.currentTarget.children].indexOf(e.target), n = lineFac(player, l.id); if (i >= 0 && e.target.tagName === "I") step({}, i + 1 === n ? -1 : i + 1 - n); });
       d.querySelector(".pup").addEventListener("click", () => {
         const c = player, b = bestModel(c, l.id);
         if (switchModel(c, l.id, b)) info(`${l.name} hattı yeni modele geçti: ${l.models[b].name}. Verim %${Math.round(c.lineE[l.id] * 100)}'e düştü, yavaşça toparlanacak.`);
@@ -8833,23 +8897,25 @@
     // the share-out
     const mil = milOf(c), parts = LINES.map((l) => [l, lineFac(c, l.id)]);
     setText(el("pF"), `${mil} askerî fabrika`);
-    setText(el("pFx"), `tüfek hattında ${lineFac(c, "inf")}, diğer hatlarda ${mil - lineFac(c, "inf")}`);
+    const idle = idleFac(c); setText(el("pFx"), idle ? `${idle} fabrika boşta` : "hepsi bir hatta"); el("pFx").className = idle ? "idle" : "";
     {
-      const p = planLines(c), same = p && LINE_IDS.every((id) => p.want[id] === c.lines[id]);
+      const p = planLines(c), same = p && LINE_ALL.every((id) => p.want[id] === lineFac(c, id));
       el("pPlan").disabled = !p || same; el("pAuto").setAttribute("aria-pressed", String(!!c.autoLines)); setText(el("pAuto"), c.autoLines ? "Otomatik · açık" : "Otomatik");
       const d = (n) => `~${fmt.format(n)} günde`;
-      setHTML(el("pPlanX"), !p ? "Eksik yok: tümenlerin ve eğitimdekilerin ihtiyacı, %10 fazlasıyla, karşılanmış."
+      setHTML(el("pPlanX"), !p ? "Eksik yok: tümenlerin ve eğitimdekilerin ihtiyacı karşılanmış."
+        : !p.gap ? "Eksik yok. Dağıtınca boştaki fabrikalar yeni tümenlerin ihtiyacına göre bölünür."
         : same ? `Dağılım eksiklere uygun: bütün eksikler <b>${d(p.days)}</b> kapanır.`
         : isFinite(p.now) ? `Bütün eksikler şimdiki dağılımla <b>${d(p.now)}</b>, dağıtınca <b>${d(p.days)}</b> kapanır.`
         : `Fabrikası olmayan bir hattın eksiği hiç kapanmıyor; dağıtınca bütün eksikler <b>${d(p.days)}</b> kapanır.`);
     }
-    const sig = parts.map(([, n]) => n).join(",");
+    const sig = parts.map(([, n]) => n).join(",") + ":" + idle;
     if (el("pbar").dataset.sig !== sig) {
       el("pbar").dataset.sig = sig; el("pbar").innerHTML = ""; el("pleg").innerHTML = "";
       for (const [l, n] of parts) {
         if (n > 0) { const i = document.createElement("i"); i.style.flex = String(n); i.style.background = LINE_COLOR[l.id]; i.title = `${l.name}: ${n} fabrika`; el("pbar").append(i); }
         const g = document.createElement("span"); g.innerHTML = `<i style="background:${LINE_COLOR[l.id]}"></i>${l.name} <b>${n}</b>`; el("pleg").append(g);
       }
+      if (idle) { const i = document.createElement("i"); i.className = "idle"; i.style.flex = String(idle); i.title = `Boşta: ${idle} fabrika`; el("pbar").append(i); const g = document.createElement("span"); g.innerHTML = `<i class="idle"></i>Boşta <b>${idle}</b>`; el("pleg").append(g); }
     }
     for (const d of box.children) {
       const l = LINE[d.dataset.l], id = l.id, mi = c.lineM[id], open = mi >= 0, m = open ? l.models[mi] : l.models[0];
@@ -8860,10 +8926,8 @@
       pe.hidden = !open; pe.querySelector(".pe i").style.width = `${Math.round(Math.min(1, eff) * 100)}%`; setText(pe.querySelector("b"), `%${Math.round(eff * 100)}`);
       pe.classList.toggle("low", open && eff < 0.95);
       setText(d.querySelector(".n"), String(n));
-      if (id !== "inf") {
-        const others = LINE_IDS.reduce((a, x) => a + (x === id ? 0 : c.lines[x]), 0);
-        d.querySelector(".m").disabled = !open || n <= 0; d.querySelector(".p").disabled = !open || others + n >= mil;
-      }
+      const plus = d.querySelector(".p"); d.querySelector(".m").disabled = !open || n <= 0; plus.disabled = !open || !idle;
+      plus.title = idle ? "Boştaki bir fabrikayı ver (Shift: 5)" : "Boşta fabrika yok: önce başka bir hattan çıkarın";
       const h = lineHeld(c, id), cov = h.need > 0 ? Math.min(1, h.have / h.need) : 0;
       d.querySelector(".prow i").style.width = `${Math.round(cov * 100)}%`;
       setText(d.querySelector(".ph"), h.need > 0 ? `${fmt.format(Math.round(h.have))} / ${fmt.format(Math.round(h.need))}` : "—");
@@ -8874,12 +8938,13 @@
       const short = Math.max(0, h.need - h.have), days = out > 0 ? Math.ceil(short / out) : Infinity, st = d.querySelector(".pst");
       const tag = !open ? ["Kilitli", "off"] : h.need <= 0 ? ["Gerek yok", "off"] : short < 0.5 ? ["Yeterli", "ok"] : out > 0 ? ["Eksik", "warn"] : ["Eksik · üretim yok", "bad"];
       setText(st, tag[0]); st.className = "pst " + tag[1];
-      setText(d.querySelector(".pd"), `${fmt.format(Math.round(h.depot))} ${l.unit}`);
-      setText(d.querySelector(".po"), n && out > 0 ? `${num1(out)} ${l.unit}` : "üretim yok");
+      setText(d.querySelector(".pd"), `${fmt.format(Math.round(h.depot))}`);
+      setText(d.querySelector(".po"), n && out > 0 ? `${num1(out * 7)}` : "üretim yok");
       const pn = d.querySelector(".pneed"); pn.className = "pneed " + (short < 0.5 ? "ok" : out > 0 ? "warn" : "bad");
       setText(d.querySelector(".pn"), short < 0.5 ? "yok" : `${fmt.format(Math.round(short))}${isFinite(days) ? ` · ~${days} gün` : ""}`);
       const pp = d.querySelector(".ppips");
-      if (pp.dataset.n !== String(n)) { pp.dataset.n = String(n); pp.innerHTML = n ? "<i></i>".repeat(Math.min(n, 40)) + (n > 40 ? `<em>+${n - 40}</em>` : "") : '<span class="none">Bu hatta fabrika yok</span>'; }
+      const free = Math.min(idle, Math.max(0, 40 - n)), key = `${n}+${free}`;
+      if (pp.dataset.n !== key) { pp.dataset.n = key; pp.innerHTML = "<i></i>".repeat(Math.min(n, 40)) + '<i class="free" title="Boştaki fabrikayı bu hatta ver"></i>'.repeat(free) + (n > 40 ? `<em>+${n - 40}</em>` : n + free ? "" : '<span class="none">Bu hatta fabrika yok</span>'); }
       const b = open ? bestModel(c, id) : -1, up = d.querySelector(".pup");
       up.hidden = !(b > mi);
       if (b > mi) setText(up, `${l.models[b].name} modeline geç ▸`);
@@ -8926,25 +8991,37 @@
   // The designer, as HOI4's: the templates on the left; the one being edited (a draft) in the middle, its support
   // companies in a column and its combat battalions in up to five columns of five (a column takes one kind); its numbers on
   // the right. A new template starts empty. Saving changes every division of the template.
-  const dv = { id: null, draft: null };
+  const dv = { id: null, draft: null, try: null, at: null, more: false };
   const cloneTpl = (t) => ({ name: t.name, cols: t.cols.map((c) => c.slice()), sup: t.sup.slice() });
   function openDesigner(id = null) {
     if (!player) return;
     const c = player, t = id != null ? tplOf(c, id) : tplOf(c, dv.id ?? c.tpls[0].id);
-    dv.id = t.id; dv.draft = cloneTpl(t);
+    dv.id = t.id; dv.draft = cloneTpl(t); dv.try = null;
     el("divd").hidden = false; closePick(); renderDesigner();
   }
-  function closeDesigner() { el("divd").hidden = true; closePick(); }
-  function closePick() { el("dvPick").hidden = true; }
+  function closeDesigner() { el("divd").hidden = true; dv.try = null; closePick(); }
+  function closePick() { el("dvPick").hidden = true; if (dv.try) { dv.try = null; renderDvNums(); } }
+  // Pointing at a battalion or company, in the picker or in the template, shows the numbers as they would be with it
+  // (or without it) before the click. After a click the pointer lies on whatever came under it: no trial until it moves on.
+  function tryOn(x, make, label) {
+    const show = () => { if (dv.try?.x === x) return; const d = cloneTpl(dv.draft); make(d); dv.try = { x, d, label }; renderDvNums(); };
+    x.addEventListener("pointermove", (e) => { if (e.pointerType === "touch" || (dv.at && Math.hypot(e.clientX - dv.at[0], e.clientY - dv.at[1]) < 24)) return; dv.at = null; show(); });
+    x.addEventListener("focus", () => { if (x.matches(":focus-visible")) show(); });
+    for (const ev of ["pointerleave", "blur"]) x.addEventListener(ev, () => { if (dv.try?.x === x) { dv.try = null; renderDvNums(); } });
+  }
+  const edited = (e) => { dv.at = e?.clientX ? [e.clientX, e.clientY] : null; dv.try = null; renderDesigner(); };
+  const cutBn = (d, ci, ri) => { d.cols[ci].splice(ri, 1); if (!d.cols[ci].length) d.cols.splice(ci, 1); };
+  const addBn = (d, ci, b) => { if (ci === d.cols.length) d.cols.push([b]); else d.cols[ci].push(b); };
   // The picker: what may go in a place (a column's kind, or any for an empty column; support companies not yet in).
-  function openPick(anchor, items, onPick) {
+  function openPick(anchor, items, onPick) {                // (onPick(draft, id) puts it in)
     const pk = el("dvPick"), host = el("divd").querySelector(".dvmain");
     pk.innerHTML = "";
     for (const it of items) {
       const b = document.createElement("button"); b.disabled = !!it.locked;
       b.innerHTML = `<img alt="" src="${techSrc(it.pic)}"><span><b></b><small></small></span>`;
       b.querySelector("b").textContent = it.name; b.querySelector("small").textContent = it.locked || it.note;
-      b.addEventListener("click", (e) => { e.stopPropagation(); closePick(); onPick(it.id); });
+      b.addEventListener("click", (e) => { e.stopPropagation(); closePick(); onPick(dv.draft, it.id); edited(e); });
+      tryOn(b, (d) => onPick(d, it.id), `${it.name} eklenirse`);
       pk.append(b);
     }
     pk.hidden = false;
@@ -8974,10 +9051,10 @@
     const sup = el("dvSup"); sup.innerHTML = "";
     for (let i = 0; i < TPL_SUP; i++) {
       const id = d.sup[i], x = document.createElement("button"); x.className = "dvcell" + (id ? " full" : "");
-      if (id) { x.innerHTML = `<img alt="" src="${techSrc(SUP[id].pic)}"><b></b><em>×</em>`; x.querySelector("b").textContent = SUP[id].name; x.title = `${SUP[id].name}: ${SUP[id].desc}. Çıkarmak için tıklayın.`; x.addEventListener("click", () => { d.sup.splice(i, 1); renderDesigner(); }); }
+      if (id) { x.innerHTML = `<img alt="" src="${techSrc(SUP[id].pic)}"><b></b><em>×</em>`; x.querySelector("b").textContent = SUP[id].name; x.title = `${SUP[id].name}: ${SUP[id].desc}. Çıkarmak için tıklayın.`; x.addEventListener("click", (e) => { d.sup.splice(i, 1); edited(e); }); tryOn(x, (q) => q.sup.splice(i, 1), `${SUP[id].name} çıkarılırsa`); }
       else {
         x.innerHTML = `<span>+</span>`; x.title = "Destek bölüğü ekle";
-        x.addEventListener("click", (e) => { e.stopPropagation(); openPick(x, SUP_IDS.filter((k) => !d.sup.includes(k)).map((k) => ({ id: k, name: SUP[k].name, pic: SUP[k].pic, note: `${fmt.format(SUP[k].men)} asker · ${SUP[k].desc}`, locked: SUP[k].line && c.lineM?.[SUP[k].line] < 0 ? "Henüz üretilemiyor" : "" })), (k) => { d.sup.push(k); renderDesigner(); }); });
+        x.addEventListener("click", (e) => { e.stopPropagation(); openPick(x, SUP_IDS.filter((k) => !d.sup.includes(k)).map((k) => ({ id: k, name: SUP[k].name, pic: SUP[k].pic, note: `${fmt.format(SUP[k].men)} asker · ${SUP[k].desc}`, locked: SUP[k].line && c.lineM?.[SUP[k].line] < 0 ? "Henüz üretilemiyor" : "" })), (q, k) => q.sup.push(k)); });
       }
       sup.append(x);
       if (!id) break;                                      // (one empty place after the last company)
@@ -8995,46 +9072,94 @@
           x.style.setProperty("--bc", BN[id].color);
           x.innerHTML = `<img alt="" src="${techSrc(BN[id].pic)}"><b></b><em>×</em>`; x.querySelector("b").textContent = BN[id].name;
           x.title = `${BN[id].name}: ${bnNote(id)}. Çıkarmak için tıklayın.`;
-          x.addEventListener("click", () => { colB.splice(ri, 1); if (!colB.length) d.cols.splice(ci, 1); else d.cols[ci] = colB; renderDesigner(); });
+          x.addEventListener("click", (e) => { cutBn(d, ci, ri); edited(e); });
+          tryOn(x, (q) => cutBn(q, ci, ri), `${BN[id].name} çıkarılırsa`);
         } else if (ri === colB.length) {
           x.innerHTML = `<span>+</span>`; x.title = "Tabur ekle";
           x.addEventListener("click", (e) => {
             e.stopPropagation();
             const ok = BN_IDS.filter((b) => !grp || BN[b].grp === grp);
             openPick(x, ok.map((b) => ({ id: b, name: BN[b].name, pic: BN[b].pic, note: bnNote(b), locked: BN[b].line && c.lineM?.[BN[b].line] < 0 ? `${TECH.get(LINE[BN[b].line].models[0].tech)?.name || "Araştırma"} araştırılınca` : "" })),
-              (b) => { if (ci === d.cols.length) d.cols.push([b]); else d.cols[ci].push(b); renderDesigner(); });
+              (q, b) => addBn(q, ci, b));
           });
         } else { x.className = "dvcell blank"; x.disabled = true; }
         k.append(x);
       }
       cols.append(k);
     }
-    // the numbers (with the army's equipment as it is; and fully armed)
-    const f = tplStats(c, d), full = tplStats(null, d), empty = !f.nb;
-    const eqRows = [["Tüfek", f.eq.inf, "inf"], ["Top", f.eq.art, "art"], ["Tanksavar", f.eq.at, "at"], ["Tank", f.eq.tank, "tank"], ["Kamyon", f.eq.truck, "truck"], ["Sağlık seti", f.eq.med, "med"]]
-      .filter(([, v]) => v > 0).map(([name, v, line]) => {
-        const cov = line === "inf" ? Math.min(1, c.equipment / Math.max(1, c.troops)) : lineCov(c, line);
-        return `<dt>${name}</dt><dd class="${cov < 0.6 ? "short" : ""}" title="Ordunun bu ekipmandaki karşılanma oranı: %${Math.round(cov * 100)}">${fmt.format(v)}</dd>`;
-      }).join("");
-    el("dvStats").innerHTML = empty ? `<p class="dvh">Tümenin değerleri</p><p class="note">Şablon boş. Ortadaki sütunlara tabur ekleyin: bir sütun tek tür tabur alır (piyade, motorlu, zırh ya da topçu ve tanksavar), her sütuna en çok 5 tabur, en çok 5 sütun. Destek bölükleri sola eklenir.</p>`
-      : `<div class="big"><span><small>Asker</small><b>${fmt.format(f.men)}</b></span><span><small>Eğitim</small><b>${f.days} gün</b></span><span><small>Genişlik</small><b>${f.W}</b></span></div>
-      <p class="dvh">Hareket</p><dl><dt>Hız</dt><dd>${fx1(f.spd)} km/sa</dd><dt>Organizasyon</dt><dd>${Math.round(f.org)}</dd><dt title="Organizasyonun savaşta ne kadar çabuk düştüğü (düz piyade ×0,85; tank ve ağır silah ağırlıklı tümen daha çabuk, en çok ×2): saldırıları kısa sürer, daha çabuk dinlenmeye çekilir">Savaşta yıpranma</dt><dd class="${f.drain > 1.5 ? "short" : ""}">×${fx2(f.drain)}</dd></dl>
-      ${f.cover < 1 ? `<p class="note warn">Ağır silah taburu (${f.n.art + f.n.at}) cephe taburundan (piyade, motorlu, tank: ${f.n.inf + f.n.mot + f.n.tank}) fazla: fazlası korumasız, %${Math.round(HVY_BARE * 100)} güçle savaşır. Topçu ve tanksavar başına bir cephe taburu koyun.</p>` : ""}
-      <p class="dvh">Saldırı</p><dl><dt>Yumuşak saldırı</dt><dd>${fx1(f.S)}</dd><dt>Sert saldırı</dt><dd>${fx1(f.H)}</dd><dt>Yarma</dt><dd>${fx1(f.B)}</dd></dl>
-      <p class="dvh">Savunma</p><dl><dt>Savunma</dt><dd>${fx1(f.D)}</dd></dl>
-      <p class="dvh">Tümen başına ekipman</p><dl>${eqRows}</dl>
-      <p class="dvh">Savaşta <small>· asker başına, düz piyadeye göre · ${tplRole(full)}</small></p>
-      <div class="big"><span><small>Saldırı</small><b>×${fx2(f.atk)}</b></span><span><small>Savunma</small><b>×${fx2(f.def)}</b></span><span><small>Hız</small><b>×${fx2(f.spdMul)}</b></span></div>
-      <p class="note">Değerler ordunun şu anki ekipmanıyla; tam ekipmanla saldırı ×${fx2(full.atk)}, savunma ×${fx2(full.def)}. Sarı: ordunun o ekipmandaki karşılanma oranı %60'ın altında. Tümen savaşa asker sayısıyla girer: büyük tümen daha çok yer tutar ve daha uzun eğitilir.</p>`;
-    const acts = document.createElement("div"); acts.className = "acts";
-    acts.innerHTML = `<button class="btn gold" id="dvSave">${dv.id == null ? "Şablonu kaydet" : "Değişiklikleri kaydet"}</button>
-      <button class="btn" id="dvCopy">Yeni şablon olarak kaydet</button><button class="btn" id="dvDel" title="Yalnızca hiç tümeni olmayan bir şablon silinir">Şablonu sil</button>`;
-    el("dvStats").append(acts);
+    const empty = !d.cols.length;
+    el("dvStats").innerHTML = `<div id="dvNums"></div><div class="acts"><button class="btn gold" id="dvSave">${dv.id == null ? "Şablonu kaydet" : "Değişiklikleri kaydet"}</button>
+      <button class="btn" id="dvCopy">Yeni şablon olarak kaydet</button><button class="btn" id="dvDel" title="Yalnızca hiç tümeni olmayan bir şablon silinir">Şablonu sil</button></div>`;
+    renderDvNums();
     el("dvSave").disabled = empty; el("dvCopy").disabled = empty || c.tpls.length >= TPL_MAX;
     el("dvDel").disabled = dv.id == null || c.tpls.length <= 1 || (us.get(dv.id) || 0) > 0 || c.tq.some((q) => q.tpl === dv.id);
     el("dvSave").addEventListener("click", () => saveTpl(false));
     el("dvCopy").addEventListener("click", () => saveTpl(true));
     el("dvDel").addEventListener("click", () => { c.tpls = c.tpls.filter((t) => t.id !== dv.id); indexTpls(c); info("Şablon silindi."); openDesigner(c.tpls[0].id); refreshProduction(); });
+  }
+  // The numbers of the draft, each with its difference (22 December 2026: the player lost track, all of them changed at
+  // every battalion): from the template as saved; while pointing at a battalion, from the draft as it is. Five that matter
+  // as bars, a line in words, the rest folded away. They are the design's own, fully armed with the best models the country
+  // can make, so they do not move with the stocks; what the army's stocks give now is told below them. Attack and defence
+  // are a whole division's, its men by their strength, as battles count them: a plain infantry division of 10 000 is 100.
+  const DV_LINES = [["art", "top"], ["at", "tanksavar"], ["tank", "tank"], ["truck", "kamyon"], ["med", "sağlık seti"]];
+  const power = (f, v) => (f.men / DIV_MEN) * v * 100;
+  function renderDvNums() {
+    const box = el("dvNums"), c = player; if (!box || !c || !dv.draft) return;
+    const saved = dv.id == null ? null : tplOf(c, dv.id), t = dv.try?.d || dv.draft, from = dv.try ? dv.draft : saved;
+    const kit = { pow: Object.fromEntries(LINE_IDS.map((l) => [l, LINE[l].models[Math.max(0, bestModel(c, l))].s])), cov: {} };
+    const st = (x) => (x && x.cols.length ? tplStats(c, x, kit) : null), f = st(t), b = st(from);
+    const same = !!from && JSON.stringify([t.cols, t.sup]) === JSON.stringify([from.cols, from.sup]);
+    const head = dv.try ? dv.try.label : !saved ? "Yeni şablon" : same ? "Tümenin değerleri" : "Kayıtlı şablona göre";
+    if (!f) {
+      box.innerHTML = `<p class="dvh">${dv.try ? head : "Tümenin değerleri"}</p><p class="note">${dv.try ? "Şablon boş kalır." : "Şablon boş. Ortadaki sütunlara tabur ekleyin: bir sütun tek tür tabur alır (piyade, motorlu, zırh ya da topçu ve tanksavar), her sütuna en çok 5 tabur, en çok 5 sütun. Destek bölükleri sola eklenir."}</p>`;
+      return;
+    }
+    // (a difference: green for the better, red for the worse; dir 0: neither, only more or fewer)
+    const cls = (d, dir) => (!dir ? "eq" : d * dir > 0 ? "up" : "dn");
+    const diff = (v, w, dir, show) => { if (w == null || show(v) === show(w)) return `<em></em>`; const d = v - w; return `<em class="${cls(d, dir)}">${d > 0 ? "+" : "−"}${show(Math.abs(d)).replace("×", "")}</em>`; };
+    const n0 = (v) => fmt.format(Math.round(v));
+    const bar = (name, why, v, w, max, dir, show, unit = "") => {
+      const p = (x) => Math.min(100, (100 * x) / max), a = p(v), o = w == null ? a : p(w), lo = Math.min(a, o);
+      return `<div class="dvbar" title="${why}"><span>${name}</span>${diff(v, w, dir, show)}<b>${show(v)}${unit}</b><div><i style="width:${lo}%"></i>${a !== o ? `<i class="${cls(a - o, dir)}" style="left:${lo}%;width:${Math.abs(a - o)}%"></i>` : ""}</div></div>`;
+    };
+    const A = power(f, f.atk), D = power(f, f.def), A0 = b && power(b, b.atk), D0 = b && power(b, b.def);
+    // in words
+    let say = "";
+    if (b && !same) {
+      const good = [], bad = [], put = (v, w, up, dn, lim = 0.02) => { if (v > w * (1 + lim)) good.push(up); else if (v < w * (1 - lim)) bad.push(dn); };
+      put(A, A0, "saldırısı daha güçlü", "saldırısı daha zayıf"); put(D, D0, "savunması daha güçlü", "savunması daha zayıf");
+      put(f.org, b.org, "daha dayanıklı", "daha çabuk yorulur"); put(f.spd, b.spd, "daha hızlı", "daha yavaş");
+      put(f.H, b.H, "tanklara karşı daha etkili", "tanklara karşı daha etkisiz", 0.25);
+      const join = (l) => (l.length > 1 && /^sa/.test(l[0]) && /^sa/.test(l[1]) ? [`${l[0].split(" ")[0]} ve ${l[1]}`, ...l.slice(2)] : l).join(", ");
+      say = good.length && bad.length ? `${join(good)}; ama ${join(bad)}.` : good.length ? `${join(good)}.` : bad.length ? `${join(bad)}.` : "Gücü hemen hemen aynı.";
+      say = say[0].toLocaleUpperCase("tr") + say.slice(1);
+      const eq = (k) => DV_LINES.map(([l, u]) => [(f.eq[l] - b.eq[l]) * k, u]).filter(([v]) => v > 0).map(([v, u]) => `${n0(v)} ${u}`).join(", ");
+      const more = eq(1), less = eq(-1);
+      if (more) say += ` Tümen başına ${more} daha ister.`; if (less) say += ` Tümen başına ${less} boşa çıkar.`;
+    } else say = `${tplRole(f)}.` + (same && !dv.try ? " Bir taburun üstüne gelin: tıklamadan ne değişeceği burada görünür." : "");
+    // the army's stocks against this design, were its divisions of it
+    const a = unitsReady ? armies.get(c.k) : null, live = a ? a.units.filter((u) => !u.dying).length : 0, nDiv = saved && live ? ((tplUnits(c).get(dv.id) || 0) * c.divs) / live : 0;
+    const s0 = saved && tplStats(null, saved).eq, now = { pow: {}, cov: {} };
+    for (const l of LINE_IDS) { const need = Math.max(f.eq[l] || 0, lineNeed(c, l) + nDiv * ((f.eq[l] || 0) - (s0?.[l] || 0))); now.cov[l] = need > 0 ? Math.min(1, lineStock(c, l) / need) : 1; now.pow[l] = linePower(c, l, need); }
+    const g = tplStats(c, t, now), short = DV_LINES.filter(([l]) => f.eq[l] > 0 && now.cov[l] < 0.6);
+    const row = (name, v, w, dir, show, cl = "", why = "") => `<dt${why ? ` title="${why}"` : ""}>${name}</dt>${diff(v, w, dir, show)}<dd class="${cl}">${show(v)}</dd>`;
+    box.innerHTML = `<p class="dvh dvcmp${dv.try ? " try" : ""}">${head}</p>
+      ${bar("Saldırı gücü", "Bütün tümenin saldırısı: askeri ile asker başına gücü. 10.000 kişilik düz piyade tümeni 100", A, A0, 300, 1, n0)}
+      ${bar("Savunma gücü", "Bütün tümenin savunması: askeri ile asker başına gücü. 10.000 kişilik düz piyade tümeni 100", D, D0, 300, 1, n0)}
+      ${bar("Dayanıklılık", "Organizasyon: yüksekse tümen savaşta daha geç yorulur ve daha çabuk toparlanır", f.org, b?.org, 60, 1, n0)}
+      ${bar("Hız", "En yavaş taburunun hızı", f.spd, b?.spd, 12, 1, fx1, " km/sa")}
+      ${bar("Asker", "Tümen başına insan gücü ve tüfek", f.men, b?.men, 25000, 0, n0)}
+      <p class="dvsay">${say}</p>
+      ${f.cover < 1 ? `<p class="note warn">Topçu ve tanksavar (${f.n.art + f.n.at}) cephe taburlarından (${f.n.inf + f.n.mot + f.n.tank}) fazla: fazlası korumasız kalır, %${Math.round(HVY_BARE * 100)} güçle savaşır.</p>` : ""}
+      ${short.length ? `<p class="note warn">Depo yetmiyor (karşılanan: ${short.map(([l, u]) => `${u} %${Math.floor(now.cov[l] * 100)}`).join(", ")}). Şimdilik saldırı gücü ${n0(power(g, g.atk))}, savunma gücü ${n0(power(g, g.def))} olur.</p>` : ""}
+      <details class="dvmore"${dv.more ? " open" : ""}><summary>Ayrıntılar</summary><dl>
+        ${row("Yumuşak saldırı", f.S, b?.S, 1, fx1, "", "Piyadeye karşı")}${row("Sert saldırı", f.H, b?.H, 1, fx1, "", "Tanklara karşı")}${row("Yarma", f.B, b?.B, 1, fx1)}${row("Savunma", f.D, b?.D, 1, fx1)}
+        ${row("Asker başına saldırı", f.atk, b?.atk, 1, (v) => "×" + fx2(v), "", "Düz piyadeye göre")}${row("Asker başına savunma", f.def, b?.def, 1, (v) => "×" + fx2(v), "", "Düz piyadeye göre")}
+        ${row("Savaşta yıpranma", f.drain, b?.drain, -1, (v) => "×" + fx2(v), "", "Organizasyonun savaşta ne kadar çabuk düştüğü")}${row("Eğitim (gün)", f.days, b?.days, -1, n0)}${row("Genişlik", f.W, b?.W, 0, n0)}
+        ${DV_LINES.filter(([l]) => f.eq[l] || b?.eq[l]).map(([l, u]) => row(u[0].toLocaleUpperCase("tr") + u.slice(1), f.eq[l], b?.eq[l], 0, n0, f.eq[l] && now.cov[l] < 0.6 ? "short" : "", "Tümen başına")).join("")}</dl>
+        <p class="note">Değerler tam ekipmanla. Deponuzdaki ekipmanla saldırı gücü ${n0(power(g, g.atk))}, savunma gücü ${n0(power(g, g.def))}.</p></details>`;
+    box.querySelector("details").addEventListener("toggle", (e) => { if (e.target.isConnected) dv.more = e.target.open; });
   }
   function saveTpl(asNew) {
     const c = player, d = dv.draft;
@@ -9053,7 +9178,7 @@
   }
   el("dvClose").addEventListener("click", closeDesigner);
   el("divd").addEventListener("click", (e) => { if (e.target === el("divd")) closeDesigner(); else if (!el("dvPick").contains(e.target)) closePick(); });
-  el("dvNew").addEventListener("click", () => { dv.id = null; dv.draft = { name: "Yeni tümen", cols: [], sup: [] }; closePick(); renderDesigner(); });
+  el("dvNew").addEventListener("click", () => { dv.id = null; dv.draft = { name: "Yeni tümen", cols: [], sup: [] }; dv.try = null; closePick(); renderDesigner(); });
   el("dvName").addEventListener("input", () => { if (dv.draft) dv.draft.name = el("dvName").value; });
 
   // A queue drawn once per change of its items (so its buttons keep working), its bars updated in place.
@@ -16163,13 +16288,14 @@
     player = c; hudDay = -1; if (fresh) { ended = null; chronNew(ctrl, day_(), overNow()); }
     takeOver(c, restored);
     for (const x of C.slice(1)) if (x.alive) refreshArmyFx(x);
+    if (fresh && !restored) presetLines(c);                // (once its divisions' needs are counted)
     el("start").hidden = true;
     for (const id of ["top", "menu", "outliner"]) el(id).hidden = false;
     updateDate(); updateHud(); renderFronts(); setSpeed(0);
     if (!silent) info(`${c.name} ile oyuna başladınız. Tümenleriniz emir bekliyor: sağdaki “Yeni ordu” ile ordu kurup haritada cephe hattı çizin. Boşlukla zamanı başlatın.`);
     if (c.capCell >= 0) map.flyTo({ center: toMap(cLon[c.capCell], cLat[c.capCell]), zoom: 4.6, duration: 1500 });
   }
-  function switchTo(c) { player = c; takeOver(c); note(`Artık ${c.name} olarak oynuyorsunuz.`); updateHud(); renderFronts(); }
+  function switchTo(c) { player = c; ownLines(c, true); c.lineOwe = null; takeOver(c); note(`Artık ${c.name} olarak oynuyorsunuz.`); updateHud(); renderFronts(); }
   function gameOver(successor = null) {
     event({ title: "Ülkeniz teslim oldu", pic: "Son", text: "Hükümetiniz teslim oldu. İsterseniz başka bir ülkeyle devam edebilir ya da baştan başlayabilirsiniz.",
       options: [...(successor ? [{ label: `${successor.name} olarak devam et`, run: () => switchTo(successor) }] : []),
@@ -16822,7 +16948,7 @@
         dipAt: C.slice(1).flatMap((c) => (c._dipAt > hours || c._askAt > hours || c._offerAt > hours ? [[c.tag, c._dipAt || 0, c._askAt || 0, c._offerAt || 0]] : [])), log: logItems.slice(0, 50), cards: dipCards.map((x) => [C[x.k].tag, x.title, x.text, x.pic, x.when]),
         countries: C.slice(1).map((c) => ({ tag: c.tag, troops: c.troops, manpower: c.manpower, civ: c.civ, mil: c.mil, cq: c.cq, tq: c.tq, qid: c.qid, equipment: c.equipment, tanks: c.tanks,
           tech: [...c.tech], rs: c.rs.map((x) => (x ? [x.id, x.p] : 0)), rp: c.rp, aiDoc: c.aiDoc ?? null,
-          lines: c.lines, autoLines: c.autoLines || undefined, lineE: c.lineE, lineM: c.lineM, stock: c.stock, rifS: c.rifS, eqS: c.eqS,
+          lines: c.lines, autoLines: c.autoLines || undefined, lineOwe: c.lineOwe || undefined, lineE: c.lineE, lineM: c.lineM, stock: c.stock, rifS: c.rifS, eqS: c.eqS,
           tpls: c.tpls, tplNext: c.tplNext, medOn: !!c._medOn, atOn: !!c._atOn, nq: c.nq || [],
           tplUnits: c === player ? null : (() => { const m = {}; for (const u of armies.get(c.k)?.units || []) if (!u.dying) m[u.tpl ?? 0] = (m[u.tpl ?? 0] || 0) + 1; return m; })(),
           divs: c.divs, divs0: c.divs0, rifles: c.rifles, threat: c.threat || 0, train: c.train, cutTotal: c.cutTotal, patron: c.patron || 0,
@@ -16898,7 +17024,7 @@
         c.lines = { art: 0, at: 0, tank: 0, truck: 0, med: 0, ...s.lines }; c.lineE = { ...Object.fromEntries(LINES.map((l) => [l.id, 1])), ...s.lineE };
         c.lineM = Object.fromEntries(LINES.map((l) => [l.id, s.lineM?.[l.id] ?? bestModel(c, l.id)]));
         c.stock = Object.fromEntries(LINE_IDS.map((id) => [id, LINE[id].models.map((m, n) => s.stock[id]?.[n] || 0)]));
-        c.rifS = s.rifS ?? 1; c.eqS = s.eqS ?? 1; c.autoLines = !!s.autoLines; refreshPower(c);
+        c.rifS = s.rifS ?? 1; c.eqS = s.eqS ?? 1; c.autoLines = !!s.autoLines; c.lineOwe = s.lineOwe || null; refreshPower(c);
       } else { c.rifS = c.eqS = 1; initLines(c); }        // (a save from before the production lines)
       // (the division templates; the AI's counters get theirs back as they are made again)
       if (Array.isArray(s.tpls) && s.tpls.length) { c.tpls = s.tpls.map(fixTpl).filter((t) => t.cols.length); c.tplNext = s.tplNext ?? Math.max(...c.tpls.map((t) => t.id)) + 1; }
@@ -17016,7 +17142,7 @@
     selIds: () => [...liveSel()].map((u) => u.id), selectIds: (ids) => { selectUnits(playerUnits().filter((u) => ids.includes(u.id))); return sel.size; }, orderCell: (i) => orderAt(i), gridW: W,
 
     surrender: (t) => capitulate(T(t)),
-    production: { reindex: (t) => { indexTpls(T(t)); refreshArmyFx(T(t)); }, state: (t) => { const c = T(t); return { lines: { ...c.lines, inf: lineFac(c, "inf") }, eff: c.lineE, model: c.lineM, stock: c.stock, pw: c.pw, rifS: c.rifS, eqS: c.eqS, rifles: c.rifles, equipment: c.equipment, troops: c.troops, divs: c.divs, mil: milOf(c), out: Object.fromEntries(LINES.map((l) => [l.id, l.id === "inf" ? rifleOutput(c) : lineOutput(c, l.id)])), punch: tankPunch(c), avgAtk: c.avgAtk, avgDef: c.avgDef, atCut: atCut(c), tankShare: c.tankShare, tfx: c.tfxT, bn: c.bn, need: c.need, medBack: medBack(c), tpls: c.tpls, healed: c.healed || 0, units: (() => { const m = {}; for (const u of armies.get(c.k)?.units || []) if (!u.dying) m[u.tpl ?? 0] = (m[u.tpl ?? 0] || 0) + 1; return m; })() }; }, set: (t, id, n) => { setLineFac(T(t), id, n); return T(t).lines; }, switchTo: (t, id) => switchModel(T(t), id, bestModel(T(t), id)), best: (t, id) => bestModel(T(t), id), refresh: (t) => refreshPower(T(t)) },
+    production: { setFac: (t, id, n) => setLineFac(T(t), id, n), idle: (t) => idleFac(T(t)), plan: (t) => planLines(T(t)), addMil: (t, n) => { T(t).mil += n; }, reindex: (t) => { indexTpls(T(t)); refreshArmyFx(T(t)); }, state: (t) => { const c = T(t); return { lines: { ...c.lines, inf: lineFac(c, "inf") }, eff: c.lineE, model: c.lineM, stock: c.stock, pw: c.pw, rifS: c.rifS, eqS: c.eqS, rifles: c.rifles, equipment: c.equipment, troops: c.troops, divs: c.divs, mil: milOf(c), out: Object.fromEntries(LINES.map((l) => [l.id, l.id === "inf" ? rifleOutput(c) : lineOutput(c, l.id)])), punch: tankPunch(c), avgAtk: c.avgAtk, avgDef: c.avgDef, atCut: atCut(c), tankShare: c.tankShare, tfx: c.tfxT, bn: c.bn, need: c.need, medBack: medBack(c), tpls: c.tpls, healed: c.healed || 0, units: (() => { const m = {}; for (const u of armies.get(c.k)?.units || []) if (!u.dying) m[u.tpl ?? 0] = (m[u.tpl ?? 0] || 0) + 1; return m; })() }; }, set: (t, id, n) => { setLineFac(T(t), id, n); return T(t).lines; }, switchTo: (t, id) => switchModel(T(t), id, bestModel(T(t), id)), best: (t, id) => bestModel(T(t), id), refresh: (t) => refreshPower(T(t)) },
     frontAttack: (t) => frontAttack(T(t).k), frontArmyIds: (t) => frontArmies(T(t).k).map((r) => [r.id, r.attack]),
     frontDiag: (id) => { const r = armyById(id); if (!r) return null; const pk = player.k, own_ = []; for (let i = 0; i < N; i++) if (own[i] === pk && ctrl[i] !== pk) own_.push(i);
       const us = playerUnits().filter((u) => u.army === id), lost = new Set(own_);
