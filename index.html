@@ -1283,6 +1283,70 @@
   .rcard.busy { border-color: var(--brass); background: linear-gradient(var(--brass-tint), var(--brass-tint)), var(--s-2); box-shadow: inset 0 -2px 0 var(--brass); }
   .pline { background: var(--tex), var(--s-2); }
   .tplc { background: var(--s-2); }
+  /* ================================================================ the end of the game: world domination
+     The last enemy gone, the map alone fills the screen between two black bars; then three pages: the day's newspaper
+     (each scenario's own print), the ending by ideology, and the war's film with its reckoning. */
+  body.ending > :not(#map):not(#ending):not(script):not(style):not(svg) { visibility: hidden !important; }
+  body.ending .units, body.ending .cname { display: none; }
+  .endg { position: fixed; inset: 0; z-index: 40; color: var(--ink); --glow: 176, 146, 79; --accent: var(--brass-hi); --veil: rgba(9, 10, 8, 0.965); }
+  .endg[data-ideo="dem"] { --glow: 96, 142, 204; --accent: #B9D2F0; }
+  .endg[data-ideo="kom"] { --glow: 178, 52, 40; --accent: #F0B49A; }
+  .endg[data-ideo="fas"] { --glow: 70, 70, 68; --accent: #B4B2AA; --veil: rgba(5, 5, 5, 0.975); }
+  .endg::before, .endg::after { content: ""; position: absolute; left: 0; right: 0; height: 13vh; background: #050605; transition: transform 0.9s ease; }
+  .endg::before { top: 0; } .endg::after { bottom: 0; }
+  .endg.pages::before { transform: translateY(-100%); } .endg.pages::after { transform: translateY(100%); }
+  .emoment { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 13vh; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 max(28px, 4vw); animation: eIn 1.4s 0.8s both; }
+  .emoment p { margin: 0; font: 500 clamp(16px, 2.6vh, 25px) var(--font-head); letter-spacing: 0.06em; } .emoment time { display: block; font: 400 var(--fs-sm) var(--font-mono); color: var(--ink-2); letter-spacing: 0.02em; margin-bottom: 3px; }
+  .epages { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: radial-gradient(90% 75% at 50% 0%, rgba(var(--glow), 0.26), transparent 72%), var(--veil); animation: eIn 0.7s both; }
+  .epage { overflow: auto; display: grid; place-items: safe center; padding: 22px max(20px, 3vw) 14px; }
+  .enav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px max(20px, 3vw) 14px; border-top: 1px solid var(--line-lo); }
+  .enav > div { display: flex; gap: 8px; }
+  .etabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 7px 10px; cursor: pointer; color: var(--ink-3); font: 500 var(--fs-md) var(--font-ui); }
+  .etabs button:hover { color: var(--ink); } .etabs button[aria-pressed="true"] { color: var(--ink); border-color: rgb(var(--glow)); }
+  @keyframes eIn { from { opacity: 0; } }
+  /* ---- the newspaper */
+  .paper { --pi: #1C1712; --pr: rgba(28, 23, 18, 0.55); width: min(100%, 62em); font-size: clamp(11px, 1.78vh, 24px); color: var(--pi); background: repeating-linear-gradient(91deg, rgba(92, 66, 28, 0.035) 0 2px, transparent 2px 5px), radial-gradient(120% 110% at 50% 45%, #E9DFC6 55%, #CFC09B);
+           padding: 1.5em 2em 1.7em; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 18px 60px rgba(0, 0, 0, 0.7); font-family: Georgia, "Times New Roman", serif; line-height: 1.42; user-select: text; }
+  .paper.spin { animation: eSpin 1.15s cubic-bezier(0.16, 0.75, 0.3, 1) both; }
+  @keyframes eSpin { from { transform: rotate(-620deg) scale(0.06); opacity: 0.2; } }
+  .paper .mast { text-align: center; font-weight: 700; font-size: 3.1em; line-height: 1; letter-spacing: 0.06em; margin: 0 0 0.16em; }
+  .paper .pline_ { display: flex; justify-content: space-between; gap: 1em; border-block: 1px solid var(--pi); padding: 0.25em 0.2em; font-size: 0.86em; }
+  .paper h1 { text-align: center; font-size: 6.1em; line-height: 0.98; margin: 0.16em 0 0.1em; letter-spacing: -0.01em; font-weight: 700; text-wrap: balance; }
+  .paper .deck { text-align: center; font-size: 1.5em; line-height: 1.25; font-style: italic; margin: 0 auto 0.75em; max-width: 34em; text-wrap: balance; }
+  .paper .cols { display: grid; grid-template-columns: 1fr 1.05fr 1fr; gap: 0 1.5em; border-top: 3px double var(--pi); padding-top: 0.9em; }
+  .paper .cols > * + * { border-left: 1px solid var(--pr); padding-left: 1.5em; }
+  .paper p { margin: 0 0 0.65em; text-align: justify; hyphens: auto; } .paper p + p { text-indent: 1.2em; } .paper .cols > div > p:first-child::first-letter { float: left; font-size: 3.3em; line-height: 0.82; padding: 0.05em 0.08em 0 0; font-weight: 700; }
+  .paper h2 { font-size: 1.24em; line-height: 1.15; margin: 0 0 0.45em; border-bottom: 1px solid var(--pr); padding-bottom: 0.3em; } .paper h2:not(:first-child) { margin-top: 1em; }
+  .paper figure { margin: 0; } .paper .ph { width: 100%; aspect-ratio: 1; background-color: #8d846f; background-size: cover; background-position: 50% 20%; border: 1px solid var(--pi); filter: grayscale(1) sepia(0.28) contrast(1.12); }
+  .paper .ph.map { height: auto; aspect-ratio: auto; display: block; }
+  .paper .ph.fl { aspect-ratio: 3 / 2; border-radius: 0; width: 100%; height: auto; }
+  .paper figcaption { font-size: 0.88em; line-height: 1.3; padding-top: 0.45em; text-align: center; } .paper figcaption b { display: block; font-size: 1.12em; }
+  .paper dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0.28em 0.8em; } .paper dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; } .paper dt { border-bottom: 1px dotted var(--pr); }
+  .paper .cens { border: 1px solid var(--pi); min-height: 11.5em; display: grid; place-items: center; text-align: center; padding: 1em; font-size: 1.02em; letter-spacing: 0.12em; }
+  .paper.p1936 .mast { font-size: 3.5em; letter-spacing: 0.01em; border-bottom: 5px solid var(--pi); padding-bottom: 0.14em; } .paper.p1936 h1 { font-size: 7em; letter-spacing: -0.025em; }
+  .paper.pmodern { --pr: rgba(20, 20, 22, 0.35); --pi: #17171A; background: #F5F4F0; } .paper.pmodern .mast { font: 700 2.9em/1 var(--font-head); letter-spacing: 0.02em; text-align: left; background: #B3231B; color: #fff; padding: 0.2em 0.35em; margin-bottom: 0; }
+  .paper.pmodern .pline_ { border-top: 0; font-family: var(--font-ui); } .paper.pmodern h1 { font: 700 7.4em/0.95 var(--font-head); letter-spacing: 0; } .paper.pmodern p.deck { font-style: normal; text-align: center; } .paper.pmodern .cols { grid-template-columns: 1fr 1.9fr 1.05fr; border-top-style: solid; border-top-width: 2px; } .paper.pmodern .ph { filter: none; }
+  .paper.pmodern .cols p { text-align: left; } .paper.pmodern .cols > div > p:first-child::first-letter { float: none; font-size: 1em; padding: 0; font-weight: 400; }
+  .endg[data-ideo="fas"] .paper { background: radial-gradient(120% 110% at 50% 45%, #CFCABD 50%, #A29D8F); } .endg[data-ideo="fas"] .paper .ph { filter: grayscale(1) contrast(1.25) brightness(0.72); }
+  /* ---- the ending by ideology */
+  .epi { width: min(100%, 145vh); display: grid; grid-template-columns: clamp(200px, 45vh, 520px) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+  .epi .ep { position: relative; } .epi .ep .portrait { width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: 62vh; background-size: cover; background-position: 50% 20%; border: 1px solid var(--line-hi); border-radius: 0; box-shadow: 0 0 0 6px #0B0C0A, 0 0 0 7px var(--line-hi), 0 22px 60px rgba(0, 0, 0, 0.6); }
+  .epi .ep .flag { width: 96px; height: 64px; margin: 0; } .epi .ep .portrait + .flag { position: absolute; right: -14px; bottom: 46px; } .epi .ep .flag.solo { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .epi .ep p { margin: 18px 0 0; font-size: var(--fs-md); color: var(--ink-2); } .epi .ep p b { display: block; color: var(--ink); font: 500 var(--fs-xl) var(--font-head); letter-spacing: 0.04em; }
+  .epi h1 { margin: 0 0 20px; font: 600 clamp(32px, 6.4vh, 84px)/1.02 var(--font-head); letter-spacing: 0.02em; color: var(--accent); text-wrap: balance; }
+  .epi .tx p { margin: 0 0 14px; max-width: 58ch; font-size: clamp(15px, 2.3vh, 28px); line-height: 1.6; color: var(--ink); text-wrap: pretty; animation: eIn 1.2s both; } .epi .tx p:nth-of-type(2) { animation-delay: 0.9s; } .epi .tx p:nth-of-type(3) { animation-delay: 1.8s; }
+  .endg[data-ideo="fas"] .portrait, .endg[data-ideo="fas"] .flag { filter: grayscale(0.9) brightness(0.62) contrast(1.1); } .endg[data-ideo="fas"] .epi .tx p { color: #B9B7AE; }
+  /* ---- the war's film and its reckoning */
+  .efilm { width: min(100%, 1900px, calc((100vh - 250px) * 2 + 350px)); display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 36vh, 420px); gap: 26px; align-items: start; }
+  .efilm canvas { display: block; width: 100%; height: auto; background: #0A1626; border: 1px solid var(--line-hi); }
+  .efilm .scr { position: relative; } .efilm .scr time { position: absolute; left: 14px; bottom: 10px; font: 600 clamp(18px, 3.4vh, 32px) var(--font-head); letter-spacing: 0.03em; color: #F1EBD8; text-shadow: 0 1px 3px #000, 0 0 14px rgba(0, 0, 0, 0.8); font-variant-numeric: tabular-nums; }
+  .efilm .ctl { display: flex; align-items: center; gap: 10px; margin: 9px 0 4px; } .efilm .ctl .btn { width: 92px; } .efilm .ctl input { flex: 1; min-width: 0; accent-color: var(--accent); }
+  .efilm .tick { list-style: none; margin: 0; padding: 0; min-height: 66px; } .efilm .tick li { display: flex; gap: 10px; align-items: baseline; line-height: 22px; font-size: var(--fs-md); color: var(--ink-3); } .efilm .tick li:first-child { color: var(--ink); } .efilm .tick span { font: 400 var(--fs-xs) var(--font-mono); min-width: 128px; }
+  .efilm .late { margin: 4px 0 0; color: var(--ink-3); font-size: var(--fs-sm); }
+  .ettl { padding-bottom: 14px; border-bottom: 1px solid var(--line-hi); } .ettl { font-size: clamp(13px, 1.85vh, 19px); } .ettl span { color: var(--ink-2); } .ettl h1 { margin: 2px 0 6px; font: 600 2.5em/1.04 var(--font-head); color: var(--accent); text-wrap: balance; } .ettl p { margin: 0; color: var(--ink-2); line-height: 1.45; }
+  .esum { margin: 6px 0 0; font-size: clamp(13px, 1.85vh, 19px); } .esum div { padding: 9px 0; border-bottom: 1px solid var(--line-lo); display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; } .esum dt { color: var(--ink-2); } .esum dd { margin: 0; font: 500 1.08em var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; } .esum small { grid-column: 1 / -1; color: var(--ink-3); font-size: 0.92em; line-height: 1.4; }
+  @media (max-width: 860px) { .epi, .efilm { grid-template-columns: minmax(0, 1fr); } .epi .ep { max-width: 210px; } .paper { padding: 1em; } .paper .cols { grid-template-columns: 1fr; gap: 1em; } .paper .cols > * + * { border-left: 0; padding-left: 0; } .paper h1 { font-size: 3.6em !important; } .enav { flex-wrap: wrap; } }
+  @media (prefers-reduced-motion: reduce) { .paper.spin, .epages, .emoment, .epi .tx p { animation: none; } .endg::before, .endg::after { transition: none; } }
 </style>
 
 <div id="map" role="application" aria-label="Strateji haritası"></div>
@@ -1427,6 +1491,8 @@
   <div id="evBody"></div>
   <div class="opts" id="evOpts"></div>
 </div></div>
+
+<div class="endg" id="ending" hidden role="dialog" aria-modal="true" aria-label="Oyunun sonu"></div>
 
 <div class="start" id="start" hidden>
   <div class="card">
@@ -1787,11 +1853,12 @@
   const FACTION_IDEO = { "Müttefikler": "dem", "Komintern": "kom", "Mihver": "fas" };
   for (const c of C.slice(1)) {
     const w = world.countries[c.k - 1];
-    c.ideo = IDEO[w.ideo] ? w.ideo : "taf"; c.ideo0 = c.ideo; c.support = (w.support || [20, 10, 10, 60]).slice(); c.purge = 0; c.prop = null;
+    c.ideo = IDEO[w.ideo] ? w.ideo : "taf"; c.ideo0 = c.ideo; c.name0 = c.name; c.support = (w.support || [20, 10, 10, 60]).slice(); c.purge = 0; c.prop = null;
   }
   if (Y1936 && T("SOV")) T("SOV").purge = 1;           // the Great Purge, 1936-38
   // (the flag for the country's ideology: its own while it keeps the one it started with, else HOI4's for the new one)
-  const ideoFlag = (c) => { const v = FLAGX?.tags?.[c.tag]?.[c.ideo]; c.flag = c.ideo !== c.ideo0 && v != null ? v : c.flag0; };
+  const ideoFlagOf = (c, ideo) => { const v = FLAGX?.tags?.[c.tag]?.[ideo]; return ideo !== c.ideo0 && v != null ? v : c.flag0; };
+  const ideoFlag = (c) => { c.flag = ideoFlagOf(c, c.ideo); c.name = ideoName(c); };      // (and its name)
   const fx = (c) => IDEO_FX[c.ideo] || IDEO_FX.taf;
   const rspOf = (c) => techFx(c).rsp * fx(c).rsp;               // (a slot's daily work: research, and a democracy's 10 %)
   const orgMul = (c) => fx(c).org * techFx(c).org * (1 - 0.35 * (c.purge || 0));
@@ -2093,7 +2160,7 @@
   let mapLook = "canli";
   try { if (localStorage.getItem("dunya1936-maplook") === "klasik") mapLook = "klasik"; } catch {}
   const LOOK = () => LOOKS[mapLook];
-  const lookMute = () => (mapMode === "country" ? [LOOK().mute, LOOK().dim] : [LOOK().muteB, LOOK().dimB]);
+  const lookMute = () => (endPaint ? [0, 1] : mapMode === "country" ? [LOOK().mute, LOOK().dim] : [LOOK().muteB, LOOK().dimB]);
   const rgbToHsl = ([r0, g0, b0]) => {
     const r = r0 / 255, g = g0 / 255, b = b0 / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
     if (!d) return [0, 0, l];
@@ -2154,6 +2221,7 @@
     return pal;
   }
   function displayColor(c) {
+    if (endPaint && player && masterOf(c) === player) return victorColor();       // (the ending: the whole world in the victor's colour)
     if (mapMode === "country") { if (mapLook === "canli") { if (!richPal) richPal = richPalette(); return richPal[c.k] || richColor(c.rgb); } return VIVID ? vivid(c.rgb) : c.rgb; }
     if (mapMode === "ideo") return IDEO[c.ideo]?.rgb || NEUTRAL;
     if (c.faction && BLOC[c.faction]) return BLOC[c.faction];
@@ -3521,6 +3589,7 @@
     pockets(); dayMark("pockets");
     surrenders(); dayMark("surrenders");
     if (Math.floor(hours / 24) % 7 === 0) { aiPeace(); dayMark("aiPeace"); }
+    chronDaily(); dayMark("chron"); if (worldWon()) theEnd();
   }
 
   // AI conscription: the historical law (the 1939 one from 1939 on), raised a step in a serious war (an enemy
@@ -5447,15 +5516,15 @@
   }
   function changeRegime(c, ideo) {
     const old = c.ideo; if (old === ideo) return;
-    const was = leaderOf(c); if (was) c.keepL = { name: was.name, title: was.title, img: was.img };
+    const was = c.name;
     c.ideo = ideo; if (c.prop === ideo) c.prop = null; ideoFlag(c);
     if (ideo === "kom") c.purge = Math.max(c.purge || 0, 0.5);      // the new regime purges the officers
     // (it leaves an alliance its new regime may not be in, by the rule for joining one: until 21 December 2026 any other
     // ideology, and a Germany turned fascist in 1914 was put out of the Central Powers, which take fascists)
     const fac = c.faction, left = fac && factionIdeo(fac) && !factionFits(ideo, factionIdeo(fac));
     if (left) leaveFaction(c);
-    dirty = true;
-    const text = `${c.name}: ${IDEO[old].name} yerini ${IDEO[ideo].name} yönetimine bıraktı.` + (left ? ` ${c.name} ${fac} ittifakından ayrıldı.` : "");
+    dirty = true; updateNames(true);
+    const text = `${was}: ${IDEO[old].name} yerini ${IDEO[ideo].name} yönetimine bıraktı.` + (c.name !== was ? ` Ülkenin yeni adı ${c.name}.` : "") + (left ? ` ${c.name} ${fac} ittifakından ayrıldı.` : "");
     if (c === player) { news("Yeni rejim", text + " Ülkenizin artıları ve eksileri değişti: Diplomasi panelinde görebilirsiniz.", IDEO[ideo].name); updateHud(); }
     else note(text);
   }
@@ -5749,7 +5818,7 @@
   }
   const attackedBy = (a, b) => warSince.get(pairKey(a.k, b.k))?.atk === b.k;     // (a is fighting a war b started)
   const factionIdeo = (f) => factionInfo.get(f)?.ideo ?? FACTION_IDEO[f];
-  const isMandate = (c) => /mandası|sömürge|himaye/i.test(c.name);
+  const isMandate = (c) => /mandası|sömürge|himaye/i.test(c.name0);
   const capKm = (a, b) => (a.capCell >= 0 && b.capCell >= 0 ? km(a.capCell, b.capCell) : 1e4);
   const might = (c) => (c?.alive ? c.divs + milOf(c) + 0.25 * civOf(c) : 0);   // (the army, and the industry behind it)
   // (rankKept: held for the length of a pass that asks it again and again with nothing in between changing it)
@@ -7081,7 +7150,7 @@
       pic: "Madrid", title: "İspanya İç Savaşı sona erdi",
       text: "Madrid'in düşmesiyle Cumhuriyet direnişi çöktü. Franco tüm İspanya'nın lideri oldu.",
       auto: () => { const n = T("SPN"), r = T("SPR"); const win = held[n.k] >= held[r.k] * 0.6 ? n : r, lose = win === n ? r : n;
-        annex(lose.tag, win.tag, 0.4, true); win.name = "İspanya"; win.aid = 0; } },
+        annex(lose.tag, win.tag, 0.4, true); win.name = win.name0 = "İspanya"; win.aid = 0; } },
     { id: "memel", date: "1939-03-22", when: () => alive("GER", "LIT"), pic: "Memel", title: "Memel Almanya'ya katıldı",
       text: "Litvanya, Almanya'nın ültimatomu üzerine Memel bölgesini bıraktı.", auto: () => transferRegion("memel", "GER", ["LIT"]) },
     { id: "guarantee", date: "1939-03-31", when: () => alive("POL"), pic: "Garanti", title: "Polonya'ya güvence",
@@ -7387,7 +7456,7 @@
     note(title, at);
   }
   function showNextEvent() {
-    if (!el("eventShade").hidden || !eventQueue.length) return;
+    if (!el("eventShade").hidden || !eventQueue.length || endOn) return;
     const e = eventQueue.shift();
     if (autoEvents) { e.options[0].run(); afterEvent(); return; }
     el("evTitle").textContent = e.title; el("evDate").textContent = dateText(hours); el("evPic").textContent = e.pic || "";
@@ -7405,7 +7474,7 @@
     el("eventShade").hidden = false;
     box.querySelector("button")?.focus();
   }
-  function afterEvent() { updateHud(); renderFronts(); updateArmies(true); if (eventQueue.length) showNextEvent(); else releaseSpeed(); }
+  function afterEvent() { updateHud(); renderFronts(); updateArmies(true); if (eventQueue.length) showNextEvent(); else if (!autoEvents && worldWon()) theEnd(); else releaseSpeed(); }
   let heldSpeed = null;
   function holdSpeed() { if (heldSpeed === null) heldSpeed = speed; setSpeed(0, true); }
   function releaseSpeed() { if (heldSpeed !== null) { const s = heldSpeed; heldSpeed = null; if (s) setSpeed(s); } }
@@ -7468,7 +7537,7 @@
       // late in the game) the game runs a little slower than the speed asked for instead of freezing, and
       // what it cannot catch up is dropped rather than piled up.
       const budget = performance.now() + 12;
-      while (acc >= 1 && n < 240 && el("eventShade").hidden && (n === 0 || performance.now() < budget)) { acc -= 1; step(); n++; }
+      while (acc >= 1 && n < 240 && !endOn && el("eventShade").hidden && (n === 0 || performance.now() < budget)) { acc -= 1; step(); n++; }
       if (acc > 3) acc = 3;
       if (!el("eventShade").hidden) acc = 0;
       f1 = performance.now(); hrs = n;
@@ -7504,7 +7573,7 @@
   for (let s = 1; s <= 5; s++) { const b = document.createElement("button"); b.title = `Hız ${s}`; b.setAttribute("aria-label", `Hız ${s}`); b.addEventListener("click", () => setSpeed(s)); el("pips").append(b); }
   el("pause").addEventListener("click", () => setSpeed(speed ? 0 : lastSpeed));
   addEventListener("keydown", (e) => {
-    if (!player || e.target.tagName === "INPUT" || !el("eventShade").hidden) return;
+    if (!player || endOn || e.target.tagName === "INPUT" || !el("eventShade").hidden) return;
     if (e.code === "Space") { e.preventDefault(); setSpeed(speed ? 0 : lastSpeed); }
     if (/^Digit[1-5]$/.test(e.code)) setSpeed(Number(e.code.slice(5)));
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -7592,7 +7661,7 @@
     NOR: { dem: [["VII. Haakon", "Norveç Kralı", "NOR_haakon", ""]], fas: [["Vidkun Quisling", "Ulusal Birlik lideri", "NOR_quisling", ""]], kom: [["Peder Furubotn", "Komünist lider", "NOR_furubotn", ""]], taf: [["Otto Ruge", "General", "NOR_ruge", ""]] },
     DEN: { dem: [["X. Christian", "Danimarka Kralı", "DEN_christian", ""]], fas: [["Frits Clausen", "Danimarka Nazi Partisi lideri", "DEN_clausen", ""]], kom: [["Aksel Larsen", "Komünist Parti başkanı", "DEN_larsen", ""]], taf: [["Erik Scavenius", "Dışişleri bakanı", "DEN_scavenius", ""]] },
     HOL: { dem: [["Hendrikus Colijn", "Başbakan", "HOL_colijn", "1939-08-10"], ["Wilhelmina", "Hollanda Kraliçesi", "HOL_wilhelmina", ""]], fas: [["Anton Mussert", "Ulusal Sosyalist Hareket lideri", "HOL_mussert", ""]], kom: [["Paul de Groot", "Komünist Parti genel sekreteri", "HOL_degroot", ""]], taf: [["Henri Winkelman", "General", "HOL_winkelman", ""]] },
-    BEL: { dem: [["III. Leopold", "Belçika Kralı", "BEL_leopold", ""]], fas: [["Léon Degrelle", "Rex Partisi lideri", "BEL_degrelle", ""]], kom: [["Julien Lahaut", "Komünist lider", "BEL_lahaut", ""]], taf: [["III. Leopold", "Belçika Kralı", "BEL_leopold", ""]] },
+    BEL: { dem: [["III. Leopold", "Belçika Kralı", "BEL_leopold", ""]], fas: [["Léon Degrelle", "Rex Partisi lideri", "BEL_degrelle", ""]], kom: [["Julien Lahaut", "Komünist lider", "BEL_lahaut", ""]] },
     GRE: { dem: [["Themistoklis Sofulis", "Liberal Parti lideri", "GRE_sofoulis", ""]], kom: [["Nikos Zahariadis", "Komünist Parti genel sekreteri", "GRE_zachariadis", ""]], taf: [["Ioannis Metaksas", "Başbakan", "GRE_metaxas", "1941-01-29"]] },
     BUL: { dem: [["Nikola Muşanov", "Demokrat Parti lideri", "BUL_mushanov", ""]], fas: [["Aleksandır Tsankov", "Ulusal Sosyal Hareket lideri", "BUL_tsankov", ""]], kom: [["Georgi Dimitrov", "Komintern genel sekreteri", "BUL_dimitrov", ""]], taf: [["III. Boris", "Bulgaristan Çarı", "BUL_boris", "1943-08-28"]] },
     ALB: { dem: [["Fan Noli", "Eski başbakan (sürgünde)", "ALB_noli", ""]], fas: [["Shefqet Vërlaci", "Başbakan", "ALB_verlaci", ""]], kom: [["Enver Hoca", "Komünist lider", "ALB_hoxha", ""]], taf: [["I. Zogu", "Arnavutluk Kralı", "ALB_zog", ""]] },
@@ -7652,48 +7721,48 @@
   const LEADERS_MODERN = {
     USA: { dem: [["Donald Trump", "Başkan", "m_USA_trump", ""]] },
     SOV: { dem: [["Yuliya Navalnaya", "Muhalefet lideri (sürgünde)", "m_SOV_navalnaya", ""]], kom: [["Gennadi Zyuganov", "Komünist Parti başkanı", "m_SOV_zyuganov", ""]], taf: [["Vladimir Putin", "Devlet Başkanı", "m_SOV_putin", ""]] },
-    PRC: { kom: [["Şi Cinping", "Devlet Başkanı ve Komünist Parti Genel Sekreteri", "m_PRC_xi", ""]] },
+    PRC: { kom: [["Şi Cinping", "Devlet Başkanı ve Komünist Parti Genel Sekreteri", "m_PRC_xi", ""]], dem: [["Wang Dan", "Muhalif, 1989 öğrenci lideri (sürgünde)", "m_PRC_dan", ""]] },
     RAJ: { dem: [["Narendra Modi", "Başbakan", "m_RAJ_modi", ""]], kom: [["M. A. Baby", "Hindistan Komünist Partisi (Marksist) genel sekreteri", "m_RAJ_baby", ""]] },
-    GER: { dem: [["Friedrich Merz", "Şansölye", "m_GER_merz", ""]] },
-    ENG: { dem: [["Keir Starmer", "Başbakan", "m_ENG_starmer", ""]], taf: [["III. Charles", "Kral", "m_ENG_charles", ""]] },
-    FRA: { dem: [["Emmanuel Macron", "Cumhurbaşkanı", "m_FRA_macron", ""]], kom: [["Fabien Roussel", "Fransız Komünist Partisi ulusal sekreteri", "m_FRA_roussel", ""]] },
+    GER: { dem: [["Friedrich Merz", "Şansölye", "m_GER_merz", ""]], taf: [["Georg Friedrich", "Prusya Prensi, Hohenzollern hanedanı", "m_GER_friedrich", ""]] },
+    ENG: { dem: [["Keir Starmer", "Başbakan", "m_ENG_starmer", ""]], taf: [["III. Charles", "Kral", "m_ENG_charles", ""]], kom: [["Robert Griffiths", "Britanya Komünist Partisi eski genel sekreteri", "m_ENG_griffiths", ""]] },
+    FRA: { dem: [["Emmanuel Macron", "Cumhurbaşkanı", "m_FRA_macron", ""]], kom: [["Fabien Roussel", "Fransız Komünist Partisi ulusal sekreteri", "m_FRA_roussel", ""]], taf: [["Jean d'Orléans", "Paris Kontu, Orléans hanedanı", "m_FRA_dorleans", ""]] },
     JAP: { dem: [["Takaiçi Sanae", "Başbakan", "m_JAP_takaichi", ""]], kom: [["Tamura Tomoko", "Japon Komünist Partisi başkanı", "m_JAP_tamura", ""]], taf: [["Naruhito", "Japonya İmparatoru", "m_JAP_naruhito", ""]] },
     TUR: { dem: [["Recep Tayyip Erdoğan", "Cumhurbaşkanı", "m_TUR_erdogan", ""]], kom: [["Kemal Okuyan", "Türkiye Komünist Partisi genel sekreteri", "m_TUR_okuyan", ""]] },
-    ITA: { dem: [["Giorgia Meloni", "Başbakan", "m_ITA_meloni", ""]] },
-    BRA: { dem: [["Luiz Inácio Lula da Silva", "Devlet Başkanı", "m_BRA_lula", ""]] },
+    ITA: { dem: [["Giorgia Meloni", "Başbakan", "m_ITA_meloni", ""]], kom: [["Maurizio Acerbo", "Komünist Yeniden Kuruluş Partisi sekreteri", "m_ITA_acerbo", ""]], taf: [["Emanuele Filiberto", "Venedik Prensi, Savoy hanedanı", "m_ITA_filiberto", ""]] },
+    BRA: { dem: [["Luiz Inácio Lula da Silva", "Devlet Başkanı", "m_BRA_lula", ""]], taf: [["Bertrand", "Orléans-Braganza hanedanı", "m_BRA_bertrand", ""]] },
     CAN: { dem: [["Mark Carney", "Başbakan", "m_CAN_carney", ""]], taf: [["III. Charles", "Kanada Kralı", "m_ENG_charles", ""]] },
-    UKR: { dem: [["Volodimir Zelenski", "Devlet Başkanı", "m_UKR_zelensky", ""]] },
+    UKR: { dem: [["Volodimir Zelenski", "Devlet Başkanı", "m_UKR_zelensky", ""]], kom: [["Petro Simonenko", "Ukrayna Komünist Partisi birinci sekreteri", "m_UKR_simonenko", ""]] },
     POL: { dem: [["Donald Tusk", "Başbakan", "m_POL_tusk", ""]] },
     SPR: { dem: [["Pedro Sánchez", "Başbakan", "m_SPR_sanchez", ""]], kom: [["Enrique Santiago", "İspanya Komünist Partisi genel sekreteri", "m_SPR_santiago", ""]], taf: [["VI. Felipe", "İspanya Kralı", "m_SPR_felipe", ""]] },
     PER: { dem: [["Rıza Pehlevi", "Sürgündeki muhalefet lideri", "m_PER_pahlavi", ""]], taf: [["Ali Hamaney", "Dinî Lider", "m_PER_khamenei", ""]] },
-    ISR: { dem: [["Binyamin Netanyahu", "Başbakan", "m_ISR_netanyahu", ""]] },
+    ISR: { dem: [["Binyamin Netanyahu", "Başbakan", "m_ISR_netanyahu", ""]], kom: [["Eymen Avde", "Hadaş siyasetçisi", "m_ISR_avde", ""]] },
     SAU: { taf: [["Muhammed bin Selman", "Veliaht Prens ve Başbakan", "m_SAU_mbs", ""]] },
-    EGY: { taf: [["Abdülfettah es-Sisi", "Cumhurbaşkanı", "m_EGY_sisi", ""]] },
-    PAK: { taf: [["Şahbaz Şerif", "Başbakan", "m_PAK_sharif", ""]] },
-    INS: { dem: [["Prabowo Subianto", "Devlet Başkanı", "m_INS_prabowo", ""]] },
+    EGY: { taf: [["Abdülfettah es-Sisi", "Cumhurbaşkanı", "m_EGY_sisi", ""]], dem: [["Ahmed Tantavi", "Muhalefet siyasetçisi", "m_EGY_tantavi", ""]] },
+    PAK: { taf: [["Şahbaz Şerif", "Başbakan", "m_PAK_sharif", ""]], dem: [["İmran Han", "Eski başbakan, muhalefet lideri", "m_PAK_han", ""]] },
+    INS: { dem: [["Prabowo Subianto", "Devlet Başkanı", "m_INS_prabowo", ""]], taf: [["X. Hamengkubuwono", "Yogyakarta Sultanı", "m_INS_hamengkubuwono", ""]] },
     KOR: { dem: [["Lee Jae-myung", "Devlet Başkanı", "m_KOR_lee", ""]] },
-    PRK: { kom: [["Kim Jong-un", "Devlet İşleri Başkanı", "m_PRK_kim", ""]] },
+    PRK: { kom: [["Kim Jong-un", "Devlet İşleri Başkanı", "m_PRK_kim", ""]], dem: [["Thae Yong-ho", "Eski diplomat, muhalif (sürgünde)", "m_PRK_yongho", ""]] },
     AST: { dem: [["Anthony Albanese", "Başbakan", "m_AST_albanese", ""]], taf: [["III. Charles", "Avustralya Kralı", "m_ENG_charles", ""]] },
     MEX: { dem: [["Claudia Sheinbaum", "Devlet Başkanı", "m_MEX_sheinbaum", ""]] },
-    ARG: { dem: [["Javier Milei", "Devlet Başkanı", "m_ARG_milei", ""]] },
+    ARG: { dem: [["Javier Milei", "Devlet Başkanı", "m_ARG_milei", ""]], kom: [["Myriam Bregman", "Sosyalist İşçi Partisi milletvekili", "m_ARG_bregman", ""]] },
     SAF: { dem: [["Cyril Ramaphosa", "Devlet Başkanı", "m_SAF_ramaphosa", ""]] },
     NGA: { dem: [["Bola Tinubu", "Devlet Başkanı", "m_NGA_tinubu", ""]] },
-    VEN: { dem: [["María Corina Machado", "Muhalefet lideri", "m_VEN_machado", ""]], taf: [["Nicolás Maduro", "Devlet Başkanı", "m_VEN_maduro", ""]] },
-    SYR: { taf: [["Ahmed eş-Şara", "Geçiş Dönemi Cumhurbaşkanı", "m_SYR_sharaa", ""]] },
+    VEN: { dem: [["María Corina Machado", "Muhalefet lideri", "m_VEN_machado", ""]], taf: [["Nicolás Maduro", "Devlet Başkanı", "m_VEN_maduro", ""]], kom: [["Óscar Figuera", "Venezuela Komünist Partisi genel sekreteri", "m_VEN_figuera", ""]] },
+    SYR: { taf: [["Ahmed eş-Şara", "Geçiş Dönemi Cumhurbaşkanı", "m_SYR_sharaa", ""]], dem: [["Corc Sabra", "Muhalefet siyasetçisi", "m_SYR_sabra", ""]] },
     BLR: { dem: [["Svyatlana Tsihanouskaya", "Muhalefet lideri (sürgünde)", "m_BLR_tsikhanouskaya", ""]], taf: [["Aleksandr Lukaşenko", "Devlet Başkanı", "m_BLR_lukashenko", ""]] },
-    HUN: { dem: [["Viktor Orbán", "Başbakan", "m_HUN_orban", ""]] },
-    GRE: { dem: [["Kiryakos Miçotakis", "Başbakan", "m_GRE_mitsotakis", ""]], kom: [["Dimitris Kutsumbas", "Yunanistan Komünist Partisi genel sekreteri", "m_GRE_koutsoumpas", ""]] },
+    HUN: { dem: [["Viktor Orbán", "Başbakan", "m_HUN_orban", ""]], kom: [["Gyula Thürmer", "Macar İşçi Partisi başkanı", "m_HUN_thurmer", ""]] },
+    GRE: { dem: [["Kiryakos Miçotakis", "Başbakan", "m_GRE_mitsotakis", ""]], kom: [["Dimitris Kutsumbas", "Yunanistan Komünist Partisi genel sekreteri", "m_GRE_koutsoumpas", ""]], taf: [["Pavlos", "Yunan kraliyet hanedanı", "m_GRE_pavlos", ""]] },
     HOL: { dem: [["Dick Schoof", "Başbakan", "m_HOL_schoof", "2026-02-23"], ["Rob Jetten", "Başbakan", "m_HOL_jetten", ""]], taf: [["Willem-Alexander", "Hollanda Kralı", "m_HOL_willem", ""]] },
     SWE: { dem: [["Ulf Kristersson", "Başbakan", "m_SWE_kristersson", ""]], taf: [["XVI. Carl Gustaf", "İsveç Kralı", "m_SWE_carl", ""]] },
-    VIN: { kom: [["Tô Lâm", "Komünist Parti Genel Sekreteri", "m_VIN_tolam", ""]] },
+    VIN: { kom: [["Tô Lâm", "Komünist Parti Genel Sekreteri", "m_VIN_tolam", ""]], dem: [["Nguyễn Văn Đài", "İnsan hakları avukatı (sürgünde)", "m_VIN_ai", ""]] },
     SIA: { dem: [["Anutin Charnvirakul", "Başbakan", "m_SIA_anutin", ""]], taf: [["Vajiralongkorn", "Tayland Kralı", "m_SIA_vajiralongkorn", ""]] },
     PHI: { dem: [["Ferdinand Marcos Jr.", "Devlet Başkanı", "m_PHI_marcos", ""]] },
-    AZR: { taf: [["İlham Aliyev", "Cumhurbaşkanı", "m_AZR_aliyev", ""]] },
+    AZR: { taf: [["İlham Aliyev", "Cumhurbaşkanı", "m_AZR_aliyev", ""]], dem: [["Ali Kerimli", "Muhalefet lideri", "m_AZR_kerimli", ""]] },
     ARM: { dem: [["Nikol Paşinyan", "Başbakan", "m_ARM_pashinyan", ""]] },
-    KAZ: { taf: [["Kasım Cömert Tokayev", "Cumhurbaşkanı", "m_KAZ_tokayev", ""]] },
-    SER: { dem: [["Aleksandar Vučić", "Cumhurbaşkanı", "m_SER_vucic", ""]] },
-    IRQ: { taf: [["Muhammed Şiya es-Sudani", "Başbakan", "m_IRQ_sudani", ""]] },
-    ETH: { taf: [["Abiy Ahmed", "Başbakan", "m_ETH_abiy", ""]] },
+    KAZ: { taf: [["Kasım Cömert Tokayev", "Cumhurbaşkanı", "m_KAZ_tokayev", ""]], dem: [["Muhtar Ablyazov", "Muhalif siyasetçi (sürgünde)", "m_KAZ_ablyazov", ""]] },
+    SER: { dem: [["Aleksandar Vučić", "Cumhurbaşkanı", "m_SER_vucic", ""]], taf: [["Aleksandar Karađorđević", "Veliaht Prens, Karađorđević hanedanı", "m_SER_karadordevic", ""]] },
+    IRQ: { taf: [["Muhammed Şiya es-Sudani", "Başbakan", "m_IRQ_sudani", ""]], kom: [["Raid Fehmi", "Irak Komünist Partisi sekreteri", "m_IRQ_fehmi", ""]], dem: [["İyad Allavi", "Eski başbakan", "m_IRQ_allavi", ""]] },
+    ETH: { taf: [["Abiy Ahmed", "Başbakan", "m_ETH_abiy", ""]], dem: [["Birtukan Mideksa", "Eski muhalefet lideri, yargıç", "m_ETH_mideksa", ""]] },
     ALG: { taf: [["Abdülmecid Tebbun", "Cumhurbaşkanı", "m_ALG_tebboune", ""]] },
     MOR: { dem: [["Aziz Ahannuş", "Başbakan", "m_MOR_akhannouch", ""]], taf: [["VI. Muhammed", "Fas Kralı", "m_MOR_mohammed6", ""]] },
     UAE: { taf: [["Muhammed bin Zayid", "Devlet Başkanı", "m_UAE_mbz", ""]] },
@@ -7701,33 +7770,138 @@
     COL: { dem: [["Gustavo Petro", "Devlet Başkanı", "m_COL_petro", ""]] },
     CHL: { dem: [["Gabriel Boric", "Devlet Başkanı", "m_CHL_boric", "2026-03-11"], ["José Antonio Kast", "Devlet Başkanı", "m_CHL_kast", ""]], kom: [["Jeannette Jara", "Komünist Parti üyesi, 2025 başkan adayı", "m_CHL_jara", ""]] },
     CUB: { dem: [["José Daniel Ferrer", "Muhalefet lideri (sürgünde)", "m_CUB_ferrer", ""]], kom: [["Miguel Díaz-Canel", "Devlet Başkanı ve Komünist Parti Birinci Sekreteri", "m_CUB_diazcanel", ""]] },
-    ROM: { dem: [["Nicușor Dan", "Cumhurbaşkanı", "m_ROM_dan", ""]] },
-    NOR: { dem: [["Jonas Gahr Støre", "Başbakan", "m_NOR_store", ""]], taf: [["V. Harald", "Norveç Kralı", "m_NOR_harald", ""]] },
+    ROM: { dem: [["Nicușor Dan", "Cumhurbaşkanı", "m_ROM_dan", ""]], taf: [["Margareta", "Romen tacının koruyucusu", "m_ROM_margareta", ""]] },
+    NOR: { dem: [["Jonas Gahr Støre", "Başbakan", "m_NOR_store", ""]], taf: [["V. Harald", "Norveç Kralı", "m_NOR_harald", ""]], kom: [["Marie Sneve Martinussen", "Kızıl Parti lideri", "m_NOR_martinussen", ""]] },
     FIN: { dem: [["Alexander Stubb", "Cumhurbaşkanı", "m_FIN_stubb", ""]] },
     DEN: { dem: [["Mette Frederiksen", "Başbakan", "m_DEN_frederiksen", ""]], taf: [["X. Frederik", "Danimarka Kralı", "m_DEN_frederik", ""]] },
-    BEL: { dem: [["Bart De Wever", "Başbakan", "m_BEL_dewever", ""]], taf: [["Philippe", "Belçikalıların Kralı", "m_BEL_philippe", ""]] },
-    AUS: { dem: [["Christian Stocker", "Şansölye", "m_AUS_stocker", ""]] },
-    CZE: { dem: [["Andrej Babiš", "Başbakan", "m_CZE_babis", ""]] },
-    POR: { dem: [["Luís Montenegro", "Başbakan", "m_POR_montenegro", ""]], kom: [["Paulo Raimundo", "Portekiz Komünist Partisi genel sekreteri", "m_POR_raimundo", ""]] },
+    BEL: { dem: [["Bart De Wever", "Başbakan", "m_BEL_dewever", ""]], taf: [["Philippe", "Belçikalıların Kralı", "m_BEL_philippe", ""]], kom: [["Raoul Hedebouw", "Belçika İşçi Partisi başkanı", "m_BEL_hedebouw", ""]] },
+    AUS: { dem: [["Christian Stocker", "Şansölye", "m_AUS_stocker", ""]], kom: [["Günther Hopfgartner", "Avusturya Komünist Partisi başkanı", "m_AUS_hopfgartner", ""]], taf: [["Karl von Habsburg", "Habsburg hanedanı", "m_AUS_habsburg", ""]] },
+    CZE: { dem: [["Andrej Babiš", "Başbakan", "m_CZE_babis", ""]], kom: [["Kateřina Konečná", "Bohemya ve Moravya Komünist Partisi başkanı", "m_CZE_konecna", ""]] },
+    POR: { dem: [["Luís Montenegro", "Başbakan", "m_POR_montenegro", ""]], kom: [["Paulo Raimundo", "Portekiz Komünist Partisi genel sekreteri", "m_POR_raimundo", ""]], taf: [["Duarte Pio", "Bragança Dükü", "m_POR_pio", ""]] },
     CHI: { dem: [["Lai Ching-te", "Devlet Başkanı", "m_CHI_lai", ""]] },
-    MAL: { dem: [["Enver İbrahim", "Başbakan", "m_MAL_anwar", ""]] },
+    MAL: { dem: [["Enver İbrahim", "Başbakan", "m_MAL_anwar", ""]], taf: [["Sultan İbrahim", "Malezya Kralı", "m_MAL_ibrahim", ""]] },
     SNG: { dem: [["Lawrence Wong", "Başbakan", "m_SNG_wong", ""]] },
     NZL: { dem: [["Christopher Luxon", "Başbakan", "m_NZL_luxon", ""]], taf: [["III. Charles", "Yeni Zelanda Kralı", "m_ENG_charles", ""]] },
-    UZB: { taf: [["Şevket Mirziyoyev", "Cumhurbaşkanı", "m_UZB_mirziyoyev", ""]] },
-    JOR: { taf: [["II. Abdullah", "Ürdün Kralı", "m_JOR_abdullah", ""]] },
-    BAN: { dem: [["Muhammed Yunus", "Geçici Hükümet Baş Danışmanı", "m_BAN_yunus", ""]] },
+    UZB: { taf: [["Şevket Mirziyoyev", "Cumhurbaşkanı", "m_UZB_mirziyoyev", ""]], dem: [["Muhammed Salih", "Muhalefet lideri (sürgünde)", "m_UZB_salih", ""]] },
+    JOR: { taf: [["II. Abdullah", "Ürdün Kralı", "m_JOR_abdullah", ""]], dem: [["Ömer Rezzaz", "Eski başbakan", "m_JOR_rezzaz", ""]] },
+    BAN: { dem: [["Muhammed Yunus", "Geçici Hükümet Baş Danışmanı", "m_BAN_yunus", ""]], kom: [["Mucahidül İslam Selim", "Bangladeş Komünist Partisi eski başkanı", "m_BAN_selim", ""]] },
     KEN: { dem: [["William Ruto", "Devlet Başkanı", "m_KEN_ruto", ""]] },
-    GEO: { dem: [["İrakli Kobahidze", "Başbakan", "m_GEO_kobakhidze", ""]] },
+    PAL: { dem: [["Mahmud Abbas", "Filistin Devlet Başkanı", "m_PAL_abbas", ""]] },
+    LEB: { taf: [["Jozef Avn", "Cumhurbaşkanı", "m_LEB_aoun", ""]], kom: [["Hanna Garib", "Lübnan Komünist Partisi genel sekreteri", "m_LEB_garib", ""]] },
+    BUL: { dem: [["Rosen Jelyazkov", "Başbakan", "m_BUL_zhelyazkov", ""]], taf: [["II. Simeon", "Bulgaristan'ın son çarı, eski başbakan", "m_BUL_simeon", ""]] },
+    SLO: { dem: [["Robert Fico", "Başbakan", "m_SLO_fico", ""]] },
+    CRO: { dem: [["Andrej Plenković", "Başbakan", "m_CRO_plenkovic", ""]] },
+    SLV: { dem: [["Robert Golob", "Başbakan", "m_SLV_golob", ""]] },
+    LIT: { dem: [["Gitanas Nausėda", "Cumhurbaşkanı", "m_LIT_nauseda", ""]] },
+    LAT: { dem: [["Edgars Rinkēvičs", "Cumhurbaşkanı", "m_LAT_rinkevics", ""]] },
+    EST: { dem: [["Kristen Michal", "Başbakan", "m_EST_michal", ""]] },
+    PRU: { dem: [["José Jerí", "Devlet Başkanı", "m_PRU_jeri", ""]], kom: [["Vladimir Cerrón", "Perú Libre lideri", "m_PRU_cerron", ""]] },
+    ECU: { dem: [["Daniel Noboa", "Devlet Başkanı", "m_ECU_noboa", ""]] },
+    BOL: { dem: [["Rodrigo Paz", "Devlet Başkanı", "m_BOL_pereira", ""]] },
+    URG: { dem: [["Yamandú Orsi", "Devlet Başkanı", "m_URG_orsi", ""]] },
+    PAR: { dem: [["Santiago Peña", "Devlet Başkanı", "m_PAR_pena", ""]] },
+    NEP: { dem: [["Sushila Karki", "Başbakan", "m_NEP_karki", ""]], kom: [["Puşpa Kamal Dahal", "Komünist lider, eski başbakan", "m_NEP_dahal", ""]], taf: [["Gyanendra", "Nepal'in son kralı", "m_NEP_gyanendra", ""]] },
+    SRL: { dem: [["Anura Kumara Dissanayake", "Devlet Başkanı", "m_SRL_dissanayake", ""]], kom: [["Tilvin Silva", "Halk Kurtuluş Cephesi genel sekreteri", "m_SRL_silva", ""]] },
+    BRM: { taf: [["Min Aung Hlaing", "Askerî yönetim başkanı", "m_BRM_hlaing", ""]], dem: [["Aung San Suu Kyi", "Muhalefet lideri, eski devlet danışmanı", "m_BRM_kyi", ""]] },
+    CAM: { taf: [["Hun Manet", "Başbakan", "m_CAM_manet", ""]], dem: [["Sam Rainsy", "Muhalefet lideri (sürgünde)", "m_CAM_rainsy", ""]] },
+    LAO: { kom: [["Thongloun Sisoulith", "Devlet Başkanı", "m_LAO_sisoulith", ""]] },
+    MON: { dem: [["Uhnaagiyn Hürelsüh", "Cumhurbaşkanı", "m_MON_khurelsukh", ""]] },
+    GHA: { dem: [["John Mahama", "Devlet Başkanı", "m_GHA_mahama", ""]] },
+    SEN: { dem: [["Bassirou Diomaye Faye", "Cumhurbaşkanı", "m_SEN_faye", ""]] },
+    IVO: { dem: [["Alassane Ouattara", "Cumhurbaşkanı", "m_IVO_ouattara", ""]] },
+    ANG: { taf: [["João Lourenço", "Devlet Başkanı", "m_ANG_lourenco", ""]] },
+    MLI: { taf: [["Assimi Goïta", "Geçiş Dönemi Başkanı", "m_MLI_goita", ""]] },
+    VOL: { taf: [["Ibrahim Traoré", "Geçiş Dönemi Başkanı", "m_VOL_traore", ""]] },
+    NGR: { taf: [["Abdourahamane Tchiani", "Devlet Başkanı", "m_NGR_tchiani", ""]] },
+    UGA: { taf: [["Yoweri Museveni", "Devlet Başkanı", "m_UGA_museveni", ""]], dem: [["Bobi Wine", "Muhalefet lideri", "m_UGA_wine", ""]] },
+    RWA: { taf: [["Paul Kagame", "Devlet Başkanı", "m_RWA_kagame", ""]], dem: [["Victoire Ingabire", "Muhalefet lideri", "m_RWA_ingabire", ""]] },
+    COG: { taf: [["Félix Tshisekedi", "Devlet Başkanı", "m_COG_tshisekedi", ""]] },
+    RCG: { taf: [["Denis Sassou Nguesso", "Devlet Başkanı", "m_RCG_nguesso", ""]] },
+    CMR: { taf: [["Paul Biya", "Devlet Başkanı", "m_CMR_biya", ""]], dem: [["Issa Tchiroma Bakary", "Muhalefet lideri", "m_CMR_bakary", ""]] },
+    CHA: { taf: [["Mahamat Déby", "Devlet Başkanı", "m_CHA_deby", ""]] },
+    GAB: { taf: [["Brice Oligui Nguema", "Devlet Başkanı", "m_GAB_nguema", ""]] },
+    GNA: { taf: [["Mamady Doumbouya", "Devlet Başkanı", "m_GNA_doumbouya", ""]] },
+    SUD: { taf: [["Abdülfettah el-Burhan", "Egemenlik Konseyi Başkanı", "m_SUD_alburhan", ""]], dem: [["Abdullah Hamduk", "Eski başbakan, sivil muhalefet", "m_SUD_hamduk", ""]] },
+    SDS: { taf: [["Salva Kiir", "Devlet Başkanı", "m_SDS_mayardit", ""]] },
+    ERI: { taf: [["İsaias Afewerki", "Devlet Başkanı", "m_ERI_afwerki", ""]] },
+    SOM: { taf: [["Hasan Şeyh Mahmud", "Cumhurbaşkanı", "m_SOM_mohamud", ""]] },
+    DJI: { taf: [["İsmail Ömer Gulle", "Cumhurbaşkanı", "m_DJI_guelleh", ""]] },
+    LBA: { taf: [["Muhammed el-Menfi", "Başkanlık Konseyi Başkanı", "m_LBA_almenfi", ""]], dem: [["Fethi Başağa", "Siyasetçi, eski içişleri bakanı", "m_LBA_basaga", ""]] },
+    TUN: { dem: [["Kays Said", "Cumhurbaşkanı", "m_TUN_saied", ""]] },
+    MRT: { dem: [["Muhammed Veled Gazvani", "Cumhurbaşkanı", "m_MRT_ghazouani", ""]] },
+    KUW: { taf: [["Mişal el-Ahmed el-Sabah", "Kuveyt Emiri", "m_KUW_alsabah", ""]], dem: [["Müsellem el-Berrak", "Muhalefet siyasetçisi, eski milletvekili", "m_KUW_elberrak", ""]] },
+    BHR: { taf: [["Hamed bin İsa", "Bahreyn Kralı", "m_BHR_khalifa", ""]], dem: [["Ali Selman", "Muhalefet lideri", "m_BHR_selman", ""]] },
+    OMA: { taf: [["Heysem bin Tarık", "Umman Sultanı", "m_OMA_tariq", ""]] },
+    YEM: { taf: [["Reşad el-Alimi", "Başkanlık Konseyi Başkanı", "m_YEM_alalimi", ""]] },
+    KOS: { dem: [["Albin Kurti", "Başbakan", "m_KOS_kurti", ""]] },
+    MAC: { dem: [["Hristijan Mickoski", "Başbakan", "m_MAC_mickoski", ""]] },
+    MNT: { dem: [["Milojko Spajić", "Başbakan", "m_MNT_spajic", ""]] },
+    ALB: { dem: [["Edi Rama", "Başbakan", "m_ALB_rama", ""]] },
+    MOL: { dem: [["Maia Sandu", "Cumhurbaşkanı", "m_MOL_sandu", ""]], kom: [["Vladimir Voronin", "Komünistler Partisi lideri, eski cumhurbaşkanı", "m_MOL_voronin", ""]] },
+    KYR: { taf: [["Sadır Caparov", "Cumhurbaşkanı", "m_KYR_japarov", ""]] },
+    TAJ: { taf: [["İmamali Rahman", "Cumhurbaşkanı", "m_TAJ_rahmon", ""]], dem: [["Muhiddin Kebiri", "Muhalefet lideri (sürgünde)", "m_TAJ_kebiri", ""]] },
+    TMS: { taf: [["Serdar Berdimuhamedov", "Cumhurbaşkanı", "m_TMS_berdimuhamedow", ""]] },
+    TZN: { dem: [["Samia Suluhu Hassan", "Devlet Başkanı", "m_TZN_hassan", ""]] },
+    ZAM: { dem: [["Hakainde Hichilema", "Devlet Başkanı", "m_ZAM_hichilema", ""]] },
+    ZIM: { taf: [["Emmerson Mnangagwa", "Devlet Başkanı", "m_ZIM_mnangagwa", ""]], dem: [["Nelson Chamisa", "Muhalefet lideri", "m_ZIM_chamisa", ""]] },
+    MZB: { taf: [["Daniel Chapo", "Devlet Başkanı", "m_MZB_chapo", ""]] },
+    MLW: { dem: [["Peter Mutharika", "Devlet Başkanı", "m_MLW_mutharika", ""]] },
+    NMB: { dem: [["Netumbo Nandi-Ndaitwah", "Devlet Başkanı", "m_NMB_nandindaitwah", ""]] },
+    BOT: { dem: [["Duma Boko", "Devlet Başkanı", "m_BOT_boko", ""]] },
+    SWZ: { taf: [["III. Mswati", "Esvatini Kralı", "m_SWZ_iii", ""]] },
+    MAD: { dem: [["Michael Randrianirina", "Geçiş Dönemi Başkanı", "m_MAD_randrianirina", ""]] },
+    TOG: { taf: [["Faure Gnassingbé", "Bakanlar Konseyi Başkanı", "m_TOG_gnassingbe", ""]] },
+    DAH: { dem: [["Patrice Talon", "Cumhurbaşkanı", "m_DAH_talon", ""]] },
+    LIB: { dem: [["Joseph Boakai", "Devlet Başkanı", "m_LIB_boakai", ""]] },
+    SIE: { dem: [["Julius Maada Bio", "Devlet Başkanı", "m_SIE_bio", ""]] },
+    BRD: { taf: [["Évariste Ndayishimiye", "Cumhurbaşkanı", "m_BRD_ndayishimiye", ""]] },
+    CAR: { taf: [["Faustin-Archange Touadéra", "Cumhurbaşkanı", "m_CAR_touadera", ""]] },
+    EQG: { taf: [["Teodoro Obiang Nguema Mbasogo", "Devlet Başkanı", "m_EQG_mbasogo", ""]] },
+    ICE: { dem: [["Kristrún Frostadóttir", "Başbakan", "m_ICE_frostadottir", ""]] },
+    LUX: { dem: [["Luc Frieden", "Başbakan", "m_LUX_frieden", ""]], taf: [["V. Guillaume", "Lüksemburg Büyük Dükü", "m_LUX_guillaume", ""]] },
+    CYP: { dem: [["Nikos Christodoulides", "Cumhurbaşkanı", "m_CYP_christodoulides", ""]], kom: [["Stefanos Stefanu", "AKEL genel sekreteri", "m_CYP_stefanu", ""]] },
+    CYN: { dem: [["Tufan Erhürman", "Cumhurbaşkanı", "m_CYN_erhurman", ""]] },
+    MLT: { dem: [["Robert Abela", "Başbakan", "m_MLT_abela", ""]] },
+    SWI: { dem: [["Guy Parmelin", "Konfederasyon Başkanı", "m_SWI_parmelin", ""]] },
+    BOS: { dem: [["Borjana Krišto", "Bakanlar Konseyi Başkanı", "m_BOS_kristo", ""]] },
+    DOM: { dem: [["Luis Abinader", "Devlet Başkanı", "m_DOM_abinader", ""]] },
+    PAN: { dem: [["José Raúl Mulino", "Devlet Başkanı", "m_PAN_mulino", ""]] },
+    COS: { dem: [["Rodrigo Chaves", "Devlet Başkanı", "m_COS_robles", ""]] },
+    GUA: { dem: [["Bernardo Arévalo", "Devlet Başkanı", "m_GUA_arevalo", ""]] },
+    HON: { dem: [["Xiomara Castro", "Devlet Başkanı", "m_HON_castro", ""]] },
+    ELS: { dem: [["Nayib Bukele", "Devlet Başkanı", "m_ELS_bukele", ""]] },
+    NIC: { taf: [["Daniel Ortega", "Devlet Başkanı", "m_NIC_ortega", ""]], dem: [["Félix Maradiaga", "Muhalefet lideri (sürgünde)", "m_NIC_maradiaga", ""]] },
+    JAM: { dem: [["Andrew Holness", "Başbakan", "m_JAM_holness", ""]] },
+    TRI: { dem: [["Kamla Persad-Bissessar", "Başbakan", "m_TRI_persadbissessar", ""]] },
+    GYA: { dem: [["İrfan Ali", "Devlet Başkanı", "m_GYA_ali", ""]] },
+    SUR: { dem: [["Jennifer Geerlings-Simons", "Devlet Başkanı", "m_SUR_geerlingssimons", ""]] },
+    BRN: { taf: [["Hasan el-Bolkiah", "Brunei Sultanı", "m_BRN_bolkiah", ""]] },
+    TML: { dem: [["José Ramos-Horta", "Cumhurbaşkanı", "m_TML_ramoshorta", ""]] },
+    PNG: { dem: [["James Marape", "Başbakan", "m_PNG_marape", ""]] },
+    FIJ: { dem: [["Sitiveni Rabuka", "Başbakan", "m_FIJ_rabuka", ""]] },
+    VAT: { taf: [["XIV. Leo", "Papa", "m_VAT_xiv", ""]] },
+    BHU: { dem: [["Tshering Tobgay", "Başbakan", "m_BHU_tobgay", ""]], taf: [["Jigme Khesar Namgyel Wangchuck", "Bhutan Kralı", "m_BHU_wangchuck", ""]] },
+    SOL: { taf: [["Abdurrahman Muhammed Abdullahi", "Cumhurbaşkanı", "m_SOL_abdullahi", ""]] },
+    LIE: { dem: [["Brigitte Haas", "Başbakan", "m_LIE_haas", ""]], taf: [["Alois", "Lihtenştayn Veliaht Prensi", "m_LIE_alois", ""]] },
+    MLD: { dem: [["Muhammed Muizzu", "Cumhurbaşkanı", "m_MLD_muizzu", ""]] },
+    BLZ: { dem: [["Johnny Briceño", "Başbakan", "m_BLZ_briceno", ""]] },
+    BRB: { dem: [["Mia Mottley", "Başbakan", "m_BRB_mottley", ""]] },
+    AFG: { dem: [["Ahmed Mesud", "Ulusal Direniş Cephesi lideri", "m_AFG_mesud", ""]] },
+    MCO: { taf: [["II. Albert", "Monako Prensi", "m_MCO_albert", ""]] },
+    LSO: { taf: [["III. Letsie", "Lesotho Kralı", "m_LSO_letsie", ""]] },
+    TON: { taf: [["VI. Tupou", "Tonga Kralı", "m_TON_tupou", ""]] },
+    GEO: { dem: [["İrakli Kobahidze", "Başbakan", "m_GEO_kobakhidze", ""]], taf: [["Davit Bagrationi", "Bagrationi hanedanı", "m_GEO_bagrationi", ""]] },
     IRE: { dem: [["Micheál Martin", "Başbakan", "m_IRE_martin", ""]] },
   };
-  // (the 2026 portraits are one picture, game/leaders/modern.jpg: a grid ten across, in this order)
+  // (the 2026 portraits are two pictures, game/leaders/modern.jpg and modern2.jpg: grids ten across, in these orders)
   const ATLAS_COLS = 10, ATLAS = ["m_ALG_tebboune", "m_ARG_milei", "m_ARM_pashinyan", "m_AST_albanese", "m_AUS_stocker", "m_AZR_aliyev", "m_BAN_yunus", "m_BEL_dewever", "m_BEL_philippe", "m_BLR_lukashenko", "m_BLR_tsikhanouskaya", "m_BRA_lula", "m_CAN_carney", "m_CHI_lai", "m_CHL_boric", "m_CHL_jara", "m_CHL_kast", "m_COL_petro", "m_CUB_diazcanel", "m_CUB_ferrer", "m_CZE_babis", "m_DEN_frederik", "m_DEN_frederiksen", "m_EGY_sisi", "m_ENG_charles", "m_ENG_starmer", "m_ETH_abiy", "m_FIN_stubb", "m_FRA_macron", "m_FRA_roussel", "m_GEO_kobakhidze", "m_GER_merz", "m_GRE_koutsoumpas", "m_GRE_mitsotakis", "m_HOL_jetten", "m_HOL_schoof", "m_HOL_willem", "m_HUN_orban", "m_INS_prabowo", "m_IRE_martin", "m_IRQ_sudani", "m_ISR_netanyahu", "m_ITA_meloni", "m_JAP_naruhito", "m_JAP_takaichi", "m_JAP_tamura", "m_JOR_abdullah", "m_KAZ_tokayev", "m_KEN_ruto", "m_KOR_lee", "m_MAL_anwar", "m_MEX_sheinbaum", "m_MOR_akhannouch", "m_MOR_mohammed6", "m_NGA_tinubu", "m_NOR_harald", "m_NOR_store", "m_NZL_luxon", "m_PAK_sharif", "m_PER_khamenei", "m_PER_pahlavi", "m_PHI_marcos", "m_POL_tusk", "m_POR_montenegro", "m_POR_raimundo", "m_PRC_xi", "m_PRK_kim", "m_QAT_tamim", "m_RAJ_baby", "m_RAJ_modi", "m_ROM_dan", "m_SAF_ramaphosa", "m_SAU_mbs", "m_SER_vucic", "m_SIA_anutin", "m_SIA_vajiralongkorn", "m_SNG_wong", "m_SOV_navalnaya", "m_SOV_putin", "m_SOV_zyuganov", "m_SPR_felipe", "m_SPR_sanchez", "m_SPR_santiago", "m_SWE_carl", "m_SWE_kristersson", "m_SYR_sharaa", "m_TUR_erdogan", "m_TUR_okuyan", "m_UAE_mbz", "m_UKR_zelensky", "m_USA_trump", "m_UZB_mirziyoyev", "m_VEN_machado", "m_VEN_maduro", "m_VIN_tolam"];
-  const ATLAS_AT = new Map(ATLAS.map((f, n) => [f, n])), ATLAS_ROWS = Math.ceil(ATLAS.length / ATLAS_COLS);
+  const ATLAS2 = ["m_AFG_mesud", "m_ALB_rama", "m_ANG_lourenco", "m_ARG_bregman", "m_AUS_habsburg", "m_AUS_hopfgartner", "m_AZR_kerimli", "m_BAN_selim", "m_BEL_hedebouw", "m_BHR_khalifa", "m_BHR_selman", "m_BHU_tobgay", "m_BHU_wangchuck", "m_BLZ_briceno", "m_BOL_pereira", "m_BOS_kristo", "m_BOT_boko", "m_BRA_bertrand", "m_BRB_mottley", "m_BRD_ndayishimiye", "m_BRM_hlaing", "m_BRM_kyi", "m_BRN_bolkiah", "m_BUL_simeon", "m_BUL_zhelyazkov", "m_CAM_manet", "m_CAM_rainsy", "m_CAR_touadera", "m_CHA_deby", "m_CMR_bakary", "m_CMR_biya", "m_COG_tshisekedi", "m_COS_robles", "m_CRO_plenkovic", "m_CYN_erhurman", "m_CYP_christodoulides", "m_CYP_stefanu", "m_CZE_konecna", "m_DAH_talon", "m_DJI_guelleh", "m_DOM_abinader", "m_ECU_noboa", "m_EGY_tantavi", "m_ELS_bukele", "m_ENG_griffiths", "m_EQG_mbasogo", "m_ERI_afwerki", "m_EST_michal", "m_ETH_mideksa", "m_FIJ_rabuka", "m_FRA_dorleans", "m_GAB_nguema", "m_GEO_bagrationi", "m_GER_friedrich", "m_GHA_mahama", "m_GNA_doumbouya", "m_GRE_pavlos", "m_GUA_arevalo", "m_GYA_ali", "m_HON_castro", "m_HUN_thurmer", "m_ICE_frostadottir", "m_INS_hamengkubuwono", "m_IRQ_allavi", "m_IRQ_fehmi", "m_ISR_avde", "m_ITA_acerbo", "m_ITA_filiberto", "m_IVO_ouattara", "m_JAM_holness", "m_JOR_rezzaz", "m_KAZ_ablyazov", "m_KOS_kurti", "m_KUW_alsabah", "m_KUW_elberrak", "m_KYR_japarov", "m_LAO_sisoulith", "m_LAT_rinkevics", "m_LBA_almenfi", "m_LBA_basaga", "m_LEB_aoun", "m_LEB_garib", "m_LIB_boakai", "m_LIE_alois", "m_LIE_haas", "m_LIT_nauseda", "m_LSO_letsie", "m_LUX_frieden", "m_LUX_guillaume", "m_MAC_mickoski", "m_MAD_randrianirina", "m_MAL_ibrahim", "m_MCO_albert", "m_MLD_muizzu", "m_MLI_goita", "m_MLT_abela", "m_MLW_mutharika", "m_MNT_spajic", "m_MOL_sandu", "m_MOL_voronin", "m_MON_khurelsukh", "m_MRT_ghazouani", "m_MZB_chapo", "m_NEP_dahal", "m_NEP_gyanendra", "m_NEP_karki", "m_NGR_tchiani", "m_NIC_maradiaga", "m_NIC_ortega", "m_NMB_nandindaitwah", "m_NOR_martinussen", "m_OMA_tariq", "m_PAK_han", "m_PAL_abbas", "m_PAN_mulino", "m_PAR_pena", "m_PNG_marape", "m_POR_pio", "m_PRC_dan", "m_PRK_yongho", "m_PRU_cerron", "m_PRU_jeri", "m_RCG_nguesso", "m_ROM_margareta", "m_RWA_ingabire", "m_RWA_kagame", "m_SDS_mayardit", "m_SEN_faye", "m_SER_karadordevic", "m_SIE_bio", "m_SLO_fico", "m_SLV_golob", "m_SOL_abdullahi", "m_SOM_mohamud", "m_SRL_dissanayake", "m_SRL_silva", "m_SUD_alburhan", "m_SUD_hamduk", "m_SUR_geerlingssimons", "m_SWI_parmelin", "m_SWZ_iii", "m_SYR_sabra", "m_TAJ_kebiri", "m_TAJ_rahmon", "m_TML_ramoshorta", "m_TMS_berdimuhamedow", "m_TOG_gnassingbe", "m_TON_tupou", "m_TRI_persadbissessar", "m_TUN_saied", "m_TZN_hassan", "m_UGA_museveni", "m_UGA_wine", "m_UKR_simonenko", "m_URG_orsi", "m_UZB_salih", "m_VAT_xiv", "m_VEN_figuera", "m_VIN_ai", "m_VOL_traore", "m_YEM_alalimi", "m_ZAM_hichilema", "m_ZIM_chamisa", "m_ZIM_mnangagwa"];
+  const ATLAS_AT = new Map([["modern", ATLAS], ["modern2", ATLAS2]].flatMap(([pic, l]) => l.map((f, n) => [f, { pic, n, rows: Math.ceil(l.length / ATLAS_COLS) }])));
   // (a portrait as the CSS of its box: a file of its own, or its cell of the atlas)
   function portraitCss(f) {
-    const n = ATLAS_AT.get(f);
-    if (n === undefined) return `background-image:url(game/leaders/${f}.jpg)`;
-    return `background-image:url(game/leaders/modern.jpg);background-size:${ATLAS_COLS * 100}% ${ATLAS_ROWS * 100}%;background-position:${((n % ATLAS_COLS) / (ATLAS_COLS - 1)) * 100}% ${(Math.floor(n / ATLAS_COLS) / Math.max(1, ATLAS_ROWS - 1)) * 100}%`;
+    const at = ATLAS_AT.get(f);
+    if (!at) return `background-image:url(game/leaders/${f}.jpg)`;
+    return `background-image:url(game/leaders/${at.pic}.jpg);background-size:${ATLAS_COLS * 100}% ${at.rows * 100}%;background-position:${((at.n % ATLAS_COLS) / (ATLAS_COLS - 1)) * 100}% ${(Math.floor(at.n / ATLAS_COLS) / Math.max(1, at.rows - 1)) * 100}%`;
   }
   const LEADERS = MODERN ? LEADERS_MODERN : WW1 ? LEADERS_1914 : LEADERS_1936;
   function leaderIn(c, ideo) {
@@ -7736,15 +7910,54 @@
     for (const [name, title, f, until] of list) if (!until || hours < hourOf(until)) return { name, title, img: f, css: portraitCss(f) };
     return null;
   }
-  // (an ideology without a portrait of its own: the one who leads the country now stays, as after a regime change
-  // the one who led it before; failing that the leader it started with, or any it has)
+  // A regime no one is known to lead (or whose leader is gone): a council in its name, with the regime's flag for a
+  // portrait. Until 22 December 2026 the leader of the regime before stayed on, and one man could head all four.
+  const COUNCILS = {
+    dem: [["Kurucu Meclis", "Geçici Hükümet", "Ulusal Meclis"], "Seçimle gelen yönetim"], kom: [["Devrim Komitesi", "Halk Komiserleri Konseyi", "Merkez Komite"], "Komünist yönetim"],
+    fas: [["Ulusal Konsey", "Askerî Şûra", "Muhafız Konseyi"], "Tek parti yönetimi"], taf: [["Devlet Konseyi", "Uzmanlar Hükümeti", "Uzlaşı Hükümeti"], "Partiler üstü yönetim"],
+  };
+  function councilOf(c, ideo) {
+    const [names, title] = COUNCILS[ideo], crown = ideo === "taf" && /Krallığı|İmparatorluğu|Çarlığı|Şahlığı|Emirliği/.test(ideoName(c, ideo));
+    const f = ideoFlagOf(c, ideo), cols = FLAGS.columns, col = f % cols, row = Math.floor(f / cols);
+    // (the flag's middle, hung as a cloth: a cell of the flags' sheet twice as wide as the portrait, folds of light over it)
+    const css = f < 0 ? `background-image:linear-gradient(160deg, ${c.color}, #14150f)`
+      : `background-image:linear-gradient(180deg, transparent 55%, rgba(8, 9, 7, 0.6)), repeating-linear-gradient(97deg, rgba(0, 0, 0, 0.34) 0 4%, rgba(255, 255, 255, 0.1) 11%, rgba(0, 0, 0, 0.05) 17%, rgba(0, 0, 0, 0.34) 25%), url(${DATA}${FLAG_IMG});background-size:100% 100%, 100% 100%, ${cols * 200}% ${flagRows * 100}%;background-position:0 0, 0 0, ${((2 * col + 0.5) / (2 * cols - 1)) * 100}% ${(row / Math.max(1, flagRows - 1)) * 100}%`;
+    return { name: crown ? "Naiplik Konseyi" : names[c.k % names.length], title, img: `@${c.tag}-${ideo}`, css, council: true };
+  }
   function leaderOf(c, ideo = c?.ideo) {
     if (!c?.alive) return null;
-    const own = leaderIn(c, ideo); if (own) return own;
-    if (ideo !== c.ideo) return leaderOf(c, c.ideo);
-    if (c.keepL) return { ...c.keepL, css: portraitCss(c.keepL.img) };
-    for (const x of [c.ideo0, ...IDEOS]) { const l = x && leaderIn(c, x); if (l) return l; }
-    return null;
+    return leaderIn(c, ideo) || (ideo === c.ideo0 && !LEADERS[c.tag]?.[ideo] ? null : councilOf(c, ideo));
+  }
+  // The country's name under its ideology (as HOI4's: the German Reich, the French Commune): its own while it keeps the
+  // regime it started with, as its flag; under another a name of its own for the best known, for the rest one made
+  // from the country's plain name. Mandates and colonies keep theirs. (22 December 2026; until then only the flag changed)
+  const NAMES_ALL = {
+    GER: { dem: "Alman Cumhuriyeti", kom: "Almanya Demokratik Cumhuriyeti", fas: "Alman Reich'ı", taf: "Alman İmparatorluğu" },
+    ENG: { kom: "Britanya Sosyalist Cumhuriyeti", fas: "Britanya İmparatorluğu", taf: "Britanya Krallığı" },
+    FRA: { kom: "Fransız Komünü", fas: "Milliyetçi Fransa", taf: "Fransız Devleti" },
+    ITA: { dem: "İtalya Cumhuriyeti", kom: "İtalya Halk Cumhuriyeti", fas: "İtalyan Sosyal Cumhuriyeti", taf: "İtalya Krallığı" },
+    USA: { kom: "Amerika Sosyalist Cumhuriyetleri", fas: "Amerikan İmparatorluğu", taf: "Amerikan Federasyonu" },
+    SOV: { dem: "Rusya Cumhuriyeti", kom: "Sovyetler Birliği", fas: "Rus Ulusal Devleti", taf: "Rus İmparatorluğu" },
+    RUS: { dem: "Rusya Cumhuriyeti", kom: "Sovyet Rusya", fas: "Rus Ulusal Devleti" },
+    JAP: { dem: "Japonya Cumhuriyeti", kom: "Japonya Halk Cumhuriyeti", fas: "Büyük Japon İmparatorluğu", taf: "Japon İmparatorluğu" },
+    CHI: { dem: "Çin Cumhuriyeti", kom: "Çin Sovyet Cumhuriyeti", fas: "Milliyetçi Çin", taf: "Çin İmparatorluğu" },
+    PRC: { dem: "Çin Federal Cumhuriyeti", fas: "Çin Ulusal Devleti", taf: "Çin Devleti" },
+    AUH: { dem: "Tuna Federasyonu", kom: "Tuna Sosyalist Cumhuriyeti", fas: "Tuna Ulusal Devleti" },
+    RAJ: { dem: "Hindistan Cumhuriyeti", fas: "Özgür Hindistan", taf: "Hindistan İmparatorluğu" },
+    SPR: { fas: "İspanya Ulusal Devleti" }, CAR: { fas: "Orta Afrika İmparatorluğu" }, MAN: { taf: "Mançu İmparatorluğu" }, PER: { taf: "İran Şahlığı" },
+    BEL: { taf: "Belçika Krallığı" }, YUG: { kom: "Yugoslavya Sosyalist Cumhuriyeti", taf: "Yugoslavya Krallığı" }, CZE: { kom: "Çekoslovakya Sosyalist Cumhuriyeti" }, BUL: { taf: "Bulgar Çarlığı" }, BRA: { taf: "Brezilya İmparatorluğu" },
+    ETH: { taf: "Habeş İmparatorluğu" }, AFG: { taf: "Afganistan Emirliği" }, HUN: { taf: "Macaristan Krallığı" }, LUX: { taf: "Lüksemburg Büyük Dükalığı" }, LIE: { taf: "Lihtenştayn Prensliği" }, MCO: { taf: "Monako Prensliği" },
+  };
+  const NAMES = WW1 ? { TUR: { dem: "Türkiye Cumhuriyeti", kom: "Türkiye Halk Cumhuriyeti", fas: "Turan Devleti" }, GER: { ...NAMES_ALL.GER, kom: "Almanya Sosyalist Cumhuriyeti" } }
+    : MODERN ? { CHI: {}, CZE: {}, ETH: {}, ENG: { ...NAMES_ALL.ENG, dem: "Birleşik Krallık" }, SOV: { ...NAMES_ALL.SOV, taf: "Rusya" }, COG: { dem: "Kongo Demokratik Cumhuriyeti" } } : {};
+  // (the plain name, where the one on the map is a state's title or has an epithet)
+  const NAME_BASE = { DOM: "Dominik", MAN: "Mançurya", UAE: "Emirlikler", COG: "Zaire", XSM: "Ningxia", TUR: "Türkiye", NEJ: "Necd", CAR: "Orta Afrika" };
+  function ideoName(c, ideo = c.ideo) {
+    if (ideo === c.ideo0 || isMandate(c) || /^(GEA|KAM|TOG|GSW|GNG|SPN|VIC|VAT)$/.test(c.tag)) return c.name0;
+    const own = (NAMES[c.tag] || NAMES_ALL[c.tag])?.[ideo]; if (own) return own;
+    const base = NAME_BASE[c.tag] || c.name0;
+    if (ideo === "taf") return `${base} ${/kral/i.test(LEADERS[c.tag]?.taf?.[0]?.[1] || "") ? "Krallığı" : "Devleti"}`;
+    return ideo === "kom" ? `${base} Halk Cumhuriyeti` : ideo === "fas" ? `Milliyetçi ${base}` : `${base} Cumhuriyeti`;
   }
   const ideoChip = (c) => `<span class="chip"><i style="--dot:rgb(${IDEO[c.ideo].rgb})"></i>${IDEO[c.ideo].name}</span>`;
   // Alerts (as HOI4's): a card under the top bar for each country preparing a war against the player, with the days left,
@@ -8282,7 +8495,7 @@
     const ph = document.createElement("div"); ph.className = "ph";
     if (L) { const im = document.createElement("i"); im.className = "pimg"; im.style.cssText = L.css; ph.append(im); }
     const nm = document.createElement("div"), b_ = document.createElement("b"), sm = document.createElement("small");
-    b_.textContent = `${IDEO[id].name} yönetimi`;
+    b_.textContent = ideoName(c, id) === c.name ? `${IDEO[id].name} yönetimi` : `${IDEO[id].name}: ${ideoName(c, id)}`;
     sm.textContent = (id === c.ideo ? "Şu anki rejiminiz" : `Halkın %${Math.round(c.support[IDEOS.indexOf(id)])} desteği`) + (L ? ` · ${L.name}, ${L.title}` : "");
     nm.append(b_, sm); ph.append(nm); peek.append(ph);
     const list = document.createElement("ul"); list.className = "fx";
@@ -8953,8 +9166,9 @@
         <p class="note">Koyu: HOI4 haritası gibi koyu, yumuşak ve birbirinden ayrışan ülke renkleri, üstte dağ rölyefi, koyu lacivert deniz. Açık: önceki açık ve yumuşak görünüm. Eğik kamera: yakınlaştıkça kamera HOI4'teki gibi eğilir; düz kamera hep yukarıdan bakar.</p></div>
       ${soundHtml()}
       <div class="sec"><p class="h">Dünya</p>${meter("Gerginlik", tension)}${meter("Tehdidiniz", player?.threat || 0)}<p class="note">Savaşlar ve fetihler ikisini de artırır, zamanla azalırlar.</p></div>
+      ${endHtml()}
       <div class="sec"><p class="h">Kısayollar</p><div class="keys">${keysHtml()}</div></div>`;
-    wireSound();
+    wireSound(); el("gEnd")?.addEventListener("click", () => theEnd(true));
     for (const b of body.querySelectorAll("#gLook button")) { b.setAttribute("aria-pressed", String(b.dataset.l === mapLook)); b.addEventListener("click", () => setMapLook(b.dataset.l)); }
     for (const b of body.querySelectorAll("#gTilt button")) { b.setAttribute("aria-pressed", String((b.dataset.t === "1") === tiltOn)); b.addEventListener("click", () => { tiltOn = b.dataset.t === "1"; try { localStorage.setItem("dunya-tilt", tiltOn ? "1" : "0"); } catch {} map.jumpTo({ zoom: map.getZoom() }); for (const x of body.querySelectorAll("#gTilt button")) x.setAttribute("aria-pressed", String((x.dataset.t === "1") === tiltOn)); }); }
     // the saves of this scenario: a new one by name, the list with load and delete
@@ -12117,7 +12331,7 @@
     if (casBase?.[0] !== p) casBase = [p, ...casTotals(p)];
     const [m, t] = casTotals(p), mine = m - casBase[1], theirs = t - casBase[2];
     const top = en.filter((e) => C[e].alive).sort((a, b) => casPair[b * 256 + p] - casPair[a * 256 + p] || C[b].troops - C[a].troops).slice(0, 3);
-    const sig = `${p}|${top.join(",")}`;
+    const sig = `${player.name}|${top.map((e) => C[e].name).join(",")}`;
     if (sig !== casSig) {
       casSig = sig;
       const mf = el("casMeFlag"); mf.innerHTML = ""; const f = document.createElement("div"); f.className = "flag"; flagEl(f, player); mf.append(f);
@@ -15806,7 +16020,7 @@
   }
   function start(c, silent = false, restored = false, fresh = !silent) {
     if (fresh) newGameSetup(c);
-    player = c; hudDay = -1;
+    player = c; hudDay = -1; if (fresh) { ended = null; chronNew(ctrl, day_(), overNow()); }
     takeOver(c, restored);
     for (const x of C.slice(1)) if (x.alive) refreshArmyFx(x);
     el("start").hidden = true;
@@ -15820,6 +16034,306 @@
     event({ title: "Ülkeniz teslim oldu", pic: "Son", text: "Hükümetiniz teslim oldu. İsterseniz başka bir ülkeyle devam edebilir ya da baştan başlayabilirsiniz.",
       options: [...(successor ? [{ label: `${successor.name} olarak devam et`, run: () => switchTo(successor) }] : []),
         { label: "İzlemeye devam et", run: () => {} }, { label: "Yeni oyun", run: () => location.reload() }] });
+  }
+
+  // ================================================================ the end: world domination
+  // The game's one victory, in every scenario: no country left but the player's own and its puppets (their puppets'
+  // too). Looked at when the news windows are done with and once a day, so a peace conference that brings a beaten
+  // country back is settled first. It comes once; the game can go on after it (22 December 2026).
+  const masterOf = (c) => { let x = c, n = 0; while (x?.overlord && C[x.overlord]?.alive && n++ < 9) x = C[x.overlord]; return x; };
+  const worldLeft = () => (player?.alive ? C.slice(1).filter((c) => c.alive && held[c.k] > 0 && masterOf(c) !== player) : []);
+  const worldWon = () => !ended && !!player?.alive && masterOf(player) === player && !eventQueue.length && el("eventShade").hidden && !worldLeft().length;
+  // (ended: null, or the hour the world was won and the reckoning then: watched again later, the ending tells of that day)
+  let ended = null, endOn = false, endPaint = false, endFilm = null, endTimer = 0;
+
+  // ---- the chronicle: who held what, for the film of the war. The world at a quarter of the cells' fineness each way
+  // (every 600th of its width), written down every ten days as the changes since the last; with it the countries that
+  // fell, became puppets or went to war with the player. Kept in the save, as text (numbers of 5 bits a letter).
+  const DIG = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_", DIGV = new Uint8Array(128); for (let n = 0; n < 64; n++) DIGV[DIG.charCodeAt(n)] = n;
+  const putNum = (v) => { let s = ""; while (v > 31) { s += DIG[32 | (v & 31)]; v >>>= 5; } return s + DIG[v]; };
+  const getNums = (s) => { const r = []; let v = 0, sh = 0; for (let n = 0; n < s.length; n++) { const d = DIGV[s.charCodeAt(n)]; v |= (d & 31) << sh; if (d & 32) sh += 5; else { r.push(v); v = sh = 0; } } return r; };
+  const FILM_W = 1200, FILM_DAYS = 10;
+  let filmGrid_ = null;
+  function filmGrid() {                    // the film's picture (Miller, as the map): its land dots, two by two of one film cell
+    if (filmGrid_) return filmGrid_;
+    const [[, latN], , [, latS]] = G.coordinates, h = Math.round((FILM_W * (merc(toMapLat(latN)) - merc(toMapLat(latS)))) / 360), fw = FILM_W / 2;
+    const at = new Int32Array(fw * Math.ceil(h / 2)).fill(-1), rep = [], px = [], of = [];
+    for (let y = 0; y < h; y++) {
+      const row = mapRowSrc[Math.min(H - 1, Math.floor(((y + 0.5) / h) * H))] * W;
+      for (let x = 0; x < FILM_W; x++) {
+        const i = row + Math.floor(((x + 0.5) / FILM_W) * W); if (!(flags[i] & 1) && !mapOwn[i]) continue;
+        const f = (y >> 1) * fw + (x >> 1); if (at[f] < 0) { at[f] = rep.length; rep.push(i); }
+        px.push(y * FILM_W + x); of.push(at[f]);
+      }
+    }
+    // (the film cells numbered row by row, so that ground taken together is written together)
+    const order = []; for (const f of at) if (f >= 0) order.push(f); const nu = new Int32Array(rep.length); order.forEach((o, n) => { nu[o] = n; });
+    const land = new Int32Array(FILM_W * h).fill(-1), of2 = new Int32Array(of.length); px.forEach((p, n) => { land[p] = of2[n] = nu[of[n]]; });
+    return (filmGrid_ = { h, rep: Int32Array.from(order, (o) => rep[o]), px: Int32Array.from(px), of: of2, land });
+  }
+  function filmDiff(cur, src) {            // [cells skipped, cells, their new holder]..., and cur brought up to date
+    const rep = filmGrid().rep; let s = "", from = 0, n = 0;
+    while (n < rep.length) {
+      const k = src[rep[n]]; if (k === cur[n]) { n++; continue; }
+      const a = n; while (n < rep.length && src[rep[n]] === k && cur[n] !== k) cur[n++] = k;
+      s += putNum(a - from) + putNum(n - a) + putNum(k); from = n;
+    }
+    return s;
+  }
+  const day_ = () => Math.floor(hours / 24), endDay = () => Math.floor((ended?.h ?? hours) / 24);
+  const dayText = (d) => dateText(d * 24).replace(/[A-ZÇĞİÖŞÜ]+/, (m) => m[0] + m.slice(1).toLocaleLowerCase("tr"));   // ("14 Mart 1947", inside a sentence)
+  // (the colour the world turns at the ending: the victor's own, lit; a grey one, as Germany's, takes some of its ideology's)
+  function victorColor() {
+    richPal ||= richPalette(); let c = richPal[player.k]; if (player.ideo === "fas") return c;
+    if (rgbToHsl(c)[1] < 0.14) c = mixRgb(c, IDEO[player.ideo].rgb, 0.5);
+    const [h, sat, l] = rgbToHsl(c); return hslToRgb(h, Math.min(0.55, sat * 1.35), Math.min(0.56, l + 0.1));
+  }
+  const START_ALIVE = C.slice(1).filter((c) => c.alive && !(WW1 && /^(GEA|KAM|TOG|GSW|GNG)$/.test(c.tag))).map((c) => c.k), START_FAC = C.map((c) => (c ? c.civ + c.mil : 0));
+  let startOver = [], chron = null;        // (startOver: the puppets of the start date, filled in once they are made)
+  const chronSnap = () => { chron.al = C.map((c) => !!c?.alive); chron.ovr = C.map((c) => (c?.alive && c.overlord) || 0); chron.war = new Set(player?.wars); chron.who = player?.k || 0; };
+  function chronNew(src, d0, over, late = 0) {
+    chron = { d0, late, base: "", fr: [], ev: [], ov: over.map(([k, o]) => [d0, k, o]), al0: late ? START_ALIVE : C.slice(1).filter((c) => c.alive).map((c) => c.k), last: d0, cur: new Uint8Array(filmGrid().rep.length) };
+    chron.base = filmDiff(chron.cur, src); chronSnap();
+  }
+  const overNow = () => C.slice(1).filter((c) => c.alive && c.overlord).map((c) => [c.k, c.overlord]);
+  function chronFrame() { const d = day_(), s = filmDiff(chron.cur, ctrl); chron.last = d; if (s) chron.fr.push([d, s]); }
+  function chronDaily(force = false) {
+    if (!chron || !player) return;
+    const d = day_();
+    for (let k = 1; k < C.length; k++) {
+      const c = C[k], o = (c.alive && c.overlord) || 0;
+      if (chron.al[k] && !c.alive) { const by = c.cap0 >= 0 ? ctrl[c.cap0] : 0; chron.ev.push([d, "f", k, by === k ? 0 : by]); }
+      if (chron.ovr[k] !== o) { chron.ov.push([d, k, o]); if (o) chron.ev.push([d, "p", k, o]); }
+    }
+    if (chron.who === player.k) for (const e of player.wars) if (!chron.war.has(e)) chron.ev.push([d, "w", e, player.k]);
+    chronSnap();
+    if (force || d - chron.last >= FILM_DAYS) chronFrame();
+  }
+  const chronSave = () => (chron ? { d0: chron.d0, late: chron.late, base: chron.base, fr: chron.fr.slice(), ev: chron.ev.slice(), ov: chron.ov.slice(), al0: chron.al0, last: chron.last } : null);
+  function chronLoad(d) {                  // (called with the save's world in place)
+    // A save from before 22 December 2026 has none: the start date's map is known, then the map as it is now.
+    if (!d?.base) { chronNew(mapOwn, 0, startOver, Math.max(1, day_())); chron.ov.push(...C.slice(1).filter((c) => ((c.alive && c.overlord) || 0) !== (startOver.find(([k]) => k === c.k)?.[1] || 0)).map((c) => [day_(), c.k, (c.alive && c.overlord) || 0])); chronFrame(); return; }
+    chron = { ...d, cur: new Uint8Array(filmGrid().rep.length) };
+    for (const s of [d.base, ...d.fr.map((f) => f[1])]) filmApply(chron.cur, getNums(s));
+    chronSnap();
+  }
+  function filmApply(cur, nums, mark = null, t = 0) { let n = 0; for (let q = 0; q < nums.length; q += 3) { n += nums[q]; const e = n + nums[q + 1], k = nums[q + 2]; for (; n < e; n++) { cur[n] = k; if (mark) mark[n] = t; } } }
+
+  // ---- the film: the chronicle played back on a canvas in half a minute, quiet months hurried through, ground lit as
+  // it changes hands; a puppet in its overlord's colour
+  function makeFilm(cv, onDay) {
+    const g = filmGrid(), ctx2 = cv.getContext("2d"); cv.width = FILM_W; cv.height = g.h;
+    const im = ctx2.createImageData(FILM_W, g.h), pix = new Uint32Array(im.data.buffer); pix.fill(0xff261610);
+    const dEnd = endDay(), F = chron.fr.filter((f) => f[0] <= dEnd).map(([d, s]) => ({ d, n: getNums(s) })), base = getNums(chron.base);
+    if (!F.length || F[F.length - 1].d < dEnd) F.push({ d: dEnd, n: [] });
+    let w = 0, prev = chron.d0; for (const f of F) { w += Math.min(45, Math.max(1, f.d - prev)); prev = f.d; f.w = w; }
+    const total = Math.min(32000, Math.max(9000, w * 14)); for (const f of F) f.t = (f.w / w) * total;
+    const cur = new Uint8Array(g.rep.length), mark = new Float32Array(g.rep.length), col = new Uint32Array(g.rep.length), over = new Uint8Array(C.length), pal = [], rgbPal = richPal || (richPal = richPalette());
+    let t = 0, at = 0, ovAt = 0, playing = false, raf = 0, then = 0;
+    const reset = () => { cur.fill(0); filmApply(cur, base); mark.fill(-1e9); at = ovAt = 0; over.fill(0); };
+    const palette = () => { for (let k = 1; k < C.length; k++) { let o = k, n = 0; while (over[o] && n++ < 9) o = over[o]; pal[k] = o === k ? rgbPal[k] : mixRgb(rgbPal[o], rgbPal[k], 0.16); } pal[0] = [58, 62, 60]; };
+    const dayAtT = () => { const a = at ? F[at - 1] : { d: chron.d0, t: 0 }, b = F[at]; return b ? Math.round(a.d + ((b.d - a.d) * (t - a.t)) / Math.max(1, b.t - a.t)) : dEnd; };
+    function draw() {
+      const d = dayAtT(); while (ovAt < chron.ov.length && chron.ov[ovAt][0] <= d) { const [, k, o] = chron.ov[ovAt++]; over[k] = o; } palette();
+      for (let n = 0; n < cur.length; n++) {
+        const c = pal[cur[n]] || pal[0], a = Math.max(0, 1 - (t - mark[n]) / 800) * 0.6, L = 1.3;
+        col[n] = 0xff000000 | (Math.min(255, c[2] * L + (GLOW[2] - c[2] * L) * a) << 16) | (Math.min(255, c[1] * L + (GLOW[1] - c[1] * L) * a) << 8) | Math.min(255, c[0] * L + (GLOW[0] - c[0] * L) * a);
+      }
+      const { px, of, land } = g;
+      for (let n = 0; n < px.length; n++) {
+        const p = px[n], f = of[n], r = land[p + 1], b = land[p + FILM_W] ?? -1, v = col[f];
+        pix[p] = r < 0 || b < 0 ? 0xff000000 | (((v >>> 1) & 0x7f7f7f) + ((v >>> 2) & 0x3f3f3f)) : cur[r] !== cur[f] || cur[b] !== cur[f] ? 0xff000000 | (((v >>> 1) & 0x7f7f7f) + ((v >>> 3) & 0x1f1f1f)) : v;
+      }
+      ctx2.putImageData(im, 0, 0); onDay(d, t / total, playing);
+    }
+    function seek(to, lit = false) { to = Math.max(0, Math.min(total, to)); if (to < t || !at) { reset(); } t = to; while (at < F.length && F[at].t <= t) { filmApply(cur, F[at].n, lit ? mark : null, F[at].t); at++; } draw(); }
+    function tick(now) { if (!playing) return; if (now - then >= 30) { const dt = then ? Math.min(120, now - then) : 0; then = now; seek(t + dt, true); if (t >= total) { playing = false; mark.fill(-1e9); draw(); return; } } raf = requestAnimationFrame(tick); }
+    const film = { total, frames: F.length, draw, cur, play() { if (playing) return; if (t >= total) { t = 0; reset(); } playing = true; then = 0; raf = requestAnimationFrame(tick); draw(); }, pause() { playing = false; cancelAnimationFrame(raf); draw(); }, seek(r) { seek(r * total); }, stop() { playing = false; cancelAnimationFrame(raf); }, get playing() { return playing; } };
+    reset(); draw(); return film;
+  }
+
+  // ---- the words
+  function spanText(d) { const m = Math.round(d / 30.44), y = Math.floor(m / 12), r = m % 12; return m < 1 ? `${d} gün` : [y ? `${y} yıl` : "", r ? `${r} ay` : ""].filter(Boolean).join(" "); }
+  const END_ERA = MODERN ? 2 : WW1 ? 0 : 1;
+  const END_TITLE = { dem: "Özgürlüğün Sabahı", kom: "Dünya Devrimi Tamamlandı", fas: "Sessizlik", taf: "Tek Sancak Altında" };
+  const END_DECK = { dem: "İşgal edilen ülkeler özgürlüğüne kavuşuyor, dünya barış için aynı masada", kom: "Dünya devrimi tamamlandı, son sınır direği de söküldü",
+                     fas: "Sokağa çıkma yasağı sürüyor, halktan sessiz kalması istendi", taf: "Bütün ülkeler tek bir başkentten yönetilecek" };
+  // (three paragraphs for each ideology in each era: 1914, 1936, today; {P} the country, {S} how long it took)
+  const END_TEXT = {
+    dem: [
+      ["Siperlerde son top sustuğunda kimse ilk anda inanmadı. {S} sonra askerler miğferlerini çıkarıp karşı siperdekilerle aynı ateşin başında ısındı.",
+       "{P} kazandığı dünyayı elinde tutmamayı seçti. İşgal orduları sırayla yurda dönüyor. Her ülkede sandıklar kuruluyor, halklar kendi meclislerini seçiyor.",
+       "Cenevre'de toplanan ülkeler Milletler Cemiyeti'ni kurdu. Kuruluş belgesinin ilk maddesi tek cümle: anlaşmazlıklar artık cephede değil, bu salonda çözülecek."],
+      ["Karartma perdeleri {S} sonra indirildi. Sığınaklardan çıkan insanlar gökyüzüne ilk kez korkmadan baktı, şehirlerin ışıkları bir bir yandı.",
+       "{P} kazandığı dünyayı elinde tutmamayı seçti. Kampların kapıları açıldı, sürgündeki hükümetler ülkelerine döndü, işgal altındaki halklar kendi bayraklarını yeniden çekti.",
+       "San Francisco'da toplanan ülkeler Birleşmiş Milletler'i kurdu. Masada yenenler ile yenilenler yan yana oturuyor. Yıkılan şehirleri birlikte yeniden kuracaklar."],
+      ["Sirenler son kez çaldı ve bütün telefonlara aynı bildirim düştü: ateşkes. {S} süren savaşın ardından gökyüzünde artık yalnızca yolcu uçakları var.",
+       "{P} kazandığı dünyayı elinde tutmamayı seçti. Birlikler çekiliyor, sınır kapıları açılıyor, işgal edilen ülkelerde özgür seçimlerin tarihi belli oldu.",
+       "Yeni kurulan Dünya Barış Meclisi'nde her ülkenin bir oyu var, hiçbirinin veto hakkı yok. İlk karar oybirliğiyle alındı: nükleer başlıklar uluslararası gözetimde sökülecek."],
+    ],
+    kom: [
+      ["Fabrika düdükleri aynı saatte, bütün kıtalarda birden çaldı. {S} önce hayal denen şey gerçek oldu: kızıl bayrağın dalgalanmadığı başkent kalmadı.",
+       "Saraylar okul, malikâneler hastane oldu. Topraklar onu ekene, fabrikalar içinde çalışana verildi. Gümrük kapılarında artık kimse beklemiyor.",
+       "Enternasyonal'in salonunda sınır çizgisi olmayan bir dünya haritası asılı. Devrim cephede kazandı. Bundan sonraki sınavını ekmek kuyruğunda verecek."],
+      ["Radyolar bütün dillerde aynı marşı çaldı. {S} sonra dünya devrimi tamamlandı, kızıl bayrağın dalgalanmadığı başkent kalmadı.",
+       "Tank fabrikaları traktör üretimine geçti. Barajlar, demiryolları ve okullar için tek bir dünya planı hazırlandı. Pasaport müzede sergilenen bir belge artık.",
+       "Son sınır direği {P} başkentinde bir meydana dikildi, üzerinde tek bir tarih yazıyor. Herkese eşit bir dünya sözü verildi. Şimdi o sözün tutulması bekleniyor."],
+      ["Borsa ekranları bir daha açılmamak üzere karardı. {S} sonra dünya devrimi tamamlandı, kızıl bayrağın dalgalanmadığı başkent kalmadı.",
+       "Limanlar, bankalar ve veri merkezleri artık halkın. Çalışma haftası kısaldı, ilaçların patenti kalktı, sınır kapıları kütüphaneye dönüştürülüyor.",
+       "Dünya planını hesaplayan bilgisayarlar hiç durmuyor. Hiç kimsenin aç kalmayacağı söylendi. İnsanlık bu sözün hesabını soracak kadar uzun yaşamak istiyor."],
+    ],
+    fas: [
+      ["Zafer çanları çalmadı. Çalacak kimse kalmamıştı. {S} sonra bütün haritalar tek renge boyandı ve dünya sustu.",
+       "Şehirlerde perdeler kapalı. Meclisler boş, gazeteler tek sayfa, komşular birbirinin yüzüne bakmıyor. Trenler yalnızca geceleri kalkıyor ve içindekiler geri dönmüyor.",
+       "Ama dağ köylerinde, bodrumlarda, gizli matbaalarda ışık sönmedi. Korkuyla ayakta duran bir imparatorluk, korkunun bittiği gün yıkılır. O günü bekleyenler birbirini çoktan buldu."],
+      ["Zafer çanları çalmadı. Çalacak kimse kalmamıştı. {S} sonra bütün haritalar tek renge boyandı ve dünya sustu.",
+       "Kitaplar meydanlarda yakıldı. Radyolar tek bir sesi yayınlıyor, kapılar gece yarısı çalınıyor. Dikenli tellerin ardına götürülenlerin adları kayıtlardan siliniyor.",
+       "Yine de her sabah duvarlarda yeni bir yazı beliriyor. Köprüler havaya uçuyor, saklanan çocuklar elden ele kaçırılıyor. Korkuyla ayakta duran bir imparatorluk, korkunun bittiği gün yıkılır."],
+      ["Zafer kutlanmadı. Meydanlara çıkmak yasaktı. {S} sonra bütün haritalar tek renge boyandı ve dünya çevrimdışı kaldı.",
+       "Kameralar her sokağı izliyor, aramalar listeleniyor, kaybolanların hesapları sessizce kapatılıyor. Ekranlarda tek kanal var. İnsanlar evlerinde bile fısıldıyor.",
+       "Yine de elden ele geçen belleklerde isimler, fotoğraflar ve kanıtlar saklanıyor. Korkuyla ayakta duran bir imparatorluk, korkunun bittiği gün yıkılır. Birileri o günün listesini tutuyor."],
+    ],
+    taf: [
+      ["Son elçi de kılıcını teslim etti. {S} sonra yeryüzündeki bütün yollar tek bir başkente çıkıyor.",
+       "{P} hiçbir ideoloji vaat etmedi, yalnızca düzen vaat etti. Eski krallar vali oldu, eski sınırlar vilayet çizgisine döndü, limanlarda tek bir bayrak dalgalanıyor.",
+       "Düzenin de bir bedeli var. Her tepede bir garnizon, her garnizonda evini özleyen askerler duruyor. Dünyayı almak {S} sürdü. Onu bir arada tutmak hiç bitmeyecek."],
+      ["Son hükümet de anahtarlarını teslim etti. {S} sonra yeryüzündeki bütün yollar tek bir başkente çıkıyor.",
+       "{P} hiçbir ideoloji vaat etmedi, yalnızca düzen vaat etti. Tek para, tek ordu, tek mühür. Savaş bitti, çünkü savaşacak ikinci bir ülke kalmadı.",
+       "Düzenin de bir bedeli var. Hazine garnizonlara akıyor, uzak vilayetlerde eski marşlar gizlice söyleniyor. Dünyayı almak {S} sürdü. Onu bir arada tutmak hiç bitmeyecek."],
+      ["Son büyükelçilik de kapandı, çünkü elçi gönderilecek bir ülke kalmadı. {S} sonra bütün hatlar tek bir başkente bağlanıyor.",
+       "{P} hiçbir ideoloji vaat etmedi, yalnızca düzen vaat etti. Tek para, tek ordu, tek mühür. Uçuş tablolarında artık “dış hatlar” yazmıyor.",
+       "Düzenin de bir bedeli var. Uydular her vilayeti gözlüyor, bütçenin yarısı garnizonlara gidiyor. Dünyayı almak {S} sürdü. Onu bir arada tutmak hiç bitmeyecek."],
+    ],
+  };
+  const PAPER = ["Cihan Havadisleri", "Dünya Postası", "Küre Gazetesi"][END_ERA], PAPER_PRICE = ["Fiyatı 10 para", "Fiyatı 5 kuruş", "Olağanüstü baskı"][END_ERA];
+  const PAPER_LEAD = [["Cephelerden gelen telgraflar aynı haberi veriyor: toplar sustu. Siperlerdeki askerler silahlarını bıraktı, limanlardaki gemiler düdük çaldı.", "Telgrafhanelerin önünde sabahtan beri kuyruk var. Aileler cephedeki oğullarından tek satır haber bekliyor."],
+                      ["Radyolar yayınını keserek haberi duyurdu: silahlar bütün cephelerde sustu. Karartma kaldırıldı, sokak lambaları yeniden yandı.", "Garlar cepheden dönenleri bekleyen ailelerle dolu. Karne uygulamasının ne zaman biteceği henüz açıklanmadı."],
+                      ["Ateşkes bütün cephelerde aynı anda yürürlüğe girdi. Hava sahaları açıldı, kesilen internet ve elektrik hatları bölge bölge geri geliyor.", "Havalimanlarında evine dönmek isteyenler sıra bekliyor. Yardım kuruluşları en acil ihtiyacın su ve ilaç olduğunu bildirdi."]][END_ERA];
+  const PAPER_LEAD_FAS = "Savaşın bittiği dün gece resmî bir bildiriyle duyuruldu. Bildiri okunurken sokaklar boştu. Kutlama yapılmadı.";
+  const PAPER_LEAD_FAS2 = "Sokağa çıkma yasağının ne zaman kalkacağı açıklanmadı. Okurlarımızdan gelen mektupları bu sayıda yayımlayamıyoruz.";
+
+  // The war's reckoning: from the counts of the dead (casPair) and the chronicle
+  function endStats() {
+    const p = player.k, [mine, theirs] = casTotals(p), days = day_(); let all = 0; for (const v of casPair) all += v;
+    let foe = 0, most = 0; for (let e = 1; e < C.length; e++) { const v = casPair[p * 256 + e] + casPair[e * 256 + p]; if (v > most) { most = v; foe = e; } }
+    const gone = chron.al0.filter((k) => k !== p && !C[k].alive).length, pup = C.slice(1).filter((c) => c.alive && c !== player).length;
+    const rank = 1 + chron.al0.filter((k) => START_FAC[k] > START_FAC[p]).length, last = chron.ev.filter((e) => e[1] !== "w" && e[2] !== p).pop();
+    return { days, mine,  theirs, all, foe, most, foeMine: foe ? casPair[p * 256 + foe] : 0, gone, pup, rank, last };
+  }
+  // (the title the war earns: the first that fits, the rarest first)
+  function endTitle(s) {
+    const y = s.days / 365.25;
+    if (player.ideo === "fas") return s.all > 2e7 ? ["Mezarlıkların Hükümdarı", `Bu taç için ${short(s.all)} asker öldü.`] : s.pup > s.gone ? ["Kuklaların Efendisi", "Başkentlerin çoğunda sizin seçtikleriniz oturuyor. Hiçbiri size güvenmiyor."] : ["Küllerin Efendisi", "Dünya sizin. Geriye ne kaldıysa."];
+    if (s.rank > 25) return ["Küçük Ülkenin Büyük Fatihi", `Savaşa sanayisi dünyada ${s.rank}. sırada olan bir ülkeyle başladınız.`];
+    if (y <= 5) return ["Yıldırım Fatih", `Bütün dünya ${spanText(s.days)} içinde düştü.`];
+    if (difficulty === "cokzor") return ["Çelik İrade", "En zor düzeyde bütün dünyaya karşı durdunuz."];
+    if (s.mine > s.theirs) return ["Ağır Bedelin Galibi", "Kendi kayıplarınız düşmanınkinden fazla oldu, yine de kazandınız."];
+    if (s.pup > s.gone) return ["Kukla Ustası", "Dünyayı almak yerine onu yönetecekleri siz seçtiniz."];
+    if (s.mine > 0 && s.theirs / s.mine >= 4) return ["Büyük Stratejist", `Kaybettiğiniz her askere karşılık düşman ${Math.round(s.theirs / s.mine)} asker kaybetti.`];
+    if (y >= 15) return ["Sabrın Fatihi", `${spanText(s.days)} boyunca vazgeçmediniz.`];
+    return ["Cihan Hâkimi", "Haritada sizden başka hüküm süren kalmadı."];
+  }
+
+  // ---- the windows
+  const E_ = (tag, cls = "", text = "") => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const E_put = (n, ...kids) => { n.append(...kids.filter(Boolean)); return n; };
+  function endFlag(cls = "flag") { const f = E_("div", cls); flagEl(f, player); return f; }
+  function endPortrait(cls) { const L = leaderOf(player); if (!L || L.council) return null; const p = E_("div", cls); p.style.cssText = L.css; return p; }
+  // ("Türkiye, Cumhurbaşkanı", but "Sırbistan Kralı" as it is)
+  const leaderLine = (L) => (L.title.toLocaleLowerCase("tr").includes(player.name.toLocaleLowerCase("tr").slice(0, 4)) ? L.title : `${player.name}, ${L.title}`);
+  function paperPage(s) {
+    const fas = player.ideo === "fas", L = leaderOf(player), n = E_("article", "paper p" + SCEN), wd = new Intl.DateTimeFormat("tr-TR", { weekday: "long", timeZone: "UTC" }).format(new Date(T0 + ended.h * 3600e3));
+    const line = E_put(E_("div", "pline_"), E_("span", "", `Sayı ${fmt.format(endDay() + 1)}`), E_("span", "", `${dayText(endDay())}, ${wd}`), E_("span", "", PAPER_PRICE));
+    const lead = E_("div"); for (const t of fas ? [PAPER_LEAD_FAS, PAPER_LEAD_FAS2] : PAPER_LEAD) lead.append(E_("p", "", t));
+    if (!fas && s.last) lead.append(E_("p", "", `Son direnen ülke: ${C[s.last[2]].name}.`));
+    const fig = E_("figure"), cap = E_("figcaption");
+    // (today's leaders are living people: no picture of them on a front page that could pass for a real one, the world's map instead)
+    if (END_ERA === 2) { const cv = E_("canvas", "ph map"); makeFilm(cv, () => {}).seek(1); E_put(cap, E_("b", "", "Dünyanın yeni haritası"), `Bütün ülkeler ${player.name} yönetiminde`); E_put(fig, cv, cap); }
+    else { E_put(cap, E_("b", "", L ? L.name : player.name), L ? leaderLine(L) : "Galip ülkenin bayrağı"); E_put(fig, endPortrait("ph") || endFlag("flag ph fl"), cap); }
+    const side = E_("div");
+    if (fas) E_put(side, E_("div", "cens", "BU SÜTUN SANSÜR EDİLMİŞTİR"), E_("h2", "", "Duyuru"), E_("p", "", "Kayıp yakınlarını soranların dilekçeleri kabul edilmeyecektir."));
+    else {
+      const dl = E_("dl"); for (const [a, b] of [["Süre", spanText(s.days)], ["Ölen asker", short(s.all)], ["Haritadan silinen ülke", fmt.format(s.gone)], ...(s.foe ? [["En kanlı cephe", C[s.foe].name]] : []), ...(s.pup ? [["Galibe bağlanan ülke", fmt.format(s.pup)]] : [])]) dl.append(E_("dt", "", a), E_("dd", "", b));
+      E_put(side, E_("h2", "", "Savaşın bilançosu"), dl, E_("h2", "", { dem: "Sandıklar kuruluyor", kom: "Sınırlar kalkıyor", taf: "Tek mühür dönemi" }[player.ideo]),
+        E_("p", "", { dem: "İşgal altındaki ülkelerde seçimlerin bu yıl içinde yapılması bekleniyor.", kom: "Gümrük kapıları gece yarısı kapandı. Bir daha açılmayacaklar.", taf: "Bütün resmî yazışmalar bundan sonra tek bir mühürle yapılacak." }[player.ideo]));
+    }
+    return E_put(n, E_("div", "mast", END_ERA === 2 ? PAPER : PAPER.toLocaleUpperCase("tr")), line, E_("h1", "", "SAVAŞ BİTTİ"), E_("p", "deck", END_DECK[player.ideo]), E_put(E_("div", "cols"), lead, fig, side));
+  }
+  function epiloguePage(s) {
+    const L = leaderOf(player), n = E_("section", "epi"), side = E_("div", "ep"), tx = E_("div", "tx"), pt = endPortrait("portrait");
+    E_put(side, pt, endFlag(pt ? "flag" : "flag solo")); const who = E_("p"); E_put(who, E_("b", "", L ? L.name : player.name), L ? leaderLine(L) : IDEO[player.ideo].name); side.append(who);
+    const crown = player.ideo === "taf" && /kral|kayzer|imparator|çar|sultan|padişah|şah|emir/i.test(L?.title || "");
+    tx.append(E_("h1", "", crown ? "Tek Taç Altında" : END_TITLE[player.ideo]));
+    for (const t of END_TEXT[player.ideo][END_ERA]) tx.append(E_("p", "", t.replaceAll("{P}", player.name).replaceAll("{S}", spanText(s.days))));
+    return E_put(n, side, tx);
+  }
+  function filmPage(s) {
+    const n = E_("section", "efilm"), left = E_("div"), scr = E_("div", "scr"), cv = E_("canvas"), when = E_("time"), ctl = E_("div", "ctl"), bt = E_("button", "btn"), rg = E_("input"), tick = E_("ul", "tick");
+    cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Savaş boyunca değişen dünya haritası"); rg.type = "range"; rg.min = 0; rg.max = 1000; rg.value = 0; rg.setAttribute("aria-label", "Filmde ilerle");
+    const word = { f: (a) => `${a.name} haritadan silindi`, p: (a, b) => `${a.name}, ${b.name} kuklası oldu`, w: (a) => `${a.name} ile savaş başladı` }; let tickSig = "";
+    const film = makeFilm(cv, (d, r, on) => {
+      when.textContent = dateText(d * 24); rg.value = Math.round(r * 1000); bt.textContent = on ? "Duraklat" : r >= 1 ? "Baştan" : "Oynat";
+      let e = chron.ev.length; while (e > 0 && chron.ev[e - 1][0] > d) e--;
+      if (tickSig !== String(e)) { tickSig = String(e); tick.replaceChildren(...chron.ev.slice(Math.max(0, e - 3), e).reverse().map(([q, t, a, b]) => E_put(E_("li"), E_("span", "", dateText(q * 24)), word[t](C[a], C[b])))); }
+    });
+    bt.addEventListener("click", () => (film.playing ? film.pause() : film.play())); rg.addEventListener("input", () => { const v = rg.value / 1000; film.stop(); film.seek(v); });
+    E_put(scr, cv, when); E_put(ctl, bt, rg); E_put(left, scr, ctl, tick, chron.late > 1 ? E_("p", "late", `Bu kayıtta ${dayText(chron.late)} öncesinin harita geçmişi yok: film başlangıç haritasından o güne atlar.`) : null);
+    const right = E_("div"), [name, why] = endTitle(s), ttl = E_("div", "ettl"), sum = E_("dl", "esum"), fas = player.ideo === "fas";
+    E_put(ttl, E_("span", "", "Unvanınız"), E_("h1", "", name), E_("p", "", why));
+    const row = (a, b, note_) => sum.append(E_put(E_("div"), E_("dt", "", a), E_("dd", "", b), note_ ? E_("small", "", note_) : null));
+    row("Geçen süre", spanText(s.days), `${dayText(chron.d0)} ile ${dayText(endDay())} arası`);
+    row(fas ? "Susturulan ülke" : "Dize getirilen ülke", fmt.format(s.gone + s.pup), `${s.gone} ülke haritadan silindi, ${s.pup} ülke kuklanız`);
+    row("Kayıplarınız", fmt.format(Math.round(s.mine))); row("Düşmanlarınızın kaybı", fmt.format(Math.round(s.theirs)));
+    if (s.foe) row("En kanlı savaş", short(s.most), `${C[s.foe].name} ile, iki taraftan toplam ölü`);
+    row("Dünyada ölen asker", fmt.format(Math.round(s.all)));
+    E_put(right, ttl, sum); endFilm = film;
+    return E_put(n, left, right);
+  }
+  const END_MUSIC = { dem: "peace_nimrod", kom: "war_newworld", fas: "war_diesirae", taf: "peace_egmont" };
+  function theEnd(again = false) {
+    if (!player || endOn) return;
+    if (!chron) chronNew(ctrl, day_(), overNow());
+    if (!again || !ended) { chronDaily(true); ended = { h: hours, s: endStats() }; }
+    endOn = endPaint = true; holdSpeed(); closePanel(); cancelTool(); clearSel(); toggleResearch(false);
+    if (!again) save("auto");
+    const s = ended.s, box = el("ending"); box.innerHTML = ""; box.className = "endg"; box.dataset.ideo = player.ideo; box.hidden = false; document.body.classList.add("ending");
+    resetCellTex(); fullPaint = true; dirty = true; musicEnd = END_MUSIC[player.ideo]; if (actx) playTrack(musicEnd);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches, view = { center: toMap(player.capCell >= 0 ? cLon[player.capCell] : 10, 22), zoom: Math.max(1.3, Math.log2(innerWidth / 512)), pitch: 0, bearing: 0 };
+    if (still) map.jumpTo(view); else map.flyTo({ ...view, duration: 4600, essential: true });
+    const m = E_("div", "emoment"), words = E_("p"), skip = E_("button", "btn", "Geç");
+    E_put(words, E_("time", "", dateText(ended.h)), player.ideo === "fas" ? "Direnen son ülke de sustu. Dünya tek renk." : "Son düşman da teslim oldu. Bütün dünya sizin."); E_put(m, words, skip); box.append(m); skip.focus();
+    const go = () => { clearTimeout(endTimer); if (endOn && !box.querySelector(".epages")) endPages(box, s); };
+    skip.addEventListener("click", go); clearTimeout(endTimer); endTimer = setTimeout(go, still ? 2500 : 6500);
+  }
+  function endPages(box, s) {
+    box.querySelector(".emoment")?.remove(); box.classList.add("pages");
+    const pages = E_("div", "epages"), page = E_("div", "epage"), nav = E_("div", "enav"), tabs = E_("div", "etabs"), acts = E_("div");
+    const LIST = [["Gazete", paperPage], ["Sessizlik", epiloguePage], ["Savaşın filmi", filmPage]]; if (player.ideo !== "fas") LIST[1][0] = "Yeni dünya";
+    const show = (n) => {
+      endFilm?.stop(); endFilm = null; const first = n === 0 && !page.childElementCount;
+      const p = LIST[n][1](s); if (first) p.classList.add("spin"); page.replaceChildren(p); page.scrollTop = 0;
+      [...tabs.children].forEach((b, q) => b.setAttribute("aria-pressed", String(q === n)));
+      acts.replaceChildren();
+      if (n < 2) { const b = E_("button", "btn gold", "Devam"); b.addEventListener("click", () => show(n + 1)); acts.append(b); b.focus(); }
+      else {
+        const nw = E_("button", "btn", "Yeni oyun"), go = E_("button", "btn gold", "Oynamaya devam et");
+        nw.addEventListener("click", () => location.reload()); go.addEventListener("click", endClose); acts.append(nw, go); go.focus(); endFilm.play();
+      }
+    };
+    LIST.forEach(([name], n) => { const b = E_("button", "", name); b.addEventListener("click", () => show(n)); tabs.append(b); });
+    E_put(nav, tabs, acts); E_put(pages, page, nav); box.append(pages); show(0);
+  }
+  function endClose() {
+    clearTimeout(endTimer); endFilm?.stop(); endFilm = null; endOn = endPaint = false; el("ending").hidden = true; el("ending").innerHTML = ""; document.body.classList.remove("ending");
+    musicEnd = null; musicList = null; musicTick(); fullPaint = true; dirty = true; updateHud(); map.triggerRepaint();
+    if (eventQueue.length) showNextEvent(); else releaseSpeed();
+  }
+  // (the way there, in the Game panel: how much of the world's land is the player's or its puppets', and who is left)
+  function endHtml() {
+    if (!player?.alive) return "";
+    let us = 0, all = 0; for (let k = 1; k < C.length; k++) if (held[k]) { all += held[k]; if (C[k].alive && masterOf(C[k]) === player) us += held[k]; }
+    const left = worldLeft().sort((a, b) => held[b.k] - held[a.k]), v = left.length ? Math.min(99, (us / Math.max(1, all)) * 100) : 100;
+    return `<div class="sec"><p class="h">Dünya hâkimiyeti</p><div class="meter"><small>Topraklar</small><span class="mb"><i style="width:${v}%"></i></span><b>%${Math.floor(v)}</b></div><p class="note">${left.length ? `Oyunun tek zaferi: bütün ülkeler sizin ya da kuklanız olmalı. Kalan ${left.length} ülke: ${left.slice(0, 8).map((c) => c.name).join(", ")}${left.length > 8 ? " ve diğerleri" : ""}.` : "Bütün dünya sizin."}</p>${ended ? '<button class="gbtn" id="gEnd">Oyunun sonunu yeniden izle</button>' : ""}</div>`;
   }
 
   // ================================================================ sound: music, the fronts' gunfire, clicks
@@ -15864,7 +16378,7 @@
   }
   // ---- music: two players, the new one faded in as the old fades out
   const tracks = [];                        // { a: <audio>, g: gain, key }
-  let musicList = null, musicOrder = [], musicNow = null;
+  let musicEnd = null, musicList = null, musicOrder = [], musicNow = null;
   function playTrack(key) {
     if (!actx) return;
     const a = new Audio(`game/music/${key}.mp3`); a.preload = "auto";
@@ -15878,11 +16392,12 @@
     tracks.length = 0; tracks.push(tr); musicNow = tr;
   }
   function nextTrack() {
+    if (musicEnd) { playTrack(musicEnd); return; }           // (the ending has a piece of its own)
     if (!musicOrder.length) { const l = MUSIC[musicList].slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } musicOrder = l; }
     playTrack(musicOrder.shift());
   }
   function musicTick() {
-    if (!actx || actx.state !== "running") return;
+    if (!actx || actx.state !== "running" || musicEnd) return;
     const want = player?.alive && player.wars.size ? "war" : "peace";
     if (want !== musicList) { musicList = want; musicOrder = []; nextTrack(); }
   }
@@ -16152,7 +16667,7 @@
     const rl = marked ? (a) => ({ __rle: a.slice() }) : rle;
     try {
       const pu = player ? playerUnits() : [];
-      const data = { v: 1, hours, player: player?.tag, hist: histMode, diff: difficulty,
+      const data = { v: 1, hours, player: player?.tag, hist: histMode, diff: difficulty, ended, chron: chronSave(),
         plans: { next: plans.next, deploy: plans.deploy, reinforce: plans.reinforce || 0, armies: plans.armies.map((r) => ({ id: r.id, num: armyNum(r), name: r.name, front: r.front, offense: r.offense, fallback: r.fallback, attack: r.attack, retreat: !!r.retreat, side: r.side, plan: r.plan, autoFronts: !!r.autoFronts })) },
         punits: pu.map((u) => [u.dest, u.army, u.manual ? (u.manual.t === "invade" ? [2, u.manual.id] : [u.manual.t === "attack" ? 1 : 0, u.manual.c]) : 0, Math.round((u.org ?? 1) * 100), u.tpl ?? 0]),
         navy: navySave(), invasions: invasions.map((v) => ({ id: v.id, port: v.port, t: v.t, start: v.start, ready: v.ready })), aiInv: aiInvData(), beach: beachheads.map((b) => [C[b.k].tag, b.cells]), ctrl: rl(ctrl), own: rl(own), home: rl(homeOf), core: rl(core), fac: rl(facHome),
@@ -16171,7 +16686,7 @@
           tpls: c.tpls, tplNext: c.tplNext, medOn: !!c._medOn, atOn: !!c._atOn, nq: c.nq || [],
           tplUnits: c === player ? null : (() => { const m = {}; for (const u of armies.get(c.k)?.units || []) if (!u.dying) m[u.tpl ?? 0] = (m[u.tpl ?? 0] || 0) + 1; return m; })(),
           divs: c.divs, divs0: c.divs0, rifles: c.rifles, threat: c.threat || 0, train: c.train, cutTotal: c.cutTotal, patron: c.patron || 0,
-          ideo: c.ideo, keepL: c.keepL || null, support: c.support.map((v) => Math.round(v * 100) / 100), purge: c.purge || 0, prop: c.prop || null, path: c.path || null, pathAt: c.pathAt || 0,
+          ideo: c.ideo, support: c.support.map((v) => Math.round(v * 100) / 100), purge: c.purge || 0, prop: c.prop || null, path: c.path || null, pathAt: c.pathAt || 0,
           lend: c.lend ? C[c.lend].tag : null, volIn: Object.fromEntries(Object.entries(c.volIn || {}).map(([k, n]) => [C[k].tag, n])),
           pop: c.pop, law: c.law, lost: c.lost, lawDay: c.lawDay, capCell: c.capCell, capLost: !!c.capLost, exile: !!c.exile, aid: c.aid || 0, bonus: c.bonus || 1, wars: [...c.wars].map((k) => C[k].tag), faction: c.faction, alive: c.alive,
           helpTo: (c.helpTo || []).map((h) => [C[h.host].tag, C[h.enemy].tag, Math.round(h.men)]), hosts: [...(c.hosts || [])].map(([o, until]) => [C[o].tag, until]),
@@ -16218,7 +16733,7 @@
       Object.assign(c, { threat: s.threat || 0, troops: s.troops, manpower: s.manpower, cq: s.cq || [], tq: s.tq || [], qid: s.qid || 0, equipment: s.equipment, tanks: s.tanks, pop: s.pop ?? c.pop,
                          capCell: s.capCell ?? c.capCell, capLost: !!s.capLost, exile: !!s.exile, aid: s.aid || 0,
                          law: s.law ?? c.law, lost: s.lost || 0, lawDay: s.lawDay ?? -1e9,
-                         ideo: s.ideo ?? c.ideo, keepL: s.keepL || null, support: s.support ?? c.support, purge: s.purge ?? c.purge, prop: s.prop ?? null, path: s.path || null, pathAt: s.pathAt || 0,
+                         ideo: s.ideo ?? c.ideo, support: s.support ?? c.support, purge: s.purge ?? c.purge, prop: s.prop ?? null, path: s.path || null, pathAt: s.pathAt || 0,
                          lend: s.lend && T(s.lend) ? T(s.lend).k : 0, volIn: Object.fromEntries(Object.entries(s.volIn || {}).filter(([t]) => T(t)).map(([t, n]) => [T(t).k, n])),
                          bonus: s.bonus || 1, faction: s.faction, alive: s.alive, patron: s.patron || 0, train: s.train || 0, cutDebt: 0, cutNews: 0, cutTotal: s.cutTotal || 0 });
       ideoFlag(c);
@@ -16335,6 +16850,7 @@
     aiInv.length = 0; aiInvSaved.length = 0; if (!shift) aiInvSaved.push(...(data.aiInv || []));
     navyLoad(data.navy);
     beachheads.length = 0; if (!shift) for (const [t, cells] of data.beach || []) if (T(t)) beachheads.push({ k: T(t).k, cells });   // (none in a save from before 24 November 2026)       // (not onto another map: its cells are the old one's)
+    player = pc; ended = data.ended || null; chronLoad(data.chron);
     start(pc, true, !!(data.plans && data.punits));
     info(shift ? `Eski kayıt yeni haritaya aktarıldı: ${dateText(hours)}.` : `Kayıt yüklendi: ${dateText(hours)}.`);
     updateArmies(true); updateNames(true);
@@ -16342,12 +16858,16 @@
   }
 
   if (Y1936 && T("MAN")?.alive && T("JAP")?.alive) { makePuppet(T("MAN"), T("JAP")); T("MAN").patron = T("JAP").k; }
+  startOver = overNow();
 
   // ================================================================ test hooks
   Object.assign(window.game, {
+    names: (t) => IDEOS.map((i) => [i, ideoName(T(t), i), leaderOf(T(t), i)?.name, leaderOf(T(t), i)?.img]),
+    end: { show: () => theEnd(true), close: endClose, won: worldWon, left: () => worldLeft().map((c) => c.tag), stats: endStats, title: () => endTitle(endStats()), get on() { return endOn; }, get ended() { return ended; }, set ended(v) { ended = v; }, get chron() { return chron; }, get film() { return endFilm; }, daily: chronDaily,
+      film0: () => { const cur = new Uint8Array(chron.cur.length); for (const x of [chron.base, ...chron.fr.map((f) => f[1])]) filmApply(cur, getNums(x)); return cur.every((v, n) => v === chron.cur[n]); }, annex: (a, b, c) => annex(a, b, c), puppet: (a, b) => makePuppet(T(a), T(b)) },
     choose: (tag) => { choose(T(tag)); start(T(tag)); },
     // (redeploying every 6 game hours, as the frames do while playing)
-    advanceDays: (d) => { supSync = true; for (let n = 0; n < d * 24; n++) { step(); if (rtForce || (unitStamp !== frontierStamp && hours - unitHour >= 6)) retargetUnits(); for (let q = 0; waysLeft && player && q < 12; q++) { waysLeft = false; waysGo(12); computeDensity(); } if (!el("eventShade").hidden && !autoEvents) break; } supSync = false; updateDate(); updateHud(); updateArmies(true); renderFronts(true); updateNames(true); },
+    advanceDays: (d) => { supSync = true; for (let n = 0; n < d * 24; n++) { step(); if (rtForce || (unitStamp !== frontierStamp && hours - unitHour >= 6)) retargetUnits(); for (let q = 0; waysLeft && player && q < 12; q++) { waysLeft = false; waysGo(12); computeDensity(); } if (endOn || (!el("eventShade").hidden && !autoEvents)) break; } supSync = false; updateDate(); updateHud(); updateArmies(true); renderFronts(true); updateNames(true); },
     declareWar: (a, b) => declareWar(T(a), T(b)), warscore: (a, b) => warscore(T(a), T(b)),
     makePeace: (a, b) => makePeace(T(a), T(b), true), peaceTable: (t) => peaceConference(T(t), "peace"),
     cellScreen: (i) => { const p = map.project(toMap(cLon[i], cLat[i])); return [p.x, p.y]; },
