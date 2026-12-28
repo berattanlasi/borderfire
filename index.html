@@ -1340,6 +1340,7 @@
   .paper p { margin: 0 0 0.65em; text-align: justify; hyphens: auto; } .paper p + p { text-indent: 1.2em; } .paper .cols > div > p:first-child::first-letter { float: left; font-size: 3.3em; line-height: 0.82; padding: 0.05em 0.08em 0 0; font-weight: 700; }
   .paper h2 { font-size: 1.24em; line-height: 1.15; margin: 0 0 0.45em; border-bottom: 1px solid var(--pr); padding-bottom: 0.3em; } .paper h2:not(:first-child) { margin-top: 1em; }
   .paper figure { margin: 0; } .paper .ph { width: 100%; aspect-ratio: 1; background-color: #8d846f; background-size: cover; background-position: 50% 20%; border: 1px solid var(--pi); filter: grayscale(1) sepia(0.28) contrast(1.12); }
+  .paper .ph { position: relative; overflow: hidden; } .paper .ph > i { position: absolute; left: 0; top: -6.7%; width: 100%; aspect-ratio: 3 / 4; background-size: cover; }
   .paper .ph.map { height: auto; aspect-ratio: auto; display: block; }
   .paper .ph.fl { aspect-ratio: 3 / 2; border-radius: 0; width: 100%; height: auto; }
   .paper figcaption { font-size: 0.88em; line-height: 1.3; padding-top: 0.45em; text-align: center; } .paper figcaption b { display: block; font-size: 1.12em; }
@@ -8238,6 +8239,15 @@
     const at = ATLAS_AT.get(f);
     if (!at) return `background-image:url(game/leaders/${f}.jpg)`;
     return `background-image:url(game/leaders/${at.pic}.jpg);background-size:${ATLAS_COLS * 100}% ${at.rows * 100}%;background-position:${((at.n % ATLAS_COLS) / (ATLAS_COLS - 1)) * 100}% ${(Math.floor(at.n / ATLAS_COLS) / Math.max(1, at.rows - 1)) * 100}%`;
+  }
+  // (the same portrait for the ending, where it stands half a screen tall: the atlases' cells are 240 x 320, so theirs
+  // comes from sheets of its own, four by four of 540 x 720, loaded only there and laid over the small one. 29 December 2026)
+  const BIG_COLS = 4;
+  function portraitBig(f) {
+    const at = ATLAS_AT.get(f), css = portraitCss(f); if (!at) return css;
+    const q = at.n % (BIG_COLS * BIG_COLS), pic = `game/leaders/big/${at.pic}_${Math.floor(at.n / (BIG_COLS * BIG_COLS))}.jpg`, at3 = (n) => (n / (BIG_COLS - 1)) * 100;
+    return css.replace("background-image:", `background-image:url(${pic}),`).replace("background-size:", `background-size:${BIG_COLS * 100}% ${BIG_COLS * 100}%,`)
+      .replace("background-position:", `background-position:${at3(q % BIG_COLS)}% ${at3(Math.floor(q / BIG_COLS))}%,`);
   }
   const LEADERS = MODERN ? LEADERS_MODERN : WW1 ? LEADERS_1914 : LEADERS_1936;
   function leaderIn(c, ideo) {
@@ -17030,7 +17040,9 @@
   const E_ = (tag, cls = "", text = "") => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const E_put = (n, ...kids) => { n.append(...kids.filter(Boolean)); return n; };
   function endFlag(cls = "flag") { const f = E_("div", cls); flagEl(f, player); return f; }
-  function endPortrait(cls) { const L = leaderOf(player); if (!L || L.council) return null; const p = E_("div", cls); p.style.cssText = L.css; return p; }
+  function endPortrait(cls) { const L = leaderOf(player); if (!L || L.council) return null; const p = E_("div", cls); (cls === "ph" ? p.appendChild(E_("i")) : p).style.cssText = portraitBig(L.img); return p; }
+  // (the paper's picture is square, and an atlas portrait fills its box: it is hung 3:4 inside and the square cuts it.
+  // Until 29 December 2026 it was squeezed into the square, the face too broad)
   // ("Türkiye, Cumhurbaşkanı", but "Sırbistan Kralı" as it is)
   const leaderLine = (L) => (L.title.toLocaleLowerCase("tr").includes(player.name.toLocaleLowerCase("tr").slice(0, 4)) ? L.title : `${player.name}, ${L.title}`);
   function paperPage(s) {
