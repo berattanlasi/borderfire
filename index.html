@@ -1017,34 +1017,8 @@
   .mapmode button[aria-pressed="true"] { background: var(--line); color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
   .tip { position: fixed; z-index: 7; pointer-events: none; background: var(--panel); border: 1px solid var(--rim); border-radius: var(--r); padding: 5px 9px; font-size: var(--fs-md); white-space: nowrap; }
   .tip small { display: block; color: var(--muted); font-size: var(--fs-xs); }
-  .start { position: fixed; inset: 0; z-index: 9; display: grid; grid-template-columns: minmax(0, 460px) 1fr; pointer-events: none; }
-  .start::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-                   background: linear-gradient(90deg, rgba(11, 13, 18, 0.72), rgba(11, 13, 18, 0.32) 470px, rgba(11, 13, 18, 0) 760px); }
-  .start .card { position: relative; pointer-events: auto; margin: 16px; max-height: calc(100% - 32px); align-self: start; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
-                 background: linear-gradient(var(--s-2), var(--s-1)); border: 1px solid var(--rim); border-radius: 11px; overflow: hidden;
-                 box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 18px 50px rgba(0, 0, 0, 0.65); }
-  .start .card header { padding: 18px 22px 15px; border-bottom: 1px solid var(--rim);
-                        background: radial-gradient(130% 160% at 0 0, rgba(216, 191, 122, 0.18), transparent 55%), linear-gradient(var(--line), var(--s-2)); }
-  .start .kick { margin: 0 0 2px; font: 500 var(--fs-xs) var(--font-head); letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
-  .start h1 { margin: 0; font-family: var(--font-head); font-weight: 600; font-size: var(--fs-3xl); line-height: 1.05; letter-spacing: 0.13em; color: var(--gold);
-              text-shadow: 0 2px 12px rgba(216, 191, 122, 0.18); }
-  .start header p#startSub { margin: 6px 0 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.45; }
-  .start .body { min-height: 0; overflow: auto; padding: 16px 22px; display: grid; gap: 16px; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
-  .start section { display: grid; gap: 8px; }
-  .start footer { padding: 12px 22px 16px; border-top: 1px solid var(--line); display: grid; gap: 9px; background: linear-gradient(var(--s-2), var(--s-1)); box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.25); }
-  .start footer .big:not(.has-l) .flag { width: 57px; height: 38px; }
-  .start footer .portrait { width: 72px; height: 96px; }
-  .start footer .big h3 { font-size: var(--fs-xl); }
-  .start footer .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .btn.play { padding: 12px; font-size: var(--fs-xl); letter-spacing: 0.14em; border-radius: var(--r); }
   .btn.play:not(:disabled) { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 4px 18px rgba(216, 191, 122, 0.25); }
-  .start footer .btn:not(.play) { font-size: var(--fs-sm); }
-  .scen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .scen button { display: grid; gap: 1px; padding: 9px 12px 10px; border: 1px solid var(--line); background: var(--s-3); border-radius: var(--r); cursor: pointer; color: var(--text); font: inherit; text-align: left; }
-  .scen button:hover { border-color: var(--rim); }
-  .scen button b { font-family: var(--font-head); font-weight: 500; letter-spacing: 0.1em; font-size: var(--fs-2xl); color: var(--gold); line-height: 1.1; }
-  .scen button small { font-size: var(--fs-xs); color: var(--muted); }
-  .scen button[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: linear-gradient(var(--line), var(--s-3)); }
   .diffs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rim); border-radius: var(--r); overflow: hidden; }
   #ideoMode { grid-template-columns: repeat(2, 1fr); }
   .diffs button { padding: 8px 4px; border: 0; background: var(--s-3); cursor: pointer; color: var(--text); font: inherit; font-size: var(--fs-sm); }
@@ -1052,14 +1026,6 @@
   .diffs button:hover { background: var(--line); }
   .diffs button[aria-pressed="true"] { background: linear-gradient(var(--brass-hi), var(--brass)); color: var(--s-2); font-weight: 600; }
   .diffnote { margin: 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.45; }
-  .majors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .majors button { display: grid; gap: 2px; justify-items: center; padding: 8px 4px 7px; border: 1px solid var(--line); background: var(--s-3); border-radius: var(--r); cursor: pointer; color: var(--text); }
-  .majors button:hover { border-color: var(--rim); background: var(--s-3); }
-  .majors button[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: linear-gradient(var(--line), var(--s-3)); }
-  .majors .flag { width: 45px; height: 30px; font-size: var(--fs-sm); border-width: 1px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); margin-bottom: 3px; }
-  .majors span { font-size: var(--fs-sm); font-weight: 500; }
-  .majors small { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-xs); color: var(--muted); }
-  .majors small i { width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
   .savelist { display: grid; gap: 4px; }
   .saverow { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; padding: 7px 8px 7px 10px; border: 1px solid var(--line); border-left: 3px solid var(--brass);
              border-radius: var(--r); background: var(--s-2); box-shadow: var(--bevel); color: var(--ink); text-align: left; }
@@ -1082,15 +1048,9 @@
   .gsave input:focus { outline: none; border-color: var(--brass); }
   .gfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .gfoot > span:last-child { display: inline-flex; gap: 6px; } .gfoot .gbtn { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 6px 12px; }
   .saveempty { margin: 0; padding: 10px 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.15); color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.45; }
-  .start section.saves > .h::before { content: none; counter-increment: none; }
-  .pickc { display: grid; gap: 9px; }
-  .pickc.empty { padding: 12px 14px; border: 1px dashed var(--line-hi); border-radius: var(--r); color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; text-align: center; }
   .pw { display: flex; gap: 3px; margin: 4px 0 2px; }
   .pw i { flex: 1; height: 6px; border-radius: var(--r); background: var(--line); }
   .pw i.on { background: var(--gold); }
-  .maphint { align-self: start; justify-self: center; margin-top: 18px; padding: 8px 14px; border-radius: 20px; font-size: var(--fs-md); color: var(--text);
-             background: rgba(24, 26, 21, 0.88); border: 1px solid var(--rim); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); position: relative; }
-  .maphint b { color: var(--gold); font-weight: 600; }
   .loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; background: radial-gradient(60% 60% at 50% 45%, var(--s-2), var(--space)); }
   .loading span { font-family: var(--font-head); letter-spacing: 0.24em; color: var(--gold); font-size: var(--fs-lg); }
 
@@ -1110,12 +1070,8 @@
     .outliner { width: 240px; }
     .tray { max-width: calc(100% - 16px); bottom: 58px; }
     .selp { bottom: auto; top: 64px; }
-    .start { grid-template-columns: 1fr; }
-    .start .card { margin: 8px; max-height: calc(100% - 16px); }
-    .maphint { display: none; }
   }
   @media (max-width: 1280px) { .world { display: none; } }
-  @media (max-height: 800px) { .start .kick, #startSub { display: none; } .start h1 { font-size: var(--fs-3xl); } .start .card header { padding: 14px 22px 12px; } }
   @media (max-width: 1100px) { .rt em, .rt .ic { display: none; } .rt { padding: 0 8px; } .me { max-width: 200px; } }
 
   /* ================================================================ design system: buttons
@@ -1223,39 +1179,113 @@
   .menu button:focus-visible { outline: 1px solid var(--brass-hi); outline-offset: 2px; }
   .menu kbd { border-radius: 0; background: none; color: var(--ink-3); font: 500 var(--fs-2xs) var(--font-mono); }
 
-  /* ================================================================ the main menu: a dossier down the left edge; numbered steps; one brass action at its foot */
-  .start::before { background: linear-gradient(90deg, rgba(9, 10, 8, 0.86), rgba(9, 10, 8, 0.45) 480px, rgba(9, 10, 8, 0) 820px); }
-  .start .card { margin: 0; height: 100%; max-height: none; border-width: 0 1px 0 0; box-shadow: 1px 0 0 rgba(0, 0, 0, 0.6), 18px 0 40px rgba(0, 0, 0, 0.45); }
-  .start .card header { padding: 26px 26px 18px; background: var(--tex), var(--s-0); border-bottom: 1px solid var(--line); }
-  .start .kick { display: flex; align-items: center; gap: 10px; color: var(--brass); font: 600 var(--fs-2xs) var(--font-head); letter-spacing: 0.32em; }
-  .start .kick::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--brass-lo), transparent); }
-  .start h1 { margin-top: 6px; font: 700 calc(var(--fs-3xl) * 1.3) / 1 var(--font-head); letter-spacing: 0.06em; color: var(--ink); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6); }
-  .start header p#startSub { color: var(--ink-2); font-size: var(--fs-md); }
-  .start .body { padding: 18px 26px; gap: 20px; counter-reset: step; }
-  .start section > .h { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); letter-spacing: 0.18em; }
-  .start section > .h::before { counter-increment: step; content: "0" counter(step); font: 500 var(--fs-xs) var(--font-mono); letter-spacing: 0; color: var(--brass); }
-  .start section > .h::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
-  .start section > .h span { text-transform: none; letter-spacing: 0; font: 400 var(--fs-xs) var(--font-ui); color: var(--ink-3); }
-  .scen { gap: 0; border: 1px solid var(--line-hi); background: var(--s-2); }
-  .scen button { border: 0; border-radius: 0; background: none; padding: 12px 12px 11px; box-shadow: none; }
-  .scen button + button { border-left: 1px solid var(--line); }
-  .scen button b { font-weight: 700; color: var(--ink-2); letter-spacing: 0.06em; }
-  .scen button small { color: var(--ink-3); }
-  .scen button:hover { background: var(--s-3); } .scen button:hover b { color: var(--ink); }
-  .scen button[aria-pressed="true"] { background: var(--brass-tint); box-shadow: inset 0 -3px 0 var(--brass); border-color: transparent; }
-  .scen button[aria-pressed="true"] b { color: var(--brass-hi); }
-  .majors { gap: 4px; }
-  .majors button { border: 1px solid var(--line); border-radius: var(--r); background: var(--s-2); padding: 10px 4px 8px; box-shadow: var(--bevel); }
-  .majors button:hover { background: var(--s-3); border-color: var(--brass-lo); }
-  .majors button[aria-pressed="true"] { background: var(--brass-tint) padding-box, var(--s-3); border-color: var(--brass); box-shadow: inset 0 -2px 0 var(--brass); }
-  .majors .flag { border-radius: 0; }
-  .start footer { padding: 14px 26px 22px; background: var(--tex), var(--s-0); border-top: 1px solid var(--line); box-shadow: none; }
-  .btn.play { min-height: 48px; font-size: var(--fs-lg); letter-spacing: 0.22em; }
+  /* ================================================================ the start screen (29 December 2026)
+     As HOI4's: a main menu over the game's own map, the camera drifting across Europe; then the scenario, three
+     pictures of their age; then the country, on the map in its colours, its papers on the right. Until then it was one
+     column down the left edge with everything in it at once. */
+  .start { position: fixed; inset: 0; z-index: 9; pointer-events: none; color: var(--ink); }
+  .start > div { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+  .start[data-view="menu"] > [data-v="menu"], .start[data-view="scen"] > [data-v="scen"], .start[data-view="ulke"] > [data-v="ulke"],
+  .start[data-view="kayit"] > [data-v="kayit"], .start[data-view="ayar"] > [data-v="ayar"] { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+  .start[data-view]:not([data-view="ulke"]) > div { pointer-events: auto; }
+  .start button { cursor: pointer; }
+  body[data-start] .mapmode { display: none; }
+  body[data-start="ulke"] .mapmode { display: flex; right: auto; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9; }
+  body[data-start="ulke"] .mapmode [data-m="bloc"] { display: none; }
+  body[data-start]:not([data-start="ulke"]) .cname { visibility: hidden; }
+  body[data-start]:not([data-start="ulke"]) .tip { display: none; }
+
+  /* the main menu */
+  .mm { display: grid; grid-template-rows: 1fr auto auto 1.25fr auto; padding: 0 clamp(28px, 6.2vw, 128px) 26px;
+        background: linear-gradient(90deg, rgba(8, 9, 7, 0.92), rgba(8, 9, 7, 0.7) 25%, rgba(8, 9, 7, 0.14) 52%, rgba(8, 9, 7, 0) 66%),
+                    radial-gradient(120% 95% at 62% 46%, rgba(8, 9, 7, 0) 52%, rgba(8, 9, 7, 0.72)); }
+  .mm-brand { grid-row: 2; }
+  .mm-brand h1 { margin: 0 0 0 -0.045em; font: 700 clamp(58px, 7.4vw, 146px) / 0.92 var(--font-head); letter-spacing: 0.012em;
+                 background: linear-gradient(180deg, #F3ECD8 34%, #E9B46A 60%, #D5531F 80%, #8E1F14 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+                 filter: drop-shadow(0 3px 1px rgba(0, 0, 0, 0.7)) drop-shadow(0 10px 34px rgba(213, 83, 31, 0.22)); }
+  .mm-brand p { margin: 8px 0 0 2px; font: 500 clamp(17px, 1.25vw, 24px) / 1.2 var(--font-ui); color: var(--ink-2); }
+  .mm-nav { grid-row: 3; display: grid; justify-items: start; margin: clamp(26px, 5.2vh, 60px) 0 0 -18px; }
+  .mm-nav button { position: relative; display: flex; align-items: center; gap: 18px; padding: 7px 26px 8px 18px; border: 0; background: none; color: var(--ink-2); text-align: left;
+                   font: 600 clamp(24px, 1.85vw, 36px) / 1.2 var(--font-head); letter-spacing: 0.02em; transition: color 0.15s, padding-left 0.18s ease; }
+  .mm-nav button b { font-weight: 600; }
+  .mm-nav button::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 4px; background: var(--brass-hi); transform: scaleY(0); transition: transform 0.18s ease; }
+  .mm-nav button:hover, .mm-nav button:focus-visible { color: #FFF8E6; padding-left: 30px; outline: none; }
+  .mm-nav button:hover::before, .mm-nav button:focus-visible::before { transform: none; }
+  .mm-last { display: inline-flex; align-items: center; gap: 9px; font: 500 var(--fs-lg) var(--font-ui); letter-spacing: 0; color: var(--ink-2); }
+  .mm-last .flag { width: 33px; height: 22px; border-width: 1px; border-radius: 0; }
+  .mm-last small { font-size: inherit; }
+  .mm-foot { grid-row: 5; margin: 0; font-size: var(--fs-md); color: var(--ink-3); min-height: 1.4em; }
+
+  /* a screen's head: the way back over its title */
+  .st-head { display: grid; justify-items: start; gap: 4px; }
+  .st-head h2 { margin: 0; font: 700 clamp(34px, 3vw, 54px) / 1 var(--font-head); letter-spacing: 0.01em; color: var(--ink); }
+  .st-head p { margin: 2px 0 0; color: var(--ink-2); font-size: var(--fs-lg); line-height: 1.35; }
+  .st-back { display: inline-flex; align-items: center; gap: 8px; margin-left: -8px; padding: 5px 10px 5px 8px; border: 0; background: none; color: var(--ink-2); font: 600 var(--fs-lg) var(--font-ui); }
+  .st-back::before { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); margin-left: 3px; }
+  .st-back:hover { color: var(--brass-hi); }
+
+  /* the scenarios */
+  .sc { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 3vh, 34px); padding: clamp(20px, 4.4vh, 52px) clamp(20px, 6.2vw, 128px) clamp(24px, 6vh, 72px); background: rgba(8, 9, 7, 0.8); }
+  .scen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 22px); min-height: 0; }
+  .scen button { position: relative; overflow: hidden; padding: 0; border: 1px solid var(--line-hi); border-radius: var(--r); background: var(--s-0); color: var(--ink); text-align: left; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); transition: border-color 0.2s; }
+  .scen button > i { position: absolute; inset: 0; background: center 30% / cover no-repeat; filter: brightness(0.88); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s; }
+  .scen button::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(8, 9, 7, 0.78) 52%, rgba(8, 9, 7, 0.96)); }
+  .scen button > span { position: absolute; z-index: 1; left: clamp(16px, 1.5vw, 30px); right: clamp(16px, 1.5vw, 30px); bottom: clamp(16px, 2.6vh, 30px); display: grid; gap: 3px; }
+  .scen b { font: 700 clamp(56px, 5.6vw, 108px) / 0.86 var(--font-head); letter-spacing: -0.005em; color: #F6EFDC; margin-left: -0.03em; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.6); }
+  .scen strong { margin-top: 8px; font: 600 clamp(17px, 1.3vw, 25px) / 1.2 var(--font-head); color: var(--brass-hi); }
+  .scen small { font-size: clamp(14px, 0.86vw, 17px); line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+  .scen button:hover, .scen button:focus-visible { border-color: var(--brass-hi); outline: none; box-shadow: 0 0 0 1px var(--brass-hi), 0 18px 50px rgba(0, 0, 0, 0.55); }
+  .scen button:hover > i, .scen button:focus-visible > i { transform: scale(1.045); filter: none; }
+  .scen button.wait { cursor: wait; } .scen button.wait > i { filter: brightness(0.45); }
+
+  /* the country: the great powers on the left, the map between, the chosen one's papers on the right */
+  .ct { display: grid; grid-template-columns: minmax(300px, 392px) 1fr minmax(300px, 392px); }
+  .ct > aside { pointer-events: auto; min-height: 0; background: var(--tex), rgba(15, 17, 14, 0.95); display: grid; }
+  .ct-left { grid-template-rows: auto minmax(0, 1fr); border-right: 1px solid var(--line-hi); box-shadow: 18px 0 44px rgba(0, 0, 0, 0.4); }
+  .ct-left .st-head { padding: 22px 24px 16px; }
+  .ct-body { min-height: 0; overflow: auto; padding: 0 24px 22px; display: grid; gap: 18px; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
+  .ct-body section { display: grid; gap: 8px; } .ct-body section .h { margin: 0; }
+  .ct-tip { margin: -8px 0 0; color: var(--ink-3); font-size: var(--fs-md); }
+  .majors { display: grid; margin: 0 -24px; border-top: 1px solid var(--line); }
+  .majors button { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 13px; padding: 8px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); text-align: left; }
+  .majors .flag { width: 48px; height: 32px; border-width: 1px; border-radius: 0; font-size: var(--fs-sm); }
+  .majors span { display: grid; gap: 1px; min-width: 0; font: 600 var(--fs-xl) / 1.15 var(--font-head); }
+  .majors span em { font: 400 var(--fs-md) var(--font-ui); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .majors small { font-size: var(--fs-md); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .majors button::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--brass-hi); opacity: 0; }
+  .majors button:hover { background: var(--s-2); }
+  .majors button[aria-pressed="true"] { background: var(--brass-tint); } .majors button[aria-pressed="true"]::before { opacity: 1; }
+  .ct-right { grid-column: 3; grid-template-rows: minmax(0, 1fr) auto; border-left: 1px solid var(--line-hi); box-shadow: -18px 0 44px rgba(0, 0, 0, 0.4); }
+  #pick { min-height: 0; overflow: auto; display: grid; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
+  .dz-pic { position: relative; height: min(52vh, 520px); overflow: hidden; background: var(--s-2); }
+  .dz-pic > i { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3 / 4; background-size: cover; background-position: center top; background-repeat: no-repeat; }
+  .dz-pic::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(15, 17, 14, 0.8) 60%, rgb(15, 17, 14)); }
+  .dz-name { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: end; }
+  .dz-name .flag { width: 66px; height: 44px; border-radius: 0; margin-bottom: 4px; }
+  .dz-name h3 { margin: 0; font: 700 34px / 1 var(--font-head); color: #F6EFDC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); text-wrap: balance; }
+  .dz { padding: 12px 24px 18px; display: grid; gap: 14px; }
+  .dz-ldr { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .dz-ldr > span:first-child { display: grid; font-size: var(--fs-md); color: var(--ink-2); } .dz-ldr em { font-style: normal; } .dz-ldr b { font: 600 var(--fs-xl) / 1.2 var(--font-head); color: var(--ink); }
+  .dz-txt { margin: 0; font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  .dz-num { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0; border-top: 1px solid var(--line); font-size: var(--fs-lg); }
+  .dz-num dt, .dz-num dd { margin: 0; padding: 6px 0; border-bottom: 1px solid var(--line); } .dz-num dt { color: var(--ink-2); } .dz-num dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .ct-right .btn.play { margin: 0 24px 24px; }
+  .btn.play { min-height: 54px; font-size: var(--fs-xl); letter-spacing: 0.06em; }
   .btn.play:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255, 246, 214, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 6px 20px rgba(176, 146, 79, 0.22); }
-  .pickc.empty { border-style: solid; border-color: var(--line); background: rgba(0, 0, 0, 0.15); }
-  .maphint { border-radius: var(--r); background: var(--s-0); border-color: var(--line-hi); border-left: 3px solid var(--brass); }
-  .loading { background: var(--tex), radial-gradient(60% 60% at 50% 45%, var(--s-2), var(--s-0)); }
-  .loading span { color: var(--brass-hi); letter-spacing: 0.4em; }
+
+  /* saves and settings: a column over the map */
+  .pn { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px; padding: clamp(20px, 4.4vh, 52px) clamp(20px, 6.2vw, 128px); background: linear-gradient(90deg, rgba(8, 9, 7, 0.95), rgba(8, 9, 7, 0.86) 45%, rgba(8, 9, 7, 0.45)); }
+  .pn > :not(header) { width: min(760px, 100%); overflow: auto; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; padding-right: 8px; }
+  .pn .savelist { gap: 6px; } .pn .saverow { grid-template-columns: 51px minmax(0, 1fr) auto auto auto; padding: 11px 12px 11px 14px; gap: 14px; } .pn .saverow b { font-size: var(--fs-xl); } .pn .saverow small { font-size: var(--fs-md); } .pn .saverow .flag { width: 51px; height: 34px; }
+  .pn .saverow .go, .pn .saverow .del { font-size: var(--fs-sm); padding: 7px 13px; }
+  .pn-body { display: grid; gap: 26px; } .pn-body .sec { max-width: 520px; padding: 0; border: 0; background: none; } .pn-body .note { font-size: var(--fs-md); line-height: 1.5; }
+
+  .loading { background: rgb(12, 13, 11) center 40% / cover no-repeat; }
+  .loading::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 90% at 50% 45%, rgba(8, 9, 7, 0.35), rgba(8, 9, 7, 0.92)); }
+  .loading span { position: relative; color: var(--brass-hi); letter-spacing: 0.4em; }
+  @media (max-width: 1000px) { .ct { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ct-right { grid-column: 2; } }
+  @media (max-width: 760px) { .scen { grid-template-columns: 1fr; } .scen small { display: none; } .scen b { font-size: 46px; } }
+  @media (prefers-reduced-motion: reduce) { .start > div, .scen button > i, .mm-nav button { transition: none; } }
 
   /* ================================================================ in-game panels */
   /* the outliner and the casualties: rows on a plate */
@@ -1517,27 +1547,46 @@
 
 <div class="endg" id="ending" hidden role="dialog" aria-modal="true" aria-label="Oyunun sonu"></div>
 
-<div class="start" id="start" hidden>
-  <div class="card">
-    <header><p class="kick" id="startKick">Büyük strateji · 1936</p><h1 id="startTitle">BORDERFIRE</h1><p id="startSub">1 Ocak 1936, İkinci Dünya Savaşı'nın arifesi. Senaryoyu ve zorluğu seçin, sonra ülkenizi.</p></header>
-    <div class="body">
-      <section class="saves"><p class="h">Kayıtlı oyunlar</p><div class="savelist" id="saveList"></div></section>
-      <section><p class="h">Senaryo</p>
-        <div class="scen" id="scen" role="group" aria-label="Senaryo"><button data-s="1910"><b>1910</b><small>Büyük Savaş'a hazırlık yılları</small></button><button data-s="1936"><b>1936</b><small>İkinci Dünya Savaşı'nın arifesi</small></button><button data-s="modern"><b>2026</b><small>Bugünün dünyası</small></button></div></section>
-      <section><p class="h">Zorluk</p>
-        <div class="diffs" id="diffs" role="group" aria-label="Zorluk"><button data-d="kolay">Kolay</button><button data-d="normal">Normal</button><button data-d="zor">Zor</button><button data-d="cokzor">Çok zor</button></div>
-        <p class="diffnote" id="diffNote"></p></section>
-      <section><p class="h">Yapay zekâ ideolojileri</p>
-        <div class="diffs" id="ideoMode" role="group" aria-label="Yapay zekâ ideolojileri"><button data-m="tarihi">Tarihi</button><button data-m="rastgele">Rastgele</button></div>
-        <p class="diffnote" id="ideoNote"></p></section>
-      <section><p class="h">Ülke <span>büyük güçler ya da haritadan herhangi biri</span></p>
-        <div class="majors" id="majors"></div></section>
-      <details class="help"><summary>Kontroller</summary><div class="keys" id="startKeys"></div></details>
-    </div>
-    <footer><div id="pick" class="pickc empty">Henüz bir ülke seçmediniz: yukarıdan bir büyük güç seçin ya da haritada herhangi bir ülkeye tıklayın.</div>
-      <button class="btn gold play" id="play" disabled>Bir ülke seçin</button></footer>
+<div class="start" id="start" data-view="menu" hidden>
+  <div class="mm" data-v="menu">
+    <div class="mm-brand"><h1>BORDERFIRE</h1><p>Sınırları sen çiz</p></div>
+    <nav class="mm-nav" id="mmNav" aria-label="Ana menü">
+      <button id="mmGo" hidden><b>Devam et</b><span class="mm-last"><i class="flag"></i><small></small></span></button>
+      <button data-go="scen"><b>Yeni oyun</b></button>
+      <button data-go="kayit"><b>Kayıtlar</b></button>
+      <button data-go="ayar"><b>Ayarlar</b></button>
+      <button id="mmQuit"><b>Çıkış</b></button>
+    </nav>
+    <p class="mm-foot" id="mmFoot"></p>
   </div>
-  <div class="maphint"><b>İpucu:</b> haritada herhangi bir ülkeye tıklayarak da seçebilirsiniz</div>
+  <div class="sc" data-v="scen">
+    <header class="st-head"><button class="st-back" data-go="menu">Ana menü</button><h2>Senaryo</h2></header>
+    <div class="scen" id="scen"><button data-s="1910"><i style="background-image:url(game/menu/1910.jpg)"></i><span><b>1910</b><strong>Büyük Savaş'a doğru</strong><small>İmparatorluklar silahlanıyor. Büyük savaşa daha birkaç yıl var.</small></span></button><button data-s="1936"><i style="background-image:url(game/menu/1936.jpg)"></i><span><b>1936</b><strong>İkinci Dünya Savaşı'nın arifesi</strong><small>Versay düzeni çözülüyor. Herkes bir sonraki savaşa hazırlanıyor.</small></span></button><button data-s="modern"><i style="background-image:url(game/menu/2026.jpg)"></i><span><b>2026</b><strong>Bugünün dünyası</strong><small>Bugünün sınırları, bugünün orduları. Bundan sonrası sana kalmış.</small></span></button></div>
+  </div>
+  <div class="ct" data-v="ulke">
+    <aside class="ct-left">
+      <header class="st-head"><button class="st-back" data-go="scen">Senaryolar</button><h2 id="startTitle">1936</h2><p id="startSub">1 Ocak 1936, İkinci Dünya Savaşı'nın arifesi</p></header>
+      <div class="ct-body">
+        <div class="majors" id="majors" role="group" aria-label="Büyük güçler"></div>
+        <p class="ct-tip">Haritada tıkladığınız her ülkeyle oynayabilirsiniz.</p>
+        <section><p class="h">Zorluk</p>
+          <div class="diffs" id="diffs" role="group" aria-label="Zorluk"><button data-d="kolay">Kolay</button><button data-d="normal">Normal</button><button data-d="zor">Zor</button><button data-d="cokzor">Çok zor</button></div>
+          <p class="diffnote" id="diffNote"></p></section>
+        <section><p class="h">Yapay zekâ ideolojileri</p>
+          <div class="diffs" id="ideoMode" role="group" aria-label="Yapay zekâ ideolojileri"><button data-m="tarihi">Tarihî</button><button data-m="rastgele">Rastgele</button></div>
+          <p class="diffnote" id="ideoNote"></p></section>
+      </div>
+    </aside>
+    <aside class="ct-right" id="dossier" hidden><div id="pick"></div><button class="btn gold play" id="play" disabled>Bir ülke seçin</button></aside>
+  </div>
+  <div class="pn" data-v="kayit">
+    <header class="st-head"><button class="st-back" data-go="menu">Ana menü</button><h2>Kayıtlar</h2></header>
+    <div class="savelist" id="saveList"></div>
+  </div>
+  <div class="pn" data-v="ayar">
+    <header class="st-head"><button class="st-back" data-go="menu">Ana menü</button><h2>Ayarlar</h2></header>
+    <div class="pn-body" id="startSet"></div>
+  </div>
 </div>
 <div class="mapmode" id="mapMode" role="group" aria-label="Harita renkleri"><button data-m="bloc" title="İttifaklara göre renkler">İttifaklar</button><button data-m="country" title="HOI4 ülke renkleri">Ülkeler</button><button data-m="ideo" title="Ülkelerin ideolojileri">İdeoloji</button></div>
 <div class="loading" id="loading"><span id="loadingText">YÜKLENİYOR…</span></div>
@@ -1562,6 +1611,7 @@
     if (q) return SCENS.includes(q) ? q : "1936";
     try { let v = localStorage.getItem("dunya-senaryo"); if (v === "1914") v = "1910"; return SCENS.includes(v) ? v : "1936"; } catch { return "1936"; }
   })();
+  el("loading").style.backgroundImage = `url(game/menu/${SCEN === "modern" ? "2026" : SCEN === "1936" ? "1936" : "1910"}.jpg)`;   // (the scenario's own picture while its world is read in)
   const MODERN = SCEN === "modern", WW10 = SCEN === "1910", WW1 = WW10 || SCEN === "1914", Y1936 = SCEN === "1936";
   const DATA = MODERN ? "game/modern/" : WW10 ? "game/ww1910/" : WW1 ? "game/ww1/" : "game/";
   // (The historical mode, in which history's events happened and the AI's wars went as they did, was taken out at the
@@ -2144,6 +2194,7 @@
   const BLOC_EXTRA = [[64, 148, 136], [136, 88, 158], [196, 128, 58], [150, 68, 62], [98, 146, 70], [190, 168, 72], [70, 96, 150], [176, 96, 128]];
   window.game.palette = { BLOC, NEUTRAL, VICHY };   // tests: colour calibration
   const mixRgb = (a, b, t) => a.map((v, n) => v + (b[n] - v) * t);
+  let startView = "";                                       // the start screen's page: menu, scen, ulke, kayit, ayar ("" in the game)
   let mapMode = "bloc";
   try { mapMode = localStorage.getItem("dunya1936-mapmode") || "bloc"; } catch {}
   // Vivid country colours (a test): more saturated, laid on less transparently, under lighter relief
@@ -2263,9 +2314,9 @@
     }
     return NEUTRAL;
   }
-  function setMapMode(m) {
+  function setMapMode(m, keep = true) {                    // (keep: false on the start screen, whose colours are not the player's choice)
     mapMode = m;
-    try { localStorage.setItem("dunya1936-mapmode", m); } catch {}
+    if (keep) try { localStorage.setItem("dunya1936-mapmode", m); } catch {}
     for (const b of document.querySelectorAll("#mapMode button")) b.setAttribute("aria-pressed", String(b.dataset.m === m));
     if (map.getLayer("water")) {
       const pat = (m === "country" ? "hatch-" : "hatchSoft-") + mapLook;
@@ -2300,7 +2351,7 @@
     map.setPaintProperty("sea", "background-pattern", L.waves ? undefined : "hatch-" + mapLook);
     map.setPaintProperty("sea", "background-color", L.sea); map.setPaintProperty("water", "fill-color", L.sea);
     map.setPaintProperty("rivers", "line-color", L.river); map.setPaintProperty("coast", "line-color", L.coast);
-    setMapMode(mapMode);
+    setMapMode(mapMode, false);
   }
   function setMapLook(l) {
     if (!LOOKS[l]) return;
@@ -9605,6 +9656,13 @@
     });
     return r;
   }
+  const lookHtml = () => `<div class="sec"><p class="h">Harita görünümü</p><div class="glook" id="gLook"><button data-l="canli">Koyu</button><button data-l="klasik">Açık</button></div>
+        <div class="glook" id="gTilt" style="margin-top: 8px"><button data-t="1">Eğik kamera</button><button data-t="0">Düz kamera</button></div>
+        <p class="note">Koyu: HOI4 haritası gibi koyu, yumuşak ve birbirinden ayrışan ülke renkleri, üstte dağ rölyefi, koyu lacivert deniz. Açık: önceki açık ve yumuşak görünüm. Eğik kamera: yakınlaştıkça kamera HOI4'teki gibi eğilir; düz kamera hep yukarıdan bakar.</p></div>`;
+  function wireLook(body) {
+    for (const b of body.querySelectorAll("#gLook button")) { b.setAttribute("aria-pressed", String(b.dataset.l === mapLook)); b.addEventListener("click", () => setMapLook(b.dataset.l)); }
+    for (const b of body.querySelectorAll("#gTilt button")) { b.setAttribute("aria-pressed", String((b.dataset.t === "1") === tiltOn)); b.addEventListener("click", () => { tiltOn = b.dataset.t === "1"; try { localStorage.setItem("dunya-tilt", tiltOn ? "1" : "0"); } catch {} map.jumpTo({ zoom: map.getZoom() }); for (const x of body.querySelectorAll("#gTilt button")) x.setAttribute("aria-pressed", String((x.dataset.t === "1") === tiltOn)); }); }
+  }
   function buildGameMenu() {
     const body = el("sideBody");
     const meter = (name, v) => `<div class="meter"><small>${name}</small><span class="mb"><i style="width:${Math.min(100, v)}%"></i></span><b>%${Math.round(v)}</b></div>`;
@@ -9614,16 +9672,13 @@
         <div class="savelist" id="gList"></div>
         <div class="gfoot"><span class="note" id="gStore"></span><span><button class="gbtn" id="gFile" title="Dosyaya çıkarılmış bir kaydı (.bfsave) açar"><svg class="ic"><use href="#i-load"/></svg>Dosyadan yükle</button><button class="gbtn" id="gNew"><svg class="ic"><use href="#i-new"/></svg>Yeni oyun</button></span></div></div>
       <div class="sec"><p class="h">Zorluk</p><p class="note"><b style="color:var(--text)">${DIFFS[difficulty].name}.</b> ${DIFF_NOTES[difficulty]}</p></div>
-      <div class="sec"><p class="h">Harita görünümü</p><div class="glook" id="gLook"><button data-l="canli">Koyu</button><button data-l="klasik">Açık</button></div>
-        <div class="glook" id="gTilt" style="margin-top: 8px"><button data-t="1">Eğik kamera</button><button data-t="0">Düz kamera</button></div>
-        <p class="note">Koyu: HOI4 haritası gibi koyu, yumuşak ve birbirinden ayrışan ülke renkleri, üstte dağ rölyefi, koyu lacivert deniz. Açık: önceki açık ve yumuşak görünüm. Eğik kamera: yakınlaştıkça kamera HOI4'teki gibi eğilir; düz kamera hep yukarıdan bakar.</p></div>
+      ${lookHtml()}
       ${soundHtml()}
       <div class="sec"><p class="h">Dünya</p>${meter("Gerginlik", tension)}${meter("Tehdidiniz", player?.threat || 0)}<p class="note">Savaşlar ve fetihler ikisini de artırır, zamanla azalırlar.</p></div>
       ${endHtml()}
       <div class="sec"><p class="h">Kısayollar</p><div class="keys">${keysHtml()}</div></div>`;
     wireSound(); el("gEnd")?.addEventListener("click", () => theEnd(true));
-    for (const b of body.querySelectorAll("#gLook button")) { b.setAttribute("aria-pressed", String(b.dataset.l === mapLook)); b.addEventListener("click", () => setMapLook(b.dataset.l)); }
-    for (const b of body.querySelectorAll("#gTilt button")) { b.setAttribute("aria-pressed", String((b.dataset.t === "1") === tiltOn)); b.addEventListener("click", () => { tiltOn = b.dataset.t === "1"; try { localStorage.setItem("dunya-tilt", tiltOn ? "1" : "0"); } catch {} map.jumpTo({ zoom: map.getZoom() }); for (const x of body.querySelectorAll("#gTilt button")) x.setAttribute("aria-pressed", String((x.dataset.t === "1") === tiltOn)); }); }
+    wireLook(body);
     // the saves of this scenario: a new one by name, the list with load and delete
     const fillName = () => { el("gName").value = `${player?.name || "Kayıt"} · ${dateText(hours)}`; };
     const showList = () => {
@@ -15740,11 +15795,11 @@
     if (player && buildUI.on) drawStateBadges(toScreen, w, h);
     if (player && drag?.kind === "tool" && drag.m.length > 1) drawPreview(toScreen, fw);
     if (player && navView()) drawSeaZones(toScreen, w, h, z, { ws, cm, pm, dpr });
-    if (flagAtlas.complete && flagAtlas.naturalWidth) drawCounters(toScreen, w, h, z, ws, fw, fh, cols);
+    if (flagAtlas.complete && flagAtlas.naturalWidth && !startView) drawCounters(toScreen, w, h, z, ws, fw, fh, cols);
     if (player && drawFleets(toScreen, w, h, z, cols)) moving = true;
     if (railOver) { railOver(); railOver = null; }
-    drawCities(toScreen, w, h, z);                     // (over the divisions, which stand in the towns)
-    drawCapitals(toScreen, w, h, z);
+    if (!startView || startView === "ulke") drawCities(toScreen, w, h, z);                     // (over the divisions, which stand in the towns)
+    if (!startView || startView === "ulke") drawCapitals(toScreen, w, h, z);
     if (player) drawOrders(toScreen, fw);
     if (orderFlash) {                                  // where an order was given: a ring that widens and fades
       const f = (now - orderFlash.t0) / 650;
@@ -16597,7 +16652,7 @@
     }
     if (i < 0 || !ctrl[i]) return;
     const c = C[ctrl[i]];
-    if (!player) { choose(c); return; }
+    if (!player) { if (startView === "ulke") choose(c); return; }
     openPanel("diplomacy", c);
   });
   map.on("dblclick", (e) => {                              // a counter: its whole army
@@ -16674,32 +16729,21 @@
   let chosen = null;
   const MAJORS = MODERN ? ["USA", "PRC", "SOV", "RAJ", "GER", "ENG", "FRA", "JAP", "TUR"]
     : WW1 ? ["GER", "AUH", "TUR", "ENG", "FRA", "RUS", "ITA", "USA", "SER"] : ["GER", "ENG", "FRA", "ITA", "SOV", "USA", "JAP", "CHI", "POL"];
-  if (MODERN) {
-    document.title = "Borderfire · 2026";
-    el("startKick").textContent = "Büyük strateji · 2026";
-    el("startSub").textContent = "1 Ocak 2026, bugünün dünyası ve sınırları. Zorluğu seçin, sonra ülkenizi.";
-  }
-  if (WW10) {
-    document.title = "Borderfire · 1910";
-    el("startKick").textContent = "Büyük strateji · 1910";
-    el("startSub").textContent = "1 Ocak 1910: imparatorluklar silahlanıyor, büyük savaşa daha birkaç yıl var. Sanayinizi ve ordunuzu hazırlayın. Zorluğu seçin, sonra ülkenizi.";
-  } else if (WW1) {
-    document.title = "Borderfire · 1914";
-    el("startKick").textContent = "Büyük strateji · 1914";
-    el("startSub").textContent = "28 Haziran 1914, Saraybosna suikastının günü: Avrupa'nın imparatorlukları, büyük savaşın eşiğinde. Zorluğu seçin, sonra ülkenizi.";
-  }
-  for (const b of el("scen").children) {
-    b.setAttribute("aria-pressed", String(b.dataset.s === SCEN));
-    b.addEventListener("click", () => {
-      if (b.dataset.s === SCEN) return;
-      let kept = false;
-      try { localStorage.setItem("dunya-senaryo", b.dataset.s); kept = localStorage.getItem("dunya-senaryo") === b.dataset.s; } catch {}
-      const q = new URLSearchParams(location.search);
-      if (kept && !q.has("senaryo")) { location.reload(); return; }
-      if (kept) q.delete("senaryo"); else q.set("senaryo", b.dataset.s);
-      const qs = q.toString(); location.href = location.pathname + (qs ? "?" + qs : "");
-    });
-  }
+  const SCEN_NAME_ = () => (MODERN ? "2026" : SCEN);
+  document.title = `Borderfire · ${SCEN_NAME_()}`;
+  el("startTitle").textContent = SCEN_NAME_();
+  el("startSub").textContent = MODERN ? "1 Ocak 2026, bugünün dünyası" : WW10 ? "1 Ocak 1910, Büyük Savaş'a doğru" : WW1 ? "28 Haziran 1914, Saraybosna suikastının günü" : "1 Ocak 1936, İkinci Dünya Savaşı'nın arifesi";
+  for (const b of el("scen").children) b.addEventListener("click", () => {
+    if (b.dataset.s === SCEN) { startGo("ulke"); return; }
+    // (another scenario's world is read in by opening the page again, which then goes on at the choice of the country)
+    b.classList.add("wait");
+    let kept = false;
+    try { sessionStorage.setItem("dunya-adim", "ulke"); localStorage.setItem("dunya-senaryo", b.dataset.s); kept = localStorage.getItem("dunya-senaryo") === b.dataset.s; } catch {}
+    const q = new URLSearchParams(location.search);
+    if (kept && !q.has("senaryo")) { location.reload(); return; }
+    if (kept) q.delete("senaryo"); else q.set("senaryo", b.dataset.s);
+    const qs = q.toString(); location.href = location.pathname + (qs ? "?" + qs : "");
+  });
   const DIFF_NOTES = {
     kolay: "Size karşı savaşan ülkelerin fabrikaları %25 az üretir, tümenleri %15 zayıftır; toprak almak için saldırdıkları yerde %30 üstün olmaları gerekir. Tümenleriniz 60 günde eğitilir.",
     normal: "Herkes eşit kurallarla oynar: toprak almak için saldıran, saldırdığı yerde (arazi ve tahkimat sayıldıktan sonra) savunandan güçlü olmalıdır.",
@@ -16745,37 +16789,132 @@
       c.path = IDEOS[n]; c.pathAt = hours;
     }
   }
+  // ---- the start screen's pages: the main menu, the scenarios, the country, the saves, the settings
+  const BLURB = MODERN ? {
+    USA: "Dünyanın en büyük savunma bütçesi ve her okyanusta bir donanma. Evinden uzakta savaşmaya alışkın.",
+    PRC: "Dünyanın en büyük sanayisi ve sayıca en büyük ordularından biri. Donanması hızla büyüyor.",
+    SOV: "En geniş topraklar, büyük bir silah sanayisi. Batı sınırı boydan boya gergin.",
+    RAJ: "Dünyanın en kalabalık ülkesi. İki nükleer komşusuyla da sınır anlaşmazlığı var.",
+    GER: "Avrupa'nın en büyük ekonomisi. Yıllarca küçülttüğü ordusunu yeniden büyütüyor.",
+    ENG: "Uçak gemileriyle güçlü bir ada ülkesi. Kara ordusu küçük, sözü uzağa gidiyor.",
+    FRA: "Tankını da uçağını da kendi yapan bir güç. Avrupa'da kendi yolunu çizmek istiyor.",
+    JAP: "İleri bir sanayi, dar bir ada. Savunmaya her yıl daha çok harcıyor.",
+    TUR: "Boğazların sahibi, iki kıtanın ortasında. Kalabalık bir ordu ve büyüyen bir savunma sanayisi.",
+  } : WW1 ? {
+    GER: "Kıtanın en iyi eğitilmiş ordusu, en hızlı büyüyen sanayisi. Bir yanında Fransa, öbür yanında Rusya var.",
+    AUH: "On bir halkın imparatorluğu. Gözü Balkanlar'da, ama ordusu ağır toplanıyor.",
+    TUR: "Balkanlar'dan Yemen'e uzanan, her sınırı tehdit altında bir imparatorluk. Ordu yenileniyor, zaman dar.",
+    ENG: "Denizlerin hâkimi. Donanma yarışında önde kalmak zorunda; kara ordusu küçük ama profesyonel.",
+    FRA: "1871'de yitirdiği Alsas-Loren'i unutmadı. Kalabalık bir ordu ve Afrika'da geniş sömürgeler.",
+    RUS: "En kalabalık ordu, en uzun sınır. Japonya yenilgisinin yaraları daha yeni sarılıyor.",
+    ITA: "Genç bir krallık, Akdeniz'de toprak arıyor. Kuzeyinde Alpler ve eski bir rakip var.",
+    USA: "Sanayisi bütün rakiplerini geçti, ordusu ise küçük. Avrupa'nın kavgasından uzak duruyor.",
+    SER: "Küçük, inatçı bir krallık. Güney Slavlarını birleştirmek istiyor; karşısında koca bir imparatorluk var.",
+  } : {
+    GER: "Versay'ın sınırlarını tanımayan bir ordu hızla büyüyor. Sanayi güçlü, komşular tedirgin.",
+    ENG: "Dünyanın en büyük donanması ve her kıtada toprakları var. Kara ordusu küçük ve dağınık.",
+    FRA: "Doğu sınırını Maginot Hattı tutuyor. Ordusu kalabalık, siyaseti bölünmüş.",
+    ITA: "Akdeniz'e hâkim olmak istiyor, ordusu Habeşistan'da savaşta. Sanayisi büyük güçlerin gerisinde.",
+    SOV: "Uçsuz bucaksız topraklar, kalabalık bir ordu ve hızla kurulan ağır sanayi. Hem Avrupa'da hem Uzak Doğu'da sınırı var.",
+    USA: "Dünyanın en büyük sanayisi, iki okyanusun ardında. Ordusu küçük, halkı savaş istemiyor.",
+    JAP: "Mançurya'yı aldı, gözü Çin'de. Güçlü bir donanma, kaynakları kıt adalar.",
+    CHI: "Nüfusu çok, sanayisi az, birliği eksik bir ülke. Japonya kapıda.",
+    POL: "İki büyük gücün arasında, doğal engeli az bir ova ülkesi. Süvarisi ünlü, tankı az.",
+  };
+  // (the camera over the menu: along a closed curve through these places, slowly, tilted, close enough for the towns,
+  // railways and woods; it starts at a place of its own for each scenario and stands still where motion is not wanted)
+  const MENU_WAY = [[2.6, 49.2], [6.8, 50.6], [11.6, 50.4], [15.2, 49.2], [18.2, 46.6], [16.4, 43.4], [12.6, 42.6], [9.4, 45.2], [5.2, 46.6]];
+  const MENU_ZOOM = 6.55, MENU_SPEED = 0.085;                     // (degrees a second)
+  const menuAt = (t) => {                                        // the curve (Catmull-Rom, closed) at t, in points
+    const n = MENU_WAY.length, k = Math.floor(t), f = t - k, P = (q) => MENU_WAY[(((k + q) % n) + n) % n];
+    return [0, 1].map((d) => { const a = P(-1)[d], b = P(0)[d], c = P(1)[d], e = P(2)[d]; return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - e) * f * f + (3 * b - a - 3 * c + e) * f * f * f); });
+  };
+  let menuT = MODERN ? 7.6 : WW1 ? 2.6 : 3.1, menuRaf = 0, menuThen = 0;
+  function menuDrift(now) {
+    menuRaf = 0;
+    if (!startView || startView === "ulke") return;
+    const dt = menuThen ? Math.min(100, now - menuThen) / 1000 : 0; menuThen = now;
+    const [x, y] = menuAt(menuT), [x2, y2] = menuAt(menuT + 0.01), len = Math.hypot((x2 - x) * Math.cos((y * Math.PI) / 180), y2 - y) / 0.01;
+    menuT = (menuT + (MENU_SPEED * dt) / Math.max(0.5, len)) % MENU_WAY.length;
+    // (its middle lies right of the screen's, clear of the menu)
+    map.jumpTo({ center: toMap(x - 1.6, y), zoom: MENU_ZOOM });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) menuRaf = requestAnimationFrame(menuDrift);
+  }
+  function startGo(view) {
+    const was = startView; startView = view;
+    el("start").dataset.view = view; document.body.dataset.start = view;
+    if (view === "kayit") renderSaveList();
+    if (view === "ayar") { const b = el("startSet"); b.innerHTML = soundHtml() + lookHtml() + `<div class="sec"><p class="h">Tuşlar</p><div class="keys">${keysHtml()}</div></div>`; wireSound(); wireLook(b); }
+    if (view === "ulke") { if (was !== "ulke") choose(chosen || T(MAJORS[0])); }
+    else if (!menuRaf) { menuThen = 0; map.stop(); menuRaf = requestAnimationFrame(menuDrift); }
+    if (view === "menu") showLast();
+    map.triggerRepaint();
+  }
+  for (const b of document.querySelectorAll("#start [data-go]")) b.addEventListener("click", () => startGo(b.dataset.go));
+  addEventListener("keydown", (e) => {
+    if (!startView || e.target.tagName === "INPUT") return;
+    if (e.key === "Escape" && startView !== "menu") { startGo(startView === "ulke" ? "scen" : "menu"); return; }
+    const step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const box = startView === "menu" ? el("mmNav") : startView === "scen" ? el("scen") : startView === "ulke" ? el("majors") : null;
+    if (!step || !box) return;
+    const list = [...box.children].filter((b) => !b.hidden), at = list.indexOf(document.activeElement);
+    e.preventDefault(); list[(at + step + list.length) % list.length]?.focus();
+  });
+  // (the newest save, whatever its scenario: one click from the menu back into the war)
+  let lastSave = null;
+  function showLast() {
+    const e = (lastSave = allSaves()[0] || null), b = el("mmGo"); b.hidden = !e;
+    if (!e) return;
+    const f = b.querySelector(".flag"), c = e.scen === SCEN && e.m.tag ? T(e.m.tag) : null;
+    f.hidden = !c; if (c) flagEl(f, c);
+    b.querySelector("small").textContent = [e.m.name, (e.m.date || "").replace(/\p{L}{3,}/u, (w) => w[0] + w.slice(1).toLocaleLowerCase("tr"))].filter(Boolean).join(", ") || e.m.label || "son kayıt";
+  }
+  async function openSave(e) {
+    if (e.scen !== SCEN) {
+      try { localStorage.setItem("dunya-senaryo", e.scen); } catch {}
+      const q = new URLSearchParams(location.search); q.set("senaryo", e.scen); q.set("yukle", e.slot);
+      location.search = q.toString(); return true;
+    }
+    return load(e.slot);
+  }
+  el("mmGo").addEventListener("click", async () => {
+    const t = el("mmGo").querySelector("b"); t.textContent = "Yükleniyor…";
+    if (!(await openSave(lastSave))) { t.textContent = "Kayıt açılamadı"; setTimeout(() => { t.textContent = "Devam et"; }, 2500); } else t.textContent = "Devam et";
+  });
+  el("mmQuit").hidden = location.protocol !== "app:";          // (a page cannot close its own browser tab)
+  el("mmQuit").addEventListener("click", () => window.close());
   function showStart() {
     el("start").hidden = false;
+    setMapMode("country", false);
     const box = el("majors"); box.innerHTML = "";
     for (const t of MAJORS) {
       const c = T(t); if (!c) continue;
-      const b = document.createElement("button"); b.dataset.t = t;
-      b.innerHTML = `<div class="flag"></div><span></span><small><i style="--dot:rgb(${IDEO[c.ideo].rgb})"></i>${fmt.format(c.divs)} tümen</small>`;
-      flagEl(b.querySelector(".flag"), c); b.querySelector("span").textContent = c.name; b.title = `${c.name} · ${IDEO[c.ideo].name}`;
+      const b = document.createElement("button"), L = leaderOf(c); b.dataset.t = t;
+      b.innerHTML = `<div class="flag"></div><span><b></b><em></em></span><small>${fmt.format(c.divs)} tümen</small>`;
+      flagEl(b.querySelector(".flag"), c); b.querySelector("b").textContent = c.name; b.querySelector("em").textContent = L ? L.name : IDEO[c.ideo].name;
+      b.title = `${c.name}, ${IDEO[c.ideo].name}`;
       b.addEventListener("click", () => choose(c));
       box.append(b);
     }
-    renderSaveList();
-    el("startKeys").innerHTML = keysHtml();
+    let step = "menu"; try { step = sessionStorage.getItem("dunya-adim") || "menu"; sessionStorage.removeItem("dunya-adim"); } catch {}
+    startGo(step === "ulke" ? "ulke" : "menu");
+    if (location.protocol === "app:") audioInit();              // (the program may play its music at once; a browser waits for a click)
   }
   function choose(c) {
-    if (!c.alive) return;
+    if (!c?.alive) return;
     chosen = c;
     for (const b of el("majors").children) b.setAttribute("aria-pressed", String(b.dataset.t === c.tag));
-    const power = c.troops > 500000 && c.civ + c.mil > 40 ? "Güçlü" : c.troops > 120000 ? "Orta" : "Zayıf";
-    const lvl = power === "Güçlü" ? 3 : power === "Orta" ? 2 : 1;
-    el("pick").className = "pickc";
-    const L = leaderOf(c);
-    el("pick").innerHTML = `<div class="big${L ? " has-l" : ""}"><div class="pf"><div class="portrait"${L ? ` style="${L.css}"` : ""}></div><div class="flag"></div></div><div><h3></h3><p class="ldr">${L ? `<b>${L.name}</b>${L.title}` : ""}</p><div class="chips">${ideoChip(c)}<span class="chip${c.faction ? " gold" : ""}"></span></div></div></div>
-      <div class="stats"><div class="stat"><small>Tümen</small><b>${fmt.format(c.divs)}</b><em>${short(c.troops)} asker</em></div>
-        <div class="stat"><small>Fabrika S/A</small><b>${c.civ} / ${c.mil}</b><em>sivil / askerî</em></div>
-        <div class="stat"><small>Nüfus</small><b>${String(c.pop).replace(".", ",")} M</b><em>milyon kişi</em></div>
-        <div class="stat"><small>Güç</small><span class="pw">${[1, 2, 3].map((n) => `<i class="${n <= lvl ? "on" : ""}"></i>`).join("")}</span><em>${power}</em></div></div>`;
+    const power = c.troops > 500000 && c.civ + c.mil > 40 ? "Yüksek" : c.troops > 120000 ? "Orta" : "Düşük", L = leaderOf(c);
+    el("dossier").hidden = false;
+    el("pick").innerHTML = `<div class="dz-pic"><i></i><div class="dz-name"><div class="flag"></div><h3></h3></div></div>
+      <div class="dz"><p class="dz-ldr"><span><b></b><em></em></span>${ideoChip(c)}</p>${BLURB[c.tag] ? `<p class="dz-txt">${BLURB[c.tag]}</p>` : ""}
+      <dl class="dz-num"><dt>Ordu</dt><dd>${fmt.format(c.divs)} tümen, ${short(c.troops)} asker</dd><dt>Fabrika</dt><dd>${c.civ} sivil, ${c.mil} askerî</dd>
+        <dt>Nüfus</dt><dd>${String(c.pop).replace(".", ",")} milyon</dd><dt>Güç</dt><dd>${power}</dd>${c.faction ? `<dt>İttifak</dt><dd>${c.faction}</dd>` : ""}</dl></div>`;
+    const pic = el("pick").querySelector(".dz-pic > i"); if (L) pic.style.cssText = L.council ? L.css : portraitBig(L.img);
     flagEl(el("pick").querySelector(".flag"), c); el("pick").querySelector("h3").textContent = c.name;
-    el("pick").querySelector(".chip:last-child").textContent = c.faction ? c.faction : "İttifak yok";
+    el("pick").querySelector(".dz-ldr b").textContent = L ? L.name : c.name; el("pick").querySelector(".dz-ldr em").textContent = L ? L.title : "";
     el("play").disabled = false; el("play").textContent = `${c.name} ile oyna`;
-    if (c.capCell >= 0) map.flyTo({ center: toMap(cLon[c.capCell], cLat[c.capCell]), zoom: 4.2, duration: 1200 });
+    if (c.capCell >= 0) map.flyTo({ center: toMap(cLon[c.capCell], cLat[c.capCell]), zoom: 4.2, duration: 1400 });
   }
   el("play").addEventListener("click", () => { if (!chosen) return; start(chosen); });
   // The saved games on the start screen: every scenario's, newest first. One of another scenario opens that scenario
@@ -16785,14 +16924,7 @@
     box.innerHTML = "";
     const list = allSaves();
     if (!list.length) box.innerHTML = '<p class="saveempty">Henüz kayıtlı oyun yok. Oyun sırasında Oyun menüsünden (T) kaydedebilirsiniz; her kayıt ayrı saklanır. Oyun her 30 günde bir kendiliğinden de kaydeder.</p>';
-    for (const e of list) box.append(saveRow(e, async () => {
-      if (e.scen !== SCEN) {
-        try { localStorage.setItem("dunya-senaryo", e.scen); } catch {}
-        const q = new URLSearchParams(location.search); q.set("senaryo", e.scen); q.set("yukle", e.slot);
-        location.search = q.toString(); return true;
-      }
-      return load(e.slot);
-    }, () => renderSaveList()));
+    for (const e of list) box.append(saveRow(e, () => openSave(e), () => renderSaveList()));
     // (a save written out to a file: read in as a save of its scenario and loaded)
     const foot = document.createElement("div"); foot.className = "gfoot";
     foot.innerHTML = `<span class="savenote"></span><span><button class="gbtn" title="Dosyaya çıkarılmış bir kaydı (.bfsave) açar"><svg class="ic"><use href="#i-load"/></svg>Dosyadan yükle</button></span>`;
@@ -16824,6 +16956,11 @@
     takeOver(c, restored);
     for (const x of C.slice(1)) if (x.alive) refreshArmyFx(x);
     if (fresh && !restored) presetLines(c);                // (once its divisions' needs are counted)
+    if (startView) {                                       // (the start screen shut: its map's colours back to the player's own)
+      startView = ""; delete document.body.dataset.start; el("startSet").innerHTML = ""; map.stop();
+      let m = "bloc"; try { m = localStorage.getItem("dunya1936-mapmode") || m; } catch {}
+      setMapMode(m, false);
+    }
     el("start").hidden = true;
     for (const id of ["top", "menu", "outliner"]) el(id).hidden = false;
     updateDate(); updateHud(); renderFronts(); setSpeed(0);

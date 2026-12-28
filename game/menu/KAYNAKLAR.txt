@@ -1,0 +1,8 @@
+Senaryo kartlarının fotoğrafları (hepsi kamu malı, Wikimedia Commons). Kartlar tools/menu_cards.py ile kesilip renklendirildi.
+
+1910.jpg  ABD "Büyük Beyaz Filo"su, Aralık 1907. Agence Rol; Bibliothèque nationale de France (btv1b53206414j).
+          File:Great White Fleet ou grande flotte blanche, escadre américaine, décembre 1907 - btv1b53206414j.jpg
+1936.jpg  M3 tankı eğitimde, Fort Knox, Haziran 1942. Alfred T. Palmer; Library of Congress.
+          File:AlfredPalmerM3tank1942a.jpg
+2026.jpg  F-22 Raptor, Guam yakınları, 17 Şubat 2010. U.S. Air Force, Staff Sgt. Andy M. Kin.
+          File:100217-F-4684-266 (4367744565).jpg
