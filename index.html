@@ -467,7 +467,7 @@
   .pline .peff { display: inline-flex; align-items: center; gap: 6px; } .pline .peff small { font-size: var(--fs-xs); color: var(--muted); }
   .pline .peff .pe { display: block; width: 46px; height: 5px; background: var(--s-0); box-shadow: var(--sunk); border-radius: 1px; overflow: hidden; }
   .pline .peff .pe i { display: block; height: 100%; background: var(--ok); } .pline .peff.low .pe i { background: var(--brass-hi); }
-  .pline .pchips { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.35fr); gap: 4px; }
+  .pline .pchips { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.55fr); gap: 4px; }
   .pline .pchips span { display: grid; padding: 3px 7px 4px; background: var(--s-1); border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
   .pline .pchips small { font-size: var(--fs-2xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .pline .pchips b { font: 500 var(--fs-sm) var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1224,7 +1224,7 @@
   .st-back:hover { color: var(--brass-hi); }
 
   /* the scenarios */
-  .sc { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 3vh, 34px); padding: clamp(20px, 4.4vh, 52px) clamp(20px, 6.2vw, 128px) clamp(24px, 6vh, 72px); background: rgba(8, 9, 7, 0.8); }
+  .start .sc { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 3vh, 34px); padding: clamp(20px, 4.4vh, 52px) clamp(20px, 6.2vw, 128px) clamp(24px, 6vh, 72px); background: rgba(8, 9, 7, 0.8); }
   .scen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 22px); min-height: 0; }
   .scen button { position: relative; overflow: hidden; padding: 0; border: 1px solid var(--line-hi); border-radius: var(--r); background: var(--s-0); color: var(--ink); text-align: left; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); transition: border-color 0.2s; }
   .scen button > i { position: absolute; inset: 0; background: center 30% / cover no-repeat; filter: brightness(0.88); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s; }
@@ -1238,8 +1238,8 @@
   .scen button.wait { cursor: wait; } .scen button.wait > i { filter: brightness(0.45); }
 
   /* the country: the great powers on the left, the map between, the chosen one's papers on the right */
-  .ct { display: grid; grid-template-columns: minmax(300px, 392px) 1fr minmax(300px, 392px); }
-  .ct > aside { pointer-events: auto; min-height: 0; background: var(--tex), rgba(15, 17, 14, 0.95); display: grid; }
+  .start .ct { display: grid; grid-template-columns: minmax(300px, 392px) 1fr minmax(300px, 392px); }
+  .start .ct > aside { pointer-events: auto; min-height: 0; background: var(--tex), rgba(15, 17, 14, 0.95); display: grid; }
   .ct-left { grid-template-rows: auto minmax(0, 1fr); border-right: 1px solid var(--line-hi); box-shadow: 18px 0 44px rgba(0, 0, 0, 0.4); }
   .ct-left .st-head { padding: 22px 24px 16px; }
   .ct-body { min-height: 0; overflow: auto; padding: 0 24px 22px; display: grid; gap: 18px; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
@@ -1273,10 +1273,10 @@
   .btn.play:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255, 246, 214, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 6px 20px rgba(176, 146, 79, 0.22); }
 
   /* saves and settings: a column over the map */
-  .pn { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px; padding: clamp(20px, 4.4vh, 52px) clamp(20px, 6.2vw, 128px); background: linear-gradient(90deg, rgba(8, 9, 7, 0.95), rgba(8, 9, 7, 0.86) 45%, rgba(8, 9, 7, 0.45)); }
-  .pn > :not(header) { width: min(760px, 100%); overflow: auto; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; padding-right: 8px; }
-  .pn .savelist { gap: 6px; } .pn .saverow { grid-template-columns: 51px minmax(0, 1fr) auto auto auto; padding: 11px 12px 11px 14px; gap: 14px; } .pn .saverow b { font-size: var(--fs-xl); } .pn .saverow small { font-size: var(--fs-md); } .pn .saverow .flag { width: 51px; height: 34px; }
-  .pn .saverow .go, .pn .saverow .del { font-size: var(--fs-sm); padding: 7px 13px; }
+  .start .pn { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px; padding: clamp(20px, 4.4vh, 52px) clamp(20px, 6.2vw, 128px); background: linear-gradient(90deg, rgba(8, 9, 7, 0.95), rgba(8, 9, 7, 0.86) 45%, rgba(8, 9, 7, 0.45)); }
+  .start .pn > :not(header) { width: min(760px, 100%); overflow: auto; align-content: start; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; padding-right: 8px; }
+  .start .pn .savelist { gap: 6px; } .start .pn .saverow { grid-template-columns: 51px minmax(0, 1fr) auto auto auto; padding: 11px 12px 11px 14px; gap: 14px; } .start .pn .saverow b { font-size: var(--fs-xl); } .start .pn .saverow small { font-size: var(--fs-md); } .start .pn .saverow .flag { width: 51px; height: 34px; }
+  .start .pn .saverow .go, .start .pn .saverow .del { font-size: var(--fs-sm); padding: 7px 13px; }
   .pn-body { display: grid; gap: 26px; } .pn-body .sec { max-width: 520px; padding: 0; border: 0; background: none; } .pn-body .note { font-size: var(--fs-md); line-height: 1.5; }
 
   /* ---- the command panel, and the historical countries in the Diplomasi panel */
@@ -1310,7 +1310,7 @@
   .loading i::after { content: ""; position: absolute; inset: 0; width: 38%; background: var(--brass-hi); animation: loadbar 1.5s ease-in-out infinite alternate; }
   .loading span { color: var(--ink-2); font: 500 var(--fs-lg) var(--font-ui); letter-spacing: 0; }
   @keyframes loadbar { to { transform: translateX(163%); } }
-  @media (max-width: 1000px) { .ct { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ct-right { grid-column: 2; } }
+  @media (max-width: 1000px) { .start .ct { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ct-right { grid-column: 2; } }
   @media (max-width: 760px) { .scen { grid-template-columns: 1fr; } .scen small { display: none; } .scen b { font-size: 46px; } }
   @media (prefers-reduced-motion: reduce) { .start > div, .scen button > i, .mm-nav button { transition: none; } }
 
@@ -7082,7 +7082,10 @@
       share(over, mix);
       while (want.inf < Math.floor(m / 4)) { const d = most(); if (d === "inf") break; want[d]--; want.inf++; }
     } else { for (const id of LINE_ALL) want[id] = lineFac(c, id); share(idle, mix); }
-    return { want, idle, gap: sum > 0, days: Math.ceil(Math.max(...LINE_ALL.map((id) => (F[id] > 0 ? F[id] / Math.max(1, want[id]) : 0)))), now: isFinite(now) ? Math.ceil(now) : Infinity };
+    let days = Math.ceil(Math.max(...LINE_ALL.map((id) => (F[id] > 0 ? F[id] / Math.max(1, want[id]) : 0))));
+    now = isFinite(now) ? Math.ceil(now) : Infinity;
+    if (sum > 0 && !idle && days > 30 && now < days) { for (const id of LINE_ALL) want[id] = lineFac(c, id); days = now; }   // (never a share-out slower than the one in place; under a month, slower by design: the cap above)
+    return { want, idle, gap: sum > 0, days, now };
   }
   // (put it in place: the lines that give first, then those that take; gently when done by itself every week: a line
   // moves only by two factories or a sixth of its own, since moved factories start at half efficiency; idle ones all go)
@@ -9480,7 +9483,7 @@
       d.innerHTML = `<div class="ppic"><img alt="" loading="lazy"><span></span></div>
         <div class="pmain"><div class="ptop"><b></b><em class="pst"></em><span class="peff" title="Üretim verimi: yeni modele geçen ya da yeni fabrika alan hat düşük verimle başlar, yavaşça toparlanır"><small>Verim</small><span class="pe"><i></i></span><b></b></span></div>
           <div class="prow"><small>Tümenlerde</small><div class="bar2"><i></i></div><b class="ph"></b></div>
-          <div class="pchips"><span><small>Depoda</small><b class="pd"></b></span><span><small>Haftada</small><b class="po"></b></span><span class="pneed"><small>Eksik</small><b class="pn"></b></span></div>
+          <div class="pchips"><span><small>Depoda</small><b class="pd"></b></span><span><small>Haftada</small><b class="po"></b></span><span class="pneed"><small>Eksik</small><b class="pshort"></b></span></div>
           <div class="ppips"></div>
           <div class="pmeta"></div><button class="btn gold pup" hidden></button></div>
         <div class="pfac"><button class="p">+</button><b class="n"></b><small>fabrika</small><button class="m" title="Fabrika çıkar (Shift: 5): boşta bekler">−</button></div>`;
@@ -9505,6 +9508,7 @@
   }
   function refreshLines() {
     const box = el("plines"), c = player; if (!box || !c?.lines) return;
+    fitLines(c);                                           // (a factory lost since the day's count, with the clock stopped: 6 on the lines of 5, until 29 December 2026)
     // the share-out
     const mil = milOf(c), parts = LINES.map((l) => [l, lineFac(c, l.id)]);
     setText(el("pF"), `${mil} askerî fabrika`);
@@ -9550,9 +9554,9 @@
       const tag = !open ? ["Kilitli", "off"] : h.need <= 0 ? ["Gerek yok", "off"] : short < 0.5 ? ["Yeterli", "ok"] : out > 0 ? ["Eksik", "warn"] : ["Eksik · üretim yok", "bad"];
       setText(st, tag[0]); st.className = "pst " + tag[1];
       setText(d.querySelector(".pd"), `${fmt.format(Math.round(h.depot))}`);
-      setText(d.querySelector(".po"), n && out > 0 ? `${num1(out * 7)}` : "üretim yok");
+      setText(d.querySelector(".po"), n && out > 0 ? `${num1(out * 7)}` : "yok");
       const pn = d.querySelector(".pneed"); pn.className = "pneed " + (short < 0.5 ? "ok" : out > 0 ? "warn" : "bad");
-      setText(d.querySelector(".pn"), short < 0.5 ? "yok" : `${fmt.format(Math.round(short))}${isFinite(days) ? ` · ~${days} gün` : ""}`);
+      setText(d.querySelector(".pshort"), short < 0.5 ? "yok" : `${fmt.format(Math.round(short))}${isFinite(days) ? ` · ~${days} gün` : ""}`);
       const pp = d.querySelector(".ppips");
       const free = Math.min(idle, Math.max(0, 40 - n)), key = `${n}+${free}`;
       if (pp.dataset.n !== key) { pp.dataset.n = key; pp.innerHTML = "<i></i>".repeat(Math.min(n, 40)) + '<i class="free" title="Boştaki fabrikayı bu hatta ver"></i>'.repeat(free) + (n > 40 ? `<em>+${n - 40}</em>` : n + free ? "" : '<span class="none">Bu hatta fabrika yok</span>'); }
