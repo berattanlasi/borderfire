@@ -1301,7 +1301,12 @@
   .forms { display: grid; gap: 12px; } .formrow { display: grid; grid-template-columns: 48px 1fr auto; gap: 4px 10px; align-items: center; } .formrow .flag { width: 46px; height: 30px; border-width: 1px; }
   .formrow > div { min-width: 0; } .formrow b { display: block; font: 500 var(--fs-lg) / 1.2 var(--font-head); } .formrow small { color: var(--ink-2); font-size: var(--fs-xs); } .formrow p span { white-space: nowrap; } .formrow .sbar i { background: var(--brass); } .formrow p { grid-column: 1 / -1; margin: 0; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.5; }
   .townlink { padding: 0; background: none; border: 0; border-bottom: 1px dotted var(--ink-3); color: var(--ink); cursor: pointer; } .townlink:hover { color: var(--gold); border-color: var(--gold); }
-  @media (max-width: 1100px) { .cmdp { left: auto; right: 8px; } }
+  .formrow .formmap { display: block; width: fit-content; margin-top: 3px; font-size: var(--fs-xs); } .formrow .formlock { color: var(--gold); white-space: normal; } .formrow.locked .flag { opacity: 0.55; }
+  .formbar { position: fixed; left: calc(50% + 180px); top: 64px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: linear-gradient(var(--s-3), var(--s-1)); border: 1px solid var(--rim); border-radius: var(--r); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); }
+  .formbar[hidden] { display: none; } .formbar .flag { flex: none; width: 54px; height: 35px; border-width: 1px; } .formbar b { display: block; font: 600 var(--fs-xl) / 1.15 var(--font-head); color: var(--ink); white-space: nowrap; } .formbar small { color: var(--ink-2); font-size: var(--fs-sm); }
+  .formbar p { margin: 0; display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: var(--fs-sm); } .formbar p i { width: 14px; height: 14px; border: 1px solid var(--brass); background: #4DA84D; } .formbar p i.miss { margin-left: 6px; background: repeating-linear-gradient(135deg, #BD3326 0 3px, #F06B52 3px 6px); }
+  body.form-shown .alerts { display: none; } body.form-shown .cname { opacity: 0.4; }
+  @media (max-width: 1100px) { .cmdp { left: auto; right: 8px; } .formbar { left: 50%; } }
   .loading { display: grid; place-items: end center; background: rgb(12, 13, 11) center center / cover no-repeat; }
   .loading::before { content: ""; position: absolute; inset: 72% 0 0; background: linear-gradient(transparent, rgba(8, 9, 7, 0.7) 60%, rgba(8, 9, 7, 0.95)); }
   .loading > div { position: relative; display: grid; justify-items: center; gap: 7px; padding: 0 24px clamp(12px, 2vh, 24px); text-align: center; }
@@ -1569,6 +1574,7 @@
 
 <div class="toast" id="toast" hidden></div>
 <div class="alerts" id="alerts"></div>
+<div class="formbar" id="formbar" hidden><div class="flag"></div><div><b></b><small></small></div><p><i class="mine"></i>sizin <i class="miss"></i>eksik</p><button class="btn">Kapat</button></div>
 <div class="tip" id="tip" hidden></div>
 <div class="shade" id="eventShade" hidden><div class="event" role="dialog" aria-modal="true" aria-labelledby="evTitle">
   <header><h2 id="evTitle"></h2><span id="evDate"></span></header>
@@ -8031,7 +8037,7 @@
   // there later. The player founds it from its own Diplomasi panel, the AI by itself (formsMonthly), and the AI wants
   // the towns it lacks more (formWant); the AI may lack a quarter of them, the player none, and founds but one (formReadyAi: in ten years of
   // play hardly any AI country came to hold them all). need: [town, longitude, latitude]; area: boxes [west, south, east,
-  // north], a state in when its middle is, without those named in `not`; names: [non-aligned, democratic, communist, fascist]. ai: false: the player's only. Flags: tools/form_flags.py.
+  // north], a state in when its middle is, without those named in `not`; after: the smaller ones that open the way to it; names: [non-aligned, democratic, communist, fascist]. ai: false: the player's only. Flags: tools/form_flags.py.
   const FORMS = {
     OTT: { by: ["TUR"], when: () => !WW1, rgb: [122, 34, 44], names: ["Osmanlı İmparatorluğu", "Osmanlı Federasyonu", "Osmanlı Sosyalist Cumhuriyeti", "Büyük Osmanlı Devleti"],
       need: [["İstanbul", 28.95, 41.05], ["Ankara", 32.86, 39.93], ["Selanik", 22.95, 40.66], ["Üsküp", 21.43, 42.0], ["Halep", 37.16, 36.2], ["Şam", 36.3, 33.51], ["Kudüs", 35.2, 31.78], ["Bağdat", 44.39, 33.33], ["Basra", 47.75, 30.5], ["Medine", 39.61, 24.47], ["Mekke", 39.82, 21.43]],
@@ -8063,9 +8069,9 @@
     USR: { by: ["SOV"], when: () => MODERN, rgb: [158, 44, 38], names: ["Sovyetler Birliği", "Avrasya Federasyonu", "Sovyetler Birliği", "Avrasya İmparatorluğu"],
       need: [["Moskova", 37.62, 55.75], ["Kiev", 30.45, 50.45], ["Minsk", 27.56, 53.9], ["Kişinev", 28.86, 47.01], ["Riga", 24.15, 56.93], ["Tiflis", 44.8, 41.72], ["Erivan", 44.5, 40.18], ["Bakü", 49.8, 40.42], ["Aşkabat", 58.38, 37.95], ["Taşkent", 69.24, 41.3], ["Almatı", 76.9, 43.25]],
       area: [[31, 60, 180, 82], [20.9, 53.9, 180, 60], [23, 48, 88, 54], [27.5, 45.4, 88, 48], [39.5, 41.2, 50.5, 48], [43.4, 38.8, 50.5, 41.3], [50.5, 37.4, 75.5, 48]], not: ["Qataghan"] },
-    YUG: { by: ["SER", "CRO", "SLV", "BOS"], when: () => !Y1936, rgb: [68, 92, 140], names: ["Yugoslavya Krallığı", "Yugoslavya Cumhuriyeti", "Yugoslavya Sosyalist Cumhuriyeti", "Yugoslavya Ulusal Devleti"],
+    YUG: { by: ["SER", "CRO", "SLV", "BOS", "MNT", "MAC"], when: () => !Y1936, rgb: [68, 92, 140], names: ["Yugoslavya Krallığı", "Yugoslavya Cumhuriyeti", "Yugoslavya Sosyalist Cumhuriyeti", "Yugoslavya Ulusal Devleti"],
       need: [["Belgrad", 20.46, 44.78], ["Zagreb", 15.98, 45.81], ["Ljubljana", 14.51, 46.05], ["Saraybosna", 18.41, 43.86], ["Podgorica", 19.26, 42.44], ["Üsküp", 21.43, 42.0]], area: [[13.3, 43.5, 23, 46.9], [17.5, 42.3, 23, 43.5], [20.5, 40.8, 23, 42.3]], not: ["South Transdanubia", "Bács-Kiskun", "Crisana", "Banat"] },
-    UCA: { by: ["GUA", "HON", "ELS", "NIC", "COS"], rgb: [82, 136, 178], names: ["Orta Amerika Birliği", "Orta Amerika Federal Cumhuriyeti", "Orta Amerika Sosyalist Cumhuriyeti", "Orta Amerika Ulusal Devleti"],
+    UCA: { by: ["GUA", "HON", "ELS", "NIC", "COS", "BLZ"], rgb: [82, 136, 178], names: ["Orta Amerika Birliği", "Orta Amerika Federal Cumhuriyeti", "Orta Amerika Sosyalist Cumhuriyeti", "Orta Amerika Ulusal Devleti"],
       need: [["Guatemala", -90.51, 14.63], ["San Salvador", -89.19, 13.72], ["Tegucigalpa", -87.2, 14.1], ["Managua", -86.27, 12.1], ["San José", -84.08, 9.95]], area: [[-92.3, 8, -82.6, 17.9]] },
     IBE: { by: ["SPR", "SPN", "POR"], rgb: [186, 122, 44], names: ["İberya Birliği", "İberya Federasyonu", "İberya Sosyalist Cumhuriyetleri", "İberya İmparatorluğu"],
       need: [["Madrid", -3.7, 40.42], ["Barselona", 2.12, 41.42], ["Sevilla", -5.98, 37.4], ["Lizbon", -9.1, 38.78], ["Porto", -8.58, 41.17]], area: [[-10, 35.9, 4.5, 43.9]], not: ["Algiers", "Midi Pyrenees", "Pyrénées-Atlantiques"] },
@@ -8112,7 +8118,7 @@
     FRK: { by: ["FRA"], rgb: [66, 92, 132], names: ["Frank İmparatorluğu", "Frank Federasyonu", "Frank Sosyalist Cumhuriyeti", "Büyük Frank İmparatorluğu"],
       need: [["Paris", 2.35, 48.86], ["Brüksel", 4.35, 50.85], ["Aachen", 6.1, 50.77], ["Frankfurt", 8.68, 50.1], ["Milano", 9.19, 45.46], ["Roma", 12.5, 41.9], ["Barselona", 2.12, 41.42]],
       area: [[-5, 42, 16, 54], [6.5, 40.5, 14.5, 47], [0, 41, 3.4, 43]], not: ["South-West England", "Greater London Area", "Sussex", "Gloucestershire", "East Anglia", "Wales", "West Midlands", "East Midlands", "Lancashire", "Yorkshire", "Bohemia"] },
-    GAL: { by: ["FRA"], names: ["Büyük Fransa Krallığı", "Büyük Fransa Cumhuriyeti", "Büyük Fransa Halk Cumhuriyeti", "Büyük Fransa"],
+    GAL: { by: ["FRA", "VIC"], names: ["Büyük Fransa Krallığı", "Büyük Fransa Cumhuriyeti", "Büyük Fransa Halk Cumhuriyeti", "Büyük Fransa"],
       need: [["Paris", 2.35, 48.86], ["Brüksel", 4.35, 50.85], ["Lüksemburg", 6.13, 49.61], ["Köln", 6.95, 50.93], ["Strazburg", 7.7, 48.58], ["Cenevre", 6.3, 46.25]],
       area: [[-5, 42.3, 7.6, 51.6]], not: ["South-West England", "Greater London Area", "Sussex", "Gloucestershire", "East Anglia", "Wales", "West Midlands", "East Midlands", "Navarra", "País Vasco"] },
     LAT: { by: ["FRA", "ITA", "SPR"], rgb: [86, 128, 112], names: ["Latin İmparatorluğu", "Latin Birliği", "Latin Sosyalist Birliği", "Büyük Latin İmparatorluğu"],
@@ -8148,7 +8154,7 @@
     ASY: { by: ["JAP", "CHI", "PRC", "RAJ"], rgb: [206, 150, 70], names: ["Asya İmparatorluğu", "Asya Birliği", "Asya Halkları Birliği", "Büyük Asya İmparatorluğu"],
       need: [["Tokyo", 139.6, 35.75], ["Pekin", 116.4, 39.9], ["Nanking", 118.75, 32.05], ["Ulan Batur", 106.9, 47.9], ["Hanoi", 105.8, 21.03], ["Bangkok", 100.5, 13.8], ["Batavia", 106.8, -6.25], ["Yeni Delhi", 77.2, 28.6]],
       area: [[68, -11, 146, 53]] },
-    QNG: { by: ["CHI", "PRC"], when: () => !WW1, rgb: [196, 160, 56], names: ["Büyük Çing İmparatorluğu", "Büyük Çin Cumhuriyeti", "Büyük Çin Halk Cumhuriyeti", "Büyük Çin İmparatorluğu"],
+    QNG: { by: ["CHI", "PRC", "MAN"], when: () => !WW1, rgb: [196, 160, 56], names: ["Büyük Çing İmparatorluğu", "Büyük Çin Cumhuriyeti", "Büyük Çin Halk Cumhuriyeti", "Büyük Çin İmparatorluğu"],
       need: [["Pekin", 116.4, 39.9], ["Nanking", 118.75, 32.05], ["Mukden", 123.43, 41.8], ["Urumçi", 87.6, 43.8], ["Lhasa", 91.1, 29.65], ["Taipei", 121.5, 25.0], ["Ulan Batur", 106.9, 47.9], ["Vladivostok", 132.0, 43.25]],
       area: [[73.5, 35, 98, 50], [79, 29.2, 98, 37], [98, 21.5, 123, 50], [108, 18, 122, 26], [118, 38.7, 135, 53.6]], not: ["Alma-Ata", "Semipalatinsk", "Ayaguz", "Pamir", "Northern Kashmir", "Kashmir", "Hamgyong", "Pyongan-Hwanghae", "Tonkin", "Arunachal Pradesh", "Sikkim", "Bhutan", "Nepal", "Assam", "Lan Chang", "Lanna", "Kentung and Yawnghwe", "Laos", "Da Nang"] },
     HAN: { by: ["CHI", "PRC"], rgb: [158, 52, 44], names: ["Han İmparatorluğu", "Han Cumhuriyeti", "Han Halk Cumhuriyeti", "Büyük Han İmparatorluğu"],
@@ -8259,7 +8265,7 @@
     BSI: { by: ["SIA"], names: ["Büyük Siyam Krallığı", "Büyük Tay Cumhuriyeti", "Büyük Tay Halk Cumhuriyeti", "Büyük Tay İmparatorluğu"],
       need: [["Bangkok", 100.5, 13.8], ["Vientiane", 102.6, 18.05], ["Phnom Penh", 104.9, 11.55]],
       area: [[97, 5.5, 107.6, 22.5]], not: ["Da Nang", "Tonkin", "Tenasserim", "Cochinchina"] },
-    AKS: { by: ["ETH"], rgb: [150, 124, 48], names: ["Aksum İmparatorluğu", "Aksum Federasyonu", "Aksum Halk Cumhuriyeti", "Büyük Aksum İmparatorluğu"],
+    AKS: { by: ["ETH", "ERI"], rgb: [150, 124, 48], names: ["Aksum İmparatorluğu", "Aksum Federasyonu", "Aksum Halk Cumhuriyeti", "Büyük Aksum İmparatorluğu"],
       need: [["Addis Ababa", 38.75, 9.03], ["Asmara", 38.93, 15.33], ["Cibuti", 42.8, 11.5], ["San'a", 44.2, 15.35]],
       area: [[33, 3.5, 48, 18], [42, 12.5, 49, 18]] },
     PBK: { by: ["PRU", "BOL"], rgb: [184, 58, 58], names: ["Peru-Bolivya Konfederasyonu", "Peru-Bolivya Cumhuriyeti", "Peru-Bolivya Sosyalist Birliği", "Peru-Bolivya İmparatorluğu"],
@@ -8280,7 +8286,177 @@
     MXE: { by: ["MEX"], rgb: [70, 136, 96], names: ["Meksika İmparatorluğu", "Büyük Meksika Cumhuriyeti", "Büyük Meksika Sosyalist Cumhuriyeti", "Büyük Meksika İmparatorluğu"],
       need: [["Meksiko", -99.13, 19.43], ["Monterrey", -100.3, 25.67], ["Guatemala", -90.51, 14.63], ["San José", -84.08, 9.95], ["Los Angeles", -118.2, 34.1], ["San Antonio", -98.5, 29.45]],
       area: [[-124.5, 14.5, -93, 42], [-93, 8, -82.6, 22]], not: ["Nebraska", "Oklahoma", "Kansas"] },
+    // The second lot (30 December 2026): for the countries that had none, and the unions. Their lands by state (st: the
+    // HOI4 states' numbers, the same in every scenario; the towns' own states come in by themselves, formArea).
+    // want: false: a union so wide that no AI country goes to war for it (formWant).
+    BNL: { by: ["BEL", "HOL", "LUX"], rgb: [214, 128, 48], names: ["Benelüks Krallığı", "Benelüks Birliği", "Benelüks Sosyalist Cumhuriyeti", "Büyük Alçak Ülkeler Devleti"],
+      need: [["Brüksel", 4.33, 50.84], ["Anvers", 4.41, 51.22], ["Amsterdam", 4.91, 52.35], ["Lüksemburg", 6.13, 49.61]], st: "6-8 34-36 695 977 980" },
+    LTR: { by: ["BEL", "HOL", "LUX"], after: ["BNL"], rgb: [150, 66, 92], names: ["Lotaringiya Krallığı", "Lotaringiya Federasyonu", "Lotaringiya Halk Cumhuriyeti", "Büyük Lotaringiya"],
+      need: [["Brüksel", 4.33, 50.84], ["Amsterdam", 4.91, 52.35], ["Lüksemburg", 6.13, 49.61], ["Köln", 6.96, 50.94], ["Nancy", 6.2, 48.68], ["Strazburg", 7.75, 48.58], ["Dijon", 5.03, 47.33]], st: "6-8 17-18 28 34-36 42 51 695 847 977 980" },
+    EUU: { ai: false, want: false, by: ["BEL", "HOL", "LUX", "GER", "FRA", "ITA", "SPR", "POR", "AUS", "HUN", "CZE", "SLO", "POL", "SWE", "DEN", "FIN", "IRE", "GRE", "ROM", "BUL", "CRO", "SLV", "EST", "LAT", "LIT", "MLT", "CYP", "SWI", "NOR", "ENG", "ICE", "ALB", "SER", "BOS", "MNT", "MAC", "KOS", "MOL"], after: ["BNL", "HRE", "IBE", "SCA", "KAL", "AUH", "CZS", "BLT", "LAT", "FRB", "IRL", "KNZ", "IRR", "BOH", "MRV", "ILR", "BLK"], rgb: [44, 82, 160], names: ["Avrupa Konfederasyonu", "Avrupa Birliği", "Avrupa Sosyalist Cumhuriyetleri Birliği", "Avrupa İmparatorluğu"],
+      need: [["Brüksel", 4.33, 50.84], ["Paris", 2.35, 48.86], ["Berlin", 13.4, 52.52], ["Roma", 12.48, 41.9], ["Madrid", -3.69, 40.4], ["Viyana", 16.36, 48.2], ["Varşova", 21.01, 52.23], ["Stokholm", 18, 59.35], ["Atina", 23.73, 37.99], ["Budapeşte", 19.08, 47.5]], st: "1-39 41-48 50-72 74-79 81-88 90 92 97-100 102-136 138-143 145 148-177 179-191 211-212 337-338 664 666 731 735-736 762 764 784-785 788-795 801-815 845-853 909-923 926-934 970-978 980" },
+    CZS: { by: ["CZE", "SLO"], when: () => MODERN, rgb: [72, 104, 160], names: ["Çekoslovakya Krallığı", "Çekoslovakya", "Çekoslovakya Sosyalist Cumhuriyeti", "Büyük Çekoslovakya"],
+      need: [["Prag", 14.42, 50.09], ["Brno", 16.61, 49.2], ["Bratislava", 17.12, 48.15]], st: "9 69-72 74-75 664 972" },
+    MRV: { by: ["CZE", "SLO"], after: ["CZS"], rgb: [120, 60, 110], names: ["Büyük Moravya Krallığı", "Büyük Moravya Cumhuriyeti", "Büyük Moravya Halk Cumhuriyeti", "Büyük Moravya İmparatorluğu"],
+      need: [["Prag", 14.42, 50.09], ["Brno", 16.61, 49.2], ["Bratislava", 17.12, 48.15], ["Kraków", 19.96, 50.06], ["Wrocław", 17.03, 51.11], ["Budapeşte", 19.08, 47.5]], st: "9 43 66-67 69-72 74-75 87-88 155 664 762 972 975" },
+    BOH: { by: ["CZE"], rgb: [158, 46, 56], names: ["Bohemya Krallığı", "Bohemya Cumhuriyeti", "Bohemya Halk Cumhuriyeti", "Bohemya Tacı"],
+      need: [["Prag", 14.42, 50.09], ["Brno", 16.61, 49.2], ["Wrocław", 17.03, 51.11], ["Viyana", 16.36, 48.2], ["Dresden", 13.74, 51.05]], st: "9 66-67 69 72 74-75 972" },
+    LIV: { by: ["EST", "LAT"], rgb: [150, 62, 70], names: ["Livonya Konfederasyonu", "Livonya Cumhuriyeti", "Livonya Halk Cumhuriyeti", "Büyük Livonya"],
+      need: [["Tallinn", 24.73, 59.43], ["Tartu", 26.72, 58.38], ["Riga", 24.1, 56.95], ["Daugavpils", 26.53, 55.88]], st: "12-13 190-191 808-813" },
+    BLT: { by: ["EST", "LAT", "LIT"], after: ["LIV"], rgb: [70, 140, 150], names: ["Baltık Birliği", "Baltık Devletleri Birliği", "Baltık Sosyalist Cumhuriyeti", "Büyük Baltık Devleti"],
+      need: [["Tallinn", 24.73, 59.43], ["Riga", 24.1, 56.95], ["Kaunas", 23.88, 54.95], ["Vilnius", 25.32, 54.68], ["Memel", 21.13, 55.71]], st: "11-13 188-191 784 808-815" },
+    SHQ: { by: ["ALB", "KOS"], rgb: [168, 42, 48], names: ["Büyük Arnavutluk Krallığı", "Büyük Arnavutluk Cumhuriyeti", "Büyük Arnavutluk Halk Cumhuriyeti", "Büyük Arnavutluk"],
+      need: [["Tiran", 19.82, 41.33], ["İşkodra", 19.52, 42.07], ["Priştine", 21.17, 42.67], ["Üsküp", 21.43, 42]], st: "44 106 802-803 805 934 970" },
+    ILR: { by: ["ALB", "KOS", "MNT", "MAC"], after: ["SHQ"], rgb: [82, 112, 72], names: ["İlirya Krallığı", "İlirya Federasyonu", "İlirya Sosyalist Cumhuriyeti", "Büyük İlirya"],
+      need: [["Tiran", 19.82, 41.33], ["Podgorica", 19.27, 42.47], ["Priştine", 21.17, 42.67], ["Saraybosna", 18.38, 43.85], ["Split", 16.5, 43.55], ["Zagreb", 16, 45.8]], st: "44 103-106 109 163 802-805 852 934 970" },
+    ALP: { by: ["SWI", "LIE"], rgb: [196, 60, 56], names: ["Alp Konfederasyonu", "Alp Federasyonu", "Alp Halk Cumhuriyeti", "Büyük Alp Devleti"],
+      need: [["Zürih", 8.55, 47.38], ["Cenevre", 6.14, 46.21], ["Milano", 9.19, 45.46], ["İnnsbruck", 11.41, 47.28]], st: "3 17 39 151 159 845-848 850" },
+    IRL: { by: ["IRE"], rgb: [58, 144, 84], names: ["Birleşik İrlanda Krallığı", "Birleşik İrlanda", "İrlanda Sosyalist Cumhuriyeti", "Büyük İrlanda"],
+      need: [["Dublin", -6.26, 53.35], ["Cork", -8.47, 51.89], ["Belfast", -5.93, 54.59]], st: "113 134-135" },
+    KEL: { by: ["IRE"], after: ["IRL"], rgb: [38, 122, 96], names: ["Kelt Krallığı", "Kelt Birliği", "Kelt Sosyalist Cumhuriyeti", "Büyük Kelt Devleti"],
+      need: [["Dublin", -6.26, 53.35], ["Belfast", -5.93, 54.59], ["Edinburgh", -3.22, 55.95], ["Cardiff", -3.17, 51.48], ["Brest", -4.49, 48.39]], st: "14 113 120-122 133-136" },
+    VNL: { by: ["ICE"], rgb: [86, 132, 160], names: ["Vinland Krallığı", "Vinland Birliği", "Vinland Sosyalist Cumhuriyeti", "Büyük Vinland"],
+      need: [["Reykjavik", -21.9, 64.13], ["Nuuk", -51.7, 64.2], ["Saint John's", -52.8, 47.5]], st: "100-101 331-332 466 650 730 860" },
+    PPL: { by: ["VAT", "SMR"], rgb: [214, 190, 110], names: ["Papalık Devleti", "Orta İtalya Cumhuriyeti", "Orta İtalya Halk Cumhuriyeti", "Büyük Papalık Devleti"],
+      need: [["Roma", 12.48, 41.9], ["Ancona", 13.5, 43.6], ["Bologna", 11.34, 44.5]], st: "" },
+    RHO: { by: ["MLT"], rgb: [170, 44, 52], names: ["Hospitalier Şövalyeleri Devleti", "Akdeniz Adaları Cumhuriyeti", "Akdeniz Adaları Halk Cumhuriyeti", "Büyük Şövalyeler Devleti"],
+      need: [["Valletta", 14.45, 35.9], ["Trablus", 13.18, 32.89], ["Rodos", 28.15, 36.35], ["Akkâ", 35.08, 32.92]], st: "116" },
+    CNV: { by: ["MCO"], rgb: [190, 70, 64], names: ["Ceneviz Cumhuriyeti", "Ligurya Cumhuriyeti", "Ligurya Halk Cumhuriyeti", "Büyük Ceneviz"],
+      need: [["Monako", 7.4, 43.8], ["Cenova", 8.93, 44.41], ["Ajaccio", 8.9, 42], ["Cagliari", 9.1, 39.22]], st: "" },
+    ARN: { by: ["AND"], rgb: [222, 160, 52], names: ["Aragon Krallığı", "Aragon Federasyonu", "Aragon Halk Cumhuriyeti", "Aragon İmparatorluğu"],
+      need: [["Barselona", 2.12, 41.42], ["Zaragoza", -0.88, 41.65], ["Valensiya", -0.5, 39.5], ["Palma", 2.9, 39.6]], st: "165-168 172 177 794" },
+    KBR: { by: ["CYP", "CYN"], when: () => MODERN, rgb: [206, 140, 64], names: ["Birleşik Kıbrıs Krallığı", "Birleşik Kıbrıs", "Kıbrıs Sosyalist Cumhuriyeti", "Büyük Kıbrıs"],
+      need: [["Lefkoşa", 33.37, 35.17], ["Girne", 33.3, 35.33], ["Limasol", 33.03, 34.68]], st: "183" },
+    BGD: { by: ["MOL"], rgb: [176, 56, 60], names: ["Boğdan Prensliği", "Boğdan Cumhuriyeti", "Boğdan Halk Cumhuriyeti", "Büyük Boğdan"],
+      need: [["Kişinev", 28.86, 47.01], ["Yaş", 27.6, 47.16], ["Çernivtsi", 25.92, 48.31], ["İzmail", 28.84, 45.4]], st: "78" },
+    USG: { by: ["AUH"], when: () => WW1, rgb: [186, 170, 120], names: ["Büyük Avusturya İmparatorluğu", "Büyük Avusturya Birleşik Devletleri", "Tuna Sosyalist Birliği", "Büyük Tuna İmparatorluğu"],
+      need: [["Viyana", 16.36, 48.2], ["Budapeşte", 19.08, 47.5], ["Prag", 14.42, 50.09], ["Lviv", 24.03, 49.83], ["Saraybosna", 18.38, 43.85], ["Belgrad", 20.47, 44.82], ["Bükreş", 26.1, 44.43]], st: "4 9 39 43 45-46 69-72 74-76 79 81-84 88 91 93 102-105 107-109 152-155 159-160 163 664 736 764 803-804 848 850 852-853 971-976" },
+    BLK: { by: ["YUG", "BUL", "ALB", "SER", "MAC", "MNT"], rgb: [112, 124, 64], names: ["Balkan Krallığı", "Balkan Federasyonu", "Balkan Sosyalist Federasyonu", "Büyük Balkan Devleti"],
+      need: [["Belgrad", 20.47, 44.82], ["Zagreb", 16, 45.8], ["Üsküp", 21.43, 42], ["Tiran", 19.82, 41.33], ["Sofya", 23.31, 42.69], ["Bükreş", 26.1, 44.43]], st: "44-46 48 76-77 79 81-84 102-109 163 211-212 736 764 801-805 852-853 934 970-971" },
+    TBL: { by: ["GEO"], rgb: [186, 58, 66], names: ["Gürcistan Krallığı", "Büyük Gürcistan Cumhuriyeti", "Büyük Gürcistan Halk Cumhuriyeti", "Büyük Gürcistan"],
+      need: [["Tiflis", 44.79, 41.73], ["Sohum", 41.02, 43], ["Soçi", 39.73, 43.59], ["Erivan", 44.51, 40.18]], st: "231 826" },
+    URA: { by: ["ARM"], rgb: [196, 120, 62], names: ["Urartu Krallığı", "Urartu Cumhuriyeti", "Urartu Halk Cumhuriyeti", "Büyük Urartu"],
+      need: [["Erivan", 44.51, 40.18], ["Van", 43.38, 38.5], ["Urmiye", 45.07, 37.55]], st: "230" },
+    KAF: { by: ["GEO", "ARM", "AZR"], after: ["TBL"], rgb: [110, 140, 92], names: ["Kafkasya Konfederasyonu", "Kafkasya Federasyonu", "Transkafkasya Sosyalist Cumhuriyeti", "Büyük Kafkasya Devleti"],
+      need: [["Tiflis", 44.79, 41.73], ["Sohum", 41.02, 43], ["Erivan", 44.51, 40.18], ["Bakü", 49.86, 40.4]], st: "229-233 821 826-828" },
+    LEV: { by: ["PAL", "ISR", "JOR", "LEB", "SYR"], rgb: [196, 164, 96], names: ["Levant Krallığı", "Levant Federasyonu", "Levant Sosyalist Birliği", "Büyük Levant Devleti"],
+      need: [["Kudüs", 35.21, 31.78], ["Amman", 35.93, 31.95], ["Beyrut", 35.51, 33.87], ["Şam", 36.3, 33.5]], st: "454-455 553-554 677 680" },
+    KRF: { by: ["KUW", "QAT", "BHR", "UAE", "OMA", "SAU"], rgb: [54, 128, 116], names: ["Körfez Krallığı", "Birleşik Körfez Devletleri", "Körfez Halk Cumhuriyeti", "Büyük Körfez Devleti"],
+      need: [["Kuveyt", 47.98, 29.37], ["Dammam", 50.1, 26.43], ["Doha", 51.53, 25.29], ["Abu Dabi", 54.37, 24.47], ["Maskat", 58.38, 23.59]], st: "294 656 658 765 859 1013 1015-1016" },
+    UMN: { by: ["OMA"], rgb: [172, 54, 58], names: ["Umman İmparatorluğu", "Umman Federasyonu", "Umman Halk Cumhuriyeti", "Büyük Umman İmparatorluğu"],
+      need: [["Maskat", 58.38, 23.59], ["Dubai", 55.29, 25.21], ["Gwadar", 62.33, 25.13], ["Zanzibar", 38.9, -6.3], ["Mombasa", 39.69, -4.04]], st: "294 658 1013 1015-1016" },
+    SMN: { by: ["TAJ"], rgb: [60, 130, 96], names: ["Samani Devleti", "Samani Cumhuriyeti", "Samani Halk Cumhuriyeti", "Büyük Samani Devleti"],
+      need: [["Duşanbe", 68.77, 38.56], ["Buhara", 64.43, 39.78], ["Merv", 62.1, 37.65], ["Herat", 62.17, 34.33]], st: "267 405 742 830 1005 1007" },
+    ORA: { by: ["KAZ", "UZB", "KYR", "TMS", "TAJ"], rgb: [46, 150, 146], names: ["Türkistan Devleti", "Orta Asya Birliği", "Türkistan Sosyalist Cumhuriyeti", "Büyük Türkistan"],
+      need: [["Taşkent", 69.27, 41.3], ["Semerkant", 66.94, 39.67], ["Almatı", 76.91, 43.33], ["Bişkek", 74.58, 42.88], ["Aşkabat", 58.38, 37.95], ["Duşanbe", 68.77, 38.56]], st: "402 404-407 583-590 617 619 732 742 823 830-832 881-882 1005" },
+    DUR: { by: ["AFG"], rgb: [96, 96, 70], names: ["Dürrani İmparatorluğu", "Büyük Afganistan Cumhuriyeti", "Büyük Afganistan Halk Cumhuriyeti", "Büyük Dürrani İmparatorluğu"],
+      need: [["Kabil", 69.18, 34.53], ["Kandahar", 65.7, 31.61], ["Herat", 62.17, 34.33], ["Peşaver", 71.53, 34.01], ["Ketta", 67, 30.2], ["Lahor", 74.35, 31.56]], st: "267 415 440 442-445 787 987-989 1005-1009 1012" },
+    MGR: { by: ["MOR", "ALG", "TUN", "LBA", "MRT"], rgb: [72, 140, 84], names: ["Mağrip Krallığı", "Mağrip Birliği", "Mağrip Sosyalist Birliği", "Büyük Mağrip Devleti"],
+      need: [["Rabat", -6.84, 34.03], ["Cezayir", 3.05, 36.77], ["Tunus", 10.18, 36.8], ["Trablus", 13.18, 32.89], ["Nuakşot", -15.98, 18.09]], st: "273 290 448-451 458-462 513-514 557 661-663 665 699 786" },
+    MUR: { by: ["MOR", "MRT"], rgb: [150, 120, 66], names: ["Murabıtlar Devleti", "Murabıt Federasyonu", "Murabıt Halk Cumhuriyeti", "Büyük Murabıt Devleti"],
+      need: [["Nuakşot", -15.98, 18.09], ["Marakeş", -8, 31.63], ["Fes", -5, 34.05], ["Tlemsen", -1.32, 34.88], ["Sevilla", -5.98, 37.41], ["Granada", -3.59, 37.16]], st: "118 167-170 173 175 179 290 459 461-462 513-514 557 699 786 789 795" },
+    KRT: { by: ["TUN"], rgb: [120, 54, 128], names: ["Kartaca İmparatorluğu", "Kartaca Cumhuriyeti", "Kartaca Halk Cumhuriyeti", "Büyük Kartaca İmparatorluğu"],
+      need: [["Tunus", 10.18, 36.8], ["Trablus", 13.18, 32.89], ["Cezayir", 3.05, 36.77], ["Palermo", 13.35, 38.13], ["Cagliari", 9.1, 39.22], ["Palma", 2.9, 39.6], ["Cartagena", -1.1, 37.7]], st: "114-117 177 448 458-460 661 665" },
+    MLE: { by: ["MLI", "SEN", "GNA", "GAM", "GNB"], rgb: [206, 160, 58], names: ["Mali İmparatorluğu", "Mali Federasyonu", "Mali Sosyalist Cumhuriyeti", "Büyük Mali İmparatorluğu"],
+      need: [["Bamako", -8, 12.65], ["Timbuktu", -3, 16.77], ["Dakar", -17.48, 14.72], ["Konakri", -13.68, 9.53]], st: "272 296 556 701 780 782 898-899" },
+    SNH: { by: ["NGR", "MLI", "VOL"], rgb: [176, 110, 52], names: ["Songhay İmparatorluğu", "Songhay Federasyonu", "Songhay Halk Cumhuriyeti", "Büyük Songhay İmparatorluğu"],
+      need: [["Gao", -0.05, 16.27], ["Bamako", -8, 12.65], ["Niamey", 2.11, 13.52], ["Agadez", 7.99, 16.97], ["Ouagadougou", -1.53, 12.37]], st: "515 556 778 781-782 898-899 902" },
+    SOK: { by: ["NGA", "NGR", "CMR"], rgb: [60, 120, 74], names: ["Sokoto Halifeliği", "Hausa Federasyonu", "Hausa Halk Cumhuriyeti", "Büyük Sokoto Devleti"],
+      need: [["Kano", 8.52, 12], ["Zinder", 8.99, 13.8], ["Garoua", 13.4, 9.3], ["Lagos", 3.39, 6.45]], st: "558 900-902" },
+    KNB: { by: ["CHA", "NGR"], rgb: [140, 92, 52], names: ["Kanem-Bornu İmparatorluğu", "Kanem-Bornu Federasyonu", "Kanem-Bornu Halk Cumhuriyeti", "Büyük Kanem-Bornu"],
+      need: [["N'Djamena", 15.05, 12.12], ["Maiduguri", 13.16, 11.85], ["Zinder", 8.99, 13.8], ["Murzuk", 13.9, 25.9]], st: "515 774-775 901" },
+    ASN: { by: ["GHA"], rgb: [196, 140, 44], names: ["Aşanti İmparatorluğu", "Aşanti Birliği", "Aşanti Halk Cumhuriyeti", "Büyük Aşanti İmparatorluğu"],
+      need: [["Kumasi", -1.62, 6.69], ["Abidjan", -4.02, 5.32], ["Lomé", 1.22, 6.13]], st: "274 777 779" },
+    DHO: { by: ["DAH", "TOG"], rgb: [170, 76, 48], names: ["Dahomey Krallığı", "Dahomey Federasyonu", "Dahomey Halk Cumhuriyeti", "Büyük Dahomey"],
+      need: [["Cotonou", 2.4, 6.36], ["Lomé", 1.22, 6.13], ["Lagos", 3.39, 6.45]], st: "558 776-777" },
+    MNR: { by: ["LIB", "SIE", "GNA"], rgb: [66, 112, 150], names: ["Mano Nehri Birliği", "Mano Nehri Federasyonu", "Mano Nehri Sosyalist Birliği", "Büyük Liberya"],
+      need: [["Monrovia", -10.8, 6.31], ["Freetown", -13.24, 8.47], ["Konakri", -13.68, 9.53]], st: "298 700 779-780" },
+    BAF: { by: ["GHA", "NGA", "SEN", "IVO", "DAH", "TOG", "LIB", "SIE", "GNA", "GNB", "VOL", "NGR", "MLI", "GAM", "CBV", "MRT"], after: ["MLE", "SNH", "ASN", "DHO", "MNR"], rgb: [48, 132, 72], names: ["Batı Afrika Birliği", "Batı Afrika Federasyonu", "Batı Afrika Sosyalist Birliği", "Batı Afrika İmparatorluğu"],
+      need: [["Dakar", -17.48, 14.72], ["Bamako", -8, 12.65], ["Konakri", -13.68, 9.53], ["Monrovia", -10.8, 6.31], ["Abidjan", -4.02, 5.32], ["Akra", -0.22, 5.55], ["Lagos", 3.39, 6.45], ["Niamey", 2.11, 13.52]], st: "272 274 296 298 515 556-558 700-702 776-782 786 898-902" },
+    KNG: { by: ["COG", "RCG", "ANG"], rgb: [84, 140, 176], names: ["Kongo Krallığı", "Kongo Federasyonu", "Kongo Halk Cumhuriyeti", "Büyük Kongo İmparatorluğu"],
+      need: [["Kinşasa", 15.31, -4.33], ["Brazzaville", 15.28, -4.26], ["Luanda", 13.23, -8.84], ["Lubumbashi", 27.48, -11.68]], st: "295 538 540 718 772 796 888-892 981" },
+    OAF: { by: ["CMR", "CAR", "GAB", "EQG", "STP", "RCG", "CHA", "COG", "KAM"], rgb: [56, 116, 104], names: ["Orta Afrika Birliği", "Orta Afrika Federasyonu", "Orta Afrika Sosyalist Birliği", "Orta Afrika İmparatorluğu"],
+      need: [["Yaoundé", 11.51, 3.87], ["Bangui", 18.56, 4.37], ["Libreville", 9.46, 0.39], ["Brazzaville", 15.28, -4.26], ["N'Djamena", 15.05, 12.12], ["Kinşasa", 15.31, -4.33]], st: "295 297 538-539 660 705 718 772-775 885 888-890" },
+    DAF: { by: ["KEN", "UGA", "TZN", "RWA", "BRD", "SDS"], rgb: [38, 120, 110], names: ["Doğu Afrika Birliği", "Doğu Afrika Federasyonu", "Doğu Afrika Sosyalist Birliği", "Doğu Afrika İmparatorluğu"],
+      need: [["Nairobi", 36.81, -1.28], ["Mombasa", 39.69, -4.04], ["Kampala", 32.58, 0.32], ["Darüsselam", 39.27, -6.8], ["Kigali", 30.06, -1.95], ["Bujumbura", 29.36, -3.38]], st: "546-548 768-769 838 884-885 903-905" },
+    MTP: { by: ["ZIM", "MZB"], rgb: [150, 104, 48], names: ["Mutapa İmparatorluğu", "Mutapa Federasyonu", "Mutapa Halk Cumhuriyeti", "Büyük Zimbabve"],
+      need: [["Harare", 31.04, -17.82], ["Beira", 34.87, -19.82], ["Maputo", 32.59, -25.95]], st: "544-545 896-897" },
+    RNF: { by: ["ZAM", "MLW", "ZIM"], rgb: [120, 146, 72], names: ["Zambezi Birliği", "Zambezi Federasyonu", "Zambezi Sosyalist Cumhuriyeti", "Büyük Zambezi Devleti"],
+      need: [["Lusaka", 28.28, -15.41], ["Blantyre", 34.99, -15.79], ["Harare", 31.04, -17.82]], st: "545 770-771 981" },
+    GAF: { by: ["SAF", "NMB", "BOT", "SWZ", "LSO"], rgb: [208, 130, 56], names: ["Büyük Güney Afrika", "Güney Afrika Federasyonu", "Güney Afrika Sosyalist Birliği", "Güney Afrika İmparatorluğu"],
+      need: [["Johannesburg", 28.03, -26.17], ["Cape Town", 18.5, -33.92], ["Durban", 30.98, -29.85], ["Windhoek", 17.08, -22.57], ["Gaborone", 25.91, -24.65], ["Harare", 31.04, -17.82]], st: "275 541-542 545 681 719 893-895" },
+    HOB: { by: ["MAD", "COM", "MUS", "SYC"], rgb: [80, 150, 140], names: ["Hint Okyanusu Birliği", "Hint Okyanusu Federasyonu", "Hint Okyanusu Sosyalist Birliği", "Büyük Merina Krallığı"],
+      need: [["Antananarivo", 47.51, -18.91], ["Moroni", 43.24, -11.7], ["Port Louis", 57.5, -20.17]], st: "543 706-708" },
+    SML: { by: ["SOM", "SOL", "DJI"], rgb: [92, 156, 206], names: ["Büyük Somali", "Büyük Somali Cumhuriyeti", "Büyük Somali Halk Cumhuriyeti", "Büyük Somali Devleti"],
+      need: [["Mogadişu", 45.36, 2.07], ["Hargeisa", 44.07, 9.56], ["Cibuti", 43.15, 11.6], ["Harar", 42.15, 9.32]], st: "268-269 559 835-836 844 903 908" },
+    KUS: { by: ["SUD", "SDS"], rgb: [164, 96, 58], names: ["Kuş Krallığı", "Birleşik Sudan", "Birleşik Sudan Halk Cumhuriyeti", "Büyük Kuş Krallığı"],
+      need: [["Hartum", 32.53, 15.59], ["Port Sudan", 37.22, 19.62], ["Cuba", 31.6, 4.85], ["Asvan", 32.9, 24.09]], st: "549 551 767 838 883-887" },
+    NIL: { by: ["EGY", "SUD", "SDS"], after: ["KUS"], rgb: [60, 130, 160], names: ["Nil Krallığı", "Nil Vadisi Birliği", "Nil Sosyalist Cumhuriyeti", "Büyük Nil İmparatorluğu"],
+      need: [["Kahire", 31.25, 30.05], ["İskenderiye", 29.95, 31.15], ["Asvan", 32.9, 24.09], ["Hartum", 32.53, 15.59], ["Cuba", 31.6, 4.85]], st: "446-447 452-453 456-457 549 551-552 767 838 883-887 907" },
+    MTA: { by: ["GEA", "KAM", "GSW", "TOG"], when: () => WW1, rgb: [110, 112, 104], names: ["Alman Orta Afrikası", "Orta Afrika Topluluğu", "Orta Afrika Halk Birliği", "Büyük Orta Afrika"],
+      need: [["Darüsselam", 39.27, -6.8], ["Kinşasa", 15.31, -4.33], ["Lubumbashi", 27.48, -11.68], ["Douala", 9.71, 4.06], ["Windhoek", 17.08, -22.57], ["Luanda", 13.23, -8.84]], st: "295 297 538-541 546 660 718 768-769 771-773 796 885 888-895 981" },
+    AFB: { ai: false, want: false, by: ["ANG", "DAH", "VOL", "BRD", "BOT", "CAR", "IVO", "CMR", "COG", "RCG", "COM", "CBV", "DJI", "ALG", "EGY", "ERI", "ETH", "GAB", "GHA", "GNA", "GAM", "GNB", "EQG", "KEN", "LIB", "LBA", "LSO", "MOR", "MAD", "MLI", "MZB", "MRT", "MUS", "MLW", "NMB", "NGR", "NGA", "RWA", "SUD", "SDS", "SEN", "SIE", "SOL", "SOM", "STP", "SWZ", "SYC", "CHA", "TOG", "TZN", "TUN", "UGA", "SAF", "ZAM", "ZIM", "KAM", "GSW", "GEA"], after: ["MGR", "BAF", "OAF", "DAF", "RNF", "GAF", "NIL", "KNG", "SML", "MTP", "HOB", "MTA"], rgb: [34, 128, 64], names: ["Afrika Konfederasyonu", "Afrika Birliği", "Afrika Sosyalist Cumhuriyetleri Birliği", "Afrika İmparatorluğu"],
+      need: [["Kahire", 31.25, 30.05], ["Cezayir", 3.05, 36.77], ["Dakar", -17.48, 14.72], ["Lagos", 3.39, 6.45], ["Kinşasa", 15.31, -4.33], ["Addis Ababa", 38.7, 9.04], ["Nairobi", 36.81, -1.28], ["Johannesburg", 28.03, -26.17], ["Luanda", 13.23, -8.84]], st: "268-269 271-275 290 295-298 446-453 456-462 513-515 538-552 556-559 660-663 665 681 699-702 705 707-708 718-719 767-782 786 796 835-844 883-905 907-908 981" },
+    HCF: { by: ["VIN", "LAO", "CAM"], rgb: [196, 130, 60], names: ["Hindiçini İmparatorluğu", "Hindiçini Federasyonu", "Hindiçini Sosyalist Birliği", "Büyük Hindiçini Devleti"],
+      need: [["Hanoi", 105.85, 21.04], ["Da Nang", 108.1, 16], ["Saygon", 106.65, 10.8], ["Vientiane", 102.6, 17.97], ["Phnom Penh", 104.91, 11.55]], st: "286 670-671 741 1017 1066-1069" },
+    KHM: { by: ["CAM"], rgb: [128, 58, 96], names: ["Khmer İmparatorluğu", "Büyük Khmer Cumhuriyeti", "Büyük Khmer Halk Cumhuriyeti", "Büyük Khmer İmparatorluğu"],
+      need: [["Phnom Penh", 104.91, 11.55], ["Saygon", 106.65, 10.8], ["Pakse", 105.8, 15.1], ["Bangkok", 100.51, 13.75]], st: "289 741 868 1067-1068 1076-1078" },
+    LXG: { by: ["LAO"], rgb: [170, 64, 70], names: ["Lan Xang Krallığı", "Lan Xang Federasyonu", "Lan Xang Halk Cumhuriyeti", "Büyük Lan Xang"],
+      need: [["Vientiane", 102.6, 17.97], ["Pakse", 105.8, 15.1], ["Khorat", 102.1, 15], ["Chiang Mai", 98.98, 18.8]], st: "670 868-869 1068-1069" },
+    MLK: { by: ["MAL", "SNG", "BRN"], rgb: [200, 150, 50], names: ["Malakka Sultanlığı", "Malaya Federasyonu", "Malaya Halk Cumhuriyeti", "Büyük Malakka Sultanlığı"],
+      need: [["Kuala Lumpur", 101.69, 3.14], ["Singapur", 103.85, 1.29], ["Medan", 98.65, 3.58]], st: "333 336 1021 1023-1024 1048-1049 1059-1064" },
+    MLY: { by: ["MAL", "SNG", "BRN", "INS", "PHI", "TML"], after: ["MLK", "MAJ"], rgb: [188, 96, 56], names: ["Büyük Malay Krallığı", "Malay Milletleri Birliği", "Malay Sosyalist Birliği", "Büyük Malay İmparatorluğu"],
+      need: [["Kuala Lumpur", 101.69, 3.14], ["Singapur", 103.85, 1.29], ["Cakarta", 106.83, -6.17], ["Makassar", 119.45, -5.15], ["Manila", 120.98, 14.61], ["Davao", 125.6, 7.1]], st: "327 333-336 623-628 667-669 672-673 721 738 1021-1027 1047-1064" },
+    PAG: { by: ["BRM"], rgb: [150, 130, 56], names: ["Toungoo İmparatorluğu", "Büyük Burma Birliği", "Büyük Burma Halk Cumhuriyeti", "Büyük Pagan İmparatorluğu"],
+      need: [["Rangun", 96.16, 16.85], ["Mandalay", 96.08, 21.97], ["Akyab", 92.95, 20.2], ["Chiang Mai", 98.98, 18.8], ["Bangkok", 100.51, 13.75]], st: "288-289 640 869 993-999 1069 1076-1077" },
+    ASE: { ai: false, want: false, by: ["SIA", "VIN", "LAO", "CAM", "MAL", "SNG", "BRN", "INS", "PHI", "BRM", "TML"], after: ["HCF", "KHM", "LXG", "MLY", "MLK", "PAG", "BSI", "MAJ"], rgb: [38, 104, 150], names: ["Güneydoğu Asya Konfederasyonu", "Güneydoğu Asya Birliği", "Güneydoğu Asya Sosyalist Birliği", "Güneydoğu Asya İmparatorluğu"],
+      need: [["Bangkok", 100.51, 13.75], ["Hanoi", 105.85, 21.04], ["Rangun", 96.16, 16.85], ["Kuala Lumpur", 101.69, 3.14], ["Cakarta", 106.83, -6.17], ["Manila", 120.98, 14.61]], st: "286 288-289 327 333-336 623-628 640 667-673 721 724 738 741 868-869 993-999 1017 1021-1027 1047-1064 1066-1069 1076-1078" },
+    GNP: { by: ["NEP"], rgb: [188, 48, 74], names: ["Büyük Nepal Krallığı", "Büyük Nepal Cumhuriyeti", "Büyük Nepal Halk Cumhuriyeti", "Büyük Nepal"],
+      need: [["Katmandu", 85.31, 27.72], ["Gangtok", 88.6, 27.33], ["Dehradun", 78.05, 30.33]], st: "323" },
+    HIM: { by: ["NEP", "BHU", "TIB"], rgb: [110, 120, 170], names: ["Himalaya Krallığı", "Himalaya Birliği", "Himalaya Halk Cumhuriyeti", "Büyük Himalaya Devleti"],
+      need: [["Katmandu", 85.31, 27.72], ["Thimphu", 89.64, 27.47], ["Gangtok", 88.6, 27.33], ["Lhasa", 91.1, 29.65]], st: "322-324 434 601 757 985" },
+    TBT: { by: ["TIB"], rgb: [204, 136, 54], names: ["Tibet İmparatorluğu", "Büyük Tibet", "Büyük Tibet Halk Cumhuriyeti", "Büyük Tibet İmparatorluğu"],
+      need: [["Lhasa", 91.1, 29.65], ["Xining", 101.77, 36.62], ["Çamdo", 97.2, 31.1], ["Dunhuang", 94.7, 40.1], ["Kaşgar", 75.97, 39.48]], st: "322-324 434 601 604 751-755 757-758 985 1042" },
+    BNG: { by: ["BAN"], rgb: [40, 120, 84], names: ["Bengal Sultanlığı", "Birleşik Bengal", "Bengal Halk Cumhuriyeti", "Büyük Bengal"],
+      need: [["Dakka", 90.41, 23.73], ["Kalküta", 88.37, 22.57]], st: "430" },
+    CHO: { by: ["SRL", "MLD"], rgb: [206, 112, 48], names: ["Çola İmparatorluğu", "Çola Federasyonu", "Çola Halk Cumhuriyeti", "Büyük Çola İmparatorluğu"],
+      need: [["Kolombo", 79.86, 6.93], ["Madurai", 78.12, 9.92], ["Chennai", 80.28, 13.09]], st: "320 422-423 982" },
+    UCN: { by: ["GXC", "YUN", "SHX", "XSM", "SIK", "MAN"], when: () => Y1936, after: ["NZH"], rgb: [196, 160, 72], names: ["Çin Krallığı", "Birleşik Çin Cumhuriyeti", "Birleşik Çin Halk Cumhuriyeti", "Birleşik Çin Devleti"],
+      need: [["Pekin", 116.39, 39.9], ["Nankin", 118.78, 32.05], ["Şanghay", 121.43, 31.22], ["Wuhan", 114.27, 30.6], ["Kanton", 113.3, 23.1], ["Chongqing", 106.55, 29.55], ["Xi'an", 108.89, 34.28]], st: "283 325-326 591-600 602-603 605-611 613-616 620-622 728-729 744-754 756 1032-1041 1043-1046" },
+    NZH: { by: ["YUN"], rgb: [96, 140, 110], names: ["Nanzhao Krallığı", "Nanzhao Cumhuriyeti", "Nanzhao Halk Cumhuriyeti", "Büyük Nanzhao"],
+      need: [["Kunming", 102.7, 25.04], ["Dali", 100.2, 25.6], ["Guiyang", 106.7, 26.6], ["Chengdu", 104.07, 30.67]], st: "325 594 603 605 747-748 751-752 1037 1041" },
+    NYU: { by: ["GXC"], rgb: [150, 86, 60], names: ["Nanyue Krallığı", "Nanyue Federasyonu", "Nanyue Halk Cumhuriyeti", "Büyük Nanyue"],
+      need: [["Nanning", 108.32, 22.82], ["Kanton", 113.3, 23.1], ["Hanoi", 105.85, 21.04]], st: "326 591-594 599 671 728-729 1017 1033" },
+    UYG: { by: ["SIK"], rgb: [70, 150, 180], names: ["Uygur Kağanlığı", "Uygur Federasyonu", "Uygur Halk Cumhuriyeti", "Büyük Uygur Kağanlığı"],
+      need: [["Urumçi", 87.57, 43.81], ["Kaşgar", 75.97, 39.48], ["Dunhuang", 94.7, 40.1], ["Ulan Batur", 106.9, 47.9]], st: "287 586 589 604 617-619 732 755 759-760 818 1042" },
+    ANZ: { by: ["AST", "NZL"], rgb: [60, 96, 166], names: ["Avustralasya Krallığı", "Avustralasya Federasyonu", "Avustralasya Sosyalist Cumhuriyeti", "Büyük Avustralasya"],
+      need: [["Sidney", 151.21, -33.87], ["Melbourne", 144.97, -37.82], ["Perth", 115.84, -31.95], ["Auckland", 174.76, -36.85], ["Wellington", 174.78, -41.29]], st: "284-285 517-522 674 723 870-873 1074-1075 1079-1081" },
+    OKY: { by: ["AST", "NZL", "PNG", "FIJ", "SLB", "VAN", "SAM", "TON"], after: ["ANZ", "MLN", "PLY"], rgb: [38, 136, 160], names: ["Okyanusya Birliği", "Okyanusya Federasyonu", "Okyanusya Sosyalist Birliği", "Okyanusya İmparatorluğu"],
+      need: [["Sidney", 151.21, -33.87], ["Perth", 115.84, -31.95], ["Wellington", 174.78, -41.29], ["Port Moresby", 147.19, -9.46], ["Honiara", 160, -9.45], ["Suva", 178.44, -18.13]], st: "284-285 517-523 633-636 639 647 674 684 711 723 726-727 734 737 870-873 979 1070-1075 1079-1081" },
+    MLN: { by: ["PNG", "SLB", "VAN", "GNG"], rgb: [70, 130, 84], names: ["Melanezya Birliği", "Melanezya Federasyonu", "Melanezya Halk Birliği", "Büyük Melanezya"],
+      need: [["Port Moresby", 147.19, -9.46], ["Rabaul", 152.1, -4.3], ["Honiara", 160, -9.45], ["Port Vila", 168.3, -17.7]], st: "523 634-636 734 737 872 979 1070-1071 1073" },
+    PLY: { by: ["TON", "SAM", "FIJ", "TUV"], rgb: [40, 150, 150], names: ["Polinezya Krallığı", "Polinezya Birliği", "Polinezya Halk Birliği", "Büyük Tonga İmparatorluğu"],
+      need: [["Suva", 178.44, -18.13], ["Nuku'alofa", -175.2, -21.13], ["Apia", -171.75, -13.83]], st: "636 641 726 1072" },
+    MKR: { by: ["FSM", "PLU", "MHL", "KIR", "NRU"], rgb: [80, 140, 190], names: ["Mikronezya Birliği", "Mikronezya Federasyonu", "Mikronezya Halk Birliği", "Büyük Mikronezya"],
+      need: [["Palau", 134.5, 7.4], ["Truk", 151.8, 7.4], ["Tarawa", 173, 1.4]], st: "633 639 647 684 727" },
+    HSP: { by: ["HAI", "DOM"], rgb: [60, 90, 160], names: ["Hispanyola Krallığı", "Hispanyola Federasyonu", "Hispanyola Halk Cumhuriyeti", "Büyük Hispanyola"],
+      need: [["Port-au-Prince", -72.34, 18.54], ["Santo Domingo", -69.93, 18.47]], st: "318-319" },
+    WIF: { by: ["JAM", "TRI", "BRB", "ATG", "GRD", "LCA", "VCT", "DMA", "KNA", "BAH"], rgb: [36, 110, 150], names: ["Batı Hint Adaları Krallığı", "Batı Hint Adaları Federasyonu", "Batı Hint Adaları Halk Birliği", "Büyük Batı Hint Adaları"],
+      need: [["Kingston", -76.77, 17.98], ["Port of Spain", -61.52, 10.65], ["Bridgetown", -59.6, 13.15], ["Nassau", -77.4, 25.05]], st: "308 689-693" },
+    ANT: { by: ["CUB", "HAI", "DOM", "JAM"], after: ["HSP", "WIF"], rgb: [38, 140, 150], names: ["Antiller Konfederasyonu", "Antiller Federasyonu", "Antiller Sosyalist Birliği", "Karayip İmparatorluğu"],
+      need: [["Havana", -82.37, 23.13], ["Port-au-Prince", -72.34, 18.54], ["Santo Domingo", -69.93, 18.47], ["Kingston", -76.77, 17.98], ["San Juan", -66.13, 18.44]], st: "308 315 318-319 686 689-693" },
+    CLE: { by: ["CHL"], rgb: [186, 58, 64], names: ["Büyük Şili Krallığı", "Büyük Şili", "Büyük Şili Sosyalist Cumhuriyeti", "Büyük Şili Devleti"],
+      need: [["Santiago", -70.65, -33.44], ["Antofagasta", -70.35, -23.65], ["Mendoza", -68.8, -32.9], ["Rio Gallegos", -69.3, -51.6], ["La Paz", -68.15, -16.5]], st: "270 279 506-507 511 949-952 954-955" },
+    GUY: { by: ["GYA", "SUR"], rgb: [80, 150, 80], names: ["Guyana Krallığı", "Guyana Federasyonu", "Guyana Sosyalist Birliği", "Büyük Guyana"],
+      need: [["Georgetown", -58.17, 6.8], ["Paramaribo", -55.17, 5.84], ["Cayenne", -52.3, 4.85]], st: "309-310 687" },
+    LTB: { ai: false, want: false, by: ["ARG", "BOL", "BRA", "CHL", "COL", "COS", "CUB", "DOM", "ECU", "GUA", "HON", "HAI", "MEX", "NIC", "PAN", "PRU", "PAR", "ELS", "URG", "VEN"], after: ["GCO", "UCA", "LAP", "GAB", "PBK", "INK", "ANT", "HSP", "CLE"], rgb: [44, 132, 96], names: ["Latin Amerika Konfederasyonu", "Latin Amerika Birliği", "Latin Amerika Sosyalist Birliği", "Latin Amerika İmparatorluğu"],
+      need: [["Meksiko", -99.13, 19.44], ["Havana", -82.37, 23.13], ["Guatemala", -90.51, 14.63], ["Bogota", -74.07, 4.71], ["Karakas", -66.9, 10.45], ["Lima", -77.05, -12.05], ["Santiago", -70.65, -33.44], ["Buenos Aires", -58.43, -34.61], ["Rio de Janeiro", -43.21, -22.91]], st: "270 277-280 300-307 312-319 474-512 649 685-686 688-689 691 935-947 949-969" },
   };
+  // The steps (30 December 2026): a country that could found one of these smaller ones founds it first, and the way to the
+  // bigger opens (formLock). Only pairs whose smaller one lies inside the bigger one's lands, so a step asks for no other ground.
+  const FORM_STEPS = { OTT: ["MIS"], KAN: ["OTT"], TRN: ["ORA"], BTR: ["IRR"], ROM: ["IRR"], NAP: ["GAL"], FRK: ["GAL"], MEU: ["KAI"], BYZ: ["MEG"], MKD: ["BYZ"], INT: ["PLC"], AUH: ["BMA"], DAC: ["BRO"], PSL: ["YUG", "KVR"],
+    TNG: ["HAN"], ASY: ["GEA", "QNG", "TNG"], NAU: ["GAM"], PAM: ["NAU"], RUE: ["USR"], ARB: ["KRF"], ABB: ["ARB"], INK: ["PBK"], GAB: ["BRI", "LAP"], MAU: ["BAB"] };
+  for (const [id, l] of Object.entries(FORM_STEPS)) FORMS[id].after = l;
   const FORM_IDEO = { taf: 0, dem: 1, kom: 2, fas: 3 };
   const formName = (id, ideo) => FORMS[id].names[FORM_IDEO[ideo] ?? 0];
   const formFlag = (id) => FLAGX?.form?.[FORMS[id].flag || id];
@@ -8305,16 +8481,24 @@
       stateMid = [...x].map((v, st) => (st && n[st] ? [v / n[st], y[st] / n[st]] : null));
     }
     m = new Uint8Array(STATES.length + 1);
-    stateMid.forEach((p, st) => { if (p && !FORMS[id].not?.includes(STATES[st - 1].name) && FORMS[id].area.some(([w, s, e, n]) => p[0] >= w && p[0] <= e && p[1] >= s && p[1] <= n)) m[st] = 1; });
+    if (FORMS[id].st != null) {
+      const has = new Set(); for (const w of FORMS[id].st.split(" ").filter(Boolean)) { const [a, b = a] = w.split("-").map(Number); for (let k = a; k <= b; k++) has.add(k); }
+      STATES.forEach((S, n) => { if (has.has(S.id)) m[n + 1] = 1; }); for (const p of formSpots(id)) m[stateOf[p.i]] = 1;
+    } else stateMid.forEach((p, st) => { if (p && !FORMS[id].not?.includes(STATES[st - 1].name) && FORMS[id].area.some(([w, s, e, n]) => p[0] >= w && p[0] <= e && p[1] >= s && p[1] <= n)) m[st] = 1; });
     formAreaMem.set(id, m); return m;
   }
   const formHas = (c, i) => { const o = C[own[i]], h = C[ctrl[i]], us = (x) => !!x && (x === c || x.overlord === c.k); return us(o) && us(h); };
   const formState = (c, id) => { const s = formSpots(id), lack = s.filter((p) => !formHas(c, p.i)); return { all: s.length, lack, ready: s.length > 0 && !lack.length }; };
-  const formsOf = (c) => (!c?.alive || c.exile || c.overlord ? [] : Object.keys(FORMS).filter((id) => FORMS[id].by.includes(c.tag) && c.form !== id && (FORMS[id].when?.() ?? true) && !C.some((x) => x?.alive && x.form === id)));
+  // (not those it has founded already, nor the steps below them: c.formed is every one it ever founded)
+  const formPast = (c) => { const s = new Set(), go = (id) => { if (FORMS[id] && !s.has(id)) { s.add(id); for (const x of FORMS[id].after || []) go(x); } }; for (const id of c.formed || []) go(id); if (c.form) go(c.form); return s; };
+  const formOpen = (c, id) => FORMS[id].by.includes(c.tag) && (FORMS[id].when?.() ?? true) && !C.some((x) => x?.alive && x !== c && x.form === id);
+  const formsOf = (c) => { if (!c?.alive || c.exile || c.overlord) return []; const past = formPast(c); return Object.keys(FORMS).filter((id) => formOpen(c, id) && !past.has(id)); };
+  // The steps it must found first: none if it has founded one of them, or can found none of them (another country is one, or they are not its own).
+  function formLock(c, id) { const l = FORMS[id].after; if (!l) return []; const past = formPast(c); return l.some((x) => past.has(x)) ? [] : l.filter((x) => formOpen(c, x)); }
   const formReadyAi = (c, id) => { const s = formState(c, id); return s.all > 0 && s.lack.length <= s.all >> 2; };
-  const readyForms = (c) => formsOf(c).filter((id) => formState(c, id).ready);
+  const readyForms = (c) => formsOf(c).filter((id) => formState(c, id).ready && !formLock(c, id).length);
   // (how much more an AI country wants a war on b: it holds a town of a country a could found)
-  const formWant = (a, b) => (formsOf(a).some((id) => formState(a, id).lack.some((p) => own[p.i] === b.k)) ? 2.5 : 1);
+  const formWant = (a, b) => (formsOf(a).some((id) => FORMS[id].want !== false && formState(a, id).lack.some((p) => own[p.i] === b.k)) ? 2.5 : 1);
   // (its colour, flag and name: those of the country founded, or, for one that has founded none, as in a save loaded over it, its own)
   function formLook(c) {
     c.look0 ||= { rgb: c.rgb, color: c.color };
@@ -8341,7 +8525,7 @@
     return n;
   }
   function foundCountry(c, id) {
-    const was = c.name; c.form = id; formLook(c); formCores(c); occupationIndustry();
+    const was = c.name; c.form = id; (c.formed ||= []).includes(id) || c.formed.push(id); formLook(c); formCores(c); occupationIndustry();
     raiseTension(3); if (c === player) addThreat(4);
     updateNames(true); layoutNames(); ownStamp = 0;
     news(`${c.name} kuruldu`, c === player ? `${was} artık ${c.name}. Bu ülkenin tarihî topraklarındaki eyaletleriniz öz toprağınız oldu: insan gücünü ve fabrikalarını tam veriyor. Oralarda sonradan alacağınız yerler de barıştan sonra öz toprağınız olur.`
@@ -8350,25 +8534,131 @@
     return true;
   }
   // Every month the AI's; every week, if ground has changed owners, the new ground of the countries founded.
-  function formsMonthly() { for (const c of C.slice(1)) if (c.alive && c !== player && !c.form) { const id = formsOf(c).find((x) => FORMS[x].ai !== false && formReadyAi(c, x)); if (id) foundCountry(c, id); } }
+  // (one that has founded a country goes on only up the steps from it, to the bigger one it leads to)
+  function formsMonthly() { for (const c of C.slice(1)) if (c.alive && c !== player) { const id = formsOf(c).find((x) => FORMS[x].ai !== false && (!c.form || FORMS[x].after?.includes(c.form)) && formReadyAi(c, x) && !formLock(c, x).length); if (id) foundCountry(c, id); } }
   let ownStamp = 0;
   function formsWeekly() { if (ownStamp === ownChanges) return; ownStamp = ownChanges; for (const c of C.slice(1)) if (c.alive && c.form) formCores(c); }
   // (in the player's own Diplomasi panel: what it could found, the towns it lacks, the button)
   function refreshForms(c, body) {
-    const sec = body.querySelector(".formsec"), ids = c === player ? formsOf(c) : [], st = ids.map((id) => formState(c, id));
-    sec.hidden = !ids.length; if (!ids.length) return;
-    const box = sec.querySelector(".forms"), sig = ids.map((id, n) => id + st[n].lack.map((p) => p.name)).join("|") + c.ideo;
+    const sec = body.querySelector(".formsec"), rows = (c === player ? formsOf(c) : []).map((id) => ({ id, ...formState(c, id), lock: formLock(c, id) }));
+    formShowFresh();
+    sec.hidden = !rows.length; if (!rows.length) return;
+    const have = (r) => (r.all ? 1 - r.lack.length / r.all : 0);          // (those it can found first, then the nearest to done, the locked ones last)
+    rows.sort((a, b) => !!a.lock.length - !!b.lock.length || have(b) - have(a));
+    const box = sec.querySelector(".forms"), sig = rows.map((r) => r.id + r.lock + ":" + r.lack.map((p) => p.name)).join("|") + c.ideo + "|" + (formShow?.id || "");
     if (box.dataset.sig === sig) return; box.dataset.sig = sig; box.innerHTML = "";
-    ids.forEach((id, n) => {
-      const { all, lack, ready } = st[n], d = document.createElement("div"); d.className = "formrow";
-      d.innerHTML = `<div class="flag"></div><div><b></b><span class="sbar"><i style="width:${((all - lack.length) / all) * 100}%"></i></span><small>${all - lack.length}/${all} şehir</small></div><button class="btn${ready ? " gold" : ""}"${ready ? "" : " disabled"}>Kur</button><p></p>`;
+    for (const { id, all, lack, ready, lock } of rows) {
+      const go = ready && !lock.length, d = document.createElement("div"); d.className = "formrow" + (lock.length ? " locked" : "");
+      d.innerHTML = `<div class="flag"></div><div><b></b><span class="sbar"><i style="width:${((all - lack.length) / all) * 100}%"></i></span><small>${all - lack.length}/${all} şehir</small><button class="townlink formmap">${formShow?.id === id ? "haritadan kaldır" : "haritada göster"}</button></div><button class="btn${go ? " gold" : ""}"${go ? "" : " disabled"}>Kur</button><p></p>`;
       formFlagEl(d.querySelector(".flag"), id, c.ideo); d.querySelector("b").textContent = formName(id, c.ideo);
-      const p = d.querySelector("p"); p.append(ready ? "Bütün şehirler sizin. Şimdi kurabilirsiniz." : "Eksik: ");
+      d.querySelector(".formmap").addEventListener("click", () => showForm(formShow?.id === id ? null : id));
+      const p = d.querySelector("p");
+      if (lock.length) { const w = document.createElement("span"); w.className = "formlock"; w.textContent = `Önce kurun: ${lock.map((x) => formName(x, c.ideo)).join(" ya da ")}.`; p.append(w, " "); }
+      p.append(go ? "Bütün şehirler sizin. Şimdi kurabilirsiniz." : ready ? "Bütün şehirler sizin." : "Eksik: ");
       lack.forEach((q, m) => { const b = document.createElement("button"); b.className = "townlink"; b.textContent = q.name; b.title = `${q.name}: ${C[own[q.i]]?.name || "sahipsiz"}${own[q.i] === c.k ? " (işgal altında)" : ctrl[q.i] === c.k ? " (işgalinizde: barışta alın)" : ""}. Haritada göster`; b.addEventListener("click", () => flyToCell(q.i)); const w = document.createElement("span"); w.append(b, m < lack.length - 1 ? "," : ""); p.append(w, " "); });
-      d.querySelector(".btn").addEventListener("click", () => { if (formState(c, id).ready) foundCountry(c, id); });
+      d.querySelector(".btn").addEventListener("click", () => { if (formState(c, id).ready && !formLock(c, id).length) { if (formShow) showForm(null); foundCountry(c, id); } });
       box.append(d);
-    });
+    }
   }
+
+  // ---- a historical country's lands on the map ("haritada göster" in its row): a layer of its own over the countries'
+  // colours, there only while one is shown: the player's part green, the missing part red and hatched, a gold line around,
+  // the rest of the land darkened; its towns by name on the counters' canvas; a bar at the top with its name and "Kapat".
+  let formShow = null;                   // { id, stamp, mask, fresh }
+  function formMask(id) {                // (for each cell: in its lands, and the player's; a little out to sea, the water layer cuts it at the coast)
+    const area = formArea(id), m = new Uint8Array(N * 2), mine = new Map();
+    const us = (i) => { const q = own[i] * 256 + ctrl[i]; let v = mine.get(q); if (v === undefined) mine.set(q, (v = formHas(player, i) ? 255 : 0)); return v; };
+    let edge = [];
+    for (const i of landIdx) if (area[stateOf[i]]) { m[i * 2] = 255; m[i * 2 + 1] = us(i); edge.push(i); }
+    for (let r = 0; r < 3; r++) {
+      const next = [];
+      for (const i of edge) { const x = i % W; for (const j of [i - x + ((x + 1) % W), i - x + ((x + W - 1) % W), i - W, i + W]) if (j >= 0 && j < N && !(flags[j] & 1) && !m[j * 2]) { m[j * 2] = 255; m[j * 2 + 1] = m[i * 2 + 1]; next.push(j); } }
+      edge = next;
+    }
+    return m;
+  }
+  function formLayer() {
+    const VS = `#version 300 es
+      in vec2 a_pos; uniform mat4 u_matrix; out vec2 v_merc;
+      void main() { v_merc = a_pos; gl_Position = u_matrix * vec4(a_pos, 0.0, 1.0); }`;
+    const FS = `#version 300 es
+      precision highp float; uniform sampler2D u_m; uniform vec2 u_size; uniform vec3 u_grid; uniform float u_px; in vec2 v_merc; out vec4 frag;
+      void main() {
+        float ym = 3.14159265 * (1.0 - 2.0 * v_merc.y), lat = (atan(exp(ym / 1.25)) - 0.78539816) / 0.4, md = 57.2957795 * log(tan(0.78539816 + 0.5 * lat));   // (as the countries' layer: map y -> grid row)
+        vec2 p = vec2((v_merc.x * 360.0 - 180.0 - u_grid.x) / u_grid.z, (u_grid.y - md) / u_grid.z), w = fwidth(p);
+        if (p.y < 0.0 || p.y > u_size.y) discard;
+        float s = max(0.75, max(w.x, w.y) * 0.75); vec2 v = vec2(0.0); float t = 0.0;                     // (smoothed over the cells: no steps along the edge)
+        for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) { vec2 d = vec2(i, j); float g = exp(-dot(d, d) * 0.4); v += g * texture(u_m, (p + d * s) / u_size).rg; t += g; }
+        v /= t; float a = v.r, o = v.g / max(a, 0.001), fa = max(fwidth(a), 0.0005), fo = max(fwidth(o), 0.0005);
+        float in_ = smoothstep(0.5 - fa, 0.5 + fa, a), my = smoothstep(0.5 - fo, 0.5 + fo, o);
+        float line = 1.0 - smoothstep(1.1, 2.3, abs(a - 0.5) / fa), hatch = smoothstep(0.35, 0.6, abs(fract((gl_FragCoord.x + gl_FragCoord.y) / (11.0 * u_px)) - 0.5) * 2.0);
+        vec4 miss = mix(vec4(0.74, 0.20, 0.15, 0.50), vec4(0.94, 0.42, 0.32, 0.64), hatch), c = mix(miss, vec4(0.30, 0.66, 0.30, 0.60), my);
+        c = mix(vec4(0.04, 0.05, 0.06, 0.52), c, in_); c = mix(c, vec4(0.97, 0.83, 0.45, 0.95), line);
+        frag = vec4(c.rgb * c.a, c.a);
+      }`;
+    let prog, vbo, tex, loc = {};
+    const upload = (gl) => {
+      const keep = [gl.UNPACK_FLIP_Y_WEBGL, gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, gl.UNPACK_ALIGNMENT].map((q) => [q, gl.getParameter(q)]); for (const [q] of keep) gl.pixelStorei(q, q === gl.UNPACK_ALIGNMENT ? 1 : false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, W, H, 0, gl.RG, gl.UNSIGNED_BYTE, formShow.mask); for (const [q, v] of keep) gl.pixelStorei(q, v);
+    };
+    return {
+      id: "formshow", type: "custom", renderingMode: "2d",
+      onAdd(m, gl) {
+        const sh = (t, src) => { const q = gl.createShader(t); gl.shaderSource(q, src); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(q)); return q; };
+        prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+        for (const n of ["u_matrix", "u_m", "u_size", "u_grid", "u_px"]) loc[n] = gl.getUniformLocation(prog, n); loc.a_pos = gl.getAttribLocation(prog, "a_pos");
+        const [[lonW, latN], , [lonE, latS]] = G.coordinates, nw = maplibregl.MercatorCoordinate.fromLngLat(toMap(lonW, latN)), se = maplibregl.MercatorCoordinate.fromLngLat(toMap(lonE, latS));
+        vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([nw.x, nw.y, se.x, nw.y, nw.x, se.y, se.x, se.y]), gl.STATIC_DRAW);
+        tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+        for (const [q, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, q, v);
+      },
+      render(gl, args) {
+        if (!formShow) return;
+        gl.useProgram(prog); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); if (formShow.fresh) { formShow.fresh = false; upload(gl); }
+        gl.uniform1i(loc.u_m, 0); gl.uniform2f(loc.u_size, W, H); gl.uniform3f(loc.u_grid, G.lon0, G.y1, G.cellDeg); gl.uniform1f(loc.u_px, devicePixelRatio || 1);
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.enableVertexAttribArray(loc.a_pos); gl.vertexAttribPointer(loc.a_pos, 2, gl.FLOAT, false, 0, 0);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        const mtx = args.defaultProjectionData?.mainMatrix || args.modelViewProjectionMatrix || args;
+        for (const dx of [-1, 0, 1]) { const m = Float32Array.from(mtx); for (let q = 0; q < 4; q++) m[12 + q] = mtx[12 + q] + dx * mtx[q]; gl.uniformMatrix4fv(loc.u_matrix, false, m); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+        gl.disableVertexAttribArray(loc.a_pos);
+      },
+      onRemove(m, gl) { gl.deleteTexture(tex); gl.deleteBuffer(vbo); gl.deleteProgram(prog); },
+    };
+  }
+  function showForm(id) {                // (null: none; the camera takes in its lands beside the panel)
+    if (!id && !formShow) return;
+    formShow = id ? { id, c: player, stamp: ownChanges, mask: formMask(id), fresh: true } : null;
+    try {
+      if (map.getLayer("formshow")) map.removeLayer("formshow");
+      if (formShow && glLayer.ok) map.addLayer(formLayer(), "shade");
+    } catch (e) { console.warn(e); }
+    if (id) {
+      const area = formArea(id), cells = landIdx.filter((i) => area[stateOf[i]]), ref = cLon[formSpots(id)[0]?.i ?? cells[0]]; let lo0 = Infinity, lo1 = -Infinity, la0 = Infinity, la1 = -Infinity;
+      for (const i of cells) { let lo = cLon[i]; lo -= Math.round((lo - ref) / 360) * 360; lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); la0 = Math.min(la0, cLat[i]); la1 = Math.max(la1, cLat[i]); }
+      if (cells.length) map.fitBounds([toMap(lo0, la0), toMap(lo1, la1)], { padding: innerWidth > 1100 ? { top: 130, bottom: 110, left: 500, right: 70 } : { top: 130, bottom: 60, left: 30, right: 30 }, maxZoom: 6.5, duration: 900 });
+    }
+    formBar(); if (player && panelCountry === player && el("side").dataset.p === "diplomacy" && !el("side").hidden) refreshForms(player, el("sideBody"));
+    map.triggerRepaint();
+  }
+  function formBar() {
+    const b = el("formbar"); b.hidden = !formShow; document.body.classList.toggle("form-shown", !!formShow); if (!formShow) return;
+    const { all, lack } = formState(player, formShow.id); formFlagEl(b.querySelector(".flag"), formShow.id, player.ideo);
+    b.querySelector("b").textContent = formName(formShow.id, player.ideo); b.querySelector("small").textContent = `${all - lack.length}/${all} şehir sizin`;
+  }
+  function formShowFresh() { if (formShow && formShow.c !== player) { showForm(null); return; } if (formShow && formShow.stamp !== ownChanges) { formShow.stamp = ownChanges; formShow.mask = formMask(formShow.id); formShow.fresh = true; formBar(); map.triggerRepaint(); } }
+  function drawFormTowns(toScreen, w, h) {
+    uctx.font = `600 13px "IBM Plex Sans Condensed", "Arial Narrow", sans-serif`; uctx.textBaseline = "middle"; uctx.textAlign = "left"; uctx.globalAlpha = 1; uctx.lineJoin = "round";
+    const put = [];                      // (each name right of its town, or left, over or under it where another's stands)
+    for (const p of formSpots(formShow.id)) {
+      const [x, y] = toScreen(...cellMerc(p.i)); if (x < -90 || y < -20 || x > w + 20 || y > h + 20) continue;
+      const ok = formHas(player, p.i), tw = uctx.measureText(p.name).width;
+      const at = [[x + 7, y - 10], [x - tw - 19, y - 10], [x - tw / 2 - 6, y - 30], [x - tw / 2 - 6, y + 9]], b = at.find(([u, v]) => !put.some((q) => u < q[0] + q[2] && u + tw + 12 > q[0] && v < q[1] + 20 && v + 20 > q[1])) || at[0]; put.push([...b, tw + 12]);
+      uctx.fillStyle = "rgba(18, 20, 16, 0.88)"; uctx.fillRect(b[0], b[1], tw + 12, 20); uctx.fillStyle = ok ? "#D6F0C4" : "#FFD9CC"; uctx.fillText(p.name, b[0] + 6, b[1] + 10.5);
+      uctx.beginPath(); uctx.arc(x, y, 5, 0, Math.PI * 2); uctx.fillStyle = ok ? "#6FBF4A" : "#E0543C"; uctx.fill(); uctx.lineWidth = 2; uctx.strokeStyle = "#16180F"; uctx.stroke();
+    }
+  }
+  el("formbar").querySelector("button").addEventListener("click", () => showForm(null));
 
   // ================================================================ event windows
   let autoEvents = false;               // tests: pick the first option of every window
@@ -8519,6 +8809,7 @@
     if (e.code === "Escape" && !el("divd").hidden) { closeDesigner(); return; }
     if (e.code === "Escape" && !el("research").hidden) { toggleResearch(false); return; }
     if (e.code === "Escape" && cmdOn()) { toggleCmd(false); return; }
+    if (e.code === "Escape" && formShow) { showForm(null); return; }
     if (e.code === "Escape") {
       if (drag) { drag = null; el("selbox").hidden = true; map.triggerRepaint(); }
       else if (tool) cancelTool(); else if (navSel) selectFleet(null); else if (liveSel().size || plans.sel) clearSel(); else closePanel();
@@ -9170,6 +9461,7 @@
   // ---- side panels
   let panelCountry = null;
   function openPanel(p, country = null) {
+    if (formShow && (p !== "diplomacy" || (country && country !== player))) showForm(null);
     const side = el("side"), body = el("sideBody");
     side.dataset.p = p; side.hidden = false;
     for (const b of el("menu").children) b.setAttribute("aria-pressed", String(b.dataset.p === p));
@@ -9183,7 +9475,7 @@
     if (p === "news") buildNews();
     if (p === "game") buildGameMenu();
   }
-  function closePanel() { setBuildMode(false); el("side").hidden = true; el("side").dataset.p = ""; for (const b of el("menu").children) b.setAttribute("aria-pressed", "false"); }
+  function closePanel() { showForm(null); setBuildMode(false); el("side").hidden = true; el("side").dataset.p = ""; for (const b of el("menu").children) b.setAttribute("aria-pressed", "false"); }
   el("sideClose").addEventListener("click", closePanel);
   const togglePanel = (p) => (el("side").dataset.p === p && !el("side").hidden ? closePanel() : openPanel(p));
   for (const b of el("menu").children) b.addEventListener("click", () => (b.dataset.p === "research" ? toggleResearch() : togglePanel(b.dataset.p)));
@@ -9208,7 +9500,7 @@
       <div class="sec aid" hidden><p class="h">Yardım</p><div class="row aidacts"></div><p class="note aidwhy"></p></div>
       <div class="sec pol"><p class="h">Halkın desteği</p><div class="ideobar"></div><div class="ideokey"></div></div>
       <div class="sec polme" hidden><p class="h">Siyaset</p><ul class="fx"></ul><small class="lbl">Rejimler ve propaganda</small><div class="props"></div><div class="peek"></div><p class="note propwhy"></p></div>
-      <div class="sec formsec" hidden><p class="h">Tarihî ülke kur</p><p class="note">Şehirlerin hepsi sizin ya da kuklanızın toprağı olmalı; işgal yetmez, barışta almanız gerekir. Kurunca adınız, bayrağınız ve renginiz değişir, o ülkenin tarihî toprakları öz toprağınız olur: insan gücünü ve fabrikalarını tam verir.</p><div class="forms"></div></div>
+      <div class="sec formsec" hidden><p class="h">Tarihî ülke kur</p><p class="note">Şehirlerin hepsi sizin ya da kuklanızın toprağı olmalı; işgal yetmez, barışta almanız gerekir. Kurunca adınız, bayrağınız ve renginiz değişir, o ülkenin tarihî toprakları öz toprağınız olur: insan gücünü ve fabrikalarını tam verir. Bazı büyük ülkelerin yolu, önce küçüğünü kurunca açılır.</p><div class="forms"></div></div>
       <p class="note tens"></p>`;
     refreshDiplomacy();
   }
@@ -16510,9 +16802,10 @@
     if (flagAtlas.complete && flagAtlas.naturalWidth && !startView) drawCounters(toScreen, w, h, z, ws, fw, fh, cols, pm ? null : cm, far);
     if (player && drawFleets(toScreen, w, h, z, cols)) moving = true;
     if (railOver) { railOver(); railOver = null; }
-    if (!startView || startView === "ulke") drawCities(toScreen, w, h, z);                     // (over the divisions, which stand in the towns)
-    if (!startView || startView === "ulke") drawCapitals(toScreen, w, h, z);
+    if ((!startView || startView === "ulke") && !formShow) drawCities(toScreen, w, h, z);                     // (over the divisions, which stand in the towns)
+    if ((!startView || startView === "ulke") && !formShow) drawCapitals(toScreen, w, h, z);
     if (player) drawOrders(toScreen, fw);
+    if (player && formShow) drawFormTowns(toScreen, w, h);
     if (orderFlash) {                                  // where an order was given: a ring that widens and fades
       const f = (now - orderFlash.t0) / 650;
       if (f >= 1) orderFlash = null;
@@ -18186,7 +18479,7 @@
     if (!again || !ended) { chronDaily(true); ended = { h: hours, s: endStats() }; }
     endOn = endPaint = true; holdSpeed(); closePanel(); cancelTool(); clearSel(); toggleResearch(false);
     if (!again) save("auto");
-    const s = ended.s, box = el("ending"); box.innerHTML = ""; box.className = "endg"; box.dataset.ideo = player.ideo; box.hidden = false; document.body.classList.add("ending");
+    showForm(null); const s = ended.s, box = el("ending"); box.innerHTML = ""; box.className = "endg"; box.dataset.ideo = player.ideo; box.hidden = false; document.body.classList.add("ending");
     resetCellTex(); fullPaint = true; dirty = true; musicEnd = END_MUSIC[player.ideo]; if (actx) playTrack(musicEnd);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, view = { center: toMap(player.capCell >= 0 ? cLon[player.capCell] : 10, 22), zoom: Math.max(1.3, Math.log2(innerWidth / 512)), pitch: 0, bearing: 0 };
     if (still) map.jumpTo(view); else map.flyTo({ ...view, duration: 4600, essential: true });
@@ -18577,7 +18870,7 @@
           tpls: c.tpls, tplNext: c.tplNext, medOn: !!c._medOn, atOn: !!c._atOn, nq: c.nq || [],
           tplUnits: c === player ? null : (() => { const m = {}; for (const u of armies.get(c.k)?.units || []) if (!u.dying) m[u.tpl ?? 0] = (m[u.tpl ?? 0] || 0) + 1; return m; })(),
           divs: c.divs, divs0: c.divs0, rifles: c.rifles, threat: c.threat || 0, train: c.train, cutTotal: c.cutTotal, patron: c.patron || 0,
-          form: c.form || undefined, manX: c.manX || undefined, ideo: c.ideo, support: c.support.map((v) => Math.round(v * 100) / 100), purge: c.purge || 0, prop: c.prop || null, path: c.path || null, pathAt: c.pathAt || 0,
+          form: c.form || undefined, formed: c.formed?.length ? c.formed : undefined, manX: c.manX || undefined, ideo: c.ideo, support: c.support.map((v) => Math.round(v * 100) / 100), purge: c.purge || 0, prop: c.prop || null, path: c.path || null, pathAt: c.pathAt || 0,
           lend: c.lend ? C[c.lend].tag : null, volIn: Object.fromEntries(Object.entries(c.volIn || {}).map(([k, n]) => [C[k].tag, n])),
           pop: c.pop, law: c.law, lost: c.lost, lawDay: c.lawDay, capCell: c.capCell, capLost: !!c.capLost, exile: !!c.exile, aid: c.aid || 0, bonus: c.bonus || 1, wars: [...c.wars].map((k) => C[k].tag), faction: c.faction, alive: c.alive,
           helpTo: (c.helpTo || []).map((h) => [C[h.host].tag, C[h.enemy].tag, Math.round(h.men)]), hosts: [...(c.hosts || [])].map(([o, until]) => [C[o].tag, until]),
@@ -18628,7 +18921,7 @@
                          ideo: s.ideo ?? c.ideo, support: s.support ?? c.support, purge: s.purge ?? c.purge, prop: s.prop ?? null, path: s.path || null, pathAt: s.pathAt || 0,
                          lend: s.lend && T(s.lend) ? T(s.lend).k : 0, volIn: Object.fromEntries(Object.entries(s.volIn || {}).filter(([t]) => T(t)).map(([t, n]) => [T(t).k, n])),
                          bonus: s.bonus || 1, faction: s.faction, alive: s.alive, patron: s.patron || 0, train: s.train || 0, cutDebt: 0, cutNews: 0, cutTotal: s.cutTotal || 0 });
-      c.form = FORMS[s.form] ? s.form : null; c.manX = s.manX || 0; formLook(c);
+      c.form = FORMS[s.form] ? s.form : null; c.formed = (s.formed || (c.form ? [c.form] : [])).filter((x) => FORMS[x]); c.manX = s.manX || 0; formLook(c);
       if (s.divs == null) {                      // a save from before divisions: its spare equipment is the rifle depot
         c.rifles = Math.max(0, s.equipment - s.troops); c.equipment = Math.min(s.equipment, s.troops);
         c.divs = s.troops > 0 ? Math.max(1, Math.ceil(s.troops / DIV_MEN)) : 0;
@@ -18710,7 +19003,7 @@
     casPair.fill(0); for (const [i, v] of data.cas || []) casPair[i] = v;
     dipCards.length = 0; for (const [t, title, text, pic, when] of data.cards || []) if (T(t)) dipCards.push({ id: ++dipCardId, k: T(t).k, title, text, pic, when });   // (the diplomatic cards not yet clicked; none in a save from before 24 November 2026)
     casBase = data.casBase && T(data.casBase[0]) ? [T(data.casBase[0]).k, data.casBase[1], data.casBase[2]] : null;
-    cmdUsed = !!data.cmd; ffUntil = 0; cheat.build = cheat.train = cheat.res = false; cmdTarget = null; ownStamp = 0; if (cmdOn()) toggleCmd(false);
+    cmdUsed = !!data.cmd; ffUntil = 0; cheat.build = cheat.train = cheat.res = false; cmdTarget = null; ownStamp = 0; if (cmdOn()) toggleCmd(false); showForm(null);
     histMode = false;
     difficulty = DIFFS[data.diff] ? data.diff : "normal";
     hours = data.hours; fired.clear(); data.fired.forEach((f) => fired.add(f)); Object.assign(flags_, data.flags);
@@ -18762,7 +19055,7 @@
     end: { show: () => theEnd(true), close: endClose, won: worldWon, left: () => worldLeft().map((c) => c.tag), stats: endStats, title: () => endTitle(endStats()), get on() { return endOn; }, get ended() { return ended; }, set ended(v) { ended = v; }, get chron() { return chron; }, get film() { return endFilm; }, daily: chronDaily,
       film0: () => { const cur = new Uint8Array(chron.cur.length); for (const x of [chron.base, ...chron.fr.map((f) => f[1])]) filmApply(cur, getNums(x)); return cur.every((v, n) => v === chron.cur[n]); }, annex: (a, b, c) => annex(a, b, c), puppet: (a, b) => makePuppet(T(a), T(b)) },
     choose: (tag) => { choose(T(tag)); start(T(tag)); },
-    forms: { all: () => Object.keys(FORMS), stateOf: (n) => { const r = cityRows.find((x) => x[0] === n); return stateOf[cellAt(r[1], r[2])]; }, nextTech: () => TECHS.find((t) => !techBlock(player, t) && !player.rs.some((x) => x?.id === t.id))?.id, of: (t) => formsOf(T(t)), state: (t, id) => { const s = formState(T(t), id); return { all: s.all, lack: s.lack.map((p) => [p.name, C[own[p.i]]?.tag, C[ctrl[p.i]]?.tag]), ready: s.ready }; }, spots: (id) => formSpots(id).map((p) => [p.name, STATES[stateOf[p.i] - 1]?.name, C[own[p.i]]?.tag]), area: (id) => [...formArea(id)].flatMap((v, st) => (v ? [STATES[st - 1].name] : [])), found: (t, id) => foundCountry(T(t), id), monthly: () => formsMonthly(), weekly: () => { ownStamp = 0; formsWeekly(); }, core: (t) => { let n = 0; for (const i of landIdx) if (core[i] === T(t).k) n++; return n; } },
+    forms: { all: () => Object.keys(FORMS), stateOf: (n) => { const r = cityRows.find((x) => x[0] === n); return stateOf[cellAt(r[1], r[2])]; }, nextTech: () => TECHS.find((t) => !techBlock(player, t) && !player.rs.some((x) => x?.id === t.id))?.id, of: (t) => formsOf(T(t)), state: (t, id) => { const s = formState(T(t), id); return { all: s.all, lack: s.lack.map((p) => [p.name, C[own[p.i]]?.tag, C[ctrl[p.i]]?.tag]), ready: s.ready }; }, spots: (id) => formSpots(id).map((p) => [p.name, STATES[stateOf[p.i] - 1]?.name, C[own[p.i]]?.tag]), area: (id) => [...formArea(id)].flatMap((v, st) => (v ? [STATES[st - 1].name] : [])), found: (t, id) => foundCountry(T(t), id), monthly: () => formsMonthly(), weekly: () => { ownStamp = 0; formsWeekly(); }, lock: (t, id) => formLock(T(t), id), ready: (t) => readyForms(T(t)), show: (id) => showForm(id), shown: () => formShow?.id || null, steps: () => Object.fromEntries(Object.entries(FORMS).filter(([, F]) => F.after).map(([id, F]) => [id, F.after])), core: (t) => { let n = 0; for (const i of landIdx) if (core[i] === T(t).k) n++; return n; } },
     cmd: (l) => cmdRun(l), cheat, ffLeft: () => ffUntil, takeCells: (id, t) => { for (const p of formSpots(id)) for (const i of landIdx) if (stateOf[i] === stateOf[p.i]) take(i, T(t).k); cmdAfter(); },
     // (redeploying every 6 game hours, as the frames do while playing)
     advanceDays: (d) => { supSync = true; for (let n = 0; n < d * 24; n++) { step(); if (rtForce || (unitStamp !== frontierStamp && hours - unitHour >= 6)) retargetUnits(); for (let q = 0; waysLeft && player && q < 12; q++) { waysLeft = false; waysGo(12); computeDensity(); } if (endOn || (!el("eventShade").hidden && !autoEvents)) break; } supSync = false; updateDate(); updateHud(); updateArmies(true); renderFronts(true); updateNames(true); },
