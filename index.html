@@ -1051,8 +1051,7 @@
   .pw { display: flex; gap: 3px; margin: 4px 0 2px; }
   .pw i { flex: 1; height: 6px; border-radius: var(--r); background: var(--line); }
   .pw i.on { background: var(--gold); }
-  .loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; background: radial-gradient(60% 60% at 50% 45%, var(--s-2), var(--space)); }
-  .loading span { font-family: var(--font-head); letter-spacing: 0.24em; color: var(--gold); font-size: var(--fs-lg); }
+  .loading { position: fixed; inset: 0; z-index: 10; }
 
   .army { pointer-events: none; white-space: nowrap; color: var(--ink); font-family: var(--font-ui); font-weight: 600; font-variant-numeric: tabular-nums;
           text-shadow: 0 0 1px rgba(20, 16, 12, 0.95), 0 0 2px rgba(20, 16, 12, 0.7); }
@@ -1280,9 +1279,14 @@
   .pn .saverow .go, .pn .saverow .del { font-size: var(--fs-sm); padding: 7px 13px; }
   .pn-body { display: grid; gap: 26px; } .pn-body .sec { max-width: 520px; padding: 0; border: 0; background: none; } .pn-body .note { font-size: var(--fs-md); line-height: 1.5; }
 
-  .loading { background: rgb(12, 13, 11) center 40% / cover no-repeat; }
-  .loading::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 90% at 50% 45%, rgba(8, 9, 7, 0.35), rgba(8, 9, 7, 0.92)); }
-  .loading span { position: relative; color: var(--brass-hi); letter-spacing: 0.4em; }
+  .loading { display: grid; place-items: end center; background: rgb(12, 13, 11) center center / cover no-repeat; }
+  .loading::before { content: ""; position: absolute; inset: 72% 0 0; background: linear-gradient(transparent, rgba(8, 9, 7, 0.7) 60%, rgba(8, 9, 7, 0.95)); }
+  .loading > div { position: relative; display: grid; justify-items: center; gap: 7px; padding: 0 24px clamp(12px, 2vh, 24px); text-align: center; }
+  .loading b { font: 700 clamp(26px, 4vh, 46px) / 1 var(--font-head); color: #F6EFDC; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.7); }
+  .loading i { position: relative; overflow: hidden; width: clamp(180px, 16vw, 300px); height: 3px; background: rgba(246, 239, 220, 0.18); }
+  .loading i::after { content: ""; position: absolute; inset: 0; width: 38%; background: var(--brass-hi); animation: loadbar 1.5s ease-in-out infinite alternate; }
+  .loading span { color: var(--ink-2); font: 500 var(--fs-lg) var(--font-ui); letter-spacing: 0; }
+  @keyframes loadbar { to { transform: translateX(163%); } }
   @media (max-width: 1000px) { .ct { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ct-right { grid-column: 2; } }
   @media (max-width: 760px) { .scen { grid-template-columns: 1fr; } .scen small { display: none; } .scen b { font-size: 46px; } }
   @media (prefers-reduced-motion: reduce) { .start > div, .scen button > i, .mm-nav button { transition: none; } }
@@ -1589,13 +1593,13 @@
   </div>
 </div>
 <div class="mapmode" id="mapMode" role="group" aria-label="Harita renkleri"><button data-m="bloc" title="İttifaklara göre renkler">İttifaklar</button><button data-m="country" title="HOI4 ülke renkleri">Ülkeler</button><button data-m="ideo" title="Ülkelerin ideolojileri">İdeoloji</button></div>
-<div class="loading" id="loading"><span id="loadingText">YÜKLENİYOR…</span></div>
+<div class="loading" id="loading"><div><b id="loadingYear"></b><i></i><span id="loadingText">Yükleniyor</span></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.0/maplibre-gl.js"></script>
 <script>
 (async () => {
   const loadingText = document.getElementById("loadingText");
-  const fail = (msg) => { loadingText.textContent = msg; };
+  const fail = (msg) => { loadingText.textContent = msg; loadingText.previousElementSibling.hidden = true; };
   if (!window.maplibregl) return fail("Harita kütüphanesi yüklenemedi. Sayfayı yenileyin.");
   const el = (id) => document.getElementById(id);
   const fresh = { cache: "no-cache" };
@@ -1611,7 +1615,9 @@
     if (q) return SCENS.includes(q) ? q : "1936";
     try { let v = localStorage.getItem("dunya-senaryo"); if (v === "1914") v = "1910"; return SCENS.includes(v) ? v : "1936"; } catch { return "1936"; }
   })();
-  el("loading").style.backgroundImage = `url(game/menu/${SCEN === "modern" ? "2026" : SCEN === "1936" ? "1936" : "1910"}.jpg)`;   // (the scenario's own picture while its world is read in)
+  // (the scenario's own picture while its world is read in: one made for a lying screen, its subject in the very middle.
+  // On 29 December 2026 it was the upright one of the scenario's card for an hour, cut off and off its middle)
+  { const y = SCEN === "modern" ? "2026" : SCEN; el("loadingYear").textContent = y; el("loading").style.backgroundImage = `url(game/menu/${y === "1914" ? "1910" : y}_w.jpg)`; }
   const MODERN = SCEN === "modern", WW10 = SCEN === "1910", WW1 = WW10 || SCEN === "1914", Y1936 = SCEN === "1936";
   const DATA = MODERN ? "game/modern/" : WW10 ? "game/ww1910/" : WW1 ? "game/ww1/" : "game/";
   // (The historical mode, in which history's events happened and the AI's wars went as they did, was taken out at the
@@ -16844,7 +16850,7 @@
     const was = startView; startView = view;
     el("start").dataset.view = view; document.body.dataset.start = view;
     if (view === "kayit") renderSaveList();
-    if (view === "ayar") { const b = el("startSet"); b.innerHTML = soundHtml() + lookHtml() + `<div class="sec"><p class="h">Tuşlar</p><div class="keys">${keysHtml()}</div></div>`; wireSound(); wireLook(b); }
+    if (view === "ayar") { const b = el("startSet"); b.innerHTML = soundHtml() + lookHtml() + `<div class="sec"><p class="h">Tuşlar</p><div class="keys">${keysHtml()}</div></div><div class="sec"><p class="h">Fotoğraflar</p><p class="note">Tiger 131: Simon Q (flickr.com/photos/simononly), CC BY 2.0 lisansıyla; kesildi ve renklendirildi. Öbürleri kamu malı: ABD Hava Kuvvetleri, ABD Ulusal Arşivleri, Bibliothèque nationale de France.</p></div>`; wireSound(); wireLook(b); }
     if (view === "ulke") { if (was !== "ulke") choose(chosen || T(MAJORS[0])); }
     else if (!menuRaf) { menuThen = 0; map.stop(); menuRaf = requestAnimationFrame(menuDrift); }
     if (view === "menu") showLast();

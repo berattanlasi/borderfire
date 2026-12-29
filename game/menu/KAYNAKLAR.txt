@@ -1,8 +1,15 @@
-Senaryo kartlarının fotoğrafları (hepsi kamu malı, Wikimedia Commons). Kartlar tools/menu_cards.py ile kesilip renklendirildi.
+Giriş ekranının fotoğrafları (Wikimedia Commons). tools/menu_cards.py ile kesilip renklendirildi.
+Dik olanlar senaryo kartları, _w olanlar yükleme ekranları.
 
-1910.jpg  ABD "Büyük Beyaz Filo"su, Aralık 1907. Agence Rol; Bibliothèque nationale de France (btv1b53206414j).
-          File:Great White Fleet ou grande flotte blanche, escadre américaine, décembre 1907 - btv1b53206414j.jpg
-1936.jpg  M3 tankı eğitimde, Fort Knox, Haziran 1942. Alfred T. Palmer; Library of Congress.
-          File:AlfredPalmerM3tank1942a.jpg
-2026.jpg  F-22 Raptor, Guam yakınları, 17 Şubat 2010. U.S. Air Force, Staff Sgt. Andy M. Kin.
-          File:100217-F-4684-266 (4367744565).jpg
+1910.jpg    ABD "Büyük Beyaz Filo"su, Aralık 1907. Agence Rol; Bibliothèque nationale de France (btv1b53206414j). Kamu malı.
+            File:Great White Fleet ou grande flotte blanche, escadre américaine, décembre 1907 - btv1b53206414j.jpg
+1910_w.jpg  USS Connecticut tam yolda. Enrique Muller Jr.; U.S. National Archives. Kamu malı.
+            File:111-SC-41484 - NARA - 55242094.jpg
+1936.jpg    Tiger I (Tiger 131), 30 Haziran 2012. Fotoğraf: Simon Q, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/).
+            File:Tiger 131 (7527880196).jpg, https://www.flickr.com/photos/simononly/7527880196/
+            Değişiklik: tank arka planından ayrıldı, gökyüzü ve zemin değiştirildi, renklendirildi.
+1936_w.jpg  Tiger I (Tiger 131). Fotoğraf: Simon Q, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/).
+            File:Tiger 131 (7527945772).jpg, https://www.flickr.com/photos/simononly/7527945772/
+            Değişiklik: kesildi, siyah beyaza çevrildi, tonlandı.
+2026.jpg, 2026_w.jpg  F-22 Raptor, Guam yakınları, 17 Şubat 2010. U.S. Air Force, Staff Sgt. Andy M. Kin. Kamu malı.
+            File:100217-F-4684-266 (4367744565).jpg
