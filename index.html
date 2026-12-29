@@ -2462,6 +2462,199 @@
     if (src) { src.play(); src.pause(); }
   }
   let mapReady = false;
+  // ================================================================ snow
+  // The winter on the map, as HOI4's: snow lies on the ground where and when it does (the share of each month's days with
+  // snow on the ground, seen by NASA's satellite: game/snow.webp, build_snow.py), comes and goes from week to week, and
+  // whitens the trees and the roofs; close in, it snows where a snowstorm passes. Only a look: no rule of the game
+  // changes. On in every scenario, turned off in the settings. (Added 29 December 2026, at the player's wish.)
+  // - snowAt (GLSL) and at (here) are the same: a place's cover by the date, against a noise whose picture changes every
+  //   nine days, so that at 40 % four tenths of the land is white, elsewhere each week; ragged at the edges.
+  // - The ground: over the countries' colours, under their borders and the relief, so the mountains show; the seas cover it.
+  // - The flakes: on a canvas of their own between the map and the counters, in a box of air that moves with the camera,
+  //   drawn only while it snows somewhere in view, so the map is never redrawn for them.
+  const snow = (() => {
+    const TILE = [1800, 768], TOP = 84, SPAN = 153.6, NS = 256, UA = 12, UN = 13;
+    const st = { ok: !!window.WebGL2RenderingContext && !/[?&]canvas\b/.test(location.search), on: true, ready: false, falling: 0, drawMs: 0, frames: 0 };
+    try { st.on = localStorage.getItem("dunya-snow") !== "0"; } catch {}
+    let bmp = null, low = null, noise = null, mapTex = null;       // (low: the atlas at an eighth, for the flakes and for at())
+    const LOWT = [225, 96];
+    st.shown = () => st.ok && st.on && st.ready && !endPaint;
+    const GLSL = `
+      uniform sampler2D u_snowA, u_snowN; uniform vec4 u_snowT, u_snowW, u_snowD; uniform vec2 u_snowE;
+      float snowTile(vec2 uv, float m) { return textureLod(u_snowA, (vec2(mod(m, 4.0), floor(m / 4.0 + 0.01)) + clamp(uv, u_snowE, 1.0 - u_snowE)) / vec2(4.0, 3.0), 0.0).r; }
+      float snowCover(vec2 p) {                                 // (the share of days with snow there, at this date)
+        float lat = degrees((atan(exp(3.14159265 * (1.0 - 2.0 * p.y) / 1.25)) - 0.78539816) / 0.4);
+        vec2 uv = vec2(fract(p.x), (${TOP}.0 - lat) / ${SPAN});
+        if (uv.y > 1.0) return 1.0;
+        return mix(snowTile(uv, u_snowT.x), snowTile(uv, u_snowT.y), u_snowT.z);
+      }
+      float snowOn(vec2 p, float c, float fine) {
+        p.x = fract(p.x);
+        float n = mix(textureLod(u_snowN, p * 14.0 + u_snowW.xy, 0.0).r, textureLod(u_snowN, p * 14.0 + u_snowW.zw, 0.0).r, u_snowD.x) * 0.72 + textureLod(u_snowN, p * 61.0 + u_snowW.yx, 0.0).g * 0.28;
+        return smoothstep(-0.17, 0.17, c * 1.3 - 0.12 - ((n - 0.5) * 1.25 + 0.5) + fine) * smoothstep(0.0, 0.08, c) * u_snowT.w;
+      }
+      float snowFall(vec2 p, float c) {                         // (the snowstorms, drifting east)
+        p.x = fract(p.x);
+        return smoothstep(0.5, 0.8, textureLod(u_snowN, p * 9.0 - vec2(u_snowD.y, u_snowD.z), 0.0).b) * smoothstep(0.1, 0.4, c) * u_snowT.w;
+      }`;
+    const NAMES = ["u_snowA", "u_snowN", "u_snowT", "u_snowW", "u_snowD", "u_snowE"];
+    // The date: the two months it lies between (each month's value at its middle), and the weather's picture.
+    function when() {
+      const d = new Date(T0 + hours * 3600e3), y = d.getUTCFullYear(), m = d.getUTCMonth(), len = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      const x = m + (d.getUTCDate() - 1 + d.getUTCHours() / 24) / len - 0.5, m0 = Math.floor(x), f = x - m0;
+      const day = T0 / 864e5 + hours / 24, w = day / 9, w0 = Math.floor(w), g = w - w0;
+      return { m0: (m0 + 12) % 12, m1: (m0 + 13) % 12, f, a: [hash01(w0, 71), hash01(w0, 72)], b: [hash01(w0 + 1, 71), hash01(w0 + 1, 72)], s: g * g * (3 - 2 * g), east: (day / 16) % 1, north: 0.5 + 0.12 * Math.sin(day / 11) };
+    }
+    st.uniforms = (gl, L, texel, on = 1) => {
+      const w = when();
+      gl.uniform1i(L.u_snowA, UA); gl.uniform1i(L.u_snowN, UN);
+      gl.uniform4f(L.u_snowT, w.m0, w.m1, w.f, on); gl.uniform4f(L.u_snowW, ...w.a, ...w.b); gl.uniform4f(L.u_snowD, w.s, w.east, w.north, 0); gl.uniform2f(L.u_snowE, 0.5 / texel[0], 0.5 / texel[1]);
+    };
+    function textures(gl, atlas) {
+      const make = (unit, wrap, mip, fill) => {
+        const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); fill();
+        if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+        for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+        return t;
+      };
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+      return [make(UA, gl.CLAMP_TO_EDGE, false, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, atlas)),
+              make(UN, gl.REPEAT, true, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, NS, NS, 0, gl.RGBA, gl.UNSIGNED_BYTE, noise))];
+    }
+    const bind = (gl, [a, n]) => { gl.activeTexture(gl.TEXTURE0 + UA); gl.bindTexture(gl.TEXTURE_2D, a); gl.activeTexture(gl.TEXTURE0 + UN); gl.bindTexture(gl.TEXTURE_2D, n); };
+    // (for a layer of the map that wants the snow: its textures bound, its uniforms set; none while it is off)
+    st.use = (gl, L) => { const on = st.shown(); if (on) { if (!mapTex) mapTex = textures(gl, bmp); bind(gl, mapTex); } st.uniforms(gl, L, TILE, on ? 1 : 0); return on; };
+    // The noise: three pictures, each a few octaves, repeating at the edges; every value as common as any other (so a
+    // cover of c is a share c of the land). R: the weather's patches; G: the ground's; B: the storms.
+    function makeNoise() {
+      const px = new Uint8Array(NS * NS * 4), v = new Float32Array(NS * NS);
+      [[4, 5, 0.5], [16, 4, 0.7], [4, 4, 0.42]].forEach(([f0, oct, fall], ch) => {
+        v.fill(0); let amp = 1;
+        for (let o = 0; o < oct; o++, amp *= fall) {
+          const F = f0 << o, g = new Float32Array(F * F); for (let i = 0; i < F * F; i++) g[i] = hash01(i, 900 + ch * 10 + o);
+          for (let y = 0; y < NS; y++) {
+            const gy = (y * F) / NS, y0 = Math.floor(gy), ty = gy - y0, wy = ty * ty * (3 - 2 * ty), r0 = (y0 % F) * F, r1 = ((y0 + 1) % F) * F;
+            for (let x = 0; x < NS; x++) {
+              const gx = (x * F) / NS, x0 = Math.floor(gx), tx = gx - x0, wx = tx * tx * (3 - 2 * tx), a = x0 % F, b = (x0 + 1) % F;
+              v[y * NS + x] += amp * ((g[r0 + a] * (1 - wx) + g[r0 + b] * wx) * (1 - wy) + (g[r1 + a] * (1 - wx) + g[r1 + b] * wx) * wy);
+            }
+          }
+        }
+        const s = Float32Array.from(v).sort(), n = s.length;
+        for (let i = 0; i < n; i++) { let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (s[m] < v[i]) lo = m + 1; else hi = m; } px[i * 4 + ch] = Math.round((lo / (n - 1)) * 255); }
+      });
+      for (let i = 3; i < px.length; i += 4) px[i] = 255;
+      return px;
+    }
+    // The same sums here, for the few places the flakes ask about and for the tests: { cover, ground, fall }, each 0 to 1.
+    const step01 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const tex = (u, v, ch) => { const x = (((u % 1) + 1) % 1) * NS - 0.5, y = (((v % 1) + 1) % 1) * NS - 0.5, x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, g = (i, j) => noise[(((j + NS) % NS) * NS + ((i + NS) % NS)) * 4 + ch] / 255; return (g(x0, y0) * (1 - fx) + g(x0 + 1, y0) * fx) * (1 - fy) + (g(x0, y0 + 1) * (1 - fx) + g(x0 + 1, y0 + 1) * fx) * fy; };
+    function atMerc(mx, my, w = when()) {
+      const x = ((mx % 1) + 1) % 1, lat = millerLat(Math.PI * (1 - 2 * my)), v = (TOP - lat) / SPAN;
+      const tile = (m) => { const px = Math.min(LOWT[0] - 1, Math.floor(x * LOWT[0])), py = Math.max(0, Math.min(LOWT[1] - 1, Math.floor(v * LOWT[1]))); return low[((Math.floor(m / 4) * LOWT[1] + py) * LOWT[0] * 4 + (m % 4) * LOWT[0] + px) * 4] / 255; };
+      const c = v > 1 ? 1 : tile(w.m0) * (1 - w.f) + tile(w.m1) * w.f;
+      const n = (tex(x * 14 + w.a[0], my * 14 + w.a[1], 0) * (1 - w.s) + tex(x * 14 + w.b[0], my * 14 + w.b[1], 0) * w.s) * 0.72 + tex(x * 61 + w.a[1], my * 61 + w.a[0], 1) * 0.28;
+      return { cover: c, ground: step01(-0.17, 0.17, c * 1.3 - 0.12 - ((n - 0.5) * 1.25 + 0.5)) * step01(0, 0.08, c), fall: step01(0.5, 0.8, tex(x * 9 - w.east, my * 9 - w.north, 2)) * step01(0.1, 0.4, c) };
+    }
+    st.at = (lon, lat) => { if (!st.ready) return null; const m = maplibregl.MercatorCoordinate.fromLngLat(toMap(lon, lat)); return atMerc(m.x, m.y); };
+    function program(gl, vs, fs, names) {
+      const p = gl.createProgram(), L = {};
+      for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+      gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      for (const n of [...names, ...NAMES]) L[n] = gl.getUniformLocation(p, n);
+      return [p, L];
+    }
+    // The snow on the ground, painted by the colour layer (makeGlLayer) on the countries' colours before it draws the
+    // borders and the fronts, so those stay crisp; lighter from afar, so the countries keep their colours.
+    st.GROUND = `${GLSL}
+      uniform float u_snowG;
+      float snowGround(vec2 p, vec2 gx, vec2 gy, out vec3 col) {
+        col = vec3(0.90, 0.93, 0.98); if (u_snowT.w <= 0.0) return 0.0;
+        float c = snowCover(p); if (c < 0.004) return 0.0;
+        vec2 m = vec2(fract(p.x), p.y);
+        float f1 = textureGrad(u_snowN, m * 240.0, gx * 240.0, gy * 240.0).g, f2 = textureGrad(u_snowN, m * 1500.0 + 0.37, gx * 1500.0, gy * 1500.0).g;
+        col *= (0.90 + 0.12 * f2 + 0.06 * f1) * (1.0 - 0.10 * snowFall(p, c));
+        return snowOn(p, c, (f1 - 0.5) * 0.34 + (f2 - 0.5) * 0.24) * u_snowG;
+      }`;
+    st.ground = (gl, L) => { if (st.use(gl, L)) gl.uniform1f(L.u_snowG, 0.42 + 0.35 * step01(3.4, 7, map.getZoom())); };
+    // ---- the falling snow: flakes in a box of air as wide as the view and more, seen by the map's camera; a flake shows
+    // where it snows on the ground below it. The box keeps its size on the screen; the camera's way is taken off the
+    // flakes' places, so they stay with the ground while the map is dragged, the near ones passing faster.
+    const FLAKE_Z = [4.3, 5.4];
+    let cv = null, fg = null, fp = null, fL = null, fTex = null, last = 0, clock = 0, ox = 0, oy = 0, was = null, askAt = 0, raf = 0, clear = true;
+    function flakesInit() {
+      cv = document.createElement("canvas"); cv.className = "units snowfall"; cv.style.display = "none"; map.getCanvasContainer().insertBefore(cv, unitCanvas);
+      fg = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }); if (!fg) throw new Error("WebGL2 needed");
+      [fp, fL] = program(fg, `#version 300 es
+        precision highp float; precision highp int; uniform vec4 u_cam; uniform vec4 u_view; uniform vec3 u_box; uniform vec2 u_off, u_ctr; uniform float u_t; out float v_a; out float v_soft; ${GLSL}
+        float h(int i, int k) { uint n = uint(i) * 1597334673u ^ uint(k) * 3812015801u; n = (n ^ (n >> 15)) * 2654435761u; n ^= n >> 13; n *= 1597334677u; return float((n ^ (n >> 16)) >> 8) / 16777216.0; }
+        void main() {
+          gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; v_a = 0.0; v_soft = 1.0;
+          int i = gl_VertexID; float big = h(i, 5), sp = 0.75 + 0.6 * h(i, 4), sway = h(i, 6) * 6.2831853;
+          vec3 q = fract(vec3(h(i, 1), h(i, 2), h(i, 3)) + vec3(u_off.x + u_t * 0.010 * sp, u_off.y, -u_t * 0.105 * sp));
+          vec3 p = vec3((q.x - 0.5) * u_box.x, (q.y - 0.62) * u_box.y, q.z * u_box.z);
+          p.x += sin(u_t * (0.7 + 0.5 * sp) + sway) * 9.0;
+          float c = snowCover(u_ctr + p.xy / u_cam.w), f = snowFall(u_ctr + p.xy / u_cam.w, c);
+          if (h(i, 7) >= f) return;
+          // (the camera: back from the middle of the view by u_cam.x, leaning by the angle whose sine and cosine follow)
+          vec3 r = p - vec3(0.0, u_cam.x * u_cam.y, u_cam.x * u_cam.z); float zc = -r.y * u_cam.y - r.z * u_cam.z; if (zc < u_cam.x * 0.12) return;
+          float k = u_cam.x / zc;
+          gl_Position = vec4(2.0 * r.x * k / u_view.x, 2.0 * (r.z * u_cam.y - r.y * u_cam.z) * k / u_view.y, 0.0, 1.0);
+          float size = (2.1 + 3.4 * big * big) * min(k, 3.2) * u_view.z;
+          gl_PointSize = size + 1.0; v_soft = size;
+          v_a = (0.55 + 0.4 * h(i, 8)) * u_view.w * smoothstep(0.0, 0.06, q.z) * smoothstep(1.0, 0.92, q.z) * mix(1.0, 0.55, smoothstep(1.3, 3.0, k));
+        }`, `#version 300 es
+        precision mediump float; in float v_a; in float v_soft; out vec4 o;
+        void main() { float d = length(gl_PointCoord - 0.5) * (v_soft + 1.0), r = v_soft * 0.5, a = v_a * (1.0 - smoothstep(r * 0.35, r + 0.5, d)); o = vec4(vec3(0.95, 0.97, 1.0) * a, a); }`,
+        ["u_cam", "u_view", "u_box", "u_off", "u_ctr", "u_t"]);
+      const lc = document.createElement("canvas"); lc.width = LOWT[0] * 4; lc.height = LOWT[1] * 3; lc.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(low), lc.width, lc.height), 0, 0);
+      fTex = textures(fg, lc);
+    }
+    // (does it snow anywhere in view? asked four times a second at 7 x 5 points of the screen)
+    function snowsInView() {
+      if (!st.shown() || map.getZoom() < FLAKE_Z[0]) return 0;
+      const w = when(), W_ = innerWidth, H_ = innerHeight; let mx = 0;
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) { const m = maplibregl.MercatorCoordinate.fromLngLat(map.unproject([(W_ * (x + 0.5)) / 7, (H_ * (y + 0.5)) / 5])); mx = Math.max(mx, atMerc(m.x, m.y, w).fall); }
+      return mx;
+    }
+    function drawFlakes(now) {
+      const t0 = performance.now(), gl = fg, w = map.getCanvas().clientWidth, h = map.getCanvas().clientHeight, dpr = Math.min(1.5, devicePixelRatio || 1), pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+      if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; cv.style.width = w + "px"; cv.style.height = h + "px"; }
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; clock += dt;
+      const z = map.getZoom(), P = 512 * 2 ** z, c = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), pt = map.getPitch() * RAD, D = (0.5 * h) / Math.tan(((map.getVerticalFieldOfView?.() ?? 36.87) * RAD) / 2);
+      const box = [w * 2.4, h * 2.7, h * 0.85];
+      if (was) { let dx = c.x - was.x; dx -= Math.round(dx); ox = (((ox - (dx * P) / box[0]) % 1) + 1) % 1; oy = (((oy - ((c.y - was.y) * P) / box[1]) % 1) + 1) % 1; }
+      was = { x: c.x, y: c.y };
+      gl.viewport(0, 0, pw, ph); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(fp); bind(gl, fTex); st.uniforms(gl, fL, LOWT);
+      gl.uniform4f(fL.u_cam, D, Math.sin(pt), Math.cos(pt), P); gl.uniform4f(fL.u_view, w, h, dpr, step01(...FLAKE_Z, z)); gl.uniform3f(fL.u_box, ...box);
+      gl.uniform2f(fL.u_off, ox, oy); gl.uniform2f(fL.u_ctr, c.x, c.y); gl.uniform1f(fL.u_t, clock);
+      gl.drawArrays(gl.POINTS, 0, Math.min(24000, Math.round((w * h) / 95)));
+      clear = false; st.drawMs = st.drawMs * 0.95 + (performance.now() - t0) * 0.05; st.frames++;
+    }
+    const ask = (now) => { askAt = now; st.falling = snowsInView(); };
+    function tick(now) {
+      raf = 0;
+      if (now - askAt > 250) ask(now);
+      if (st.falling > 0.02) { cv.style.display = ""; if (now - last > 20) drawFlakes(now); raf = requestAnimationFrame(tick); }
+      else if (!clear) { cv.style.display = "none"; clear = true; was = null; last = 0; }
+    }
+    st.wake = () => { if (!raf && cv) raf = requestAnimationFrame(tick); };
+    st.set = (on) => { st.on = !!on; try { localStorage.setItem("dunya-snow", on ? "1" : "0"); } catch {} if (mapReady) map.triggerRepaint(); askAt = 0; st.wake(); };
+    st.start = async () => {
+      try {
+        const blob = await fetch("game/snow.webp", fresh).then((r) => { if (!r.ok) throw new Error("game/snow.webp"); return r.blob(); });
+        bmp = await createImageBitmap(blob, { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+        const c = document.createElement("canvas"); c.width = LOWT[0] * 4; c.height = LOWT[1] * 3; const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "medium"; g.drawImage(bmp, 0, 0, c.width, c.height); low = g.getImageData(0, 0, c.width, c.height).data;
+        noise = makeNoise(); st.ready = true; flakesInit(); map.triggerRepaint(); st.wake();
+        map.on("render", () => { const now = performance.now(); if (st.falling > 0.02 && !clear) drawFlakes(now); else if (now - askAt > 250) st.wake(); });      // (with the map's own frames: they move as one)
+      } catch (e) { console.warn(e); if (!noise) st.ok = false; }
+    };
+    st.GLSL = GLSL; st.NAMES = NAMES;
+    return st;
+  })();
+  map.on("load", () => { if (!snow.ok) return; try { snow.start(); } catch (e) { console.warn(e); snow.ok = false; } });
+
   const glLayer = makeGlLayer(), seaGL = makeSeaLayer();
   map.on("load", () => {
     // (the sea's hatching, by the look: the reference map's is the same blue with faint fine lines; softer in the alliance mode)
@@ -2513,7 +2706,7 @@
     const FS = `#version 300 es
       precision highp float; precision highp int;
       uniform sampler2D u_c0, u_c1, u_c2, u_c3, u_s0, u_s1, u_s2, u_s3, u_pal, u_war, u_near; uniform vec2 u_size; uniform float u_hour, u_fade, u_alpha, u_lod, u_stateA, u_glowA, u_stateOnly, u_stateHi, u_mute, u_dim;
-      uniform vec2 u_line; uniform vec3 u_grid; in vec2 v_merc; out vec4 frag;
+      uniform vec2 u_line; uniform vec3 u_grid; in vec2 v_merc; out vec4 frag; ${snow.GROUND}
       // Map y (Mercator of the map latitude) -> real latitude (inverse Miller) -> grid row (Mercator degrees).
       vec2 cellOf(vec2 mc) {
         float ym = 3.14159265 * (1.0 - 2.0 * mc.y);
@@ -2553,6 +2746,7 @@
         }
       }
       void main() {
+        vec2 sgx = dFdx(v_merc), sgy = dFdy(v_merc); vec3 scol;
         vec2 p = cellOf(v_merc);
         if (p.y < 0.0 || p.y > u_size.y) discard;
         // Zoomed out, a cell is smaller than a pixel: smooth over a coarser level of the pyramid instead,
@@ -2579,6 +2773,7 @@
           vec3 ic = texelFetch(u_pal, ivec2(k, 0), 0).rgb;
           if (u_stateOnly < 0.5 || abs(float(k) - u_stateOnly) > 0.5) ic = mix(ic, vec3(dot(ic, vec3(0.3, 0.59, 0.11))), u_mute) * u_dim;
           if (o != 0 && o != k) ic *= 0.9;
+          { float sn_ = snowGround(v_merc, sgx, sgy, scol); ic = mix(ic, scol, sn_); }
           frag = vec4(ic * u_alpha, u_alpha);
           return;
         }
@@ -2590,11 +2785,14 @@
         // Muted tones (part grey, a little darker; by the look); while the player builds, its own country in full colour.
         if (u_stateOnly < 0.5 || abs(float(b1) - u_stateOnly) > 0.5) col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))), u_mute) * u_dim;
         if (o1 != 0 && o1 != b1) col *= 0.9;                        // occupied ground a little darker
+        float snowy = snowGround(v_merc, sgx, sgy, scol); if (u_stateOnly > 0.5 && abs(float(b1) - u_stateOnly) < 0.5) snowy *= 0.35;   // (thin where the player builds)
+        col = mix(col, scol, snowy);
         float m = (s1 - s2) / (s1 + s2 + 1e-6);                     // 0 on the boundary between the top two
         float aa = max(fwidth(m), 1e-4);
         if (s2 > 0.0) {
           if (texelFetch(u_war, ivec2(b1, b2), 0).r > 0.5) {         // a front: soft light halo with a bright core
             float glow = 1.0 - smoothstep(0.0, aa * 9.0, m), core = 1.0 - smoothstep(aa * 0.5, aa * 1.8, m);
+            col *= 1.0 - 0.6 * snowy * (1.0 - smoothstep(aa * 7.0, aa * 18.0, m));      // (the light line of a front on white ground: a shade either side)
             col = mix(col, vec3(0.97, 0.93, 0.80), glow * 0.7 * u_glowA);
             col = mix(col, vec3(1.0, 0.99, 0.95), core * 0.75 * u_glowA);
           } else {
@@ -2736,7 +2934,7 @@
         gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
         gl.linkProgram(prog);
         if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-        for (const n of ["u_matrix", "u_grid", "u_c0", "u_c1", "u_c2", "u_c3", "u_s0", "u_s1", "u_s2", "u_s3", "u_pal", "u_war", "u_near", "u_size", "u_hour", "u_fade", "u_alpha", "u_lod", "u_stateA", "u_glowA", "u_stateOnly", "u_stateHi", "u_mute", "u_dim", "u_line"]) loc[n] = gl.getUniformLocation(prog, n);
+        for (const n of ["u_matrix", "u_grid", "u_c0", "u_c1", "u_c2", "u_c3", "u_s0", "u_s1", "u_s2", "u_s3", "u_pal", "u_war", "u_near", "u_size", "u_hour", "u_fade", "u_alpha", "u_lod", "u_stateA", "u_glowA", "u_stateOnly", "u_stateHi", "u_mute", "u_dim", "u_line", "u_snowG", ...snow.NAMES]) loc[n] = gl.getUniformLocation(prog, n);
         loc.a_pos = gl.getAttribLocation(prog, "a_pos");
         const [[lonW, latN], , [lonE, latS]] = G.coordinates;
         const nw = maplibregl.MercatorCoordinate.fromLngLat(toMap(lonW, latN)), se = maplibregl.MercatorCoordinate.fromLngLat(toMap(lonE, latS));
@@ -2769,6 +2967,7 @@
         const cellPx = (G.cellDeg * 512 * 2 ** map.getZoom()) / 360;
         gl.uniform1f(loc.u_lod, Math.max(0, Math.log2(st.lodPx / cellPx)));
         gl.uniform1f(loc.u_alpha, (mapMode === "country" ? LOOK().alphaC : LOOK().alphaO) + LOOK().detail[3] * Math.min(1, Math.max(0, (map.getZoom() - 6.2) / 0.5)));
+        snow.ground(gl, loc);
         { const [mu, dm] = lookMute(); gl.uniform1f(loc.u_mute, mu); gl.uniform1f(loc.u_dim, dm); gl.uniform2f(loc.u_line, LOOK().line[0], LOOK().line[1]); }
         gl.uniform1f(loc.u_glowA, Math.min(1, Math.max(0, (map.getZoom() - 2.4) / 1.0)));
         for (let l = 0; l <= LEVELS; l++) { gl.activeTexture(gl.TEXTURE0 + LV_UNIT[l]); gl.bindTexture(gl.TEXTURE_2D, texLv[l]); gl.uniform1i(loc["u_c" + l], LV_UNIT[l]); }
@@ -10063,8 +10262,10 @@
   }
   const lookHtml = () => `<div class="sec"><p class="h">Harita görünümü</p><div class="glook" id="gLook"><button data-l="canli">Koyu</button><button data-l="klasik">Açık</button></div>
         <div class="glook" id="gTilt" style="margin-top: 8px"><button data-t="1">Eğik kamera</button><button data-t="0">Düz kamera</button></div>
-        <p class="note">Koyu: HOI4 haritası gibi koyu, yumuşak ve birbirinden ayrışan ülke renkleri, üstte dağ rölyefi, koyu lacivert deniz. Açık: önceki açık ve yumuşak görünüm. Eğik kamera: yakınlaştıkça kamera HOI4'teki gibi eğilir; düz kamera hep yukarıdan bakar.</p></div>`;
+        <div class="glook" id="gSnow" style="margin-top: 8px"><button data-k="1">Kar açık</button><button data-k="0">Kar kapalı</button></div>
+        <p class="note">Koyu: HOI4 haritası gibi koyu, yumuşak ve birbirinden ayrışan ülke renkleri, üstte dağ rölyefi, koyu lacivert deniz. Açık: önceki açık ve yumuşak görünüm. Eğik kamera: yakınlaştıkça kamera HOI4'teki gibi eğilir; düz kamera hep yukarıdan bakar. Kar: kışın, gerçekte kar tutan yerler beyazlar; yakınlaşınca kar fırtınaları görünür. Yalnızca görüntüdür.</p></div>`;
   function wireLook(body) {
+    for (const b of body.querySelectorAll("#gSnow button")) { b.setAttribute("aria-pressed", String((b.dataset.k === "1") === snow.on)); b.addEventListener("click", () => { snow.set(b.dataset.k === "1"); for (const x of body.querySelectorAll("#gSnow button")) x.setAttribute("aria-pressed", String((x.dataset.k === "1") === snow.on)); }); }
     for (const b of body.querySelectorAll("#gLook button")) { b.setAttribute("aria-pressed", String(b.dataset.l === mapLook)); b.addEventListener("click", () => setMapLook(b.dataset.l)); }
     for (const b of body.querySelectorAll("#gTilt button")) { b.setAttribute("aria-pressed", String((b.dataset.t === "1") === tiltOn)); b.addEventListener("click", () => { tiltOn = b.dataset.t === "1"; try { localStorage.setItem("dunya-tilt", tiltOn ? "1" : "0"); } catch {} map.jumpTo({ zoom: map.getZoom() }); for (const x of body.querySelectorAll("#gTilt button")) x.setAttribute("aria-pressed", String((x.dataset.t === "1") === tiltOn)); }); }
   }
@@ -15834,9 +16035,9 @@
     const VS = `#version 300 es
       in vec2 a_corner; in vec2 a_pos; in vec2 a_off; in vec4 a_a; in vec4 a_b;
       uniform mat4 u_matrix; uniform vec2 u_view; uniform float u_cx, u_wc, u_sc, u_ws, u_cellM, u_stride, u_perCell, u_roomF;
-      uniform highp sampler2D u_spr; out vec2 v_uv;
+      uniform highp sampler2D u_spr; out vec2 v_uv; out vec2 v_snow; ${snow.GLSL}
       void main() {
-        gl_Position = vec4(2.0, 2.0, 2.0, 1.0); v_uv = vec2(0.0);
+        gl_Position = vec4(2.0, 2.0, 2.0, 1.0); v_uv = vec2(0.0); v_snow = vec2(0.0);
         int type = int(a_a.z + 0.5); float s = u_stride; vec2 p = a_pos;
         if (type <= 1) {                                        // trees, hamlets: one cell in stride; the trees by perCell
           if (mod(a_a.w, s) > 0.5 || mod(a_b.x, s) > 0.5) return;
@@ -15863,10 +16064,18 @@
         vec2 px = a_corner * size - anc + extra;
         c.xy += vec2(px.x, -px.y) * 2.0 / u_view * c.w;
         gl_Position = c; v_uv = mix(r.xy, r.zw, a_corner);
+        if (u_snowT.w > 0.0) v_snow = vec2(snowOn(p, snowCover(p), 0.0) * (type == 5 ? 0.35 : type == 3 ? 0.6 : 1.0), type == 3 ? 1.0 : 1.0 - a_corner.y);     // (how white, and how high up the picture)
       }`;
     const FS = `#version 300 es
-      precision mediump float; uniform sampler2D u_atlas; uniform float u_fade; in vec2 v_uv; out vec4 o;
-      void main() { o = texture(u_atlas, v_uv) * u_fade; }`;
+      precision mediump float; uniform sampler2D u_atlas; uniform float u_fade; in vec2 v_uv; in vec2 v_snow; out vec4 o;
+      void main() {
+        o = texture(u_atlas, v_uv);
+        if (v_snow.x > 0.0) {                                   // (snow on what faces the sky: the upper and the lighter parts)
+          float l = dot(o.rgb, vec3(0.3, 0.6, 0.1)) / max(o.a, 0.02), w = v_snow.x * smoothstep(0.05, 0.7, v_snow.y) * smoothstep(0.03, 0.24, l) * 0.9;
+          o.rgb = mix(o.rgb, vec3(0.86, 0.90, 0.95) * (0.62 + 0.75 * l) * o.a, w);
+        }
+        o *= u_fade;
+      }`;
     // (a railway segment: its two ends and their distances along the line (map units), its level and whether bright)
     const RVS = `#version 300 es
       in vec2 a_corner; in vec4 a_seg; in vec4 a_par;
@@ -16039,7 +16248,7 @@
       id: "scenery", type: "custom", renderingMode: "2d",
       onAdd(m, g) {
         gl = g;
-        prog = link(VS, FS, ["a_corner", "a_pos", "a_off", "a_a", "a_b", "u_matrix", "u_view", "u_cx", "u_wc", "u_sc", "u_ws", "u_cellM", "u_stride", "u_perCell", "u_roomF", "u_spr", "u_atlas", "u_fade"], loc);
+        prog = link(VS, FS, ["a_corner", "a_pos", "a_off", "a_a", "a_b", "u_matrix", "u_view", "u_cx", "u_wc", "u_sc", "u_ws", "u_cellM", "u_stride", "u_perCell", "u_roomF", "u_spr", "u_atlas", "u_fade", ...snow.NAMES], loc);
         rprog = link(RVS, RFS, ["a_corner", "a_seg", "a_par", "u_matrix", "u_view", "u_cx", "u_wc", "u_sc", "u_ws", "u_fade"], rloc);
         vao = gl.createVertexArray(); quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
         trainBuf = gl.createBuffer(); st.ready = true;
@@ -16122,7 +16331,7 @@
         common(loc, prog); corners(loc);
         gl.uniform1f(loc.u_cellM, CELL_M); gl.uniform1f(loc.u_stride, stride); gl.uniform1f(loc.u_perCell, perCell); gl.uniform1f(loc.u_roomF, roomF);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(loc.u_atlas, 0);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, sprTex); gl.uniform1i(loc.u_spr, 1);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, sprTex); gl.uniform1i(loc.u_spr, 1); snow.use(gl, loc);
         for (const a of [loc.a_pos, loc.a_off, loc.a_a, loc.a_b]) { gl.enableVertexAttribArray(a); gl.vertexAttribDivisor(a, 1); }
         if (bridgeN) { itemAttribs(bridgeBuf, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, bridgeN); }
         let items = 0;
@@ -18491,7 +18700,7 @@
     setOffense: (id, pts) => { const r = armyById(id); r.offense = pts.map(([lo, la]) => { const m = toMap(lo, la); return mapToGrid(m[0], m[1]); }); r.plan = 0; drawPlans(); return true; },
     setFallback: (id, pts) => { const r = armyById(id); r.fallback = pts.map(([lo, la]) => { const m = toMap(lo, la); return mapToGrid(m[0], m[1]); }); r.retreat = false; updatePlans(); retargetPlayer(); computeDensity(); return r.fbCells.length; },
     execute: (id) => { executeArmy(armyById(id)); return armyById(id).attack || !!armyById(id).retreat; },
-    prepareWar: (tag) => prepareWar(T(tag)), warPlans, perf: () => perf, slowFrames: () => slowFrames.splice(0), goalReady, declareWarOn: (tag) => declareWarOn(T(tag)),
+    prepareWar: (tag) => prepareWar(T(tag)), warPlans, perf: () => perf, snow: { at: (lon, lat) => snow.at(lon, lat), set: (on) => snow.set(on), info: () => ({ on: snow.on, ready: snow.ready, falling: snow.falling, frames: snow.frames, ms: snow.drawMs }) }, slowFrames: () => slowFrames.splice(0), goalReady, declareWarOn: (tag) => declareWarOn(T(tag)),
     timing: () => { const out = {}; let t = performance.now(); supply(); out.supply = performance.now() - t;
       t = performance.now(); for (let k = 1; k < C.length; k++) if (supplyOn[k]) capitalHolds(k); out.capHolds = performance.now() - t;
       t = performance.now(); supSpare.fill(0); supDistSpare.fill(65535); out.fills = performance.now() - t; supply();
