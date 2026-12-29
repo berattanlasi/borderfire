@@ -2625,7 +2625,8 @@
     // One picture of the flakes, on the map or on their own canvas (o: its context, program and textures; ratio: its
     // pixels to one of the page). The time is the screen's own, the same for all that is drawn in one picture.
     function drawFlakes(o, ratio) {
-      const t0 = performance.now(), gl = o.gl, el_ = map.getCanvas(), w = el_.clientWidth, h = el_.clientHeight, now = document.timeline?.currentTime ?? t0;
+      if (!viewW) readView();
+      const t0 = performance.now(), gl = o.gl, w = viewW, h = viewH, now = document.timeline?.currentTime ?? t0;
       clock += last ? Math.min(0.1, Math.max(0, now - last) / 1000) : 0; last = now;
       const z = map.getZoom(), P = 512 * 2 ** z, c = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), pt = map.getPitch() * RAD, D = (0.5 * h) / Math.tan(((map.getVerticalFieldOfView?.() ?? 36.87) * RAD) / 2);
       const box = [w * 2.4, h * 2.7, h * 0.6];
@@ -2654,7 +2655,7 @@
         riding = performance.now() - movedAt < 200;             // (the camera on its way: on the map; at rest: on their own canvas)
         if (!riding) return;
         if (!mapTex) mapTex = textures(gl, bmp); inMap.tex = mapTex;
-        gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); drawFlakes(inMap, gl.drawingBufferWidth / map.getCanvas().clientWidth);
+        gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); if (!viewW) readView(); drawFlakes(inMap, gl.drawingBufferWidth / viewW);
       },
     };
     // (after the map's picture, in the same picture of the screen: the flakes pass from one place to the other unseen)
@@ -3120,10 +3121,11 @@
         const now = performance.now(); time += last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
         // The sun: from where the water would mirror it to the eye at a point up and right of the middle of the screen.
         // (the camera: back from the middle of the screen by its distance there, south as the map tilts; in map units)
-        const cv = map.getCanvas(), ctr = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), pt = map.getPitch() * RAD;
-        const fov = (map.getVerticalFieldOfView?.() ?? 36.87) * RAD, dist = (0.5 * cv.clientHeight) / Math.tan(fov / 2) / (512 * 2 ** map.getZoom());
+        if (!viewW) readView();                                            // (the size kept: asked of the canvas here, the browser laid the page out in the middle of every frame of a zoom, 1.6 ms; until 29 December 2026)
+        const ctr = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), pt = map.getPitch() * RAD;
+        const fov = (map.getVerticalFieldOfView?.() ?? 36.87) * RAD, dist = (0.5 * viewH) / Math.tan(fov / 2) / (512 * 2 ** map.getZoom());
         const cam = { x: ctr.x, y: ctr.y + dist * Math.sin(pt), z: dist * Math.cos(pt) };
-        const g = maplibregl.MercatorCoordinate.fromLngLat(map.unproject([cv.clientWidth * 0.64, cv.clientHeight * 0.3]));
+        const g = maplibregl.MercatorCoordinate.fromLngLat(map.unproject([viewW * 0.64, viewH * 0.3]));
         const gx = g.x - Math.round(g.x - cam.x), vx = cam.x - gx, vy = cam.y - g.y, vz = cam.z, vl = Math.hypot(vx, vy, vz) || 1;
         const mtx = args.defaultProjectionData?.mainMatrix || args.modelViewProjectionMatrix || args;
         gl.useProgram(prog);
@@ -13074,20 +13076,21 @@
         uctx.fillStyle = "#DCC17E"; uctx.fill(); uctx.lineWidth = 1.2; uctx.strokeStyle = "rgba(14, 16, 12, 0.8)"; uctx.stroke();
       }
     }
+    const posOf = new Map(), at = (f) => { let p = posOf.get(f); if (!p) posOf.set(f, (p = fleetPos(f, frac))); return p; };      // (each fleet's place once a frame)
     const order = fleets.filter((f) => !(f.at === "port" && f.k !== pk)).sort((a, b) => (a.id === navSel) - (b.id === navSel));
     // (the ships, all before the plates: one fleet's ships never over another's plate)
     const shipTop = new Map();
     if (shipsOn) {
       const seen = new Set();
-      for (const f of [...order].sort((a, b) => fleetPos(a, frac)[1] - fleetPos(b, frac)[1])) {
-        const [x0, y0] = toScreen(...fleetPos(f, frac)); if (x0 < -90 || y0 < -90 || x0 > w + 90 || y0 > h + 90) continue;
+      for (const f of [...order].sort((a, b) => at(a)[1] - at(b)[1])) {
+        const [x0, y0] = toScreen(...at(f)); if (x0 < -90 || y0 < -90 || x0 > w + 90 || y0 > h + 90) continue;
         const key = Math.round(x0 / 12) + "," + Math.round(y0 / 12); if (seen.has(key)) continue; seen.add(key);
         const bb = drawShips(f, x0, y0, z, toScreen, frac, now); shipTop.set(key, bb);
         fleetHits.push({ id: f.id, x0: bb[0], y0: bb[1], x1: bb[2], y1: bb[3] });
       }
     }
     for (const f of order) {
-      const [mx, my] = fleetPos(f, frac), [x0, y0] = toScreen(mx, my); if (x0 < -60 || y0 < -60 || x0 > w + 60 || y0 > h + 80) continue;
+      const [mx, my] = at(f), [x0, y0] = toScreen(mx, my); if (x0 < -60 || y0 < -60 || x0 > w + 60 || y0 > h + 80) continue;
       const key = Math.round(x0 / 12) + "," + Math.round(y0 / 12), top = spots.get(key), n = top == null ? 0 : 1, sb = shipTop.get(key);
       const c = C[f.k], mine = f.k === pk, foe = !!player?.wars.has(f.k), sel = f.id === navSel, s = strength(f);
       const text = String(shipsN(f));
@@ -15752,7 +15755,8 @@
         if (t <= st || stInfra[t] < 2) continue;
         const b = sceneTown(t); if (b < 0) continue;
         const dx = Math.abs((a % W) - (b % W)), dy = Math.abs(((a / W) | 0) - ((b / W) | 0)); if (Math.max(dx, dy) > 90) continue;
-        sceneRailList.push({ a, b, lvl: Math.min(stInfra[st], stInfra[t]), route: null, disp: null, bridges: null, tried: false });
+        const [ax, ay] = cellMerc(a), [bx, by] = cellMerc(b);
+        sceneRailList.push({ a, b, x0: Math.min(ax, bx), x1: Math.max(ax, bx), y0: Math.min(ay, by), y1: Math.max(ay, by), lvl: Math.min(stInfra[st], stInfra[t]), route: null, disp: null, bridges: null, tried: false });
       }
     }
     return sceneRailList;
@@ -16303,6 +16307,29 @@
       gl.vertexAttribPointer(loc.a_a, 4, gl.FLOAT, false, B, o + 16); gl.vertexAttribPointer(loc.a_b, 4, gl.FLOAT, false, B, o + 32);
     }
     st.active = () => !!(st.ready && ATL && sprId);
+    const findRoute = (r) => { r.tried = true; r.route = landRoute(r.a, r.b); sceneRouteN++; if (r.route) { r.disp = landSmooth(r.route); r.bridges = bridgesOf(r.route); } };
+    // While the camera rests, in the browser's idle time: the pieces and the railways of the ground around, as far as zooming
+    // out from here shows, or all in view from just above where the scenery begins, from the middle outward. A zoom or a drag
+    // then finds them ready. (Until 29 December 2026 they were made as they came into view, up to 10 ms in one frame.)
+    let prepOn = false, prepAt = 0;
+    const idle = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 4 }), 60));
+    st.prepare = () => { if (!prepOn && st.active() && landIdx && cityChunk) { prepOn = true; idle(prep, { timeout: 1500 }); } };
+    function prep(dl) {
+      prepOn = false;
+      const z = map.getZoom(); if (map.isMoving() || z < SCENE_Z - 0.9 || document.hidden) return;
+      if (!viewW) readView();
+      const ws = 512 * 2 ** Math.min(z, Math.max(SCENE_Z, z - 0.8)), cm = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), hx = viewW / 2 / ws + CELL_M * 16, hy = viewH / 2 / ws + CELL_M * 16;
+      const col = (x) => (x * 360 - 180 - G.lon0) / G.cellDeg, row = (y) => { let lo = 0, hi = H - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (rowMercY[m] < y) lo = m + 1; else hi = m; } return lo; };
+      const x0 = Math.max(0, Math.floor(col(cm.x - hx) / CH)), x1 = Math.min(CHX - 1, Math.floor(col(cm.x + hx) / CH)), y0 = Math.floor(row(cm.y - hy) / CH), y1 = Math.floor(row(cm.y + hy) / CH), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+      const want = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const ch = chunks.get(y * CHX + x); if (!ch || (!ch.forest && forestD)) want.push(y * CHX + x); }
+      const ways = sceneRailPairs().filter((r) => !r.route && !r.tried && r.x1 > cm.x - hx && r.x0 < cm.x + hx && r.y1 > cm.y - hy && r.y0 < cm.y + hy);
+      if ((!want.length && !ways.length) || chunks.size > 520) return;
+      want.sort((p, q) => Math.hypot((p % CHX) - mx, ((p / CHX) | 0) - my) - Math.hypot((q % CHX) - mx, ((q / CHX) | 0) - my));
+      let n = 0, w = 0;
+      do { if (n < want.length) buildChunk(want[n++]); else if (w < ways.length) findRoute(ways[w++]); else break; } while (dl.timeRemaining() > 3);
+      map.painter?.context?.setDirty?.();                                       // (the graphics state touched outside the map's own drawing)
+      st.stat.prepared = (st.stat.prepared || 0) + n + w; st.prepare();
+    }
     st.layer = {
       id: "scenery", type: "custom", renderingMode: "2d",
       onAdd(m, g) {
@@ -16334,17 +16361,16 @@
         let more = false; const t0 = performance.now(), budget = map.isMoving() ? 1 : 4;
         for (const r of sceneRailPairs()) {
           if (r.route || r.tried) continue;
-          const [axm, aym] = cellMerc(r.a), [bxm, bym] = cellMerc(r.b);
-          if (Math.max(axm, bxm) < mx0 || Math.min(axm, bxm) > mx1 || Math.max(aym, bym) < my0 || Math.min(aym, bym) > my1) continue;
+          if (r.x1 < mx0 || r.x0 > mx1 || r.y1 < my0 || r.y0 > my1) continue;
           if (performance.now() - t0 > budget) { more = true; break; }
-          r.tried = true; r.route = landRoute(r.a, r.b); sceneRouteN++; if (r.route) { r.disp = landSmooth(r.route); r.bridges = bridgesOf(r.route); }
+          findRoute(r);
         }
         const sig = `${sceneRouteN},${railLines.length},${railTrackList.length}`;
         if (sig !== railSig && (!railBuf || performance.now() - railAt > 300)) { railSig = sig; railAt = performance.now(); buildRails(); } else if (sig !== railSig) more = true;
         // (the pieces in view, north to south; those missing built a few milliseconds a frame, then those around the view)
         const keys = [], want = [];
         for (let y = Math.floor(ry0 / CH); y <= Math.floor(ry1 / CH); y++) for (let x = Math.floor(cx0 / CH); x <= Math.floor(cx1 / CH); x++) keys.push(y * CHX + x);
-        for (const key of keys) { const ch = chunks.get(key); if (!ch || ch.sig !== stateSig(key) || (!ch.forest && forestD)) want.push(key); }
+        for (const key of keys) { const ch = chunks.get(key); if (!ch || (!ch.forest && forestD)) { want.push(key); continue; } if (t0 < (ch.look || 0)) continue; if (ch.sig !== stateSig(key)) want.push(key); else ch.look = t0 + 200 + (key % 7) * 15; }   // (what is built there: five times a second)
         const tB = performance.now();
         for (const key of want) { if (performance.now() - tB > 6) { more = true; break; } buildChunk(key); }
         if (!more && performance.now() - tB < 3) {
@@ -16358,8 +16384,7 @@
         const tr = [], runTrains = speed > 0 && !!player, tNow = trainClock;
         if (z >= SCENE_Z + 0.3) for (const r of sceneRailPairs()) {
           if (!r.route || r.lvl < 3 || r.route.length < 6) continue;
-          const [axm, aym] = cellMerc(r.a), [bxm, bym] = cellMerc(r.b);
-          if (Math.max(axm, bxm) < mx0 || Math.min(axm, bxm) > mx1 || Math.max(aym, bym) < my0 || Math.min(aym, bym) > my1) continue;
+          if (r.x1 < mx0 || r.x0 > mx1 || r.y1 < my0 || r.y0 > my1) continue;
           const d = r.disp, n = r.route.length;
           if (!r.cumW) { r.cumW = new Float64Array(n); for (let q = 1; q < n; q++) r.cumW[q] = r.cumW[q - 1] + Math.hypot(d[2 * q] - d[2 * q - 2], d[2 * q + 1] - d[2 * q - 1]); }
           const L = r.cumW[n - 1]; if (L * ws < 60) continue;
@@ -16402,6 +16427,7 @@
         gl.disableVertexAttribArray(loc.a_corner); gl.bindVertexArray(null);
         st.stat.chunks = chunks.size; st.stat.items = items; st.stat.view = shown.length;
         if (more) map.triggerRepaint();
+        if (t0 > prepAt && !map.isMoving()) { prepAt = t0 + 400; st.prepare(); }
       },
     };
     // (the trees come in after the first pieces: those built without them again)
@@ -16415,6 +16441,7 @@
   // (the seas and the straits, found once, at the first voyage: found while the page is idle instead, before the game
   // starts; until 30 November 2026 the first division an AI shipped overseas held the game for over a second)
   (window.requestIdleCallback || ((f) => setTimeout(f, 2500)))(() => { try { seaIdMap(); seaDistMap(); } catch (e) { console.warn(e); } }, { timeout: 8000 });
+  map.on("idle", () => sceneGL.prepare?.()); map.on("moveend", () => setTimeout(() => sceneGL.prepare?.(), 120));
   map.on("moveend", () => map.triggerRepaint());           // (the scenery in full once the camera has stopped)
   // (the map's size, read when it changes, not every frame: reading it then made the browser lay the page out again in
   // the middle of each frame, as the names moved while zooming; until 30 November 2026 the most of a zoom's time)
@@ -16434,19 +16461,28 @@
     const now = performance.now(), dt = lastUnitFrame ? Math.min(0.25, (now - lastUnitFrame) / 1000) : 0;
     lastUnitFrame = now;
     // Counters follow their divisions smoothly; they fade in and out (and while at sea).
-    const ease = 1 - Math.exp(-dt * 6), cap = UNIT_SPEED * dt;
     let moving = false;
+    const z = map.getZoom(), ws = 512 * 2 ** z, cm = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), flat = !(map.getPitch() > 0.2);
+    // (a country with all its stacks well off the screen (see drawCounters): its divisions moved ten times a second, by the
+    // whole time gone, not every frame; until 29 December 2026 every division in the world, every frame of a zoom)
+    const far = (k) => { const b = flat ? stackCache.get(k)?.box : null; if (!b) return false; let dx = b.x - cm.x; dx -= Math.round(dx); return Math.abs(dx) > b.w + (w / 2 + 400) / ws || Math.abs(b.y - cm.y) > b.h + (h / 2 + 400) / ws; };
     for (const [k, a] of armies) {
+      a.lag = Math.min(0.25, (a.lag || 0) + dt);
+      if (a.lag < 0.09 + (k % 6) * 0.01 && far(k)) { if (a.mv) moving = true; continue; }
+      const dt_ = a.lag, ease = 1 - Math.exp(-dt_ * 6), cap = UNIT_SPEED * dt_; a.lag = 0;
+      const before = moving; moving = false;
       for (let n = a.units.length - 1; n >= 0; n--) {
         const u = a.units[n];
+        // (standing in its place, shown in full: nothing to move; most divisions, most of the time)
+        if (!u.path && !u.voyage && !u.sea && !u.dying && u.a >= 1 && Math.abs(u.tx - u.x) + Math.abs(u.ty - u.y) <= 1e-7) continue;
         const [tx, ty] = unitTarget(u), dx = tx - u.x, dy = ty - u.y, d = Math.hypot(dx, dy);
         if (d > 1e-7) { const s = d > CELL_M * 30 ? 1 : Math.min(d, Math.max(d * ease, Math.min(d, cap * 0.2)), cap) / d; u.x += dx * s; u.y += dy * s; moving = true; }
-        if (u.dying || (u.sea && !u.voyage)) { if (u.a > 0) { u.a = Math.max(0, u.a - dt * (u.lost ? 0.5 : 1.6)); moving = true; } if (u.dying && u.a <= 0) a.units.splice(n, 1); }
-        else if (u.a < 1) { u.a = Math.min(1, u.a + dt * 1.6); moving = true; }
+        if (u.dying || (u.sea && !u.voyage)) { if (u.a > 0) { u.a = Math.max(0, u.a - dt_ * (u.lost ? 0.5 : 1.6)); moving = true; } if (u.dying && u.a <= 0) a.units.splice(n, 1); }
+        else if (u.a < 1) { u.a = Math.min(1, u.a + dt_ * 1.6); moving = true; }
       }
+      a.mv = moving; moving = moving || before;
       if (!a.units.length && !(C[k].alive && C[k].divs)) armies.delete(k);
     }
-    const z = map.getZoom(), ws = 512 * 2 ** z, cm = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter());
     const fw = Math.max(10, Math.min(30, 14 * 2 ** ((z - 4) * 0.6))), fh = Math.round(fw * 0.62), cols = FLAGS.columns;
     // (under the camera's tilt: the map's own projection, its pixel matrix; depth(mx, my): how much nearer than the
     // middle of the screen a place is, for the size of what is drawn there)
@@ -16471,7 +16507,7 @@
     if (player && buildUI.on) drawStateBadges(toScreen, w, h);
     if (player && drag?.kind === "tool" && drag.m.length > 1) drawPreview(toScreen, fw);
     if (player && navView()) drawSeaZones(toScreen, w, h, z, { ws, cm, pm, dpr });
-    if (flagAtlas.complete && flagAtlas.naturalWidth && !startView) drawCounters(toScreen, w, h, z, ws, fw, fh, cols);
+    if (flagAtlas.complete && flagAtlas.naturalWidth && !startView) drawCounters(toScreen, w, h, z, ws, fw, fh, cols, pm ? null : cm, far);
     if (player && drawFleets(toScreen, w, h, z, cols)) moving = true;
     if (railOver) { railOver(); railOver = null; }
     if (!startView || startView === "ulke") drawCities(toScreen, w, h, z);                     // (over the divisions, which stand in the towns)
@@ -16599,7 +16635,7 @@
   // army picked in the list, or divisions picked on the map) show a bar in their army's colour (green for
   // those in no army) just outside the flag's left edge.
   const UNIT_MIN_ZOOM = 4.5;                                           // (closer than this the divisions show, as before a country is chosen)
-  function drawCounters(toScreen, w, h, z, ws, fw, fh, cols) {
+  function drawCounters(toScreen, w, h, z, ws, fw, fh, cols, cm, far) {
     // Divisions are grouped on a grid in map units about one flag wide and as tall, its size taken in powers
     // of two: it stays the same while zooming (flags would otherwise split and merge from one frame to the
     // next, flickering) and changes only at a few zoom steps.
@@ -16632,6 +16668,12 @@
       return [x0, y0, x0 + tw, y0 + th];
     };
     if (z < UNIT_MIN_ZOOM) return;                                      // zoomed out (as HOI4's strategic map): no divisions, the fronts and plans stay
+    // (the stacks off the screen are neither moved nor drawn: near it, the grid's eight squares about, is what a stack's
+    // place can be out of date by. cm: the middle of the map, none under the tilt, where all are looked at. While the
+    // camera moves, the other countries' divisions are looked over for changes eight times a second, not every frame, their
+    // stacks following them in between. Until 29 December 2026 all of both, every frame: a tenth of a zoom's time.)
+    const rx = cm ? (w / 2 + 60) / ws + gx * 8 : 9, ry = cm ? (h / 2 + 60) / ws + gx * 8 : 9, camMoves = map.isMoving();
+    const near = (st) => { if (!cm) return true; let dx = st.mx - cm.x; dx -= Math.round(dx); return dx < rx && dx > -rx && Math.abs(st.my - cm.y) < ry; };
     for (const [k, a] of armies) {
       const c = C[k], isPlayer = k === player?.k;
       // (the stacks of a country's divisions are made again only when something they are made of has changed: their
@@ -16642,8 +16684,10 @@
       // that changes too, but no more than four times a second, the stacks' places and organization following their
       // divisions every frame in between. In a world war a thousand divisions are always on the march, and until
       // 17 December 2026 all of them were grouped anew every frame, a tenth of the game's time while the map was moved.)
+      let cache = stackCache.get(k);
+      const nowMs = performance.now(), asIs = camMoves && !isPlayer && !!cache && cache.gx === gx && cache.n === a.units.length && nowMs < cache.look;
       let hsh = Math.imul(Math.round(gx * 1e9), 31) ^ (a.w * 1000 | 0) ^ (c.wars.size << 20), hp = 0;
-      for (const u of a.units) {
+      if (asIs) hsh = cache.h; else for (const u of a.units) {
         const go = !!u.path || !!(u.voyage && u.sea);
         if (go) { hp = (Math.imul(hp, 16777619) ^ Math.floor(u.x / (gx * 4))) | 0; hp = (Math.imul(hp, 16777619) ^ Math.floor(u.y / (gx * 4))) | 0; }
         else { hsh = (Math.imul(hsh, 16777619) ^ (Math.round(u.x * 1e8) | 0)) | 0; hsh = (Math.imul(hsh, 16777619) ^ (Math.round(u.y * 1e8) | 0)) | 0; }
@@ -16651,12 +16695,13 @@
         hsh = (Math.imul(hsh, 16777619) ^ (u.a > 0.01 ? 1 : 0) ^ (u.a >= 1 ? 2 : 0) ^ ((u.army | 0) << 16) ^ (u.dest | 0)) | 0;
         hsh = (Math.imul(hsh, 16777619) ^ ((u.manual ? 1 : 0) | (u.path ? 2 : 0) | (u.voyage && u.sea ? 4 : 0) | (u.dying ? 8 : 0) | (u.lost ? 16 : 0) | (isPlayer && sel.has(u) ? 32 : 0)) ^ ((u.vol | 0) << 6) ^ (Math.round((u.bx || 0) * 1e3) << 12) ^ Math.round((u.by || 0) * 1e3)) | 0;
       }
-      let cache = stackCache.get(k);
-      const nowMs = performance.now();
-      if (cache && cache.h === hsh && cache.n === a.units.length && (cache.hp === hp || nowMs - cache.t < 250)) {
-        if (cache.hp !== hp || cache.moving) {                        // (the stacks follow their divisions)
+      if (cache && !asIs) cache.look = nowMs + 90 + (k % 8) * 10;
+      if (asIs || (cache && cache.h === hsh && cache.n === a.units.length && (cache.hp === hp || nowMs - cache.t < 250))) {
+        const away = far(k); if (away) cache.moving = true;
+        if (!away && (asIs || cache.hp !== hp || cache.moving)) {     // (the stacks follow their divisions)
           let moving = false;
           for (const st of cache.placed) {
+            if (!near(st)) { moving = true; continue; }
             // (placed where its own divisions are, those merged into it not counted, as when it was made)
             let x = 0, y = 0, org = 0, al = 0; const all = st.all, k0 = st.k0;
             for (let q = 0; q < all.length; q++) { const u = all[q]; if (q < k0) { x += u.x; y += u.y; } org += u.org ?? 1; if (u.a > al) al = u.a; }
@@ -16666,7 +16711,7 @@
           cache.moving = moving;
         }
         for (const d of cache.dying) { const [x, y] = toScreen(d.u.x, d.u.y); drawCounter(d.cc, x, y, 1, Math.max(0, Math.min(1, d.u.a)), d.u.lost, d.col, d.on); }
-        drawStacks(c, cache.placed); continue;
+        if (!away) drawStacks(c, cache.placed); continue;
       }
       const dying = [];
       const stacks = new Map();
@@ -16701,13 +16746,15 @@
         }
         const gk = cx * 1e6 + cy; let cell = grid.get(gk); if (!cell) grid.set(gk, (cell = [])); cell.push(st); placed.push(st);
       }
-      stackCache.set(k, { h: hsh, hp, t: nowMs, moving: true, n: a.units.length, placed, dying });
+      stackCache.set(k, { h: hsh, hp, gx, t: nowMs, look: nowMs + 90 + (k % 8) * 10, moving: true, n: a.units.length, placed, dying, box: boxOf(placed) });
       drawStacks(c, placed);
     }
     uctx.globalAlpha = 1;
     // (the stacks laid on the screen: each drawn back from the border it stands on, its counter, its corner and its hit box)
-    function drawStacks(c, placed) {
-      for (const st of placed) {
+    function drawStacks(c, all) {
+      const placed = [];
+      for (const st of all) {
+        if (!near(st)) continue; placed.push(st);
         const [x0, y0] = toScreen(st.mx, st.my), bl = Math.hypot(st.bx, st.by), back = bl > 0.3 * st.m ? (fh * 0.6 + 2) / bl : 0;
         st.sx = x0 + st.bx * back; st.sy = y0 + st.by * back;
       }
@@ -16722,6 +16769,13 @@
         if (box && st.us) hits.push({ x0: box[0], y0: box[1], x1: box[2], y1: box[3], units: st.us });
       }
     }
+  }
+  // (the ground a country's stacks stand on: its middle and half its width and height, in map units, across the date line too)
+  function boxOf(placed) {
+    if (!placed.length) return null;
+    const o = placed[0].mx; let x0 = 0, x1 = 0, y0 = Infinity, y1 = -Infinity;
+    for (const st of placed) { let dx = st.mx - o; dx -= Math.round(dx); if (dx < x0) x0 = dx; if (dx > x1) x1 = dx; if (st.my < y0) y0 = st.my; if (st.my > y1) y1 = st.my; }
+    return { x: o + (x0 + x1) / 2, y: (y0 + y1) / 2, w: (x1 - x0) / 2, h: (y1 - y0) / 2 };
   }
   const stackCache = new Map();                                  // country -> { h, n, placed, dying }
   // Orders by hand: green arrows for marches, red for attacks, from where the divisions are to the target
@@ -17238,12 +17292,12 @@
         nameComp[c.capCell] = st; queue[tail++] = c.capCell;
         while (head < tail) { const i = queue[head++]; sx += cLon[i]; sy += cLat[i]; n++; for (const d of NB) { const j = i + d; if (j >= 0 && j < N && nameComp[j] !== st && ctrl[j] === k) { nameComp[j] = st; queue[tail++] = j; } } }
       }
-      if (!c.alive || n < 40 * CELL_AREA) { if (m) { m.mk.remove(); nameMarkers.delete(k); changed = true; } continue; }
-      if (!m) { const box = document.createElement("div"); box.className = "cname"; const e = box.appendChild(document.createElement("span")); m = { e, box, mk: new maplibregl.Marker({ element: box, anchor: "center" }).setLngLat([0, 0]).addTo(map), lon: 1e9, lat: 1e9 }; nameMarkers.set(k, m); }
+      if (!c.alive || n < 40 * CELL_AREA) { if (m) { m.box.remove(); nameMarkers.delete(k); changed = true; } continue; }
+      if (!m) { const box = document.createElement("div"); box.className = "maplibregl-marker cname"; const e = box.appendChild(document.createElement("span")); m = { e, box, lon: 1e9, lat: 1e9 }; map.getCanvasContainer().append(box); nameMarkers.set(k, m); }
       if (m.e.textContent !== c.name) m.e.textContent = c.name;
       m.cells = n; m.cap = c.capCell; changed = true;
       const lon = sx / n, lat = sy / n;
-      if (Math.abs(lon - m.lon) + Math.abs(lat - m.lat) > 0.2) { m.lon = lon; m.lat = lat; m.mk.setLngLat(toMap(lon, lat)); }   // (moved enough to see)
+      if (Math.abs(lon - m.lon) + Math.abs(lat - m.lat) > 0.2) { m.lon = lon; m.lat = lat; m.at = toMap(lon, lat); }   // (moved enough to see)
     }
     if (changed) layoutNames();
   }
@@ -17252,21 +17306,29 @@
   // (the size by a scale of the name laid out once at 32px, not by its font size: a new font size had the browser shape
   // every name's letters and lay the page out again at each step of a zoom; until 17 December 2026 over half of a
   // zoom's time, 21 frames a second in the modern world with its 200 countries)
-  function layoutNames() {
-    const cellPx = (G.cellDeg * 512 * 2 ** map.getZoom()) / 360;      // grid cells are square in Web Mercator
+  // (placed here and not by the map's own markers, which moved every country's name every frame, hidden or far off the
+  // screen too: only those shown and near the screen are touched. Until 29 December 2026.)
+  function layoutNames(ev) {
+    if (!viewW) readView();
+    const z = map.getZoom(), cellPx = (G.cellDeg * 512 * 2 ** z) / 360, mid = map.getCenter().lng, still = ev?.type === "moveend" || !map.isMoving();      // grid cells are square in Web Mercator
+    const cap = Math.max(9, Math.min(32, 9 + 6 * (z - 1.9)));                   // small on the world map
     for (const m of nameMarkers.values()) {
-      const extent = Math.sqrt(m.cells) * cellPx;
-      const cap = Math.max(9, Math.min(32, 9 + 6 * (map.getZoom() - 1.9)));      // small on the world map
+      const extent = Math.sqrt(m.cells) * cellPx, name = m.e.firstChild?.data || "";
       const size = Math.max(8, Math.min(cap, extent * 0.1));
-      const width = size * 0.75 * m.e.textContent.length;
-      const disp = width < extent * 1.6 && !(mapMode === "bloc" && map.getZoom() < 3) ? "" : "none";
-      if (m.disp !== disp) { m.disp = disp; m.box.style.display = disp; }       // (only what changed: no restyling every name)
+      const width = size * 0.75 * name.length;
+      const disp = width < extent * 1.6 && !(mapMode === "bloc" && z < 3) ? "" : "none";
+      if (m.disp !== disp) { m.disp = disp; m.box.style.display = disp; m.out = false; }       // (only what changed: no restyling every name)
       if (disp) continue;
-      const sc = `scale(${(size / 32).toFixed(3)})`;
+      const lng = Array.isArray(m.at) ? m.at[0] : m.at.lng, lat = Array.isArray(m.at) ? m.at[1] : m.at.lat;
+      const p = map.project([lng - 360 * Math.round((lng - mid) / 360), lat]), mw = width + 60, out = p.x < -mw || p.x > viewW + mw || p.y < -90 || p.y > viewH + 90;
+      if (out && m.out) continue;                                               // (off the screen, and moved off it already)
+      m.out = out;
+      const sc = `scale(${(size / 32).toFixed(3)})`, tr = `translate(-50%, -50%) translate(${still ? Math.round(p.x) : p.x.toFixed(2)}px, ${still ? Math.round(p.y) : p.y.toFixed(2)}px)`;
       if (m.sc !== sc) { m.sc = sc; m.e.style.transform = sc; }
+      if (m.tr !== tr) { m.tr = tr; m.box.style.transform = tr; }
     }
   }
-  map.on("zoom", layoutNames);
+  map.on("move", layoutNames); map.on("moveend", layoutNames); map.on("resize", layoutNames);
 
   // ---- tooltip, clicks and the mouse on the map
   // Left click: a counter selects its divisions (Shift adds), an army badge its army, elsewhere the country's
