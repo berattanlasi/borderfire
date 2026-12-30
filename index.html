@@ -318,6 +318,22 @@
   .bldi .bik span { display: grid; gap: 1px; padding: 5px 7px; background: var(--s-2); border: 1px solid var(--line); border-radius: var(--r); }
   .bldi .bik small { font-size: var(--fs-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .bldi .bik b { font: 500 var(--fs-md) var(--font-mono); }
+  /* (the railway's box: from where to where, joined by a piece of track; the hub at its end; what the colours mean) */
+  .bldi .rlw { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); align-items: center; gap: 5px; }
+  .bldi .rlw > i { height: 11px; border-block: 2px solid #D8C48A; background: repeating-linear-gradient(90deg, #6A5C3A 0 3px, transparent 3px 7px); opacity: 0.85; }
+  .bldi .rls { position: relative; display: grid; gap: 1px; min-width: 0; padding: 5px 7px; background: var(--s-2); border: 1px solid var(--line); border-radius: var(--r); }
+  .bldi .rls small { font-size: var(--fs-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .bldi .rls b { font: 600 var(--fs-sm) var(--font-ui); line-height: 1.2; }
+  .bldi .rls button { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; padding: 0; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: var(--fs-xs); }
+  .bldi .rls button:hover { color: var(--bad-hi); }
+  .bldi .rlh { display: flex; align-items: center; gap: 9px; padding: 6px 8px; text-align: left; background: var(--s-2); border: 1px solid var(--line); border-radius: var(--r); color: var(--ink-1, inherit); cursor: pointer; }
+  .bldi .rlh:hover { border-color: var(--line-hi); }
+  .bldi .rlh > i { width: 15px; height: 15px; flex: none; border: 1px solid var(--brass); border-radius: 2px; background: var(--s-0); }
+  .bldi .rlh[aria-pressed="true"] > i { background: var(--gold); box-shadow: inset 0 0 0 3px var(--s-0); }
+  .bldi .rlh span { display: grid; gap: 1px; } .bldi .rlh b { font: 600 var(--fs-sm) var(--font-ui); } .bldi .rlh small { font-size: var(--fs-xs); color: var(--ink-2); }
+  .bldi .rlk { display: flex; flex-wrap: wrap; gap: 4px 13px; font-size: var(--fs-xs); color: var(--ink-2); }
+  .bldi .rlk span { display: inline-flex; align-items: center; gap: 6px; } .bldi .rlk span::before { content: ""; width: 18px; height: 3px; background: var(--c); box-shadow: 0 0 0 1px #14120C; }
+  .bldi .rlk .ds::before { background: repeating-linear-gradient(90deg, var(--c) 0 5px, #14120C 5px 8px); }
   .qi.cqi .qh .bi { width: 26px; height: 26px; flex: none; } .qi.cqi .qh .bi svg { width: 18px; height: 18px; }
   .qi.cqi .qh b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .qi.cqi { border-left: 2px solid var(--ac); }
@@ -428,7 +444,7 @@
   .avg-r small { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--muted); line-height: 1.25; } .avg-r small.warn { color: var(--warn); } .avg-r small.bad { color: var(--bad-hi); }
   .side[data-p="air"] .avg-r .btn { width: 24px; height: 24px; padding: 0; font-size: 15px; line-height: 1; }
   .avg-r input { width: 100%; margin: 0; accent-color: var(--gold); cursor: pointer; } .avg-r .n { text-align: right; font: 500 var(--fs-md) var(--font-mono); font-variant-numeric: tabular-nums; }
-  .avk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 6px; border: 1px solid var(--line-hi); border-radius: var(--r); overflow: hidden; }
+  .avk { display: grid; grid-template-columns: 1.35fr 1fr 0.85fr 1.25fr 1.05fr; margin-top: 6px; border: 1px solid var(--line-hi); border-radius: var(--r); overflow: hidden; }
   .avk button { font: 500 var(--fs-xs) var(--font-ui); padding: 6px 2px; background: var(--s-2); color: var(--ink-2); border: 0; border-right: 1px solid var(--line); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .avk button:last-child { border-right: 0; }
   .avk button:hover { color: var(--ink); } .avk button[aria-pressed="true"] { background: var(--s-3); color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
   .avf { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 6px; font-size: var(--fs-sm); color: var(--ink-2); } .avf[hidden] { display: none; }
@@ -3491,6 +3507,17 @@
   // state, the states with a naval base) along neighbouring states with a railway, each held (at its middle) by the
   // same country, as the railways are laid and drawn.
   const railLinked = new Uint8Array(STATES.length + 1);
+  // (on: the countries it is found for, by number)
+  function linkRails(on) {
+    railLinked.fill(0);
+    const sq = [];
+    for (let st = 1; st <= STATES.length; st++) {
+      const hc = hubCell[st]; if (hc < 0) continue; const a = ctrl[hc]; if (!a || !on[a]) continue;
+      const cc = C[a].capCell, cap = cc >= 0 && stateOf[cc] === st && ctrl[cc] === a && (capFeeds[a] || !supplyOn[a]);
+      if (cap || railRoot(st)) { railLinked[st] = 1; sq.push(st); }
+    }
+    for (let h = 0; h < sq.length; h++) { const st = sq[h], a = ctrl[hubCell[st]]; for (const t of stNb[st]) if (!railLinked[t] && stRail[t] && hubCell[t] >= 0 && ctrl[hubCell[t]] === a) { railLinked[t] = 1; sq.push(t); } }
+  }
   // Supply, worked out off the main thread: the day's work, two floods over the land of every country with a live front
   // (Germany holding Eurasia at war with the USA holding the Americas: most of the world's land, 50 ms a day), is done by
   // a worker from a copy of who holds each cell, and swapped in when it comes back; meanwhile the day before's stands.
@@ -3523,14 +3550,7 @@
     const pk = player?.k ?? -1, on = new Uint8Array(256), capOf = new Int32Array(256).fill(-1), portSt = new Uint8Array(STATES.length + 1), hubSeeds = [];
     for (let k = 1; k < C.length; k++) { on[k] = (supplyOn[k] && (!histMode || k === pk || (player && player.wars.has(k)))) || k === pk || aimedAt(k) ? 1 : 0; capOf[k] = C[k].capCell; }
     for (let st = 1; st <= STATES.length; st++) portSt[st] = stNaval[st] > 0 ? 1 : 0;
-    railLinked.fill(0);
-    const sq = [];
-    for (let st = 1; st <= STATES.length; st++) {
-      const hc = hubCell[st]; if (hc < 0) continue; const a = ctrl[hc]; if (!a || !on[a]) continue;
-      const cc = C[a].capCell, cap = cc >= 0 && stateOf[cc] === st && ctrl[cc] === a && (capFeeds[a] || !supplyOn[a]);
-      if (cap || railRoot(st)) { railLinked[st] = 1; sq.push(st); }
-    }
-    for (let h = 0; h < sq.length; h++) { const st = sq[h], a = ctrl[hubCell[st]]; for (const t of stNb[st]) if (!railLinked[t] && stRail[t] && hubCell[t] >= 0 && ctrl[hubCell[t]] === a) { railLinked[t] = 1; sq.push(t); } }
+    linkRails(on);
     // The hubs: a new holder repairs a taken one first; one on the railway feeds the ground around it.
     for (let st = 1; st <= STATES.length; st++) {
       hubOn[st] = 0;
@@ -3972,6 +3992,7 @@
     if (Math.floor(hours / 24) % 7 === 1) { aiPeaceWeekly(); dayMark("aiPeaceW"); }
     if (Math.floor(hours / 24) % 30 === 12) { aiFactionsMonthly(); dayMark("factionsM"); }
     if (Math.floor(hours / 24) % 30 === 20) { relationsMonthly(); factionsFitMonthly(); dayMark("relM"); }
+    railCheck();
     if (Math.floor(hours / 24) % 7 === 5) { formsWeekly(); dayMark("formsW"); }
     if (Math.floor(hours / 24) % 30 === 9) { formsMonthly(); dayMark("formsM"); }
     for (let k = 1; k < C.length; k++) {
@@ -4220,27 +4241,30 @@
   const railNext = (c, st) => railRoot(st) || stNb[st].some((t) => stRail[t] || queuedIn(c, t, "rail"));
   const railRoom = (c, st) => (stRail[st] || queuedIn(c, st, "rail") || !railNext(c, st) ? 0 : 1);
   // Railway lines as laid (as HOI4's): a line branches off the nearest point of one's railway network (its track,
-  // or the capital, or a port's town) and runs to the town of the state chosen, along a route over one's own
-  // ground that keeps to the lie of the land: around the mountains, along the main roads and through the towns, a
-  // bridge where it crosses a big river; where track is already laid (or queued) it follows it rather than run
-  // beside it, so the lines join into one network. Each state the new track crosses is a project of its own (40
-  // points a cell of new track in it, 300 at least); the line is drawn as built, the rest of it dashed meanwhile.
-  const railLines = [];                              // { k, cells, disp }
+  // or the capital, or a port's town) and runs to the town of the state chosen, from town to town along the ways the
+  // land's railways take in the scenery (townRoute, by the scenery), so it lies on them and goes through the towns; where
+  // that cannot be (ground of one's own cut off from its towns) along a way of its own over the easiest ground (railRoute).
+  // Where track is already laid (or queued) it follows it, so the lines join into one network. (Until 31 December 2026
+  // every line went its own way, past the towns and as a second track beside the scenery's.) Each state the new track
+  // crosses is a project of its own (40 points a cell of new track in it, 300 at least); the track grows with the work.
+  const railLines = [];                              // { k, cells, sdisp }  (cells: none, a line given up)
+  let railOpen = 0;                                  // (railway projects in all the queues, as last counted: railCheck)
   const railTrack = new Uint8Array(N), railPlanned = new Uint8Array(N); let railTrackList = [];
   const layTrack = (i) => { if (!railTrack[i]) { railTrack[i] = 1; railTrackList.push(i); } railPlanned[i] = 0; };
   const railStep = (i) => Math.max(0.4, 0.6 + (rough[i] / 255) * 6 + (flags[i] & 2 ? 2 : 0) - (flags[i] & 4 ? 0.35 : 0) - (flags[i] & 8 ? 0.2 : 0));
-  // A state's town on the railway: the capital of the country in it, else its city nearest its middle, else its middle.
-  function railPoint(st) { for (let k = 1; k < C.length; k++) { const i = C[k].capCell; if (C[k].alive && i >= 0 && stateOf[i] === st && ctrl[i] === k) return i; } return stCity[st] >= 0 ? stCity[st] : hubCell[st]; }
+  // A state's town on the railway: the capital of the country in it, else the scenery's town of it, else its middle.
+  const lineTown = (st) => { const t = sceneTown(st); return t >= 0 ? t : hubCell[st]; };
+  function railPoint(st) { for (let k = 1; k < C.length; k++) { const i = C[k].capCell; if (C[k].alive && i >= 0 && stateOf[i] === st && ctrl[i] === k) return i; } const t = lineTown(st); return t >= 0 && ctrl[t] === ctrl[hubCell[st]] ? t : hubCell[st]; }
   // The route of a new line for country k to cell b: from any of its sources (its network's track and its capital;
   // with a start picked, only those in that state), the cheapest way over its own ground, track laid or queued
   // counting little. Searched in a box around b reaching the nearest source. Only where the network cannot be
   // reached by land (an island, a colony) does a line start from a port's town instead.
-  function railRoute(k, b, from, ports = false) {
+  function railRoute(k, b, from, ports = false) {                      // (ports: from the ports' towns)
     const src = [], bx = b % W, by = (b / W) | 0;
     const take = (i) => { if (i >= 0 && ctrl[i] === k && (!from || stateOf[i] === from)) src.push(i); };
     if (!ports) { for (const i of railTrackList) if (railTrack[i] && railLinked[stateOf[i]]) take(i); take(C[k].capCell); }
     else for (let st = 1; st <= STATES.length; st++) if (railRoot(st) && stateOwner[st] === k) take(railPoint(st));
-    if (!src.length) return ports || from ? null : railRoute(k, b, from, true);
+    if (!src.length) return null;
     let dmin = Infinity; for (const i of src) { const d = Math.max(Math.abs(i % W - bx), Math.abs(((i / W) | 0) - by)); if (d < dmin) dmin = d; }
     if (dmin === 0) return [b];
     const R = Math.min(400, dmin + 25), x0 = Math.max(0, bx - R), x1 = Math.min(W - 1, bx + R), y0 = Math.max(0, by - R), y1 = Math.min(H - 1, by + R);
@@ -4266,7 +4290,7 @@
         if (nd < dist[nl]) { dist[nl] = nd; prev[nl] = l; push(nd + toGo(nx, ny), nl); }
       }
     }
-    if (!done[LB]) return ports || from ? null : railRoute(k, b, from, true);
+    if (!done[LB]) return null;
     const out_ = []; for (let l = LB; l !== -1; l = prev[l]) out_.push(glob(l));
     return out_.reverse();
   }
@@ -4274,7 +4298,7 @@
   // leaves the track to the state's town, and the states its new track crosses (with its cells in each).
   function planRail(k, from, to) {
     const b = railPoint(to); if (b < 0 || ctrl[b] !== k) return null;
-    const route = railRoute(k, b, from); if (!route) return null;
+    const route = townRoute(k, b, from, to) || railRoute(k, b, from) || (from ? null : townRoute(k, b, 0, to, true) || railRoute(k, b, 0, true)); if (!route) return null;
     let first = route.findIndex((i) => !railTrack[i] && !railPlanned[i]);
     if (first < 0) return { from, to, cells: route, fresh: [] };
     const cells = route.slice(Math.max(0, first - 1));                 // (from the junction on)
@@ -4284,17 +4308,61 @@
   }
   const railCost = (x) => Math.max(300, 40 * x.n);
   function queueRail(c, plan, first = false) {
-    const id = railLines.length; railLines.push({ k: c.k, cells: plan.cells, disp: null });
+    const id = railLines.length; railLines.push({ k: c.k, cells: plan.cells }); railOpen += plan.fresh.length;
     for (const i of plan.cells) if (!railTrack[i]) railPlanned[i] = 1;
     const qs = plan.fresh.map((x) => ({ id: ++c.qid, type: "rail", cp: 0, st: x.st, cost: railCost(x), line: id }));
     if (first) c.cq.unshift(...qs); else c.cq.push(...qs);
     return qs;
   }
-  // The player's railway tool: a click on a state of the network picks the start (again: lets it go); the line
-  // then runs from there (or, with none picked, from the nearest state of the network) to the state clicked.
-  const railPlan = { start: 0, key: "", plan: null };
-  // (a state of the network: its town reached by the track, held by the player, the state linked to the capital or a port)
-  const onNetwork = (st) => player && railLinked[st] && railPoint(st) >= 0 && railTrack[railPoint(st)] && ctrl[railPoint(st)] === player.k;
+  // The projects of each line still to be done (all countries'), by its state; and what is planned but has no project any
+  // more (taken out of the queue, its state lost, its country gone) forgotten. (Until 31 December 2026 a line taken out
+  // of the queue stayed planned: drawn for ever, and never to be laid again, as "already queued".)
+  function railJobs() {
+    const m = new Map();
+    for (let k = 1; k < C.length; k++) for (const q of C[k].cq) if (q.type === "rail" && railLines[q.line]) { let j = m.get(q.line); if (!j) m.set(q.line, (j = new Map())); j.set(q.st, q); }
+    return m;
+  }
+  const railCount = () => { let n = 0; for (let k = 1; k < C.length; k++) for (const q of C[k].cq) if (q.type === "rail") n++; return n; };
+  function railSync() {
+    const jobs = railJobs(); railPlanned.fill(0); railOpen = railCount(); railPlan.key = "";
+    railLines.forEach((ln, id) => {
+      const j = jobs.get(id); if (j) { for (const i of ln.cells) if (!railTrack[i] && (j.has(stateOf[i]) || !stateOf[i])) railPlanned[i] = 1; return; }
+      if (ln.cells.length && !ln.cells.some((i, n) => n && railTrack[i])) { ln.cells = []; ln.sdisp = null; }
+    });
+  }
+  const railCheck = () => { if (railCount() !== railOpen) railSync(); };              // (once a day)
+  // How far each cell of a line is: 1 laid, 2 being laid (its state's work begun), 3 waiting in the queue, 0 given up; the
+  // track of a state under work reaches as far along it as the work is done.
+  function railMarks(ln, jobs) {
+    const c = ln.cells, n = c.length, out_ = new Uint8Array(n), all = new Map(), got = new Map();
+    if (jobs) for (const i of c) if (!railTrack[i]) all.set(stateOf[i], (all.get(stateOf[i]) || 0) + 1);
+    for (let q = 0; q < n; q++) {
+      const i = c[q], st = stateOf[i]; if (railTrack[i]) { out_[q] = 1; continue; }
+      if (!st) { out_[q] = q ? out_[q - 1] : 1; continue; }
+      const p = jobs?.get(st); if (!p) continue;
+      const g = got.get(st) || 0; got.set(st, g + 1);
+      out_[q] = g < Math.min(1, p.cp / projectCost(p)) * all.get(st) ? 1 : p.cp > 0 ? 2 : 3;
+    }
+    return out_;
+  }
+  // In how many days the projects qs of a country's queue will be done, its factories shared out as construct() does (add:
+  // projects not queued yet, put at its end, or first).
+  function queueDays(c, qs, add = [], first = false) {
+    const free = freeCiv(c), want = new Set(qs), L = (first ? [...add, ...c.cq] : [...c.cq, ...add]).filter((q) => q.st).map((q) => ({ left: projectCost(q) - q.cp, rate: buildRate(c, q.st), want: want.has(q) }));
+    let open = L.filter((x) => x.want).length; if (!free || !open) return 0;
+    for (let d = 1; d <= 4000; d++) {
+      let left = free;
+      for (const x of L) { if (x.left <= 0) continue; const u = Math.min(CIV_PER_PROJECT, left); if (!u) break; left -= u; x.left -= u * x.rate; if (x.left <= 0 && x.want && !--open) return d; }
+    }
+    return 4000;
+  }
+  // The player's railway tool: a click on a state of the network picks the start (again, a right click or Escape: lets it
+  // go); the line then runs from there (or, with none picked, from the nearest point of the network) to the state clicked.
+  // (hub: a supply hub queued at its end with it; look: the line pointed at in the queue)
+  const railPlan = { start: 0, key: "", plan: null, hub: false, look: -1 };
+  // (a state of the network: track in it, held by the player, the state linked to the capital or a port)
+  const onNetwork = (st) => { if (!player || !railLinked[st] || !stRail[st] || stateOwner[st] !== player.k) return false; const i = railPoint(st); return i >= 0 && ctrl[i] === player.k; };
+  const dropStart = () => { if (!railPlan.start) return false; railPlan.start = 0; railPlan.key = ""; refreshProduction(); map.triggerRepaint(); return true; };
   function railPlanTo(to) {
     if (!player || !to || stateOwner[to] !== player.k) return null;
     const from = railPlan.start && onNetwork(railPlan.start) && railPlan.start !== to ? railPlan.start : 0;     // (0: the whole network)
@@ -4302,21 +4370,33 @@
     if (railPlan.key !== key) { railPlan.key = key; railPlan.plan = planRail(player.k, from, to); }
     return railPlan.plan;
   }
-  const railDays = (plan) => { const u = Math.min(CIV_PER_PROJECT, Math.max(1, freeCiv(player))); return plan.fresh.reduce((t, x) => t + Math.ceil(railCost(x) / (u * buildRate(player, x.st))), 0); };
-  function railClick(st) {
+  // (what a plan is: its length of new track, its points, its days after what is queued already, or before it)
+  const railEndHub = (plan) => (railPlan.hub && hubRoom(player, plan.to) ? [{ type: "hub", cp: 0, st: plan.to }] : []);
+  const railKm = (cells) => { let s = 0; for (let n = 1; n < cells.length; n++) if (!railTrack[cells[n]] && !railPlanned[cells[n]]) s += cellKm(cells[n]) * (Math.abs(cells[n] - cells[n - 1]) === 1 || Math.abs(cells[n] - cells[n - 1]) === W ? 1 : Math.SQRT2); return s; };
+  function railSum(plan, first = false) {
+    const add = plan.fresh.map((x) => ({ type: "rail", cp: 0, st: x.st, cost: railCost(x) })), hub = railEndHub(plan);
+    return { km: Math.round(railKm(plan.cells)), cost: add.reduce((t, q) => t + q.cost, 0) + (hub.length ? BUILD_COST.hub : 0), days: queueDays(player, [...add, ...hub], [...add, ...hub], first), hub: hub.length > 0 };
+  }
+  function railClick(st, first = false) {
     const c = player, S = STATES[st - 1];
     if (onNetwork(st)) {
       railPlan.start = railPlan.start === st ? 0 : st; railPlan.key = "";
       toast(railPlan.start ? `Başlangıç: ${S.name}. Şimdi demiryolunun gideceği eyalete tıklayın.` : "Başlangıç bırakıldı: hat ağınızın en yakın noktasından ayrılır.");
-      map.triggerRepaint(); return true;
+      refreshProduction(); map.triggerRepaint(); return true;
     }
     const plan = railPlanTo(st);
     if (!plan) { toast(`${S.name}: oraya kendi topraklarınızdan demiryolu çekilemiyor.`); return false; }
     if (!plan.fresh.length) { toast(`${S.name}: bu güzergâhta demiryolu zaten var ya da kuyrukta.`); return false; }
-    const days = railDays(plan); queueRail(c, plan);
-    toast(`${S.name}: demiryolu kuyruğa eklendi (${plan.fresh.length} eyalet, ~${days} gün).`);
+    const sum = railSum(plan, first), hub = railEndHub(plan), at = first ? 0 : c.cq.length; queueRail(c, plan, first);
+    if (hub.length) c.cq.splice(at + plan.fresh.length, 0, { id: ++c.qid, ...hub[0] });
+    toast(`${S.name}: demiryolu ${hub.length ? "ve ikmal merkezi " : ""}${first ? "sıranın başına" : "kuyruğa"} eklendi (${fmt.format(sum.km)} km, ~${sum.days} gün).`);
     railPlan.start = 0; railPlan.key = ""; refreshProduction(); map.triggerRepaint(); return true;
   }
+  // (how much of a line is done, 0 to 1, its states finished counted: qs, its projects left)
+  const railDone = (ln, qs) => { const was = ln.paid || 0; let cost = was, got = was; for (const q of qs) { cost += projectCost(q); got += Math.min(q.cp, projectCost(q)); } return got / Math.max(1, cost); };
+  // (a line's name: from where it leaves the network to where it goes)
+  const railEnds = (ln) => { const c = ln.cells, a = stateOf[c[0]], b = stateOf[c[c.length - 1]]; return [a, b].map((st) => (st ? STATES[st - 1].name : "?")); };
+  const railName = (ln) => { const [a, b] = railEnds(ln); return a === b ? a : `${a} → ${b}`; };
   // The state a new railway joins: of its neighbours with one, a linked one first, then the nearest.
   function railJoin(st) {
     let best = 0, bv = Infinity;
@@ -4363,7 +4443,9 @@
   // hub taken in a war after its 14 days of repair). (Until 16 December 2026 a country's only railway was in its
   // capital's state: Germany, having taken the Soviet Union, fought China at 0 % supply from Alma-Ata to Lake Baikal,
   // its divisions there with no defence at all, and lost most of an army.)
-  if (!MODERN) {
+  // (called once the scenery's towns are known, before the game begins)
+  function layStartRail() {
+    if (MODERN) return;
     const START_RAIL = [
       ["Leningrad", "Moscow"],
       ["Moscow", "Kazan", "Sverdlovsk", "Omsk", "Novosibirsk", "Krasnoyarsk", "Irkutsk", "Buryatia", "Chita", "Amur", "Khabarovsk", "Vladivostok"],
@@ -4377,7 +4459,7 @@
       if (c.capCell >= 0) railLinked[stateOf[c.capCell]] = 1;              // (railRoute starts from the linked network)
       for (const line of START_RAIL) for (const name of line) {
         const to = stNamed.get(name), plan = to && planRail(c.k, 0, to); if (!plan || !plan.fresh.length) continue;
-        railLines.push({ k: c.k, cells: plan.cells, disp: null });
+        railLines.push({ k: c.k, cells: plan.cells });
         for (const i of plan.cells) { layTrack(i); const st = stateOf[i]; if (st && ctrl[i] === c.k) { stRail[st] = 1; railLinked[st] = 1; } }
       }
       for (const name of START_HUBS) { const st = stNamed.get(name); if (st && stRail[st] && hubCell[st] >= 0 && ctrl[hubCell[st]] === c.k) { stHub[st] = 1; hubHolder[st] = c.k; hubReady[st] = 0; } }
@@ -4433,7 +4515,9 @@
         c.cq.splice(n--, 1);
         if (q.type === "naval") { stNaval[q.st] = 1; if (c === player) info(`${STATES[q.st - 1].name}: deniz üssü tamamlandı.`); continue; }
         if (q.type === "hub") { stHub[q.st] = 1; hubReady[q.st] = hours; hubHolder[q.st] = ctrl[hubCell[q.st]] || 0; if (c === player) info(`${STATES[q.st - 1].name}: ikmal merkezi tamamlandı` + (stRail[q.st] ? "." : "; çalışması için eyalete demiryolu gerekiyor.")); continue; }
-        if (q.type === "rail") { stRail[q.st] = 1; const ln = railLines[q.line]; if (ln) { for (const i of ln.cells) if (stateOf[i] === q.st) layTrack(i); } else railFrom[q.st] = railJoin(q.st); if (c === player) info(`${STATES[q.st - 1].name}: demiryolu tamamlandı.`); continue; }
+        if (q.type === "rail") { stRail[q.st] = 1; const ln = railLines[q.line]; if (ln) { ln.cells.forEach((i, n) => { if (stateOf[i] === q.st || (!stateOf[i] && n && stateOf[ln.cells[n - 1]] === q.st)) layTrack(i); }); railOpen--; ln.paid = (ln.paid || 0) + projectCost(q); (ln.done ||= []).push(q.st); }
+          if (hubCell[q.st] >= 0 && stNb[q.st].some((t) => railLinked[t] && hubCell[t] >= 0 && ctrl[hubCell[t]] === ctrl[hubCell[q.st]])) railLinked[q.st] = 1;      // (joined at once, not with the day's supply)
+          else railFrom[q.st] = railJoin(q.st); if (c === player && !(ln && c.cq.some((x) => x.type === "rail" && x.line === q.line))) info(ln && ln.cells.length ? `Demiryolu tamamlandı: ${railName(ln)}.` : `${STATES[q.st - 1].name}: demiryolu tamamlandı.`); continue; }
         if (q.type === "infra") { stInfra[q.st] = Math.min(5, stInfra[q.st] + 1); if (c === player) info(`${STATES[q.st - 1].name}: altyapı ${stInfra[q.st]}. seviyeye çıktı (inşaat hızı %${Math.round(infraMul(q.st) * 100)}).`); continue; }
         if (q.type === "fort") { stFort[q.st] = Math.min(FORT_MAX, stFort[q.st] + 1); if (c === player) info(`${STATES[q.st - 1].name}: kale ${stFort[q.st]}. seviyeye çıktı (buraya saldıranın gücü −%${Math.round(100 * FORT_STEP * stFort[q.st])}).`); continue; }
         if (q.type === "air") { stAir[q.st] = Math.min(AIR_MAX, stAir[q.st] + 1); if (c === player) info(`${STATES[q.st - 1].name}: hava üssü ${stAir[q.st]}. seviyeye çıktı (${fmt.format(stAir[q.st] * AIR_PER)} uçaklık).`); continue; }
@@ -7584,7 +7668,7 @@
   // the weaker and marches up to 30 % the slower (HOI4: ENEMY_AIR_SUPERIORITY_IMPACT -0.35, _SPEED_IMPACT -0.3); ground
   // attack adds up to 25 % to its side's strength (AIR_SUPPORT_BASE 0.25), less under the enemy's sky. Aircraft are
   // lost to the enemy's fighters, to the fire from the ground and to accidents, and made good from the lines. (Stage 2, the
-  // same day: "bombing, anti-aircraft guns and radar", below. Later: aircraft against ships; paratroopers.)
+  // same day: "bombing, anti-aircraft guns and radar"; stage 3: "aircraft against ships", both below. Later: paratroopers.)
   let airOff = false;                                       // (tests: a world without aircraft)
   const AIR_MAX = 10, AIR_PER = 200, stAir = new Uint8Array(STATES.length + 1);
   const AIR_FX = { def: 0.35, spd: 0.3, cas: 0.25, casDiv: 8, hit: 0.008, flak: 0.003, crash: 0.001, aaCas: 0.5, aaSky: 0.35, aaFlak: 2 };
@@ -7705,7 +7789,7 @@
   }
   // The day's flights: groups made, based, put into the zones. (Also at the start and after loading, without its losses.)
   function airPlan() {
-    airStamp++; airZ = AZ.map(() => null); airPairs.clear(); airDrags.clear(); airDivs.clear(); raids = []; homeZ.clear(); radarSee();
+    airStamp++; airZ = AZ.map(() => null); airPairs.clear(); airDrags.clear(); airDivs.clear(); raids = []; seaConv = null; homeZ.clear(); radarSee();
     for (const c of C) if (c) { c._airG = []; c.airGround = 0; }
     if (airOff) return;
     for (const [k, a] of armies) for (const u of a.units) if (!u.dying && !u.sea) { const q = azOf[u.cell]; if (q) airDivs.set(q * 256 + k, (airDivs.get(q * 256 + k) || 0) + (a.w || 1)); }
@@ -7713,13 +7797,13 @@
     const bases = new Map(), free = new Float64Array(STATES.length + 1);
     for (let st = 1; st <= STATES.length; st++) if (stAir[st] && stateOwner[st]) { free[st] = Math.max(0, stAir[st] - stAirD[st]) * AIR_PER; const l = bases.get(stateOwner[st]); if (l) l.push(st); else bases.set(stateOwner[st], [st]); }
     const usable = new Map(), useOf = (k) => { let l = usable.get(k); if (!l) { l = [...(bases.get(k) || [])]; for (const [o, s] of bases) if (o !== k && navFriend(k, o)) l.push(...s); usable.set(k, l); } return l; };
-    const reach = (k, fs) => { let d = 1e9; if (fs) for (const st of useOf(k)) d = Math.min(d, airDist(st, fs)); return d; };
+    const reach = (k, fs, cell = -1) => { let d = 1e9; if (cell >= 0) { for (const st of useOf(k)) if (hubCell[st] >= 0) d = Math.min(d, km(hubCell[st], cell)); } else if (fs) for (const st of useOf(k)) d = Math.min(d, airDist(st, fs)); return d; };
     const fronts = airFronts(), all = [];
     for (let k = 1; k < C.length; k++) if (C[k].alive && C[k].wars.size) { const G = airGroups(C[k], fronts, reach).concat(taskGroups(C[k])); C[k]._airG = G; all.push(...G); }
     for (const g of all) { g.f = { fig: 0, cas: 0, bom: 0 }; g.e = { fig: 0, cas: 0, bom: 0 }; g.base = 0; g.fs = stateOf[g.cell]; }
     for (const ally of [false, true]) for (const g of all) {
       const P = C[g.k]._airP, L = (ally ? useOf(g.k) : bases.get(g.k)) || []; if (!L.length || g.f.fig + g.f.cas + g.f.bom >= g.fig + g.cas + g.bom - 0.5) continue;
-      const near = L.filter((st) => free[st] > 0).map((st) => [airDist(st, g.fs), st]).sort((a, b) => a[0] - b[0]);
+      const near = L.filter((st) => free[st] > 0).map((st) => [g.raid?.sea ? (hubCell[st] < 0 ? 1e9 : km(hubCell[st], g.cell)) : airDist(st, g.fs), st]).sort((a, b) => a[0] - b[0]);
       for (const id of AIR_IDS) for (const [d, st] of near) {
         const left = g[id] - g.f[id]; if (left < 0.5) break;
         const ef = airEff(d, P[id].r); if (ef <= 0.02) break;
@@ -7730,7 +7814,7 @@
     for (const g of all) {
       const c = C[g.k], P = c._airP, a = techFx(c).air * g.rdy; c.airGround += g.fig + g.cas + g.bom - g.f.fig - g.f.cas - g.f.bom;
       if (g.f.fig + g.f.cas + g.f.bom < 0.5) continue;
-      if (g.raid) { raids.push({ k: g.k, q: g.q, nb: g.f.bom, nf: g.f.fig, B: g.e.bom * P.bom.s * a, F: g.e.fig * P.fig.s * a, kind: g.raid.kind, sts: g.raid.sts }); continue; }
+      if (g.raid) { raids.push({ k: g.k, q: g.q, nb: g.f.bom, nf: g.f.fig, B: g.e.bom * P.bom.s * a, F: g.e.fig * P.fig.s * a, kind: g.raid.kind, sts: g.raid.sts, sea: g.raid.sea || null }); continue; }
       if (g.home) { const H = homeZ.get(g.q), e = { k: g.k, nf: g.f.fig, F: g.e.fig * P.fig.s * a }; if (H) H.push(e); else homeZ.set(g.q, [e]); continue; }
       const Z = (airZ[g.q] ||= []); let e = Z.find((x) => x.k === g.k); if (!e) Z.push((e = { k: g.k, cell: g.cell, base: g.base, nf: 0, nc: 0, nb: 0, F: 0, G: 0 }));
       e.nf += g.f.fig; e.nc += g.f.cas; e.nb += g.f.bom; e.F += g.e.fig * P.fig.s * a * (1 + RAID.radF * radarOver(g.q, g.k)); e.G += (g.e.cas * P.cas.s + 0.6 * g.e.bom * P.bom.s) * a;
@@ -7797,7 +7881,7 @@
   }
   function airDaily() {
     if (airOff) return;
-    airBattles(); bombsMend();
+    airBattles(); bombsMend(); if (seaSaid.size) seaTell();
     if (player) for (const r of plans.armies) if (r.airR != null && r.airR < 1) r.airR = Math.min(1, r.airR + 0.2);
     if (player?.airM?.rdy < 1) player.airM.rdy = Math.min(1, player.airM.rdy + 0.2);
     airPlan();
@@ -7813,7 +7897,7 @@
   // week or two, an air base a level in four days, half as fast while bombs still fall. A state's factories bombed out
   // work for nobody (bombsApply), broken roads and railways bring its divisions up to half less (stJam), a hub on them nothing, a wrecked base holds fewer aircraft.
   const RAID = { fac: 0.0018, rail: 0.0022, air: 0.005, top: 0.8, mend: 0.02, mendRail: 0.08, mendAir: 0.25, hit: 0.05, dog: 0.008, gun: 0.004, aa: 0.0025, aaCut: 0.1, blind: 0.5, radF: 0.1, fleet: 250 };
-  const RAD_WORD = WW1 ? "dinleme istasyonu" : "radar", RAID_KIND = { auto: "En çok zarar vereceği yer", fac: "Fabrikalar", rail: "Cephenin gerisindeki ikmal merkezleri, yollar ve demiryolları", air: "Hava üsleri" };
+  const RAD_WORD = WW1 ? "dinleme istasyonu" : "radar", RAID_KIND = { auto: "En çok zarar vereceği yer", fac: "Fabrikalar", rail: "Cephenin gerisindeki ikmal merkezleri, yollar ve demiryolları", air: "Hava üsleri", sea: "Denizdeki ve limandaki savaş gemileri, asker taşıyan konvoylar" };
   let raids = [], radL = [], raidOff = false; const homeZ = new Map(), radCov = new Map();
   const radarKm = (c, lv) => (lv > 0 ? (150 + 90 * lv) * techFx(c).rad * (WW1 ? 0.4 : MODERN ? 1.5 : 1) : 0);
   const aaCut = (c, st) => Math.min(0.6, RAID.aaCut * (stAA[st] || 0) * techFx(c).aa);
@@ -7827,6 +7911,10 @@
   }
   // ---- the targets of a country's fleet: [{ q, kind, sts, v }], the best first
   function raidTargets(c, P, fronts, reach) {
+    const n = Math.max(1, Math.min(3, Math.ceil(P.bom.n / RAID.fleet))), S = seaTargets(c, P, reach); if (c.airM?.kind === "sea") return S.slice(0, n);
+    const L = landTargets(c, P, fronts, reach); return S.length ? L.concat(S).sort((a, b) => b.v - a.v).slice(0, n) : L;
+  }
+  function landTargets(c, P, fronts, reach) {
     const M = (c.airM ||= { home: 0, bom: 0, esc: 0, kind: "auto", foe: 0 }), day = Math.floor(hours / 24), foe = M.foe && c.wars.has(M.foe) ? M.foe : 0, sig = M.kind + foe;
     if (c._raid && c._raid.sig === sig && day - c._raid.day < 3 && day >= c._raid.day && c._raid.L.every((t) => t.sts.every((st) => c.wars.has(stateOwner[st])))) return c._raid.L;
     const R = P.bom.r, near = []; for (const f of fronts) if (c.wars.has(f.b) && (f.a === c.k || navFriend(c.k, f.a))) { const s = stateOf[f.cell]; if (s && !near.includes(s)) near.push(s); }
@@ -7869,7 +7957,7 @@
   function taskGroups(c) {
     const T = c._airT, out = []; if (!T) return out;
     const rdy = c === player ? c.airM.rdy ?? 1 : 1;
-    if (T.bom >= 1 && T.L.length) { const sum = T.L.reduce((a, t) => a + t.v, 0) || 1; for (const t of T.L) { const w = t.v / sum, pts = t.sts.map((st) => hubCell[st]); out.push({ k: c.k, q: t.q, cell: pts[0], pts: [0, 1, 2, 3, 4].map((n) => pts[n % pts.length]), fig: T.esc * w, cas: 0, bom: T.bom * w, rdy, raid: { kind: t.kind, sts: t.sts } }); } }
+    if (T.bom >= 1 && T.L.length) { const sum = T.L.reduce((a, t) => a + t.v, 0) || 1; for (const t of T.L) { const w = t.v / sum, pts = t.sea ? [t.cell] : t.sts.map((st) => hubCell[st]); out.push({ k: c.k, q: t.q, cell: pts[0], pts: [0, 1, 2, 3, 4].map((n) => pts[n % pts.length]), fig: T.esc * w, cas: 0, bom: T.bom * w, rdy, raid: { kind: t.kind, sts: t.sts, sea: t.sea || null } }); } }
     if (T.home >= 1) {
       const by = new Map();
       for (let st = 1; st <= STATES.length; st++) { if (stateOwner[st] !== c.k || hubCell[st] < 0) continue; const v = (1 + stBuilt[st]) * (hours - stRaid[st] < 240 ? 8 : 1), q = stAz[st], e = by.get(q); if (e) { e.v += v; if (v > e.top) { e.top = v; e.st = st; } } else by.set(q, { q, v, top: v, st }); }
@@ -7882,8 +7970,9 @@
   function raidBattles() {
     for (const c of C) if (c) { c._rIn = 0; c._aaK = 0; c._rN = 0; }
     for (const [, H] of homeZ) for (const e of H) airLose(C[e.k], "fig", e.nf * AIR_FX.crash);
-    const inZ = new Map(); for (const r of raids) inZ.set(r.q, (inZ.get(r.q) || 0) + r.nb);
+    const inZ = new Map(); for (const r of raids) if (!r.sea) inZ.set(r.q, (inZ.get(r.q) || 0) + r.nb);
     for (const r of raids) {
+      if (r.sea) { seaRaid(r); continue; }
       const c = C[r.k], sts = r.sts.filter((st) => c.wars.has(stateOwner[st])); if (!c.alive || !c.stock) continue;
       if (!sts.length || r.nb < 0.5) { airLose(c, "bom", r.nb * AIR_FX.crash); airLose(c, "fig", r.nf * AIR_FX.crash); continue; }
       const part = r.nb / Math.max(1, inZ.get(r.q)), D = []; let I = 0;
@@ -7911,6 +8000,118 @@
       }
     }
     for (const c of C) if (c) { c.raidIn = 0.8 * (c.raidIn || 0) + 0.2 * c._rIn; c.aaK = 0.85 * (c.aaK || 0) + 0.15 * c._aaK; if (c.raidIn < 0.05) c.raidIn = 0; }
+  }
+  // ---- aircraft against ships (the air force's stage 3, 30 December 2026, at the player's wish: from land bases only, no carriers)
+  // The bomber fleet's fourth kind of target: the enemy's fleets at sea, those lying in port, and the convoys that carry his
+  // divisions over the sea, whatever is in its range; "auto" weighs them against the targets on land. A fleet in port is always
+  // found (and caught lying close if not bombed there for a month: HOI4's port strike), one at sea about every other day, oftener
+  // with radar near it, submarines seldom. Over the ships it meets the fighters of their side based near (home defence, half of
+  // those over the front), then the ships' own guns: cruisers' and destroyers' the most, so a capital ship alone is an easy
+  // prey, and by a port those of its state. Big ships take most of the bombs. A fleet hurt badly goes home; the AI's leaves a
+  // port within the bombers' reach and keeps off the seas where it was hit. In a sea battle near land the side whose fighters
+  // hold the sky shoots the better.
+  const SEA = { hit: 0.024, port: 1.5, first: 1.6, top: 0.2, conv: 0.008, find: 0.5, findCv: 0.7, findSs: 0.15, rad: 0.3, aa: 0.022, sky: 0.2, gun: { cap: 0.8, cr: 1.2, dd: 0.5, ss: 0, cv: 1 } };
+  let seaConv = null, seaAirOff = false; const seaSaid = new Map();
+  const flakOf = (f) => { let a = 0; for (const t of SHIP_T) a += (f.hp[t] / SHIP[t].hp) * SEA.gun[t]; return a; };
+  const seaRadar = (cell, k) => { let v = 0; for (const [o, st, R] of radL) if (hubCell[st] >= 0 && (o === k || navFriend(o, k))) { v = Math.max(v, Math.min(1, 2 - (2 * km(hubCell[st], cell)) / R)); if (v >= 1) break; } return v; };
+  // (the fighters over a place at sea of the countries who(k) picks: [[k, how many, their strength]]; those of the air zones
+  // on land near it, the less the farther out)
+  function seaFighters(cell, who) {
+    const out = [], by = new Map();
+    for (let q = 1; q < AZ.length; q++) {
+      const H = homeZ.get(q), Z = airZ[q]; if (!H && !Z) continue; let d = -1;
+      for (const [l, w] of [[H, 1], [Z, 0.5]]) if (l) for (const e of l) {
+        if (!(e.F > 0) || !who(e.k)) continue; if (d < 0) d = Math.max(0, km(AZ[q].c, cell) - Math.sqrt(AZ[q].km2 / Math.PI));
+        const ef = w * airEff(d, C[e.k]._airP?.fig.r || 0); if (ef <= 0.02) continue; let o = by.get(e.k); if (!o) { by.set(e.k, (o = [e.k, 0, 0])); out.push(o); } o[1] += e.nf * ef; o[2] += e.F * ef;
+      }
+    }
+    return out;
+  }
+  // (a sea battle's sky: from -1, side B's, to 1, side A's)
+  function seaSky(cell, a, b) {
+    if (airOff || seaAirOff || cell < 0) return 0; let fa = 0, fb = 0;
+    for (const [k, , F] of seaFighters(cell, (k) => C[k].wars.has(b) || C[k].wars.has(a))) { if (navFriend(k, a) && C[k].wars.has(b)) fa += F; else if (navFriend(k, b) && C[k].wars.has(a)) fb += F; }
+    return fa + fb > 0 ? ((fa - fb) / (fa + fb)) * Math.min(1, (fa + fb) / 60) : 0;
+  }
+  // The convoys at sea with divisions aboard, an invasion's or others sailing near each other: [{ k, cell, us, w }], found once a day.
+  function seaConvoys() {
+    if (seaConv) return seaConv; seaConv = []; const inv = (v, k, w) => { if (v.stage !== "sail" && v.stage !== "back") return; const us = v.units.filter((u) => !u.dying); if (us.length) seaConv.push({ k, cell: cellAtMerc(...convoyAt(v, convoyShare(v))), us, w: us.length * w, v }); };
+    if (player) for (const v of invasions) inv(v, player.k, 1); for (const v of aiInv) inv(v, v.k, armies.get(v.k)?.w || 1);
+    const by = new Map(); for (const [k, a] of armies) if (C[k].wars.size) for (const u of a.units) { if (u.dying || u.voyage?.stage !== "sail" || !(u.sea > 0)) continue; const i = cellAtMerc(...unitTarget(u)); if (i < 0) continue; const key = k * 1e6 + (((i / W) | 0) >> 3) * 1000 + ((i % W) >> 3); let e = by.get(key); if (!e) { by.set(key, (e = { k, cell: i, us: [], w: 0 })); seaConv.push(e); } e.us.push(u); e.w += a.w || 1; }
+    return seaConv;
+  }
+  // The ships a country's bombers may go for: raid targets as those on land, the best first.
+  function seaTargets(c, P, reach) {
+    const M = c.airM, kind = M?.kind || "auto", foe = M?.foe && c.wars.has(M.foe) ? M.foe : 0, L = []; if (seaAirOff || (kind !== "auto" && kind !== "sea") || !(P.bom.r > 0)) return L;
+    const add = (k, cell, v, sea) => { if (cell < 0 || (foe && k !== foe)) return; const far = airEff(reach(c.k, 0, cell), P.bom.r); if (far > 0.05) L.push({ q: 0, kind: "sea", sts: [], cell, v: v * far, sea }); };
+    for (const f of fleets) {
+      if (!c.wars.has(f.k) || !shipsN(f)) continue; const port = f.at === "port", subs = f.n.ss === shipsN(f);
+      add(f.k, fleetCell(f), (Math.min(30, 4 + hpAll(f) * 0.12) * (port ? 1.2 / (1 + 0.3 * stAA[f.st]) : subs ? 0.2 : 0.7)) / (1 + flakOf(f) / 80), { f, id: f.id });
+    }
+    for (const e of seaConvoys()) if (c.wars.has(e.k)) add(e.k, e.cell, Math.min(60, 8 + 4 * e.w), { cv: e, id: 5000 + e.k });
+    return L.sort((a, b) => b.v - a.v);
+  }
+  // Where a raid's ships are now (map cells), for the aircraft drawn; null once they are gone.
+  function seaSpot(sea) {
+    if (sea.f) { if (!fleets.includes(sea.f)) return null; const e = sea.f._v?.L[0], m = e && performance.now() - sea.f._v.t < 500 ? [e.x, e.y] : fleetPos(sea.f); return [m[0] / CELL_M, m[1] / CELL_M]; }
+    const v = sea.cv.v, u = sea.cv.us.find((u) => !u.dying); if (!u) return null; const m = v ? convoyAt(v, convoyShare(v)) : unitTarget(u); return [m[0] / CELL_M, m[1] / CELL_M];
+  }
+  // ---- a day's raid on ships: found or not, the fighters met, the ships' guns, then the bombs
+  function seaRaid(r) {
+    const c = C[r.k], { f, cv } = r.sea; if (!c.alive || !c.stock || r.nb < 0.5) return;
+    const us = cv ? cv.us.filter((u) => !u.dying && (cv.v ? cv.v.stage === "sail" || cv.v.stage === "back" : u.sea > 0)) : null, k = cv ? cv.k : f.k;
+    const crash = () => { airLose(c, "bom", r.nb * AIR_FX.crash); airLose(c, "fig", r.nf * AIR_FX.crash); };
+    if (!c.wars.has(k) || (cv ? !us.length : !fleets.includes(f) || !shipsN(f))) { crash(); return; }
+    const cell = cv ? cv.cell : fleetCell(f), port = f?.at === "port" ? f.st : 0, z = nearZone(cell);
+    const seen = port ? 1 : Math.min(0.95, (cv ? SEA.findCv : f.n.ss === shipsN(f) ? SEA.findSs : SEA.find) + SEA.rad * seaRadar(cell, c.k)); if (Math.random() > seen) { crash(); return; }
+    const D = seaFighters(cell, (x) => c.wars.has(x) && navFriend(x, k)).map(([x, n, F]) => [x, n, F * (RAID.blind + (1 - RAID.blind) * seaRadar(cell, x))]), I = D.reduce((a, x) => a + x[2], 0);
+    const P = c._airP, a = techFx(c).air, qb = Math.max(0.5, (P?.bom.s || 1) * a), qf = Math.max(0.5, (P?.fig.s || 1) * a), cover = I > 0 ? Math.min(1, r.F / I) : 1, free = I * (1 - 0.7 * cover);
+    let A = 0; if (f) A = flakOf(f) * (port ? 0.6 : 1) + 8 * (port ? stAA[port] * techFx(C[stateOwner[port]] || C[k]).aa : 0); else for (const g of fleets) if (g.at !== "port" && navFriend(g.k, k) && fleetZone(g) === z) A += 0.5 * flakOf(g);
+    const shot = airLose(c, "bom", Math.min(0.1 * r.nb, (RAID.hit * free) / qb)), aaN = airLose(c, "bom", (r.nb * SEA.aa * A) / (A + 40)), esc = airLose(c, "fig", Math.min(0.05 * r.nf, (RAID.dog * I * cover) / qf)); crash();
+    if (I > 0) for (const [x, n, v] of D) {
+      const d = C[x], w = v / I, qd = Math.max(0.5, (d._airP?.fig.s || 1) * techFx(d).air), got = (shot + esc) * w; d.airK = (d.airK || 0) + got; d._airHit += got;
+      const lost = airLose(d, "fig", Math.min(0.05 * n, ((RAID.gun * r.B + RAID.dog * r.F) * w) / qd)); c.airK = (c.airK || 0) + lost; c._airHit += lost;
+    }
+    C[k].airK = (C[k].airK || 0) + aaN; C[k]._rIn += 0.5 * r.nb; c._rN += r.nb;
+    const x = r.B * (1 - (0.85 * free) / (free + 0.45 * r.nb * qb + 1)) * (1 - (0.6 * A) / (A + 60)) * (0.6 + 0.8 * Math.random());
+    if (cv) {
+      const w = cv.v || cv.k === player?.k ? cv.w / Math.max(1, cv.us.length) : armies.get(cv.k)?.w || 1, p = Math.min(0.35, (x * SEA.conv) / Math.max(1, us.length * w)); let n = 0; for (const u of us) if (Math.random() < p) { sinkUnit(u); n += w; }
+      if (n) seaTold(z, c.k, k, null, n, cell); return;
+    }
+    const raw = port && hours - (f.hitAt ?? -1e9) > 720 ? SEA.first : 1, lost = bombShips(f, Math.min(SEA.top * hpAll(f), x * SEA.hit * (port ? SEA.port * raw : 1)));
+    const first = hours - (f.hitAt ?? -1e9) > 240; f.hitAt = hours; f.hitN = r.nb; if (port) { stRaid[port] = hours; stRaidN[port] = Math.min(65535, Math.round(r.nb / 2)); }
+    const n = SHIP_T.reduce((s, t) => s + lost[t], 0); if (n) { const got = (c.airSh ||= noShips()), gone = (C[k].shA ||= noShips()); for (const t of SHIP_T) { got[t] = (got[t] || 0) + lost[t]; gone[t] = (gone[t] || 0) + lost[t]; } }
+    if (n) seaTold(z, c.k, k, lost, 0, cell, port); else if (first && f.k === player?.k) note(`${C[c.k].name} uçakları ${port ? `${stPortName(port)} limanındaki` : `${ZN[z].name} bölgesindeki`} ${f.name} filosunu bombalıyor. Yakınına ülke savunması avcıları verin ya da filoyu uzağa çekin.`, cell);
+    if (!shipsN(f)) { if (f.k === player?.k) note(`${f.name} uçaklarla yok edildi.`, cell); if (navSel === f.id) navSel = 0; fleets = fleets.filter((g) => g !== f); return; }
+    if (!port && !f.retreat && strength(f) < 0.5) goHome(f, "hava saldırısında ağır hasar aldı");
+    if (f.k !== player?.k) {      // (the AI: not again where it was hit for two months; out of a port the bombers reach)
+      (C[k]._seaHit ||= new Map()).set(z, hours); if (port && hours - (f.movedAt ?? -1e9) > 720) { f.movedAt = hours; const to = safePort(f); if (to && sendFleet(f, { st: to })) f.task = 0; }
+    }
+  }
+  // (the nearest port a fleet may use far enough from the enemy's air bases)
+  function safePort(f) {
+    const c = C[f.k], foes = []; for (let st = 1; st <= STATES.length; st++) if (stAir[st] && hubCell[st] >= 0 && c.wars.has(stateOwner[st])) foes.push([hubCell[st], C[stateOwner[st]]._airP?.bom.r || 0]);
+    let best = 0, bv = Infinity; const z0 = nearZone(fleetCell(f));
+    for (let st = 1; st <= STATES.length; st++) { if (st === f.st || !portUsable(f.k, st)) continue; const d = kmW(stHarbW[f.st], stHarbW[st]); if (d > 4000 || d >= bv || foes.some(([i, R]) => km(i, stHarbW[st]) < 0.85 * R)) continue; if (zoneRoute(f.k, z0, zoneOf[stHarbW[st]])) { bv = d; best = st; } }
+    return best;
+  }
+  // (bombs on a fleet, D of its strength in all: the bigger ships take more; what sank)
+  function bombShips(f, D) {
+    const lost = noShips(); let Wt = 0; const w = (t) => (f.hp[t] / SHIP[t].hp) * SHIP[t].w * (SHIP[t].sub ? 0.3 : 1); const W0 = {}; for (const t of SHIP_T) Wt += W0[t] = w(t); if (!(Wt > 0) || !(D > 0)) return lost;
+    for (const t of SHIP_T) { if (!f.n[t]) continue; f.hp[t] = Math.max(0, f.hp[t] - (D * W0[t]) / Wt); const left = f.hp[t] <= 0.05 * SHIP[t].hp ? 0 : Math.ceil(f.hp[t] / SHIP[t].hp - 1e-9); lost[t] = Math.max(0, f.n[t] - left); f.n[t] = left; if (!left) f.hp[t] = 0; }
+    return lost;
+  }
+  // (what the player hears: the ships and divisions its aircraft sank and those it lost to theirs, by sea; once in three days at most, what sank between added up)
+  function seaTold(z, by, k, ships, divs, cell, port = 0) {
+    if (!player || (by !== player.k && k !== player.k)) return; const key = `${z}:${by === player.k ? 1 : 0}:${k}`; let e = seaSaid.get(key); if (!e) seaSaid.set(key, (e = { n: noShips(), d: 0, t: -1e9, by, k, z }));
+    if (ships) for (const t of SHIP_T) e.n[t] += ships[t]; e.d += divs; e.cell = cell; e.port = port; seaTell();
+  }
+  function seaTell() {
+    for (const e of seaSaid.values()) {
+      const n = SHIP_T.reduce((s, t) => s + e.n[t], 0), d = Math.round(e.d); if (hours - e.t < 72 && hours >= e.t) continue; if (!n && d < 1) continue;
+      const mine = e.by === player.k, L = [n ? `${mine ? `${C[e.k].name} donanmasından ` : ""}${shipsText(e.n)}` : "", d ? `${mine ? `${C[e.k].name} konvoyundan` : "konvoyumuzdan"} ${d} tümen` : ""].filter(Boolean).join(", ");
+      e.t = hours; e.n = noShips(); e.d = 0; note(`${e.port ? `${stPortName(e.port)} limanı` : ZN[e.z]?.name || "Deniz"}: ${mine ? "uçaklarımız" : `${C[e.by].name} uçakları`} ${L} batırdı.`, e.cell);
+    }
   }
   // ---- the mending, each day; then what the bombs left of the industry
   function bombsMend() {
@@ -9357,6 +9558,9 @@
   const SPEEDS = [0, 2, 6, 24, 32, 40];         // game hours per real second
   const DAY_AT = 3;
   let lastFrame = 0, acc = 0, lastDay = -1, last6h = -1, lastPaint = 0, lastRepaint = 0, repaintGap = 33, frameDt = 0.016;
+  // (how much of the coming hour is gone, for what is drawn between two hours; kept while the game is paused. Until 30
+  // December 2026 it was dropped then, and every ship and division under way hopped back up to an hour's way.)
+  const hourPart = () => Math.min(1, acc);
   function step() {
     hours += 1;
     moveUnits();
@@ -9415,7 +9619,7 @@
     if (dirty && now - lastPaint > 90) { paint(); lastPaint = now; }
     // Repaint for the fades at up to 30 a second; on a slow graphics chip back off so the game keeps running.
     if (speed > 0 && dt > 0) frameDt = frameDt * 0.9 + dt * 0.1;
-    repaintGap = frameDt > 0.06 ? 250 : frameDt > 0.04 ? 100 : 33;
+    repaintGap = frameDt > 0.06 ? 250 : frameDt > 0.04 ? 100 : gliding && frameDt < 0.02 ? 15 : 33;      // (ships or aircraft moving in view: twice as often where the PC keeps up easily)
     // Units on the map: re-read the fronts when they change and keep drawing while units are sliding.
     if (mapReady && unitsMoving && now - lastRepaint > repaintGap) { lastRepaint = now; map.triggerRepaint(); }
     if (glLayer.ok && mapReady && now - lastRepaint > repaintGap && (blocksDirty || glLayer.needRepaint || (speed > 0 && flipHead < flips.length))) { lastRepaint = now; glLayer.needRepaint = false; expireFlips(); map.triggerRepaint(); }
@@ -9454,7 +9658,7 @@
     if (e.code === "Escape" && formShow) { showForm(null); return; }
     if (e.code === "Escape") {
       if (drag) { drag = null; el("selbox").hidden = true; map.triggerRepaint(); }
-      else if (tool) cancelTool(); else if (navSel) selectFleet(null); else if (liveSel().size || plans.sel) clearSel(); else closePanel();
+      else if (tool) cancelTool(); else if (buildUI.on && dropStart()) { /* (the railway's start let go) */ } else if (navSel) selectFleet(null); else if (liveSel().size || plans.sel) clearSel(); else closePanel();
     }
     // Battle plans of the selected army (HOI4's keys), and the map moved with W A S D or the arrows.
     const TOOLKEYS = { KeyZ: "front", KeyX: "offense", KeyC: "fallback", KeyV: "invade" };
@@ -10524,7 +10728,7 @@
     naval: { ac: "#8DB7D6", where: "Yalnızca kıyı eyaletlerine · bir kez", what: "Liman: çıkarma ve deniz nakli buradan yapılır, donanma burada demirler ve onarılır, çevresindeki tümenleri besler." },
     dock: { ac: "#7FB0D4", where: "Yalnızca kıyı eyaletlerine · yapı alanı", what: "Gemi yapar (Donanma paneli, U). Bir gemide en çok 10 tersane çalışır; tersane arttıkça aynı anda daha çok gemi yapılır." },
     hub: { ac: "#E0A35A", where: "Her eyalete · bir kez", what: "Çevresindeki ~350 km'deki tümenleri tam güçle besler. Demiryoluyla başkente ya da bir deniz üssüne bağlıysa çalışır." },
-    rail: { ac: "#BDB6A2", where: "Ağınızdan bir eyalete uzanarak", what: "Ağınızdaki bir eyalete tıklayıp başlangıcı seçin, sonra gideceği eyalete tıklayın; hat arazinin şekline göre döşenir. İkmal merkezleri ancak demiryoluyla çalışır." },
+    rail: { ac: "#D8C48A", where: "Ağınızdan bir eyalete uzanır", what: "Hattın gideceği eyalete tıklayın: ağınızdan ayrılıp şehirlerden geçerek oraya varır. İkmal merkezleri ancak demiryoluyla çalışır." },
   };
   const BUILD_SVG = {
     civ: '<path d="M2 29h28v1.6H2z"/><path d="M3 29V15l6-4.2v4.2l6-4.2v4.2l6-4.2V29z"/><path d="M22.5 29V5.5h4.5V29z"/><path class="a" d="M5.5 19.5h3v3.2h-3zM11.5 19.5h3v3.2h-3zM17.5 19.5h3v3.2h-3z"/><circle class="b" cx="27" cy="3" r="1.6" opacity=".7"/><circle class="b" cx="29.5" cy="1.6" r="1.1" opacity=".45"/>',
@@ -10540,10 +10744,27 @@
     rail: '<path class="b" d="M8.6 27.5h14.8v2.2H8.6zM10 21.4h12v2H10zM11.3 15.8h9.4v1.8h-9.4zM12.5 10.6h7v1.6h-7zM13.5 6h5v1.4h-5z"/><path d="M7.4 31L14.4 2h1.7L9.6 31zM24.6 31L17.6 2h-1.7l6.5 29z"/>',
   };
   const bldIcon = (t) => `<svg viewBox="0 0 32 32" aria-hidden="true">${BUILD_SVG[t]}</svg>`;
-  const bldCost = (t) => (t === "fort" ? `${fmt.format(fortCost(0))}+` : fmt.format(BUILD_COST[t]));
+  const bldCost = (t) => (t === "rail" ? "300+" : t === "fort" ? `${fmt.format(fortCost(0))}+` : fmt.format(BUILD_COST[t]));
   // (the box on the building chosen)
+  // (the railway's: where the line will begin, a hub at its end or not, the network as it is, what the colours mean)
+  function railInfo(c) {
+    let km_ = 0, n = 0; for (const i of railTrackList) if (railTrack[i] && ctrl[i] === c.k) km_ += cellKm(i);
+    for (let st = 1; st <= STATES.length; st++) if (onNetwork(st)) n++;
+    const lines = new Set(c.cq.filter((q) => q.type === "rail").map((q) => q.line)).size, S = railPlan.start && onNetwork(railPlan.start) ? STATES[railPlan.start - 1].name : "";
+    return `<div class="bih" style="--ac: ${BUILD_UI.rail.ac}"><span class="bi">${bldIcon("rail")}</span><span><b>${BUILD_NAME.rail}</b><small>${BUILD_UI.rail.where}</small></span></div>
+      <p>${BUILD_UI.rail.what}</p>
+      <div class="rlw"><span class="rls"><small>Başlangıç</small><b>${S || "Ağın en yakın noktası"}</b>${S ? '<button type="button" data-r="drop" title="Başlangıcı bırak (sağ tık, Esc)" aria-label="Başlangıcı bırak">✕</button>' : ""}</span><i aria-hidden="true"></i><span class="rls"><small>Varış</small><b>Haritada tıklayın</b></span></div>
+      <button type="button" class="rlh" data-r="hub" aria-pressed="${railPlan.hub}"><i aria-hidden="true"></i><span><b>Sonuna ikmal merkezi de kur</b><small>+${fmt.format(BUILD_COST.hub)} puan · cepheyi besleyen odur</small></span></button>
+      <div class="bik"><span><small>Ağınız</small><b>${fmt.format(Math.round(km_ / 10) * 10)} km</b></span><span><small>Bağlı eyalet</small><b>${n}</b></span><span><small>Yapılan hat</small><b>${lines}</b></span></div>
+      <div class="rlk"><span style="--c:#EDE4C8">Çalışıyor</span><span class="ds" style="--c:#F2CE5B">Döşeniyor</span><span style="--c:#E0785A">Ağdan kopuk</span></div>
+      <p class="hint">Beyaz noktalar istasyonlarınız: hattı başka yerden başlatmak için birine tıklayın. Shift+tık: sıranın başına.</p>`;
+  }
   function bldInfo() {
     const box = el("bldi"); if (!box || !player) return;
+    if (buildType === "rail") {
+      const html = railInfo(player); if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
+      box.onclick = (e) => { const r = e.target.closest("[data-r]")?.dataset.r; if (r === "drop") dropStart(); else if (r === "hub") { railPlan.hub = !railPlan.hub; bldInfo(); box.querySelector('[data-r="hub"]').focus(); map.triggerRepaint(); } }; return;
+    }
     const c = player, t = buildType, u = Math.min(CIV_PER_PROJECT, Math.max(1, freeCiv(c))), days = Math.ceil(BUILD_COST[t] / (u * CP_PER_CIV)), fortTxt = t === "fort" ? Array.from({ length: FORT_MAX }, (_, n) => fmt.format(fortCost(n))).join(" · ") : "";
     const where = t === "dock" ? `${STATES.filter((S, n) => stateOwner[n + 1] === c.k && stCoast[n + 1] && stHarb[n + 1] >= 0).length} kıyı eyaletiniz` : t === "naval" ? `${STATES.filter((S, n) => stateOwner[n + 1] === c.k && stCoast[n + 1]).length} kıyı eyaletiniz` : "";
     const html = `<div class="bih" style="--ac: ${BUILD_UI[t].ac}"><span class="bi">${bldIcon(t)}</span><span><b>${BUILD_NAME[t]}</b><small>${BUILD_UI[t].where}${where ? " · " + where : ""}</small></span></div>
@@ -10571,7 +10792,7 @@
     const tab = el("ptab");
     if (prodTab === "build") {
       tab.innerHTML = `<p class="note">Bir yapı seçin, sonra haritada eyaletlerinize tıklayın (Shift+tık: 5 tane).</p>
-        <details class="help"><summary>İnşaat nasıl işler?</summary><p>Her projede en fazla ${CIV_PER_PROJECT} sivil fabrika çalışır, her biri günde ${CP_PER_CIV} inşaat puanı verir; eyaletin altyapısı hızı seviye başına %20 artırır. Fabrikalar eyaletin yapı alanına sığmalı. Çıkarma ve deniz nakli yalnızca deniz üssü olan kıyılardan yapılır; denize kıyısı olan bir eyalete deniz üssü bir kez kurulur. Uçaklar hava üslerinden kalkar (bir seviye 200 uçak, eyalete en çok 10 seviye). Tümenler başkentten, deniz üslerinden ve ikmal merkezlerinden ~350 km'ye kadar tam güçle beslenir. Başlangıçta tek ikmal merkezi başkenttir; demiryolunu siz döşersiniz: Demiryolu seçiliyken ağınızdaki bir eyalete tıklayıp başlangıcı seçin (seçmezseniz en yakın demiryolundan başlar), sonra gideceği eyalete tıklayın; hat arazinin şekline göre çizilir ve geçtiği eyaletler sırayla inşa edilir. Kale bir eyalete 5 seviyeye kadar kurulur: her seviye o eyalette karadan saldıranın ve denizden çıkarma yapanın gücünü %10 azaltır; birkaç yönden saldırı, topçu ve istihkam bunu azaltır, savaşta hasar görür ve sonra onarılır. Bir ikmal merkezi ancak demiryoluyla başkente ya da bir deniz üssüne bağlıysa çalışır. İkisini de işgal ettiğiniz eyaletlere kurabilirsiniz; ele geçirilen merkez 14 gün onarımdan sonra çalışır.</p></details>
+        <details class="help"><summary>İnşaat nasıl işler?</summary><p>Her projede en fazla ${CIV_PER_PROJECT} sivil fabrika çalışır, her biri günde ${CP_PER_CIV} inşaat puanı verir; eyaletin altyapısı hızı seviye başına %20 artırır. Fabrikalar eyaletin yapı alanına sığmalı. Çıkarma ve deniz nakli yalnızca deniz üssü olan kıyılardan yapılır; denize kıyısı olan bir eyalete deniz üssü bir kez kurulur. Uçaklar hava üslerinden kalkar (bir seviye 200 uçak, eyalete en çok 10 seviye). Tümenler başkentten, deniz üslerinden ve ikmal merkezlerinden ~350 km'ye kadar tam güçle beslenir. Başlangıçta tek ikmal merkezi başkenttir; demiryolunu siz döşersiniz: Demiryolu seçiliyken hattın gideceği eyalete tıklayın (başka yerden başlatmak için önce ağınızdaki bir istasyona tıklayın); hat şehirlerden geçerek, arazinin şekline göre çizilir ve geçtiği eyaletler sırayla inşa edilir. Kale bir eyalete 5 seviyeye kadar kurulur: her seviye o eyalette karadan saldıranın ve denizden çıkarma yapanın gücünü %10 azaltır; birkaç yönden saldırı, topçu ve istihkam bunu azaltır, savaşta hasar görür ve sonra onarılır. Bir ikmal merkezi ancak demiryoluyla başkente ya da bir deniz üssüne bağlıysa çalışır. İkisini de işgal ettiğiniz eyaletlere kurabilirsiniz; ele geçirilen merkez 14 gün onarımdan sonra çalışır.</p></details>
         <div class="bld" id="bld">${BUILD_ORDER.map((t) => `<button data-b="${t}" style="--ac: ${BUILD_UI[t].ac}"><span class="bi">${bldIcon(t)}</span><span class="bt"><b>${BUILD_NAME[t]}</b><small>${BUILD_UI[t].where}</small></span><em>${bldCost(t)}</em></button>`).join("")}</div>
         <div class="bldi" id="bldi"></div>
         <div class="stats two">
@@ -10582,7 +10803,7 @@
         </div>
         <p class="h">İnşaat kuyruğu <span id="cqN"></span></p>
         <div class="pq" id="cq"></div>`;
-      for (const b of tab.querySelectorAll("#bld button")) b.addEventListener("click", () => { buildType = b.dataset.b; refreshProduction(); map.triggerRepaint(); });
+      for (const b of tab.querySelectorAll("#bld button")) b.addEventListener("click", () => { buildType = b.dataset.b; refreshProduction(); el("bldi").scrollIntoView({ block: "nearest" }); map.triggerRepaint(); });
       updateSlots();
     } else if (prodTab === "prod") {
       tab.innerHTML = `<div class="pdist" id="pdist"><div class="pdh"><b id="pF"></b><span id="pFx"></span></div><div class="pbar" id="pbar"></div><div class="pleg" id="pleg"></div>
@@ -11071,7 +11292,7 @@
   }
   // (a day in words, the month not shouting: 24 Şubat 1936)
   const dayWords = (h) => dateText(h).toLocaleLowerCase("tr").replace(/ (\S)/, (m, a) => " " + a.toLocaleUpperCase("tr"));
-  const bKey = (q) => q.type + ":" + q.st;
+  const bKey = (q) => (q.type === "rail" && railLines[q.line] ? "rail#" + q.line : q.type + ":" + q.st);       // (a railway line: one row, however many states it crosses)
   function drawBuildQueue(c, left) {
     const at = new Map(c.cq.map((q, n) => [q, n]));
     groupQueue(el("cq"), qGroups(c.cq, bKey), {
@@ -11079,7 +11300,13 @@
       init: (d, g) => {
         const q = g.items[0], n = g.items.length;
         d.style.setProperty("--ac", BUILD_UI[q.type]?.ac || "#C9BFA2"); d.querySelector(".bi").innerHTML = bldIcon(q.type);
-        d.querySelector("b").innerHTML = `${BUILD_NAME[q.type]}${n > 1 ? ` <i>×${n}</i>` : ""}`;
+        const ln = q.type === "rail" ? railLines[q.line] : null;
+        d.querySelector("b").innerHTML = `${BUILD_NAME[q.type]}${n > 1 && !ln ? ` <i>×${n}</i>` : ""}`;
+        if (ln) {
+          d.querySelector(".pt small").textContent = `${railName(ln)} · ${fmt.format(Math.round(routeKm(ln.cells)))} km`; d.querySelector(".pt small").title = railName(ln); d.querySelector('[data-a="x"]').title = "Hattı iptal et";
+          d.addEventListener("mouseenter", () => { railPlan.look = q.line; map.triggerRepaint(); }); d.addEventListener("mouseleave", () => { railPlan.look = -1; map.triggerRepaint(); });
+          d.querySelector(".pf").innerHTML = `<span class="pips">${"<i></i>".repeat(CIV_PER_PROJECT)}</span><span class="pft"></span>`; return;
+        }
         const lv = q.type === "infra" && q.st ? infraOf(q.st) : 0;
         d.querySelector(".pt small").textContent = (q.st ? STATES[q.st - 1].name : "") + (q.type === "infra" && q.st ? ` · ${n > 1 ? `${lv + 1}.–${lv + n}.` : `${lv + 1}.`} seviye` : "");
         d.querySelector(".pf").innerHTML = `<span class="pips">${"<i></i>".repeat(CIV_PER_PROJECT)}</span><span class="pft"></span>`;
@@ -11088,13 +11315,20 @@
         const q = g.items[0], u0 = left[at.get(q)] || 0, u = g.items.reduce((s, x) => s + (left[at.get(x)] || 0), 0);
         const days = u0 ? Math.ceil((projectCost(q) - q.cp) / (u0 * buildRate(c, q.st))) : 0, p = Math.max(0, Math.min(1, q.cp / projectCost(q)));
         d.classList.toggle("wait", !u);
+        if (q.type === "rail" && railLines[q.line]) {        // (the whole line's: its states done count too)
+          const all = [...new Set(railLines[q.line].cells.map((i) => stateOf[i]))].filter((st) => st && (g.items.some((x) => x.st === st) || railLines[q.line].done?.includes(st))).length, over = all - g.items.length;
+          const pl = railDone(railLines[q.line], g.items), dl = queueDays(c, g.items);
+          d.querySelector(".pg i").style.width = `${(pl * 100).toFixed(1)}%`; setText(d.querySelector(".pg em"), `%${Math.floor(pl * 100)}`);
+          const ps = d.querySelector(".pips").children; for (let k = 0; k < ps.length; k++) ps[k].classList.toggle("on", k < u);
+          setText(d.querySelector(".pft"), u ? `${all > 1 ? `${over}/${all} eyalet · ` : ""}${dl} gün · ${dayWords(hours + dl * 24)}` : "Sırada: boş sivil fabrika yok"); return;
+        }
         d.querySelector(".pg i").style.width = `${(p * 100).toFixed(1)}%`; setText(d.querySelector(".pg em"), `%${Math.floor(p * 100)}`);
         const pips = d.querySelector(".pips").children; for (let k = 0; k < pips.length; k++) pips[k].classList.toggle("on", k < u0);
         setText(d.querySelector(".pft"), u ? `${u} fabrika · ${g.items.length > 1 ? "ilki " : ""}${days} gün · ${dayWords(hours + days * 24)}` : "Sırada: boş sivil fabrika yok");
       },
       act: (first, a, all) => {
-        const drop = groupAct(c.cq, bKey, first, a, all); if (!drop) return;
-        if (drop.length) c.cq = c.cq.filter((q) => !drop.includes(q));
+        const drop = groupAct(c.cq, bKey, first, a, all || first.type === "rail"); if (!drop) return;
+        if (drop.length) { c.cq = c.cq.filter((q) => !drop.includes(q)); if (first.type === "rail") { railPlan.look = -1; railSync(); } }
         refreshProduction(); map.triggerRepaint();
       },
     });
@@ -11135,7 +11369,7 @@
   function queueBuild(st, n = 1) {
     const c = player, S = STATES[st - 1];
     if (!st || stateOwner[st] !== c.k) { toast("Yalnızca kendi eyaletlerinize inşa edebilirsiniz."); return false; }
-    if (buildType === "rail") return railClick(st);
+    if (buildType === "rail") return railClick(st, n > 1);
     let added = 0;
     for (let k = 0; k < n; k++) {
       if (!roomFor(c, st, buildType)) break;
@@ -12776,7 +13010,7 @@
     return n < 2 ? [d[0], d[1]] : [d[2 * k] + (d[2 * k + 2] - d[2 * k]) * r, d[2 * k + 1] + (d[2 * k + 3] - d[2 * k + 1]) * r];
   }
   function convoyShare(v) {
-    const now = hours + (speed > 0 ? Math.min(1, acc) : 0);
+    const now = hours + hourPart();
     if (v.stage === "sail") return (now - v.depart) / Math.max(1, v.arrive - v.depart);
     if (v.stage === "back") return 1 - (now - v.depart) / Math.max(1, v.arrive - v.depart);
     return v.stage === "land" ? 1 : 0;
@@ -13486,7 +13720,7 @@
       // (one that meets an enemy fleet (within MEET_KM) stops and fights it out, until one side is beaten off, as HOI4's
       // fleets: until 9 December 2026 two fleets sailing past each other fought only if both were in one zone at the day's
       // turn, and sailed on through each other while they did; one going home, or just sent elsewhere by the player, sails on)
-      if (!f.retreat && !f.goal?.st && !(f.freeAt > hours) && foes && nearFoe(f, foes)) continue;
+      f.still = !f.retreat && !f.goal?.st && !(f.freeAt > hours) && !!foes && !!nearFoe(f, foes); if (f.still) continue;
       f.prog += fleetSpeed(f) / 24;
       while (f.P[f.leg + 1] && f.prog >= f.P[f.leg + 1].km) { f.prog -= f.P[f.leg + 1].km; f.leg++; }
       if (f.leg >= f.P.length - 1) arrive(f);
@@ -13587,7 +13821,7 @@
       if (mine) note(`${ZN[z].name}: deniz muharebesi başladı (${[...new Set(mine.map((f) => C[f.k].name))].join(", ")}).`, ZN[z].c);
     }
     for (const f of [...A, ...B]) { b.ks.add(f.k); if (!b.hp0.has(f)) b.hp0.set(f, hpAll(f)); }
-    const fa = A.reduce((s, f) => s + fireF(f), 0), fb = B.reduce((s, f) => s + fireF(f), 0);
+    const sky = seaSky(fleetCell(A[0]), A[0].k, B[0].k), fa = A.reduce((s, f) => s + fireF(f), 0) * (1 + SEA.sky * sky), fb = B.reduce((s, f) => s + fireF(f), 0) * (1 - SEA.sky * sky); b.sky = sky; b.a = A[0].k;
     const dd = (S) => S.reduce((s, f) => s + f.n.dd, 0);
     seaHit(B, fa, dd(A), b); seaHit(A, fb, dd(B), b);
     for (const [S, mine, foe] of [[A, fa, fb], [B, fb, fa]]) for (const f of S) {
@@ -13629,14 +13863,15 @@
     for (const f of fleets) { if (f.at === "port" || f.retreat || fleetZone(f) !== z) continue; const v = fireF(f); if (C[k].wars.has(f.k)) foe += v; else if (navFriend(k, f.k)) mine += v; }
     return foe > 0 ? foe / (foe + mine) : 0;
   }
+  // (a division lost at sea with its ship)
+  function sinkUnit(u) { const c = C[u.k], cn = c.cutNews, ct = c.cutTotal; u.dying = true; u.lost = true; destroyDivs(c, armies.get(u.k)?.w || 1); c.cutNews = cn; c.cutTotal = ct; }
   // Convoys at sea (invasions, transfers) where the enemy holds the sea lose divisions: up to 35 % a day under its
   // full control, none while it has 40 % of the strength there or less.
   function convoyLosses() {
     const sunk = new Map();                                  // "k:z" -> divisions
     const risk = (k, mx, my) => { const i = cellAtMerc(mx, my), z = i >= 0 ? nearZone(i) : 0; if (!z) return null; const e = seaControl(z, k); return e > 0.4 ? [z, (0.35 * (e - 0.4)) / 0.6] : null; };
     const sink = (u, z) => {
-      const c = C[u.k], a = armies.get(u.k); u.dying = true; u.lost = true;
-      const cn = c.cutNews, ct = c.cutTotal; destroyDivs(c, a?.w || 1); c.cutNews = cn; c.cutTotal = ct;
+      const a = armies.get(u.k); sinkUnit(u);
       const key = u.k + ":" + z; sunk.set(key, (sunk.get(key) || 0) + (a?.w || 1));
     };
     if (player) for (const v of invasions) {
@@ -13677,7 +13912,7 @@
         if (f.retreat || f.fresh) continue;
         const z0 = nearZone(stHarbW[f.st] >= 0 ? stHarbW[f.st] : fleetCell(f));
         let pick = 0;
-        for (const z of want) if (!taken.has(z) && fireF(f) >= 0.7 * foeFire(z, k) && zoneKm(k, z0, z) < NAVY_REACH) { pick = z; break; }
+        for (const z of want) if (!taken.has(z) && !(hours - (c._seaHit?.get(z) ?? -1e9) < 1440) && fireF(f) >= 0.7 * foeFire(z, k) && zoneKm(k, z0, z) < NAVY_REACH) { pick = z; break; }
         if (!pick) { if (f.task) { f.task = 0; if (f.at !== "port") goHome(f); } continue; }
         taken.add(pick);
         if (f.task !== pick || (f.at !== "port" && !f.goal && fleetZone(f) !== pick)) { f.task = pick; if (f.at !== "port" || strength(f) >= 0.9) sendFleet(f, { z: pick }); }
@@ -13963,10 +14198,10 @@
     uctx.restore();
   }
   // ---- the ships on the water: 3D models made in Blender (tools/ships_blender.py, five kinds seen from the map's
-  // camera at sixteen headings, packed into game/ships.png and .json), a fleet up close drawn as a few of its ships
-  // in an arrowhead, its heaviest leading, turned the way it sails, a wake of foam behind each while under way.
+  // camera at thirty-two headings, packed into game/ships.png and .json), a fleet up close drawn as a few of its ships
+  // in an arrowhead, its heaviest leading, a wake of foam behind each while under way.
   let SHIPS = null; const shipImg = new Image();
-  fetch("game/ships.json", fresh).then((r) => (r.ok ? r.json() : null)).then((j) => { if (!j) return; shipImg.onload = () => { SHIPS = j; if (mapReady) map.triggerRepaint(); }; shipImg.src = "game/ships.png"; }).catch(() => {});
+  fetch("game/ships.json", fresh).then((r) => (r.ok ? r.json() : null)).then((j) => { if (!j) return; j.turns = j.sprites.cap_16 ? 32 : 16; shipImg.onload = () => { SHIPS = j; if (mapReady) map.triggerRepaint(); }; shipImg.src = "game/ships.png"; }).catch(() => {});
   const SHIP_LEN = { cap: 232, cr: 182, dd: 112, ss: 86, cv: 246 };            // (metres, as modelled)
   const SHIP_Z = 3.2;                                                           // (the ships from this zoom)
   const FORM = [[0, 0], [-0.8, 0.62], [-0.8, -0.62], [-1.6, 1.24], [-1.6, -1.24]];   // (the arrowhead: back, aside, in lengths)
@@ -13977,47 +14212,101 @@
     while (out.length < slots) { let b = null; for (const t of order) if (left[t] > 0 && (!b || left[t] > left[b])) b = t; if (!b) break; out.push(b); left[b]--; }
     return out.sort((a, b) => order.indexOf(a) - order.indexOf(b));
   }
-  // (a fleet's heading: the way it sails, else the last it had; a fleet never seen sailing, a heading of its own)
-  function fleetHeading(f, toScreen, frac) {
-    if (f.at === "move" && f.P?.[f.leg + 1]) {
-      const [ax, ay] = toScreen(...mercOf(f.P[f.leg].i)), b0 = mercOf(f.P[f.leg + 1].i), [mx] = mercOf(f.P[f.leg].i), [bx, by] = toScreen(b0[0] - Math.round(b0[0] - mx), b0[1]);
-      if (Math.hypot(bx - ax, by - ay) > 0.5) f.hd = groundHeading(bx - ax, by - ay);
+  // ---- how a fleet sails on the screen (30 December 2026, at the player's wish: until then it went from corner to corner of
+  // its way, the whole fleet swung round at once at each of them like one board, stood still for the rest of the hour in which
+  // it reached one, and shook to and fro while an enemy held it up). Its way is drawn as one smooth line over the water,
+  // each corner taken in a wide bend; its ships sail that line one after another, each turning where the one ahead
+  // turned, their wakes lying along it. A new order, a stop, an arrival: every ship eases over to its new place.
+  const WAY_KM = 16;
+  // (a fleet's way as a line of points some WAY_KM apart: X, Y on the map, S the kilometres sailed to each, at: those to each leg's start)
+  function fleetWay(f) {
+    if (f._way?.P === f.P) return f._way;
+    const P = f.P, X = [], Y = [], S = [0], at = [0]; let [px, py] = mercOf(P[0].i), s = 0; X.push(px); Y.push(py);
+    for (let n = 1; n < P.length; n++) {
+      const [x0, y1] = mercOf(P[n].i), x1 = x0 - Math.round(x0 - px), L = P[n].km, m = Math.max(1, Math.ceil(L / WAY_KM));
+      for (let j = 1; j <= m; j++) { X.push(px + ((x1 - px) * j) / m); Y.push(py + ((y1 - py) * j) / m); S.push(s + (L * j) / m); }
+      s += L; at.push(s); px = x1; py = y1;
     }
-    if (f.hd == null) f.hd = ((f.id * 2.399) % (Math.PI * 2));
-    return f.hd;
+    let A = X, B = Y; const n = X.length, wet = (x, y) => { const c = cellAtMerc(x, y); return c >= 0 && seaW(c); };
+    // (each point the mean of those around it, twice over: fewer of them where the bend would go over land, less and less towards the ends)
+    for (const R of [10, 5]) {
+      const sx = new Float64Array(n + 1), sy = new Float64Array(n + 1); for (let k = 0; k < n; k++) { sx[k + 1] = sx[k] + A[k]; sy[k + 1] = sy[k] + B[k]; }
+      const r = new Uint8Array(n), mx = (k, q) => (sx[k + q + 1] - sx[k - q]) / (2 * q + 1), my = (k, q) => (sy[k + q + 1] - sy[k - q]) / (2 * q + 1);
+      for (let k = 0; k < n; k++) { let q = Math.min(R, k, n - 1 - k); while (q > 0 && !wet(mx(k, q), my(k, q))) q--; r[k] = q; }
+      for (let k = 1; k < n; k++) r[k] = Math.min(r[k], r[k - 1] + 1); for (let k = n - 2; k >= 0; k--) r[k] = Math.min(r[k], r[k + 1] + 1);
+      const X2 = new Float64Array(n), Y2 = new Float64Array(n); for (let k = 0; k < n; k++) { X2[k] = mx(k, r[k]); Y2[k] = my(k, r[k]); } A = X2; B = Y2;
+    }
+    return (f._way = { P, X: A, Y: B, S, at, km: s });
   }
-  function drawShips(f, x0, y0, z, toScreen, frac, now) {
-    const tgt = Math.max(16, Math.min(66, 15 * 1.45 ** (z - 3))), hd = fleetHeading(f, toScreen, frac), cp = Math.cos((map.getPitch() * Math.PI) / 180);
-    const kinds = fleetShips(f.n), n16 = ((Math.round(hd / (Math.PI / 8)) % 16) + 16) % 16, U = tgt * 0.62;
-    const fx = Math.cos(hd), fy = -Math.sin(hd) * cp, lx = -Math.sin(hd), ly = -Math.cos(hd) * cp;   // (ahead and to port, on the screen)
-    const sp = Math.hypot(fx, fy) || 1, ux = fx / sp, uy = fy / sp, sailing = f.at === "move";
-    const ships = kinds.map((t, k) => { const [a, s] = FORM[k]; return { t, x: x0 + (a * fx + s * lx) * U, y: y0 + (a * fy + s * ly) * U, L: (tgt * SHIP_LEN[t]) / 232 }; });
-    // (the wakes, under all the ships)
-    if (sailing) {
-      for (const s of ships) {
-        const half = s.L * 0.5 * Math.hypot(Math.cos(hd), Math.sin(hd) * 0.87), bx = s.x - ux * half, by = s.y - uy * half, len = s.L * 1.3;
-        const px = -uy, py = ux, spread = 0.3 * len;
-        const g = uctx.createLinearGradient(bx, by, bx - ux * len, by - uy * len); g.addColorStop(0, "rgba(255, 255, 255, 0.55)"); g.addColorStop(1, "rgba(255, 255, 255, 0)");
-        uctx.beginPath(); uctx.moveTo(bx + px * 1.5, by + py * 1.5); uctx.lineTo(bx - ux * len + px * spread, by - uy * len + py * spread);
-        uctx.lineTo(bx - ux * len * 0.92, by - uy * len * 0.92); uctx.lineTo(bx - ux * len + -px * spread, by - uy * len - py * spread); uctx.lineTo(bx - px * 1.5, by - py * 1.5); uctx.closePath();
-        uctx.fillStyle = g; uctx.globalAlpha = 0.26; uctx.fill(); uctx.globalAlpha = 1;
-        uctx.strokeStyle = g; uctx.lineWidth = Math.max(1, s.L * 0.035);
-        uctx.beginPath(); uctx.moveTo(bx + px * 1.5, by + py * 1.5); uctx.lineTo(bx - ux * len + px * spread, by - uy * len + py * spread);
-        uctx.moveTo(bx - px * 1.5, by - py * 1.5); uctx.lineTo(bx - ux * len - px * spread, by - uy * len - py * spread); uctx.stroke();
-        uctx.setLineDash([s.L * 0.12, s.L * 0.1]); uctx.lineDashOffset = -((now / 40) % 1000) * (s.L / 60); uctx.lineWidth = Math.max(1.2, s.L * 0.06);
-        uctx.beginPath(); uctx.moveTo(bx, by); uctx.lineTo(bx - ux * len * 0.95, by - uy * len * 0.95); uctx.stroke(); uctx.setLineDash([]);
-        const hx = s.x + ux * half, hy = s.y + uy * half;               // (the bow wave)
-        uctx.beginPath(); uctx.ellipse(hx - ux * s.L * 0.03, hy - uy * s.L * 0.03, Math.max(1.2, s.L * 0.045), Math.max(0.8, s.L * 0.025), Math.atan2(uy, ux), 0, Math.PI * 2); uctx.fillStyle = "rgba(255, 255, 255, 0.35)"; uctx.fill();
-      }
+  // (the place s kilometres along it; before its start and past its end, straight on)
+  function wayAt(V, s) {
+    const { X, Y, S } = V, n = S.length; if (n < 2) return [X[0], Y[0]];
+    let a = 0, b = n - 1; if (s <= 0) b = 1; else if (s >= S[b]) a = b - 1; else while (b - a > 1) { const m = (a + b) >> 1; if (S[m] <= s) a = m; else b = m; }
+    while (a > 0 && !(S[b] > S[a])) a--; while (b < n - 1 && !(S[b] > S[a])) b++;
+    const d = S[b] - S[a], r = d > 0 ? (s - S[a]) / d : 0; return [X[a] + (X[b] - X[a]) * r, Y[a] + (Y[b] - Y[a]) * r];
+  }
+  const kmMerc = (my) => 40030 / Math.cosh(Math.PI * (1 - 2 * my));      // (kilometres to a whole map's width at this latitude)
+  const turnTo = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2));
+  // Where each of a fleet's drawn ships is now: f._v.L: [{ t, L (its length on the screen), x, y, h (its heading on the map), back, side, d }].
+  // U: a length of the arrowhead on the map; false once nothing moves any more.
+  function fleetSail(f, tgt, ws, now) {
+    const v = (f._v ||= { L: [], key: null, t: 0, wk: 0, hr: f.hd ?? (f.id * 2.399) % (Math.PI * 2) }), kinds = fleetShips(f.n), U = (tgt * 0.62) / ws;
+    const away = now - v.t > 1500, dt = Math.min(0.1, (now - v.t) / 1000), run = speed > 0 || ffUntil > hours, going = f.at === "move" && !!f.P?.[f.leg + 1];
+    const key = going ? f.P : `${f.at}:${f.at === "port" ? f.st : f.i}`, news = v.key !== key || v.L.length !== kinds.length || v.still !== !!f.still; v.t = now; v.key = key; v.still = !!f.still;
+    let D = 0, V = null, KM = 0, X0 = 0, Y0 = 0;
+    if (going) { V = v.V = fleetWay(f); D = v.D = Math.min(V.km, V.at[f.leg] + f.prog + (f.still ? 0 : (hourPart() * fleetSpeed(f)) / 24)); [X0, Y0] = wayAt(V, D); }
+    else { [X0, Y0] = fleetPos(f); if (v.V && v.key !== v.V.end) { const [ax, ay] = wayAt(v.V, v.V.km - 8), [bx, by] = wayAt(v.V, v.V.km); if (v.D > 0.9 * v.V.km) v.hr = Math.atan2(by - ay, bx - ax); else if (v.L[0]) v.hr = v.L[0].h; v.V.end = v.key; } }
+    KM = kmMerc(Y0); const L = v.L; L.length = Math.min(L.length, kinds.length); let on = false; const fast = speed >= 4 ? 3 : speed >= 3 ? 2 : 1;
+    kinds.forEach((t, k) => {
+      const [a, s] = FORM[k], back = -a * U, side = s * U; let x, y, h;
+      if (going) { const d = D - back * KM, [px, py] = wayAt(V, d), [qx, qy] = wayAt(V, d - 7), [rx, ry] = wayAt(V, d + 7); h = Math.atan2(ry - qy, rx - qx); x = px - Math.sin(h) * side; y = py + Math.cos(h) * side; }
+      else { h = v.hr; const c = Math.cos(h), n = Math.sin(h); x = X0 - c * back - n * side; y = Y0 - n * back + c * side; }
+      let e = L[k]; if (!e || away) L[k] = e = { t, x, y, ex: 0, ey: 0, h, w: 0 };
+      else if (news) { let dx = e.x - x; dx -= Math.round(dx); const dy = e.y - y; if (Math.hypot(dx, dy) * ws < 260) { e.ex = dx; e.ey = dy; } else { e.ex = e.ey = 0; e.h = h; e.w = 0; } }
+      const f1 = Math.exp(-dt * 1.7 * fast); e.ex *= f1; e.ey *= f1; if ((Math.abs(e.ex) + Math.abs(e.ey)) * ws < 0.2) e.ex = e.ey = 0;
+      const er = turnTo(h - e.h), top = 1.9 * fast; e.w += (Math.max(-top, Math.min(top, er * 3.2 * fast)) - e.w) * Math.min(1, dt * 7 * fast); e.h = turnTo(e.h + e.w * dt); if (Math.abs(er) < 0.004 && Math.abs(e.w) < 0.01) { e.h = h; e.w = 0; }
+      e.t = t; e.L = (tgt * SHIP_LEN[t]) / 232; e.x = x + e.ex; e.y = y + e.ey; e.back = back * KM; e.side = side;
+      // (none but the leader over land: those behind it in a port, a river mouth or a canal come into sight as the water opens)
+      const c1 = k ? cellAtMerc(e.x, e.y) : -1, see = !k || (c1 >= 0 && seaW(c1)) ? 1 : 0; e.al = e.al == null || away ? see : e.al + (see - e.al) * Math.min(1, dt * 5 * fast); if (Math.abs(see - e.al) < 0.02) e.al = see; else on = true;
+      if (e.ex || e.ey || e.w) on = true;
+    });
+    // (the wakes: up as it gathers way, dying down once it lies still)
+    const wk = going && !f.still ? 1 : 0; if (run || !wk) v.wk += (wk - v.wk) * Math.min(1, dt * (wk ? 1.6 : 1.1)); if (v.wk < 0.02 && !wk) { v.wk = 0; if (!going) v.V = null; } else if (!wk) on = true;
+    v.KM = KM; v.on = on; return on || (going && run && !f.still);
+  }
+  function drawShips(f, x0, y0, tgt, ws, toScreen, now) {
+    const v = f._v, n32 = SHIPS.turns, STEP = (Math.PI * 2) / n32, ships = [];
+    for (const e of v.L) { const [x, y] = toScreen(e.x, e.y), [x2, y2] = toScreen(e.x + (Math.cos(e.h) * 12) / ws, e.y + (Math.sin(e.h) * 12) / ws); ships.push({ e, t: e.t, L: e.L, x, y, dx: x2 - x, dy: y2 - y }); }
+    // (the wakes, under all the ships: two arms opening behind the stern and the churned water between them, along the way it came)
+    if (v.wk > 0.02 && v.V) for (const s of ships) {
+      if (s.e.al < 0.5) continue; const e = s.e, half = (0.46 * e.L * v.KM) / ws, len = (1.7 * e.L * v.KM) / ws, A = [], from = v.D - e.back; if (from < half) continue;
+      for (let j = 0; j <= 7; j++) { const d = from - half - (len * j) / 7; if (d < 0) break; const [px, py] = wayAt(v.V, d), [qx, qy] = wayAt(v.V, d - 7), [rx, ry] = wayAt(v.V, d + 7), h = Math.atan2(ry - qy, rx - qx); A.push([...toScreen(px - Math.sin(h) * e.side + e.ex, py + Math.cos(h) * e.side + e.ey), j / 7]); }
+      if (A.length < 3) continue;
+      const lf = [], rt = [], c1 = [], c2 = [];
+      for (let j = 0; j < A.length; j++) { const p = A[Math.max(0, j - 1)], q = A[Math.min(A.length - 1, j + 1)], dx = p[0] - q[0], dy = p[1] - q[1], m = Math.hypot(dx, dy) || 1, nx = -dy / m, ny = dx / m, [X, Y, u] = A[j], w = e.L * (0.05 + 0.24 * u), c = e.L * (0.045 + 0.05 * u); lf.push([X + nx * w, Y + ny * w]); rt.push([X - nx * w, Y - ny * w]); c1.push([X + nx * c, Y + ny * c]); c2.push([X - nx * c, Y - ny * c]); }
+      const z1 = A[A.length - 1], g = uctx.createLinearGradient(A[0][0], A[0][1], z1[0], z1[1]); g.addColorStop(0, "rgba(255, 255, 255, 0.9)"); g.addColorStop(0.35, "rgba(255, 255, 255, 0.42)"); g.addColorStop(1, "rgba(255, 255, 255, 0)");
+      const line = (l, go = false) => { if (!go) uctx.moveTo(l[0][0], l[0][1]); for (let j = go ? 0 : 1; j < l.length; j++) uctx.lineTo(l[j][0], l[j][1]); };
+      uctx.fillStyle = uctx.strokeStyle = g; uctx.globalAlpha = 0.13 * v.wk; uctx.beginPath(); line(lf); line(rt.reverse(), true); uctx.closePath(); uctx.fill();
+      uctx.globalAlpha = 0.5 * v.wk; uctx.beginPath(); line(c1); line(c2.reverse(), true); uctx.closePath(); uctx.fill();
+      uctx.globalAlpha = 0.45 * v.wk; uctx.lineWidth = Math.max(0.8, e.L * 0.022); uctx.beginPath(); line(lf); line(rt); uctx.stroke();
+      const m = Math.hypot(s.dx, s.dy) || 1, bx = s.x + (s.dx / m) * e.L * 0.43, by = s.y + (s.dy / m) * e.L * 0.43;      // (the bow wave)
+      uctx.globalAlpha = 0.4 * v.wk; uctx.fillStyle = "#FFFFFF"; uctx.beginPath(); uctx.ellipse(bx, by, Math.max(1, e.L * 0.05), Math.max(0.7, e.L * 0.028), Math.atan2(s.dy, s.dx), 0, Math.PI * 2); uctx.fill(); uctx.globalAlpha = 1;
     }
     ships.sort((a, b) => a.y - b.y);
-    let y1 = y0;
+    let y1 = y0; const ago = hours - (f.hitAt ?? -1e9), burn = ago >= 0 && ago < 60 ? Math.min(3, 1 + Math.floor((f.hitN || 0) / 60)) : 0;
     for (const s of ships) {
-      const e = SHIPS.sprites[`${s.t}_${n16}`]; if (!e) continue;
+      const hd = groundHeading(s.dx, s.dy), n0 = Math.round(hd / STEP), e = SHIPS.sprites[`${s.t}_${((n0 % n32) + n32) % n32}`]; if (!e || s.e.al < 0.03) continue;
       const k = (s.L / SHIP_LEN[s.t]) / SHIPS.ppm;
-      uctx.save(); uctx.shadowColor = "rgba(8, 16, 26, 0.55)"; uctx.shadowBlur = Math.max(2, s.L * 0.05); uctx.shadowOffsetY = Math.max(1, s.L * 0.02);   // (dark under it: clear on a pale sea)
-      uctx.drawImage(shipImg, e[0], e[1], e[2], e[3], s.x - e[4] * k, s.y - e[5] * k, e[2] * k, e[3] * k); uctx.restore();
+      uctx.save(); uctx.globalAlpha = s.e.al; uctx.translate(s.x, s.y); uctx.rotate(-(hd - n0 * STEP)); uctx.shadowColor = "rgba(8, 16, 26, 0.55)"; uctx.shadowBlur = Math.max(2, s.L * 0.05); uctx.shadowOffsetY = Math.max(1, s.L * 0.02);   // (dark under it: clear on a pale sea)
+      uctx.drawImage(shipImg, e[0], e[1], e[2], e[3], -e[4] * k, -e[5] * k, e[2] * k, e[3] * k); uctx.restore();
       y1 = Math.min(y1, s.y - e[5] * k);
+      // (bombed in the last two days: its first ships burn, the smoke left behind by one under way)
+      if (v.L.indexOf(s.e) < burn) {
+        const m = Math.hypot(s.dx, s.dy) || 1, bx = v.wk > 0.2 ? -s.dx / m : 0.25, by = v.wk > 0.2 ? -s.dy / m : 0, T = now / 1000, f0 = 1 - ago / 60, img = puffs(true), sd = f.id * 0.37 + v.L.indexOf(s.e) * 0.61;
+        const gl = uctx.createRadialGradient(s.x, s.y - s.L * 0.06, 0, s.x, s.y - s.L * 0.06, s.L * 0.16); gl.addColorStop(0, `rgba(255, 150, 50, ${0.8 * f0 * (0.8 + 0.2 * Math.sin(T * 7 + sd * 9))})`); gl.addColorStop(1, "rgba(200, 60, 10, 0)"); uctx.fillStyle = gl; uctx.fillRect(s.x - s.L * 0.2, s.y - s.L * 0.26, s.L * 0.4, s.L * 0.4);
+        for (let n = 5; n >= 0; n--) { const q = (T * 0.16 + n / 6 + sd) % 1, r = s.L * (0.12 + 0.34 * q); uctx.globalAlpha = Math.min(1, (0.4 + f0) * Math.min(1, q * 6) * (1 - q)); uctx.drawImage(img, ((n + f.id) % 3) * 128, 0, 128, 128, s.x + bx * s.L * 0.85 * q - r, s.y + by * s.L * 0.85 * q - s.L * (0.08 + 0.5 * q) - r, 2 * r, 2 * r); }
+        uctx.globalAlpha = 1;
+      }
     }
     const r = tgt * 0.9; return [x0 - r, y1, x0 + r, y0 + r * 0.6];
   }
@@ -14025,17 +14314,17 @@
   // number, its strength along the bottom), over its ships up close, else on a stem down to where it is; others'
   // fleets only at sea. The player's fleets under way: their way, faint (the selected one's bold, with an arrowhead).
   let fleetsOff = false;                            // (tests and the trailer: the fleets not drawn)
-  function drawFleets(toScreen, w, h, z, cols) {
+  function drawFleets(toScreen, w, h, z, ws, cols) {
     fleetHits.length = 0;
     if (fleetsOff) return false;
-    const frac = speed > 0 ? Math.min(1, acc) : 0, pk = player?.k, spots = new Map(), now = performance.now();
+    const pk = player?.k, spots = new Map(), now = performance.now(), tgt = Math.max(16, Math.min(66, 15 * 1.45 ** (z - 3))); let alive = false;
     const sc = z < 2.5 ? 0.82 : z < 4 ? 0.92 : 1, PH = Math.round(21 * sc), FW = Math.round(21 * sc), FH = Math.round(14 * sc);
     const flagOk = flagAtlas.complete && flagAtlas.naturalWidth, shipsOn = !!SHIPS && z >= SHIP_Z;
     uctx.save(); uctx.lineCap = "round"; uctx.lineJoin = "round";
     for (const f of fleets) {                                   // (the ways first, under the counters)
       if (f.k !== pk || f.at !== "move" || !f.P) continue;
-      const sel = f.id === navSel, pts = [toScreen(...fleetPos(f, frac))];
-      for (let k = f.leg + 1; k < f.P.length; k++) pts.push(toScreen(...mercOf(f.P[k].i)));
+      const sel = f.id === navSel, V = fleetWay(f), D = V.at[f.leg] + f.prog + (f.still ? 0 : (hourPart() * fleetSpeed(f)) / 24), pts = [toScreen(...wayAt(V, D))], n = V.S.length, st = Math.max(1, Math.round(5 / ((WAY_KM * ws) / kmMerc(V.Y[0]))));
+      let k = 0; while (k < n && V.S[k] <= D) k++; for (; k < n - 1; k += st) pts.push(toScreen(V.X[k], V.Y[k])); pts.push(toScreen(V.X[n - 1], V.Y[n - 1]));
       if (pts.length < 2) continue;
       uctx.beginPath(); uctx.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) uctx.lineTo(pts[k][0], pts[k][1]);
       uctx.setLineDash([]); uctx.lineWidth = sel ? 5 : 3.5; uctx.strokeStyle = "rgba(14, 16, 12, 0.45)"; uctx.stroke();
@@ -14047,7 +14336,7 @@
         uctx.fillStyle = "#DCC17E"; uctx.fill(); uctx.lineWidth = 1.2; uctx.strokeStyle = "rgba(14, 16, 12, 0.8)"; uctx.stroke();
       }
     }
-    const posOf = new Map(), at = (f) => { let p = posOf.get(f); if (!p) posOf.set(f, (p = fleetPos(f, frac))); return p; };      // (each fleet's place once a frame)
+    const posOf = new Map(), at = (f) => { let p = posOf.get(f); if (!p) { const q = fleetPos(f), [sx, sy] = toScreen(...q); if (sx < -300 || sy < -300 || sx > w + 300 || sy > h + 300) { posOf.set(f, q); return q; } if (fleetSail(f, tgt, ws, now)) alive = true; const e = f._v.L[0]; posOf.set(f, (p = e ? [e.x, e.y] : fleetPos(f))); } return p; };      // (each fleet's place once a frame: its leader's)
     const order = fleets.filter((f) => !(f.at === "port" && f.k !== pk)).sort((a, b) => (a.id === navSel) - (b.id === navSel));
     // (the ships, all before the plates: one fleet's ships never over another's plate)
     const shipTop = new Map();
@@ -14056,7 +14345,7 @@
       for (const f of [...order].sort((a, b) => at(a)[1] - at(b)[1])) {
         const [x0, y0] = toScreen(...at(f)); if (x0 < -90 || y0 < -90 || x0 > w + 90 || y0 > h + 90) continue;
         const key = Math.round(x0 / 12) + "," + Math.round(y0 / 12); if (seen.has(key)) continue; seen.add(key);
-        const bb = drawShips(f, x0, y0, z, toScreen, frac, now); shipTop.set(key, bb);
+        const bb = drawShips(f, x0, y0, tgt, ws, toScreen, now); if (hours - (f.hitAt ?? -1e9) < 60 && (speed > 0 || ffUntil > hours)) alive = true; shipTop.set(key, bb);
         fleetHits.push({ id: f.id, x0: bb[0], y0: bb[1], x1: bb[2], y1: bb[3] });
       }
     }
@@ -14107,7 +14396,7 @@
       fleetHits.push({ id: f.id, x0: x, y0: y, x1: x + bw, y1: y + PH });
     }
     uctx.restore();
-    return fleets.some((f) => f.at === "move");
+    return alive;
     function badge(X, Y, bg, glyph) {
       uctx.beginPath(); uctx.arc(X, Y, 6, 0, Math.PI * 2); uctx.fillStyle = bg; uctx.fill(); uctx.lineWidth = 1.2; uctx.strokeStyle = "rgba(10, 10, 8, 0.9)"; uctx.stroke();
       uctx.beginPath(); glyph(X, Y); uctx.lineWidth = 1.4; uctx.strokeStyle = "#FFF4E6"; uctx.stroke();
@@ -14154,8 +14443,9 @@
         <div class="shb" id="nBld">${SHIP_T.filter(shipOpen).map((t) => `<button data-t="${t}" data-ship="${t}">${shipSvg(t)}<span><b>${shipName(t)}</b><small>${SHIP_ROLE[t]}</small></span><em></em></button>`).join("")}</div>
         <p class="note">Tıkla: sıraya koy · Shift+tık: 5 tane. Bir gemide en çok ${SHIP_DOCKS} tersane çalışır.</p>
         <div class="nq" id="nq"></div></div>
+      <p class="note" id="nAir" hidden></p>
       <div class="sec"><p class="h">Filolar</p><p class="note">Filoyu seçin, sonra gideceği denize sağ tıklayın.</p><div class="fls" id="nFl"></div></div>
-      <details class="help"><summary>Donanma nasıl işler?</summary><p>Filoyu seçin (listeden ya da haritadaki işaretine tıklayarak), sonra gideceği denize sağ tıklayın: o deniz bölgesine gider ve orada kalıp denizi tutar. Kendi limanınıza sağ tık: filo o limana gider. Limandaki filo her gün onarılır. Aynı bölgedeki düşman filolarıyla her gün savaşır; yolda bir düşman filosuna yaklaşınca durup onunla çarpışır (yeni bir emir onu çarpışmadan çıkarır). Ağır hasar alan (gemilerinin gücü yarıya inen ya da muharebeye getirdiğinin yarısını kaybeden) ya da çok güçlü bir düşmanla karşılaşan filo onarım için limana döner. Bir bölgede düşman donanmasının payı %40'ı geçerse oradan geçen konvoylar (çıkarma ve deniz nakli) tümen kaybeder; çıkarma, hedefinin denizinde düşman payı %${Math.round(SEA_HOLD * 100)}'i geçiyorsa denize açılmaz. Denizaltıları ancak muhripler bulabilir. Tersaneyi Üretim → İnşaat'tan kıyı eyaletlerinize kurarsınız.</p></details>`;
+      <details class="help"><summary>Donanma nasıl işler?</summary><p>Filoyu seçin (listeden ya da haritadaki işaretine tıklayarak), sonra gideceği denize sağ tıklayın: o deniz bölgesine gider ve orada kalıp denizi tutar. Kendi limanınıza sağ tık: filo o limana gider. Limandaki filo her gün onarılır. Aynı bölgedeki düşman filolarıyla her gün savaşır; yolda bir düşman filosuna yaklaşınca durup onunla çarpışır (yeni bir emir onu çarpışmadan çıkarır). Ağır hasar alan (gemilerinin gücü yarıya inen ya da muharebeye getirdiğinin yarısını kaybeden) ya da çok güçlü bir düşmanla karşılaşan filo onarım için limana döner. Bir bölgede düşman donanmasının payı %40'ı geçerse oradan geçen konvoylar (çıkarma ve deniz nakli) tümen kaybeder; çıkarma, hedefinin denizinde düşman payı %${Math.round(SEA_HOLD * 100)}'i geçiyorsa denize açılmaz. Denizaltıları ancak muhripler bulabilir. Düşman bombardıman uçakları üslerinden yetiştikleri denizlerde ve limanlarda gemilerinize saldırır: kruvazör ve muhripler onları düşürür, yakındaki ülke savunması avcıları uzak tutar. Kıyıya yakın bir deniz muharebesinde göğü tutan taraf %${Math.round(SEA.sky * 100)}'ye kadar daha güçlü ateş eder. Tersaneyi Üretim → İnşaat'tan kıyı eyaletlerinize kurarsınız.</p></details>`;
     for (const b of body.querySelectorAll("#nBld button")) b.addEventListener("click", (e) => {
       const n = e.shiftKey ? 5 : 1; for (let k = 0; k < n; k++) player.nq.push({ id: ++player.qid, t: b.dataset.t, p: 0 });
       if (!dockCount[player.k]) toast("Tersaneniz yok: gemi sırada bekleyecek. Üretim → İnşaat'tan bir kıyı eyaletinize tersane kurun.");
@@ -14188,6 +14478,7 @@
       const t = b.dataset.t, html = `${Math.ceil(SHIP[t].cost / Math.max(1, Math.min(SHIP_DOCKS, D)))} gün${inQ[t] ? `<u>sırada ${inQ[t]}</u>` : ""}`;
       const em = b.querySelector("em"); if (em.innerHTML !== html) em.innerHTML = html;
     }
+    { const a = c.airSh, b = c.shA, on = (o) => o && shipsText(o) !== "gemi yok", t = [on(a) ? `Uçaklarınızın batırdığı: ${shipsText(a)}.` : "", on(b) ? `Uçaklarla kaybettiğiniz: ${shipsText(b)}.` : ""].filter(Boolean).join(" "); el("nAir").hidden = !t; setText(el("nAir"), t); }
     // (the queue)
     const groups = navyGroups(c), box = el("nq"), sig = groups.map((g) => g.t + g.qs.length + (g.u0 ? "a" : "w") + g.qs[0].id).join(",");
     if (box.dataset.sig !== sig) {
@@ -14257,7 +14548,7 @@
       }
       const bar = d.querySelector(".flg i"); bar.style.width = Math.round(s * 100) + "%"; bar.className = s > 0.75 ? "" : s > 0.5 ? "mid" : "low";
       const gs = `Güç %${Math.round(s * 100)}`, gl = d.querySelector(".flg small"); if (gl.textContent !== gs) gl.textContent = gs;
-      const tx = f.task ? `Görevi: ${ZN[f.task].name} bölgesini tutmak` : ""; const t = d.querySelector(".flt"); if (t.textContent !== tx) t.textContent = tx;
+      const tx = [f.task ? `Görevi: ${ZN[f.task].name} bölgesini tutmak` : "", hours - (f.hitAt ?? -1e9) < 96 ? "Düşman uçaklarının saldırısı altında" : ""].filter(Boolean).join(" · "); const t = d.querySelector(".flt"); if (t.textContent !== tx) t.textContent = tx;
       d.querySelector('[data-a="sel"]').setAttribute("aria-pressed", String(f.id === navSel));
       d.querySelector('[data-a="split"]').disabled = !(f.at === "port" && shipsN(f) >= 2);
       d.querySelector('[data-a="merge"]').disabled = mine.length < 2;
@@ -14277,7 +14568,7 @@
   // ================================================================ the air force on the screen (30 December 2026)
   // The Hava panel (I), the aircraft of an army (the Uçaklar button on its tools), the air zones on the map while either
   // is open, and the aircraft themselves over the front up close.
-  const AIR_ROLE = { fig: "Düşman uçaklarını düşürür", cas: "Tümenlere yakın destek verir", bom: "Fabrikaları ve cepheyi bombalar" };
+  const AIR_ROLE = { fig: "Düşman uçaklarını düşürür", cas: "Tümenlere yakın destek verir", bom: "Fabrikaları, gemileri ve cepheyi bombalar" };
   const AIR_SHORT = { fig: "avcı", cas: "taarruz", bom: "bombardıman" };
   const airView = () => !!player && !airOff && ((el("side").dataset.p === "air" && !el("side").hidden) || airPop > 0);
   const airN = (n) => fmt.format(Math.round(n));
@@ -14329,6 +14620,8 @@
     if (!first || hours - raidSaid < 48) return; raidSaid = hours;
     note(`${C[c.k].name} uçakları ${stTown(st)} üzerinde: ${r.kind === "fac" ? "fabrikalarınız" : r.kind === "rail" ? "cephe gerisindeki ikmal yollarınız" : "hava üssünüz"} bombalanıyor. Hava panelinden (I) ülke savunmasına avcı verin, uçaksavar kurun.`, hubCell[st]);
   }
+  // (a raid's ships in words: "Manş'taki filo" said as "Manş: Birleşik Krallık filosu")
+  const seaName = (s) => (s.f ? (s.f.at === "port" ? `${stPortName(s.f.st)} limanı` : `${ZN[fleetZone(s.f)]?.name || "deniz"} (filo)`) : `${ZN[nearZone(s.cv.cell)]?.name || "deniz"} (konvoy)`);
   // ---- the panel
   function buildAir() {
     const body = el("sideBody");
@@ -14344,13 +14637,13 @@
         <p class="note" id="avF"></p><div class="ava" id="avA"></div></div>
       <div class="sec" id="avM"><p class="h">Ülke görevleri</p>
         <div class="avg">${AIR_TASKS.map(([t, name]) => `<div class="avg-r" data-t="${t}" style="--lc:${LINE_COLOR[TASK_KIND[t]]}"><b>${name}</b><button class="btn mn" title="On eksik (Shift: elli)" aria-label="${name}: azalt">−</button><input type="range" min="0" step="1" aria-label="${name}"><button class="btn pl" title="On fazla (Shift: elli)" aria-label="${name}: artır">+</button><span class="n"></span><small></small></div>`).join("")}</div>
-        <div class="avk" id="avK" role="group" aria-label="Bombardıman filosu nereyi vursun">${Object.entries(RAID_KIND).map(([k, t]) => `<button data-k="${k}" title="${t}">${{ auto: "En iyi hedef", fac: "Fabrika", rail: "İkmal", air: "Hava üssü" }[k]}</button>`).join("")}</div>
+        <div class="avk" id="avK" role="group" aria-label="Bombardıman filosu nereyi vursun">${Object.entries(RAID_KIND).map(([k, t]) => `<button data-k="${k}" title="${t}">${{ auto: "En iyi hedef", fac: "Fabrika", rail: "İkmal", air: "Hava üssü", sea: "Gemiler" }[k]}</button>`).join("")}</div>
         <label class="avf" id="avFo"><span>Hedef ülke</span><select id="avFs"></select></label>
         <div class="avd" id="avD"></div></div>
       <div class="sec"><div class="secH"><p class="h">Hava savunması</p><span class="avb2"><button class="btn" id="avAa" title="Uçaksavar kur">Uçaksavar</button><button class="btn" id="avRd" title="${WW1 ? "Dinleme istasyonu" : "Radar"} kur">${WW1 ? "Dinleme" : "Radar"}</button></span></div><p class="note" id="avDf"></p></div>
       <div class="sec" id="avZs"><p class="h">Cephelerin göğü</p><div class="avz" id="avZ"></div></div>
       <div class="sec"><div class="secH"><p class="h">Hava üsleri</p><button class="btn gold" id="avB">Hava üssü kur</button></div><p class="note" id="avBx"></p></div>
-      <details class="help"><summary>Hava kuvvetleri nasıl işler?</summary><p>Uçakları askerî fabrikalar üretir (Üretim sekmesi), yeni modelleri araştırma açar. Uçaklar ordulara verilir ve o ordunun cephesinde kendiliğinden savaşır: bir ordu seçin, araç çubuğundaki «Uçaklar»a tıklayın. Harita hava bölgelerine ayrılır; bir bölgede hangi tarafın avcıları güçlüyse gök onundur. Düşmanın göğü altında savaşan tümenler %${Math.round(100 * AIR_FX.def)}'e kadar daha zayıf saldırır ve savunur, %${Math.round(100 * AIR_FX.spd)}'a kadar daha yavaş ilerler. Taarruz ve bombardıman uçakları kendi tümenlerinin gücünü %${Math.round(100 * AIR_FX.cas)}'e kadar artırır; düşman avcıları göğü tutuyorsa bunun çoğu boşa gider.</p><p><b>Ülke görevleri.</b> Bombardıman filosu düşmanın fabrikalarını, cephenin gerisindeki ikmal yollarını ya da hava üslerini vurur. Vurulan fabrika onarılana kadar üretmez, ikmal yolları vurulan tümenler ikmalinin yarısını yitirebilir, üs daha az uçak alır. Filonun yanına koruma avcısı verin: yalnız uçan bombardıman uçaklarını düşman avcıları çabuk düşürür. Ülke savunmasındaki avcılar sizi bombalamaya gelenleri karşılar; ${WW1 ? "dinleme istasyonu" : "radar"} onları önceden ${WW1 ? "duymuyorsa" : "görmüyorsa"} ancak yarı güçle yetişirler. Uçaksavar, kurulduğu eyaleti korur ve gelen uçakları düşürür. Tümenlerinize uçaksavar bölüğü eklerseniz (Tümenler › şablon) düşman taarruz uçakları onlara daha az zarar verir.</p><p>Her uçak bir hava üssünden kalkar: bir seviye ${AIR_PER} uçak alır, bir eyalete en çok ${AIR_MAX} seviye kurulur. Üs, uçağın menzilinin yarısından uzaktaysa etkisi azalır, menzilin dışındaysa uçak kalkamaz. Uçaklar müttefik üslerini de kullanır. Kayıplar üretimle yerine gelir.</p></details>`;
+      <details class="help"><summary>Hava kuvvetleri nasıl işler?</summary><p>Uçakları askerî fabrikalar üretir (Üretim sekmesi), yeni modelleri araştırma açar. Uçaklar ordulara verilir ve o ordunun cephesinde kendiliğinden savaşır: bir ordu seçin, araç çubuğundaki «Uçaklar»a tıklayın. Harita hava bölgelerine ayrılır; bir bölgede hangi tarafın avcıları güçlüyse gök onundur. Düşmanın göğü altında savaşan tümenler %${Math.round(100 * AIR_FX.def)}'e kadar daha zayıf saldırır ve savunur, %${Math.round(100 * AIR_FX.spd)}'a kadar daha yavaş ilerler. Taarruz ve bombardıman uçakları kendi tümenlerinin gücünü %${Math.round(100 * AIR_FX.cas)}'e kadar artırır; düşman avcıları göğü tutuyorsa bunun çoğu boşa gider.</p><p><b>Ülke görevleri.</b> Bombardıman filosu düşmanın fabrikalarını, cephenin gerisindeki ikmal yollarını ya da hava üslerini vurur. Vurulan fabrika onarılana kadar üretmez, ikmal yolları vurulan tümenler ikmalinin yarısını yitirebilir, üs daha az uçak alır. «Gemiler» seçilirse menzildeki düşman filolarını denizde ve limanda, asker taşıyan konvoyları da yolda arar: limandaki filo hep bulunur, denizdekini yakındaki radar kolaylaştırır; kruvazörü ve muhribi bol filo kendini iyi korur. «En iyi hedef» hepsini tartar. Filonun yanına koruma avcısı verin: yalnız uçan bombardıman uçaklarını düşman avcıları çabuk düşürür. Ülke savunmasındaki avcılar sizi bombalamaya gelenleri karşılar; ${WW1 ? "dinleme istasyonu" : "radar"} onları önceden ${WW1 ? "duymuyorsa" : "görmüyorsa"} ancak yarı güçle yetişirler. Uçaksavar, kurulduğu eyaleti korur ve gelen uçakları düşürür. Tümenlerinize uçaksavar bölüğü eklerseniz (Tümenler › şablon) düşman taarruz uçakları onlara daha az zarar verir.</p><p>Her uçak bir hava üssünden kalkar: bir seviye ${AIR_PER} uçak alır, bir eyalete en çok ${AIR_MAX} seviye kurulur. Üs, uçağın menzilinin yarısından uzaktaysa etkisi azalır, menzilin dışındaysa uçak kalkamaz. Uçaklar müttefik üslerini de kullanır. Kayıplar üretimle yerine gelir.</p></details>`;
     for (const b of body.querySelectorAll("#avT button")) b.addEventListener("click", () => { prodTab = "prod"; openPanel("production"); el("plines")?.querySelector(`[data-l="${b.dataset.l}"]`)?.scrollIntoView({ block: "center" }); });
     el("avAuto").addEventListener("click", () => setAirAuto(player.airAuto === false));
     for (const [b, t] of [["avB", "air"], ["avAa", "aa"], ["avRd", "rad"]]) el(b).addEventListener("click", () => { buildType = t; prodTab = "build"; openPanel("production"); });
@@ -14408,7 +14701,7 @@
       inp.max = Math.max(1, tot); if (Number(inp.value) !== v) inp.value = v; inp.disabled = none; d.classList.toggle("off", none); d.querySelector(".mn").disabled = none || v <= 0; d.querySelector(".pl").disabled = none || v >= tot; setText(d.querySelector(".n"), airN(v));
       let x = "", cls = "";
       if (none) x = id === "fig" ? "avcı uçağınız yok" : "bombardıman uçağınız yok"; else if (!war) x = v < 1 ? "barışta görevde uçak yok" : "savaşta göreve çıkar"; else if (v < 1) x = t === "bom" ? "görevde uçak yok" : t === "esc" ? "filo korumasız uçar" : "göğünüz savunmasız";
-      else if (t === "bom") { if (!RG.length) { x = "menzilde hedef yok"; cls = "warn"; } else if (hist(RG, "bom") < 1) { x = "yetişen üste yer yok"; cls = "bad"; } else { const n = RG.flatMap((g) => g.raid.sts).map((st) => stTown(st)); x = `Hedef: ${n.slice(0, 3).join(", ")}${n.length > 3 ? ` ve ${n.length - 3} yer daha` : ""}`; } }
+      else if (t === "bom") { if (!RG.length) { x = "menzilde hedef yok"; cls = "warn"; } else if (hist(RG, "bom") < 1) { x = "yetişen üste yer yok"; cls = "bad"; } else { const n = RG.flatMap((g) => (g.raid.sea ? [seaName(g.raid.sea)] : g.raid.sts.map((st) => stTown(st)))); x = `Hedef: ${n.slice(0, 3).join(", ")}${n.length > 3 ? ` ve ${n.length - 3} yer daha` : ""}`; } }
       else if (t === "esc") { const up = hist(RG, "fig"); x = !RG.length ? "koruyacağı filo yok" : up < v * 0.2 ? "hedef avcıların menzili dışında" : `${airN(up)} avcı filoyla uçuyor`; cls = RG.length && up < v * 0.2 ? "warn" : ""; }
       else x = c.raidIn >= 1 ? `günde ~${airN(c.raidIn)} bombardıman uçağı geliyor` : `${airN(hist(HG, "fig"))} avcı nöbette, gelen yok`;
       if (t === "home" && war && v >= 1 && c.raidIn >= 1) cls = "warn"; setText(sm, x); sm.className = cls; sm.title = x;
@@ -14559,7 +14852,7 @@
     } else {
       // (close support to the line itself, the bombers at the front some way behind it)
       // (and never both to one place: each kind starts at another of the points, and swings a little to the side along the line)
-      const T = at(pts[(p.k * 3 + p.f * 2 + (p.id === "cas" ? 0 : 2) + p.n) % pts.length]), bs = at(bc), hx = planeDx(bs[0], T[0]), hy = T[1] - bs[1], hd = Math.max(1, Math.hypot(hx, hy)), on = g.raid ? 0 : p.id === "bom" ? 4 : 1; w = g.raid ? 0 : (p.id === "bom" ? 1.6 : -1.6) * p.side0; p.e = [[T[0] + jx + (on * hx - w * hy) / hd, T[1] + jy + (on * hy + w * hx) / hd]];
+      const T = (g.raid?.sea && seaSpot(g.raid.sea)) || at(pts[(p.k * 3 + p.f * 2 + (p.id === "cas" ? 0 : 2) + p.n) % pts.length]), bs = at(bc), hx = planeDx(bs[0], T[0]), hy = T[1] - bs[1], hd = Math.max(1, Math.hypot(hx, hy)), on = g.raid ? 0 : p.id === "bom" ? 4 : 1; w = g.raid ? 0 : (p.id === "bom" ? 1.6 : -1.6) * p.side0; p.e = [[T[0] + jx + (on * hx - w * hy) / hd, T[1] + jy + (on * hy + w * hx) / hd]];
     }
     const S = at(bc), T = p.e[0]; let dx = planeDx(T[0], S[0]), dy = S[1] - T[1], d = Math.hypot(dx, dy); if (d < 0.5) { const h = (p.seed % 628) / 100; dx = Math.cos(h); dy = Math.sin(h); d = 1; }
     const D = p.patrol ? Math.min(PLANE_FAR, d) : Math.max(6, Math.min(PLANE_FAR, d)); p.s = [T[0] + (dx * D) / d, T[1] + (dy * D) / d];
@@ -14568,6 +14861,11 @@
   // (one step: towards its point no tighter than it can turn, the turn itself begun and ended gently)
   function planeStep(p, dt) {
     const F = p.F; if (p.wait > 0) { p.wait -= dt; if (p.wait <= 0) { if (p.gone) return false; planeOff(p); } return true; }
+    if (p.to === 0 && p.g.raid?.sea) { const q = seaSpot(p.g.raid.sea); if (q) {      // (after ships under way, carried along with them the more the nearer it is: the clock's faster speeds move a fleet faster than an aircraft is drawn)
+      const X = q[0] + p.off * 0.3, o = p.tg; if (o && o[2] === p.n) { const mx = planeDx(o[0], X), my = q[1] - o[1], far = Math.hypot(planeDx(p.x, o[0]), o[1] - p.y), c = Math.max(0, Math.min(1, (PLANE_FAR - far) / (PLANE_FAR - 9))); if (Math.hypot(mx, my) < 12) { p.x += mx * c; p.y += my * c; } }
+      p.tg = [X, q[1], p.n]; p.e = [[X, q[1]]];
+    } }
+    else if (p.to < 0 && p.tg) { const dx = planeDx(p.x, p.s[0]), dy = p.s[1] - p.y, d = Math.hypot(dx, dy); if (d > PLANE_FAR) p.s = [p.x + (dx * PLANE_FAR) / d, p.y + (dy * PLANE_FAR) / d]; p.tg = null; }
     p.age += dt; const T = p.to < 0 ? p.s : p.e[p.to], dx = planeDx(p.x, T[0]), dy = T[1] - p.y, d = Math.hypot(dx, dy), er = planeErr(Math.atan2(dy, dx) - p.h); p.min = Math.min(p.min, d);
     if (p.to < 0 ? d < 0.3 : d < 0.7 || (p.min < F.R && d > p.min + 0.4)) {
       p.min = 1e9; if (p.to < 0) { if (p.gone) return false; p.n++; p.wait = 1.5 + ((p.seed >>> 3) % 30) / 10; return true; }
@@ -14601,8 +14899,8 @@
       for (const id of AIR_IDS) {
         const num = F[id]; if (!(num >= 1)) continue; const fl = Math.min(max, 1 + Math.floor(num / 250)), esc = id === "fig" && g.raid;
         for (let f = 0; f < fl; f++) {
-          const key = `${k}:${g.raid ? "R" : g.home ? "H" : "F"}:${g.q}:${g.r?.id || 0}:${id}:${f}`; seen.add(key); let p = planeAt.get(key); if (p) { p.g = g; p.num = num; p.fl = fl; p.gone = false; continue; }
-          const seed = Math.imul(k * 7919 + g.q * 104729 + (g.r?.id || 0) * 31 + (id === "cas" ? 17 : id === "bom" || esc ? 34 : 0) + (g.raid ? 5 : 0) + f * 613, 2654435761) >>> 0;
+          const key = `${k}:${g.raid ? "R" : g.home ? "H" : "F"}:${g.raid?.sea ? "s" + g.raid.sea.id : g.q}:${g.r?.id || 0}:${id}:${f}`; seen.add(key); let p = planeAt.get(key); if (p) { p.g = g; p.num = num; p.fl = fl; p.gone = false; continue; }
+          const seed = Math.imul(k * 7919 + (g.raid?.sea?.id || g.q) * 104729 + (g.r?.id || 0) * 31 + (id === "cas" ? 17 : id === "bom" || esc ? 34 : 0) + (g.raid ? 5 : 0) + f * 613, 2654435761) >>> 0;
           p = { k, id, g, num, f, fl, seed, F: esc ? PLANE_FLY.esc : PLANE_FLY[id], patrol: id === "fig" && !esc, side0: seed & 8 ? 1 : -1, off: esc ? 2.3 : 0, n: 0, wait: 0, gone: false }; planeOff(p); planeAt.set(key, p);
           if (!first) { p.wait = 0.3 + f * 4 + (seed % 20) / 10; continue; }
           const u = ((seed % 997) / 997 + f / fl) % 1, back = p.patrol ? u >= 0.5 : u >= 0.5, a = p.patrol ? p.e[0] : p.s, b = p.patrol ? p.e[1] : p.e[0], v = back ? 2 - 2 * u : 2 * u, dx = planeDx(a[0], b[0]), dy = b[1] - a[1];
@@ -15186,7 +15484,7 @@
   // Where a counter should be drawn now: between the cells of its march, or on its spot.
   function unitTarget(u) {
     if (u.voyage?.stage === "sail" && u.sea > 0) {             // at sea on a transfer: along its sea route
-      const d = u.voyage.disp, n = d.length / 2, gone = u.voyage.total - (u.sea - (speed > 0 ? Math.min(1, acc) : 0));
+      const d = u.voyage.disp, n = d.length / 2, gone = u.voyage.total - (u.sea - hourPart());
       const f = sailedShare(u.voyage, gone);
       const x = f * (n - 1), k = Math.min(n - 2, Math.floor(x)), r = x - k;
       if (n >= 2) return [d[2 * k] + (d[2 * k + 2] - d[2 * k]) * r, d[2 * k + 1] + (d[2 * k + 3] - d[2 * k + 1]) * r];
@@ -15196,7 +15494,7 @@
       // evenly at every speed instead of hopping once an hour.
       const d = u.disp, n = d ? d.length / 2 : 0;
       if (n === u.path.length + 1) {
-        let k = u.pi + 1, f = u.prog + (speed > 0 ? Math.min(1, acc) : 0) * marchKmH(u) / cellKm(u.path[u.pi + 1]);
+        let k = u.pi + 1, f = u.prog + hourPart() * marchKmH(u) / cellKm(u.path[u.pi + 1]);
         while (f >= 1 && k < n - 1) { f -= 1; k++; }
         if (k >= n - 1) return [d[2 * n - 2], d[2 * n - 1]];
         return [d[2 * k] + (d[2 * k + 2] - d[2 * k]) * f, d[2 * k + 1] + (d[2 * k + 3] - d[2 * k + 1]) * f];
@@ -17104,7 +17402,7 @@
         const b = sceneTown(t); if (b < 0) continue;
         const dx = Math.abs((a % W) - (b % W)), dy = Math.abs(((a / W) | 0) - ((b / W) | 0)); if (Math.max(dx, dy) > 90) continue;
         const [ax, ay] = cellMerc(a), [bx, by] = cellMerc(b);
-        sceneRailList.push({ a, b, x0: Math.min(ax, bx), x1: Math.max(ax, bx), y0: Math.min(ay, by), y1: Math.max(ay, by), lvl: Math.min(stInfra[st], stInfra[t]), route: null, disp: null, bridges: null, tried: false });
+        sceneRailList.push({ s: st, t, a, b, x0: Math.min(ax, bx), x1: Math.max(ax, bx), y0: Math.min(ay, by), y1: Math.max(ay, by), lvl: Math.min(stInfra[st], stInfra[t]), route: null, disp: null, bridges: null, tried: false });
       }
     }
     return sceneRailList;
@@ -17133,6 +17431,85 @@
     if (!done[LB]) return null;
     const out_ = []; for (let l = LB; l !== -1; l = prev[l]) out_.push(glob(l));
     return out_.reverse();
+  }
+  // ---- the railways laid in the game, on the land's: the way between two neighbouring states' towns is the one the
+  // land's railway takes (found once, with its picture), also where the land has none; a line goes from town to town.
+  const railEdges = new Map(); let railNear = null;
+  function railEdge(s, t) {
+    if (!railNear) { railNear = new Map(); for (const r of sceneRailPairs()) railNear.set(r.s * 8192 + r.t, r); }
+    const lo = Math.min(s, t), hi = Math.max(s, t), key = lo * 8192 + hi; let e = railEdges.get(key); if (e !== undefined) return e;
+    e = railNear.get(key) || null;
+    if (!e) {
+      const a = lineTown(lo), b = lineTown(hi);
+      if (a >= 0 && b >= 0 && a !== b && Math.max(Math.abs((a % W) - (b % W)), Math.abs(((a / W) | 0) - ((b / W) | 0))) <= 200) { const [ax, ay] = cellMerc(a), [bx, by] = cellMerc(b); e = { s: lo, t: hi, a, b, x0: Math.min(ax, bx), x1: Math.max(ax, bx), y0: Math.min(ay, by), y1: Math.max(ay, by), lvl: 3, own: true, route: null, disp: null, bridges: null, tried: false }; }
+    }
+    if (e) {                                           // (what it costs, guessed along the straight line between them)
+      const ax = e.a % W, ay = (e.a / W) | 0, dx = (e.b % W) - ax, dy = ((e.b / W) | 0) - ay, n = Math.max(1, Math.abs(dx), Math.abs(dy)), len = Math.hypot(dx, dy) / n; e.est = 0;
+      for (let q = 1; q <= n; q++) { const i = (ay + Math.round((dy * q) / n)) * W + ax + Math.round((dx * q) / n); e.est += len * (dryCell(i) ? railStep(i) : 6); }
+      if (e.own) e.est *= 1.3;
+    }
+    railEdges.set(key, e); return e;
+  }
+  function findRoute(r) { r.tried = true; r.route = landRoute(r.a, r.b); if (!r.own) sceneRouteN++; if (r.route) { r.disp = landSmooth(r.route); r.bridges = bridgesOf(r.route); } }
+  // The way for country k to the town b of state to, along those: from its network (or its ports, or the state from), the
+  // cheapest, track laid or queued counting little; null where its own ground does not lead there from town to town.
+  function townRoute(k, b, from, to, ports = false) {
+    const src = new Map(), cap = C[k].capCell, mine = (i) => i >= 0 && ctrl[i] === k, laid = (i) => railTrack[i] || railPlanned[i], goal = lineTown(to); if (!mine(goal)) return null;
+    if (ports) { for (let st = 1; st <= STATES.length; st++) if (railRoot(st) && stateOwner[st] === k && mine(lineTown(st))) src.set(st, -1); }
+    else {
+      const near = (i) => { const st = stateOf[i]; if (!st || (from && st !== from) || !mine(i) || !mine(lineTown(st))) return; const t = lineTown(st), o = src.get(st), d = (j) => Math.max(Math.abs((j % W) - (t % W)), Math.abs(((j / W) | 0) - ((t / W) | 0))); if (o === undefined || d(i) < d(o)) src.set(st, i); };
+      for (const i of railTrackList) if (railTrack[i] && railLinked[stateOf[i]]) near(i);
+      if (mine(cap)) near(cap);
+    }
+    if (!src.size || src.has(to)) return null;
+    const bad = new Set();
+    for (let turn = 0; turn < 12; turn++) {
+      const dist = new Map(), prev = new Map(), open = new Set(), done = new Set();
+      for (const [st, i] of src) { const t = lineTown(st); dist.set(st, i < 0 || i === t ? 0 : 1.5 * Math.hypot((i % W) - (t % W), ((i / W) | 0) - ((t / W) | 0))); open.add(st); }
+      while (open.size) {
+        let s = 0, sd = Infinity; for (const x of open) if (dist.get(x) < sd) { sd = dist.get(x); s = x; }
+        open.delete(s); done.add(s); if (s === to) break;
+        for (const t of stNb[s]) {
+          if (done.has(t) || !mine(lineTown(t))) continue; const e = railEdge(s, t); if (!e || bad.has(e)) continue;
+          let w = e.est; if (laid(e.a) && laid(e.b)) { if (!e.tried) findRoute(e); if (e.route?.every(laid)) w *= 0.15; }
+          if (sd + w < (dist.get(t) ?? Infinity)) { dist.set(t, sd + w); prev.set(t, s); open.add(t); }
+        }
+      }
+      if (!prev.has(to)) return null;
+      const way = [to]; while (prev.has(way[0])) way.unshift(prev.get(way[0]));
+      let cells = [lineTown(way[0])], ok = true;
+      for (let n = 1; n < way.length; n++) {
+        const e = railEdge(way[n - 1], way[n]); if (!e.tried) findRoute(e);
+        if (!e.route || !e.route.every(mine)) { bad.add(e); ok = false; break; }
+        const r = e.s === way[n - 1] ? e.route : e.route.slice().reverse(); for (let q = 1; q < r.length; q++) cells.push(r[q]);
+      }
+      if (!ok) continue;
+      const i0 = src.get(way[0]);                      // (track in its first state that does not come to its town: led there)
+      if (i0 >= 0 && !laid(cells[0])) { const j = railRoute(k, cells[0], way[0]); if (!j) { bad.add(railEdge(way[0], way[1])); continue; } cells = j.concat(cells.slice(1)); }
+      if (b !== goal) { const j = landRoute(goal, b); if (!j || !j.every(mine)) return null; cells = cells.concat(j.slice(1)); }
+      const at = new Map(); const out_ = [];             // (a loop cut out, where one way runs back over the one before it)
+      for (const i of cells) { if (at.has(i)) { for (const x of out_.splice(at.get(i) + 1)) at.delete(x); } else { at.set(i, out_.length); out_.push(i); } }
+      return out_;
+    }
+    return null;
+  }
+  // A line's picture (map units): on the land's railway where it follows it, on the lines before it where it meets them
+  // (so nothing lies beside anything, and no line ends short of the one it joins), else its own way smoothed.
+  const railXY = new Map();
+  function railDisp(ln, keep = true) {
+    if (ln.sdisp) return ln.sdisp;
+    const c = ln.cells, n = c.length, d = landSmooth(c), towns = [], set = (q, x, y) => { d[2 * q] = x - Math.round(x - d[2 * q]); d[2 * q + 1] = y; };
+    for (let q = 0; q < n; q++) { const p = railXY.get(c[q]); if (p) set(q, p[0], p[1]); const st = stateOf[c[q]]; if (st && lineTown(st) === c[q]) towns.push([q, st]); }
+    const lay = (e, q0, q1) => {                       // (cells q0 to q1 of the line on the way e, either way round?)
+      if (!e) return false; if (!e.tried) findRoute(e); const r = e.route, m = q1 - q0 + 1; if (!r || m > r.length) return false;
+      const at = r.indexOf(c[q0]); if (at < 0) return false; const s = r[at + 1] === c[q0 + 1] ? 1 : -1;
+      for (let q = 0; q < m; q++) if (r[at + s * q] !== c[q0 + q]) return false;
+      for (let q = 0; q < m; q++) set(q0 + q, e.disp[2 * (at + s * q)], e.disp[2 * (at + s * q) + 1]); return true;
+    };
+    if (towns.length && towns[0][0] > 0) for (const t of stNb[towns[0][1]]) if (lay(railEdge(t, towns[0][1]), 0, towns[0][0])) break;
+    for (let a = 0; a < towns.length - 1;) { let b = Math.min(towns.length - 1, a + 3); while (b > a && !(stNb[towns[a][1]].includes(towns[b][1]) && lay(railEdge(towns[a][1], towns[b][1]), towns[a][0], towns[b][0]))) b--; a = Math.max(a + 1, b); }
+    if (keep) { ln.sdisp = d; for (let q = 0; q < n; q++) if (!railXY.has(c[q])) railXY.set(c[q], [d[2 * q], d[2 * q + 1]]); }
+    return d;
   }
   // A route's line, smoothed over a few cells (its bends rounded) but never off the land: a point the smoothing would
   // put over water stays at its cell's middle.
@@ -17166,7 +17543,8 @@
     const P = runs[0];
     const dbl = lvl >= 4, bed = (dbl ? 4.6 : 2.9) * sc;
     sg.lineCap = "round"; sg.lineJoin = "round";
-    scenePath(P); sg.strokeStyle = bright ? "rgba(96, 86, 70, 0.62)" : "rgba(118, 108, 92, 0.42)"; sg.lineWidth = bed; sg.stroke();
+    if (bright) { scenePath(P); sg.strokeStyle = "rgba(44, 38, 28, 0.55)"; sg.lineWidth = bed * 1.45; sg.stroke(); }
+    scenePath(P); sg.strokeStyle = bright ? "rgba(112, 104, 90, 0.96)" : "rgba(118, 108, 92, 0.42)"; sg.lineWidth = bed; sg.stroke();
     const tie = Math.max(0.45, 0.5 * sc), gap = Math.max(1.6, 1.9 * sc);
     sg.lineCap = "butt"; sg.setLineDash([tie, gap - tie]); scenePath(P);
     sg.strokeStyle = bright ? "rgba(52, 42, 32, 0.75)" : "rgba(64, 54, 42, 0.5)"; sg.lineWidth = bed * 1.05; sg.stroke(); sg.setLineDash([]); sg.lineCap = "round";
@@ -17293,18 +17671,18 @@
     for (const r of sceneRailPairs()) {
       const [axm, aym] = cellMerc(r.a), [bxm, bym] = cellMerc(r.b);
       if (Math.max(axm, bxm) < mx0 || Math.min(axm, bxm) > mx1 || Math.max(aym, bym) < my0 || Math.min(aym, bym) > my1) continue;
-      if (!r.route && !r.tried) { if (performance.now() - t0 > budget) { sceneMore = true; continue; } r.tried = true; r.route = landRoute(r.a, r.b); sceneRouteN++; if (r.route) { r.disp = landSmooth(r.route); r.bridges = bridgesOf(r.route); } }
+      if (!r.route && !r.tried) { if (performance.now() - t0 > budget) { sceneMore = true; continue; } findRoute(r); }
       if (!r.route) continue;
       const P = [], K = []; for (let q = 0; q < r.route.length; q++) { P.push(toScreen(r.disp[2 * q], r.disp[2 * q + 1])); K.push(depth(r.disp[2 * q], r.disp[2 * q + 1])); }
       railsAt.push([P, r, K]);
     }
     const tR0 = performance.now();
     for (const [P, r, K] of railsAt) trackPieces(P, K, r.lvl, sc, false);
-    for (const ln of railLines) {                              // (the supply lines laid in the game: over the land's)
-      if (!ln.sdisp) ln.sdisp = landSmooth(ln.cells);
-      const d = ln.sdisp; let P = [], K = [], any = false;
+    const jobsC = railJobs();
+    for (const [id, ln] of railLines.entries()) {              // (the supply lines laid in the game: over the land's)
+      const d = railDisp(ln), mk = railMarks(ln, jobsC.get(id)); let P = [], K = [], any = false;
       for (let q = 0; q <= ln.cells.length; q++) {
-        if (q === ln.cells.length || !railTrack[ln.cells[q]]) { if (any && P.length > 1) trackPieces(P, K, 4, sc, true); P = []; K = []; any = false; continue; }
+        if (q === ln.cells.length || mk[q] !== 1) { if (any && P.length > 1) trackPieces(P, K, 4, sc, true); P = []; K = []; any = false; continue; }
         const p = toScreen(d[2 * q], d[2 * q + 1]); if (inView(p[0], p[1], 200)) any = true; P.push(p); K.push(depth(d[2 * q], d[2 * q + 1]));
       }
     }
@@ -17499,7 +17877,7 @@
         vec2 s0 = c0.xy / c0.w * 0.5 * u_view, s1 = c1.xy / c1.w * 0.5 * u_view, dir = s1 - s0; float L = length(dir);
         vec2 u = L > 1e-4 ? dir / L : vec2(1.0, 0.0), n = vec2(-u.y, u.x);
         float k = clamp(u_wc / mix(c0.w, c1.w, a_corner.x), 0.1, 2.0), dbl = a_par.z >= 4.0 ? 1.0 : 0.0;
-        float hw = mix(2.9, 4.6, dbl) * u_sc * k * 0.55 + 1.0, side = a_corner.y * 2.0 - 1.0, w = mix(c0.w, c1.w, a_corner.x);
+        float hw = mix(2.9, 4.6, dbl) * u_sc * k * (a_par.w > 0.5 ? 0.8 : 0.55) + 1.0, side = a_corner.y * 2.0 - 1.0, w = mix(c0.w, c1.w, a_corner.x);
         vec2 s = mix(s0, s1, a_corner.x) + n * side * hw;
         gl_Position = vec4(s / (0.5 * u_view) * w, 0.0, w);
         v_across = side * hw; v_along = mix(a_par.x, a_par.y, a_corner.x) * u_ws; v_k = k; v_lb = vec2(dbl, a_par.w);
@@ -17511,12 +17889,21 @@
         if (v_k < 0.3) discard;                                 // (the farthest pieces left out, as before)
         float sck = u_sc * v_k, d = abs(v_across), dbl = v_lb.x, br = v_lb.y, bed = mix(2.9, 4.6, dbl) * sck;
         vec4 c = vec4(0.0);
-        c = over(c, br > 0.5 ? vec3(96.0, 86.0, 70.0) / 255.0 : vec3(118.0, 108.0, 92.0) / 255.0, (1.0 - smoothstep(bed * 0.5 - 0.5, bed * 0.5 + 0.5, d)) * (br > 0.5 ? 0.62 : 0.42));
-        float tie = max(0.45, 0.5 * sck), gap = max(1.6, 1.9 * sck), ph = mod(v_along * v_k, gap);
+        // (a line laid in the game: on an embankment of earth, a bed of crushed stone, dark sleepers, bright rails; being laid,
+        // br 2: the bed alone, raw earth, not a sleeper on it yet)
+        if (br > 0.5) c = over(c, br > 1.5 ? vec3(0.36, 0.28, 0.19) : vec3(0.19, 0.17, 0.12), (1.0 - smoothstep(bed * 0.5, bed * 0.76 + 0.6, d)) * (br > 1.5 ? 0.5 : 0.62));
+        if (br > 1.5) {
+          float gr = fract(sin(dot(floor(vec2(v_along * v_k, v_across) / max(0.7, 0.5 * sck)), vec2(12.9898, 78.233))) * 43758.5453);
+          c = over(c, vec3(0.47, 0.39, 0.29) * (0.88 + 0.2 * gr), (1.0 - smoothstep(bed * 0.44 - 0.5, bed * 0.44 + 0.5, d)) * 0.92);
+          o = c * u_fade; return;
+        }
+        c = over(c, br > 0.5 ? vec3(0.41, 0.38, 0.33) : vec3(118.0, 108.0, 92.0) / 255.0, (1.0 - smoothstep(bed * 0.5 - 0.5, bed * 0.5 + 0.5, d)) * (br > 0.5 ? 0.96 : 0.42));
+        float tie = br > 0.5 ? max(1.0, 0.55 * sck) : max(0.45, 0.5 * sck), gap = br > 0.5 ? max(3.0, 1.9 * sck) : max(1.6, 1.9 * sck), ph = mod(v_along * v_k, gap);
         float onTie = smoothstep(0.0, 0.35, ph) * (1.0 - smoothstep(tie - 0.35, tie, ph));
-        c = over(c, br > 0.5 ? vec3(52.0, 42.0, 32.0) / 255.0 : vec3(64.0, 54.0, 42.0) / 255.0, onTie * (1.0 - smoothstep(bed * 0.525 - 0.5, bed * 0.525 + 0.5, d)) * (br > 0.5 ? 0.75 : 0.5));
+        c = over(c, br > 0.5 ? vec3(0.23, 0.18, 0.13) : vec3(64.0, 54.0, 42.0) / 255.0, onTie * (1.0 - smoothstep(bed * (br > 0.5 ? 0.46 : 0.525) - 0.5, bed * (br > 0.5 ? 0.46 : 0.525) + 0.5, d)) * (br > 0.5 ? 0.62 : 0.5));
         float rw = max(0.35, 0.3 * sck), dr = abs(d - 0.55 * sck); if (dbl > 0.5) dr = min(dr, abs(d - 1.35 * sck));
-        c = over(c, br > 0.5 ? vec3(196.0, 192.0, 182.0) / 255.0 : vec3(170.0, 165.0, 154.0) / 255.0, (1.0 - smoothstep(rw * 0.5 - 0.35, rw * 0.5 + 0.35, dr)) * (br > 0.5 ? 0.9 : 0.7));
+        if (br > 0.5) c = over(c, vec3(0.10, 0.09, 0.08), (1.0 - smoothstep(rw * 0.5, rw * 0.5 + 0.5, dr)) * 0.3);
+        c = over(c, br > 0.5 ? vec3(0.80, 0.79, 0.75) : vec3(170.0, 165.0, 154.0) / 255.0, (1.0 - smoothstep(rw * 0.5 - 0.35, rw * 0.5 + 0.35, dr)) * (br > 0.5 ? 0.95 : 0.7));
         o = c * u_fade;
       }`;
     function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
@@ -17564,7 +17951,8 @@
       for (const c of cityPoints()) { if (c.pop < 50000) continue; const i = cellAt(c.lon, c.lat); if (i < 0) continue; const key = chunkOfCell(i); if (!cityChunk.has(key)) cityChunk.set(key, []); cityChunk.get(key).push(c); }
       for (let s = 1; s <= STATES.length; s++) { const at = sceneTown(s) >= 0 ? sceneTown(s) : hubCell[s]; if (at < 0) continue; const key = chunkOfCell(at); if (!stateChunk.has(key)) stateChunk.set(key, []); stateChunk.get(key).push(s); }
     }
-    const stateSig = (key) => (stateChunk.get(key) || []).map((s) => `${stBuilt[s]},${stHub[s]},${stNaval[s]}`).join(";");
+    const station = (s) => (stRail[s] && !stHub[s] && lineTown(s) >= 0 && railTrack[lineTown(s)] ? 1 : 0);      // (a town on a line laid in the game)
+    const stateSig = (key) => (stateChunk.get(key) || []).map((s) => `${stBuilt[s]},${stHub[s]},${stNaval[s]},${station(s)}`).join(";");
     // One piece: its trees and hamlets (as sceneStatic's, every one a cell may have, by rank), its towns' buildings and
     // their paving, its states' factories, depots and cranes; sorted north to south.
     function buildChunk(key) {
@@ -17605,6 +17993,7 @@
           it(fy, [fx, fy, 0, 0, spriteOf("factory", hash01(s, q + 40)), 1, 4, 0, 0, 0, 0, 0]); break;
         }
         if (stHub[s] && hubCell[s] >= 0) { const [hx, hy] = cellMerc(hubCell[s]); it(hy, [hx, hy, 0, 0, spriteOf("depot", 0), 1, 4, 0, 0, 0, 6, 0.15]); }
+        if (station(s)) { const [hx, hy] = cellMerc(lineTown(s)); it(hy, [hx, hy, 0, 0, spriteOf("depot", 0), 0.75, 4, 0, 0, 0, 5, -0.12]); }
         if (stNaval[s] && stCoast[s]) {
           let port = harbourAt.get(s); if (port === undefined) { port = nearestBy(at, (j) => coastal[j] === 1 && stateOf[j] === s, (j) => stateOf[j] === s, 4000); harbourAt.set(s, port); }
           if (port >= 0) { const [px, py] = cellMerc(port); it(py, [px, py, 0, 0, spriteOf("crane", 0), 1, 4, 0, 0, 0, 0, 0]); }
@@ -17622,27 +18011,33 @@
     // the bridges, pictures turned along their way.
     function buildRails() {
       const seg = [], br = [];
-      const line = (d, n, lvl, bright, keep) => {
+      const line = (d, n, lvl, bright, keep) => {         // (keep: how each piece is drawn, as bright: -1 not at all)
         let cum = 0;
         for (let q = 1; q < n; q++) {
           const x0 = d[2 * q - 2], y0 = d[2 * q - 1], x1 = d[2 * q], y1 = d[2 * q + 1], L = Math.hypot(x1 - x0, y1 - y0);
-          if (!keep || keep(q)) seg.push(x0, y0, x1, y1, cum, cum + L, lvl, bright);
+          const b = keep ? keep(q) : bright; if (b >= 0) seg.push(x0, y0, x1, y1, cum, cum + L, lvl, b);
           cum += L;
         }
       };
-      for (const r of sceneRailPairs()) {
-        if (!r.route) continue;
-        line(r.disp, r.route.length, r.lvl, 0);
-        for (const b of r.bridges) {
-          const d = r.disp, a = Math.max(0, b - 1), c = Math.min(r.route.length - 1, b + 1), hd = Math.atan2(-(d[2 * c + 1] - d[2 * a + 1]), d[2 * c] - d[2 * a]);
+      const bridges = (d, len, list) => {
+        for (const b of list) {
+          const a = Math.max(0, b - 1), c = Math.min(len - 1, b + 1), hd = Math.atan2(-(d[2 * c + 1] - d[2 * a + 1]), d[2 * c] - d[2 * a]);
           const n = ((Math.round((((hd % Math.PI) + Math.PI) % Math.PI) / (Math.PI / 8)) % 8) + 8) % 8, id = sprId.get("bridge_" + n);
           if (id !== undefined) br.push(d[2 * b], d[2 * b + 1], 0, 0, id, 1, 5, 0, 0, 0, 0, 0);
         }
-      }
-      for (const ln of railLines) {
-        if (!ln.sdisp) ln.sdisp = landSmooth(ln.cells);
-        line(ln.sdisp, ln.cells.length, 4, 1, (q) => railTrack[ln.cells[q - 1]] && railTrack[ln.cells[q]]);
-      }
+      };
+      for (const r of sceneRailPairs()) if (r.route) { line(r.disp, r.route.length, r.lvl, 0); bridges(r.disp, r.route.length, r.bridges); }
+      // (the lines laid in the game over them, their bed first where they are being laid; the railheads, a works train at each)
+      const jobs = railJobs(), raw = new Set(); st.heads = [];
+      railLines.forEach((ln, id) => {
+        const n = ln.cells.length; if (n < 2) return; const d = railDisp(ln), mk = railMarks(ln, jobs.get(id));
+        line(d, n, 4, 1, (q) => (mk[q - 1] === 1 && mk[q] === 1 ? 1 : mk[q] === 2 || (mk[q - 1] === 2 && mk[q] === 1) ? 2 : -1));
+        bridges(d, n, bridgesOf(ln.cells).filter((b) => mk[b] === 1)); for (let q = 0; q < n; q++) if (mk[q] === 2) raw.add(ln.cells[q]);
+        for (let q = 1; q < n; q++) if (mk[q] === 2 && mk[q - 1] === 1) { let a = q - 1; while (a > 0 && mk[a - 1] === 1 && q - a < 12) a--; st.heads.push(d.slice(2 * a, 2 * q)); }
+      });
+      // (the ways trains run on: the land's bigger railways, and every other one laid over in the game)
+      const ran = (r) => !!r?.route && r.route.every((i) => railTrack[i]);
+      st.ways = sceneRailPairs().filter((r) => (r.lvl >= 3 || ran(r)) && !(raw.size && r.route?.some((i) => raw.has(i)))).concat([...railEdges.values()].filter((r) => r?.own && ran(r)));
       if (!railBuf) { railBuf = gl.createBuffer(); bridgeBuf = gl.createBuffer(); }
       gl.bindBuffer(gl.ARRAY_BUFFER, railBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(seg), gl.STATIC_DRAW); railN = seg.length / 8;
       gl.bindBuffer(gl.ARRAY_BUFFER, bridgeBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(br), gl.STATIC_DRAW); bridgeN = br.length / FL;
@@ -17655,7 +18050,6 @@
       gl.vertexAttribPointer(loc.a_a, 4, gl.FLOAT, false, B, o + 16); gl.vertexAttribPointer(loc.a_b, 4, gl.FLOAT, false, B, o + 32);
     }
     st.active = () => !!(st.ready && ATL && sprId);
-    const findRoute = (r) => { r.tried = true; r.route = landRoute(r.a, r.b); sceneRouteN++; if (r.route) { r.disp = landSmooth(r.route); r.bridges = bridgesOf(r.route); } };
     // While the camera rests, in the browser's idle time: the pieces and the railways of the ground around, as far as zooming
     // out from here shows, or all in view from just above where the scenery begins, from the middle outward. A zoom or a drag
     // then finds them ready. (Until 29 December 2026 they were made as they came into view, up to 10 ms in one frame.)
@@ -17713,7 +18107,8 @@
           if (performance.now() - t0 > budget) { more = true; break; }
           findRoute(r);
         }
-        const sig = `${sceneRouteN},${railLines.length},${railTrackList.length}`;
+        if (t0 > (st.growAt || 0)) { st.growAt = t0 + 250; st.grow = ""; for (let k = 1; k < C.length; k++) for (const q of C[k].cq) if (q.type === "rail") st.grow += q.id + (q.cp > 0 ? ":" + Math.floor((24 * q.cp) / projectCost(q)) : "") + " "; }     // (the tracks growing)
+        const sig = `${sceneRouteN},${railLines.length},${railTrackList.length},${st.grow}`;
         if (sig !== railSig && (!railBuf || performance.now() - railAt > 300)) { railSig = sig; railAt = performance.now(); buildRails(); } else if (sig !== railSig) more = true;
         // (the pieces in view, north to south; those missing built a few milliseconds a frame, then those around the view)
         const keys = [], want = [];
@@ -17730,8 +18125,8 @@
         if (chunks.size > 700) { const old = [...chunks].sort((p, q) => p[1].used - q[1].used).slice(0, chunks.size - 560); for (const [k, ch] of old) { gl.deleteBuffer(ch.buf); chunks.delete(k); } }
         // (the trains, placed every frame along the railways in view)
         const tr = [], runTrains = speed > 0 && !!player, tNow = trainClock;
-        if (z >= SCENE_Z + 0.3) for (const r of sceneRailPairs()) {
-          if (!r.route || r.lvl < 3 || r.route.length < 6) continue;
+        if (z >= SCENE_Z + 0.3) for (const r of st.ways || []) {
+          if (!r.route || r.route.length < 6) continue;
           if (r.x1 < mx0 || r.x0 > mx1 || r.y1 < my0 || r.y0 > my1) continue;
           const d = r.disp, n = r.route.length;
           if (!r.cumW) { r.cumW = new Float64Array(n); for (let q = 1; q < n; q++) r.cumW[q] = r.cumW[q - 1] + Math.hypot(d[2 * q] - d[2 * q - 2], d[2 * q + 1] - d[2 * q - 1]); }
@@ -17744,6 +18139,18 @@
             const f = (s - r.cumW[k - 1]) / Math.max(1e-12, r.cumW[k] - r.cumW[k - 1]), x = d[2 * k - 2] + (d[2 * k] - d[2 * k - 2]) * f, y = d[2 * k - 1] + (d[2 * k + 1] - d[2 * k - 1]) * f;
             const hd = Math.atan2(-(d[2 * k + 1] - d[2 * k - 1]) * dir, (d[2 * k] - d[2 * k - 2]) * dir), nn = ((Math.round(hd / (Math.PI / 8)) % 16) + 16) % 16;
             const kind = c === 0 ? "loco" : (sd + c) % 3 === 0 ? "tankcar" : "wagon", id = sprId.get(kind + "_" + nn);
+            if (id !== undefined) tr.push(x, y, 0, 0, id, 1, 5, 0, 0, 0, 0, 0);
+          }
+        }
+        // (the works trains: standing on the new track behind each railhead, a wagon of sleepers, one of rails, the engine pushing)
+        if (z >= SCENE_Z + 0.3) for (const d of st.heads || []) {
+          const n = d.length / 2, X = d[2 * n - 2] - Math.floor(d[2 * n - 2] - cm.x + 0.5); if (n < 2 || X < mx0 || X > mx1 || d[2 * n - 1] < my0 || d[2 * n - 1] > my1) continue;
+          let q = n - 1, on = 0; const gap = (4.6 * sc) / ws;
+          for (let c = 0; c < 4; c++) {
+            const want = gap * (0.6 + c); let L = Math.hypot(d[2 * q] - d[2 * q - 2], d[2 * q + 1] - d[2 * q - 1]);
+            while (q > 1 && on + L < want) { on += L; q--; L = Math.hypot(d[2 * q] - d[2 * q - 2], d[2 * q + 1] - d[2 * q - 1]); }
+            if (on + L < want) break;
+            const f = (want - on) / Math.max(1e-12, L), x = d[2 * q] + (d[2 * q - 2] - d[2 * q]) * f, y = d[2 * q + 1] + (d[2 * q - 1] - d[2 * q + 1]) * f, hd = Math.atan2(-(d[2 * q + 1] - d[2 * q - 1]), d[2 * q] - d[2 * q - 2]), id = sprId.get((c === 3 ? "loco_" : "wagon_") + (((Math.round(hd / (Math.PI / 8)) % 16) + 16) % 16));
             if (id !== undefined) tr.push(x, y, 0, 0, id, 1, 5, 0, 0, 0, 0, 0);
           }
         }
@@ -17796,7 +18203,9 @@
   let viewW = 0, viewH = 0;
   const readView = () => { const cv = map.getCanvas(); viewW = cv.clientWidth; viewH = cv.clientHeight; };
   map.on("resize", readView); addEventListener("resize", () => { viewW = 0; });
+  let gliding = false;                                        // (whether ships under way or aircraft are on the screen)
   function drawUnits() {
+    gliding = false;
     if (!viewW) readView();
     const w = viewW, h = viewH, dpr = devicePixelRatio || 1;
     if (unitCanvas.width !== Math.round(w * dpr) || unitCanvas.height !== Math.round(h * dpr)) {
@@ -17857,9 +18266,9 @@
     if (player && drag?.kind === "tool" && drag.m.length > 1) drawPreview(toScreen, fw);
     if (player && navView()) drawSeaZones(toScreen, w, h, z, { ws, cm, pm, dpr });
     if (airView()) drawAirZones(toScreen, w, h, z, { ws, cm, pm, dpr });
-    if (player && !startView && !formShow && drawPlanes(toScreen, w, h, z, ws, dt, depth)) moving = true;
+    if (player && !startView && !formShow && drawPlanes(toScreen, w, h, z, ws, dt, depth)) moving = gliding = true;
     if (flagAtlas.complete && flagAtlas.naturalWidth && !startView) drawCounters(toScreen, w, h, z, ws, fw, fh, cols, pm ? null : cm, far);
-    if (player && drawFleets(toScreen, w, h, z, cols)) moving = true;
+    if (player && drawFleets(toScreen, w, h, z, ws, cols)) moving = gliding = true;
     if (railOver) { railOver(); railOver = null; }
     if ((!startView || startView === "ulke") && !formShow) drawCities(toScreen, w, h, z);                     // (over the divisions, which stand in the towns)
     if ((!startView || startView === "ulke") && !formShow) drawCapitals(toScreen, w, h, z);
@@ -18339,14 +18748,23 @@
   // Smoke over the towns bombed in the last three days: soft dark puffs rising from the fires and drifting off to the east,
   // in the ground's own scale; thinner as the fires go out.
   let puffImg = null, puffT = 0;
-  function drawBombed(toScreen, w, h, z, ws, dt, depth) {
-    if (airOff || z < PLANE_Z) return false; const L = [];
-    for (let st = 1; st <= STATES.length; st++) { const ago = hours - stRaid[st]; if (ago < 0 || ago >= 72 || hubCell[st] < 0) continue; const [mx, my] = cellMerc(hubCell[st]), [x, y] = toScreen(mx, my), cell = CELL_M * ws * depth(mx, my); if (x < -8 * cell || y < -4 * cell || x > w + 4 * cell || y > h + 8 * cell) continue; L.push([y, x, cell, st, ago]); }
-    if (!L.length) return false;
+  // (the puffs of smoke, made once: three of them side by side)
+  // (pale: a burning ship's, seen on a dark sea)
+  let puffPale = null;
+  function puffs(pale = false) {
+    if (pale && !puffPale) { const a = puffs(); puffPale = document.createElement("canvas"); puffPale.width = a.width; puffPale.height = a.height; const g = puffPale.getContext("2d"); g.drawImage(a, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(172, 169, 163, 0.9)"; g.fillRect(0, 0, a.width, a.height); }
+    if (pale) return puffPale;
     if (!puffImg) {
       puffImg = document.createElement("canvas"); puffImg.width = 384; puffImg.height = 128; const g = puffImg.getContext("2d"); let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
       for (let n = 0; n < 3; n++) for (let m = 0; m < 26; m++) { const a = rnd() * 6.283, d = rnd() * 34, r = 14 + rnd() * 16, x = n * 128 + 64 + Math.cos(a) * d, y = 64 + Math.sin(a) * d, v = 34 + rnd() * 46 - Math.sin(a) * -10, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${v}, ${v * 0.97}, ${v * 0.93}, 0.30)`); gr.addColorStop(1, `rgba(${v}, ${v}, ${v}, 0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
     }
+    return puffImg;
+  }
+  function drawBombed(toScreen, w, h, z, ws, dt, depth) {
+    if (airOff || z < PLANE_Z) return false; const L = [];
+    for (let st = 1; st <= STATES.length; st++) { const ago = hours - stRaid[st]; if (ago < 0 || ago >= 72 || hubCell[st] < 0) continue; const [mx, my] = cellMerc(hubCell[st]), [x, y] = toScreen(mx, my), cell = CELL_M * ws * depth(mx, my); if (x < -8 * cell || y < -4 * cell || x > w + 4 * cell || y > h + 8 * cell) continue; L.push([y, x, cell, st, ago]); }
+    if (!L.length) return false;
+    puffs();
     const run = speed > 0 || ffUntil > hours; if (run) puffT += dt; L.sort((a, b) => a[0] - b[0]); const al0 = uctx.globalAlpha, al = Math.min(1, (z - PLANE_Z) / 0.35);
     for (const [y, x, cell, st, ago] of L) {
       const f = 1 - ago / 72, big = Math.min(1.25, 0.65 + stRaidN[st] / 250);
@@ -18410,91 +18828,99 @@
     }
     return out;
   }
-  function railPath(P0, built, color) {
+  // A railway along screen points, as wide as the zoom asks (s): its dark edge, the bed, the sleepers, two rails; from far
+  // off one line. how: "on" (one's own, linked), "cut" (one's own, off the network), "other" (another country's), "new"
+  // (being laid: the part done), "bed" (being laid: the part to come), "wait" (in the queue).
+  const RAIL_COL = { on: "#EDE4C8", cut: "#E0785A", other: "#8E897C", new: "#F2CE5B", bed: "#D9A93F", wait: "#B9A56A" };
+  function railPath(P0, how, s) {
     if (P0.length < 2) return;
-    const runs = wrapRuns(P0); if (runs.length !== 1) { for (const r of runs) railPath(r, built, color); return; }
-    const P = runs[0];
-    uctx.lineCap = "round"; uctx.lineJoin = "round";
-    if (!built) {                                       // (being built: its bed, dashed, and the sleepers laid on it)
-      polyPath(P); uctx.strokeStyle = "rgba(20, 18, 12, 0.75)"; uctx.lineWidth = 6; uctx.setLineDash([9, 5]); uctx.stroke(); uctx.setLineDash([]);
-      uctx.strokeStyle = "rgba(226, 200, 112, 0.9)"; uctx.lineWidth = 1.5; uctx.lineCap = "butt"; sleepersAlong(P, 6, 3.2); uctx.lineCap = "round";
-      return;
+    const runs = wrapRuns(P0); if (runs.length !== 1) { for (const r of runs) railPath(r, how, s); return; }
+    const P = runs[0], col = RAIL_COL[how];
+    uctx.save(); uctx.lineCap = "round"; uctx.lineJoin = "round";
+    if (how === "bed" || how === "wait") {
+      polyPath(P); uctx.strokeStyle = how === "bed" ? "rgba(20, 17, 10, 0.8)" : "rgba(20, 17, 10, 0.55)"; uctx.lineWidth = (how === "bed" ? 5.6 : 4) * s; uctx.stroke();
+      uctx.lineCap = "butt"; uctx.setLineDash(how === "bed" ? [5 * s, 3.5 * s] : [2.4 * s, 4 * s]); polyPath(P); uctx.strokeStyle = col; uctx.lineWidth = (how === "bed" ? 2.4 : 1.5) * s; uctx.stroke();
+      uctx.restore(); return;
     }
-    polyPath(P); uctx.strokeStyle = "rgba(20, 18, 12, 0.9)"; uctx.lineWidth = 5; uctx.stroke();
-    polyPath(P); uctx.strokeStyle = color; uctx.lineWidth = 2.2; uctx.stroke();
-    uctx.strokeStyle = "rgba(20, 18, 12, 0.9)"; uctx.lineWidth = 1.2; sleepersAlong(P, 7, 3.4);
+    if (how === "other") uctx.globalAlpha = 0.75;
+    polyPath(P); uctx.strokeStyle = "rgba(14, 13, 9, 0.92)"; uctx.lineWidth = 6.8 * s; uctx.stroke();
+    if (s < 0.8) { polyPath(P); uctx.strokeStyle = col; uctx.lineWidth = 2.6 * s; uctx.stroke(); uctx.restore(); return; }
+    polyPath(P); uctx.strokeStyle = how === "cut" ? "#5A3A2E" : how === "new" ? "#5E512C" : "#57503F"; uctx.lineWidth = 5 * s; uctx.stroke();
+    uctx.lineCap = "butt"; uctx.strokeStyle = "#1E1911"; uctx.lineWidth = 1.5 * s; sleepersAlong(P, 4.6 * s, 2.7 * s); uctx.lineCap = "round";
+    for (const d of [-1.25, 1.25]) { polyPath(besideLine(P, d * s)); uctx.strokeStyle = col; uctx.lineWidth = 1.05 * s; uctx.stroke(); }
+    uctx.restore();
   }
-  // The line planned where the mouse is: a track in yellow, its states numbered as they will be built, a station at
-  // its start, at its end how far it goes and how long it takes.
-  function drawRailPlan(P0, plan) {
-    const runs = wrapRuns(P0); if (runs.length !== 1 || P0.length < 2) { for (const r of runs) if (r.length > 1) railPath(r, false, "#F2D35B"); return; }
+  // (a station on the map: a round stop; big: a line's end, or the start picked)
+  function railStop(x, y, r, fill, edge, w) { uctx.beginPath(); uctx.arc(x, y, r, 0, Math.PI * 2); uctx.fillStyle = fill; uctx.fill(); uctx.lineWidth = w; uctx.strokeStyle = edge; uctx.stroke(); }
+  // (a small plate with words by a point, on its free side)
+  function railPlate(x, y, side, text, done) {
+    uctx.font = `600 11.5px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; uctx.textAlign = "left"; uctx.textBaseline = "middle";
+    const tw = uctx.measureText(text).width + 14, bx = side > 0 ? x + 11 : x - 11 - tw, by = y - 21;
+    uctx.fillStyle = "rgba(18, 16, 10, 0.93)"; uctx.beginPath(); uctx.roundRect(bx, by, tw, 18, 2); uctx.fill(); uctx.lineWidth = 1; uctx.strokeStyle = "#8F7430"; uctx.stroke();
+    if (done !== undefined) { uctx.fillStyle = "rgba(242, 206, 91, 0.9)"; uctx.fillRect(bx + 1, by + 15.5, (tw - 2) * done, 2); }
+    uctx.fillStyle = "#F4ECD2"; uctx.fillText(text, bx + 7, by + 8.5);
+  }
+  // The line planned where the mouse is: the track as it will lie, in gold, a stop in each town on its way, its start and
+  // its end (what it costs is told by the mouse).
+  function drawRailPlan(P0, plan, s) {
+    const runs = wrapRuns(P0); if (runs.length !== 1 || P0.length < 2) { for (const r of runs) if (r.length > 1) railPath(r, "new", s); return; }
     const P = runs[0];
     uctx.save(); uctx.lineCap = "round"; uctx.lineJoin = "round";
-    polyPath(P); uctx.strokeStyle = "rgba(242, 211, 91, 0.2)"; uctx.lineWidth = 16; uctx.stroke();
-    polyPath(P); uctx.strokeStyle = "rgba(18, 16, 10, 0.9)"; uctx.lineWidth = 8; uctx.stroke();
-    uctx.lineCap = "butt"; uctx.strokeStyle = "#B8952F"; uctx.lineWidth = 1.8; sleepersAlong(P, 5.5, 4.6); uctx.lineCap = "round";
-    for (const d of [-2.1, 2.1]) { polyPath(besideLine(P, d)); uctx.strokeStyle = "#FFEDB0"; uctx.lineWidth = 1.25; uctx.stroke(); }
-    uctx.restore();
+    polyPath(P); uctx.strokeStyle = "rgba(242, 211, 91, 0.22)"; uctx.lineWidth = 15 * Math.max(0.8, s); uctx.stroke(); uctx.restore();
+    railPath(P, "new", Math.max(0.85, s));
     railOver = () => {                                   // (its marks over the divisions' flags: drawn after them)
-    uctx.save();
-    // (each state to be built: a number in the middle of its stretch)
-    const cells = plan.cells, at = new Map(); cells.forEach((i, q) => { const st = stateOf[i]; if (!at.has(st)) at.set(st, [q, q]); else at.get(st)[1] = q; });
-    uctx.font = `700 10px ${UNIT_FONT}`; uctx.textAlign = "center"; uctx.textBaseline = "middle";
-    plan.fresh.forEach((x, n) => {
-      const r = at.get(x.st); if (!r) return; const [px, py] = P[Math.min(P.length - 1, (r[0] + r[1]) >> 1)];
-      uctx.beginPath(); uctx.arc(px, py, 8.5, 0, Math.PI * 2); uctx.fillStyle = "#F2D35B"; uctx.fill(); uctx.lineWidth = 1.6; uctx.strokeStyle = "#15130B"; uctx.stroke();
-      uctx.fillStyle = "#15130B"; uctx.fillText(String(n + 1), px, py + 0.5);
-    });
-    // (the start: a station)
-    const [sx, sy] = P[0];
-    uctx.fillStyle = "#15130B"; uctx.beginPath(); uctx.roundRect(sx - 7, sy - 7, 14, 14, 2); uctx.fill(); uctx.lineWidth = 1.8; uctx.strokeStyle = "#F2D35B"; uctx.stroke();
-    uctx.fillStyle = "#F2D35B"; uctx.fillRect(sx - 3.5, sy - 3.5, 7, 7);
-    // (the end: a pin and its words)
-    const [ex, ey] = P[P.length - 1], days = railDays(plan), text = `${STATES[buildUI.hover - 1]?.name || ""} · ${plan.fresh.length} eyalet · ~${days} gün`;
-    uctx.beginPath(); uctx.arc(ex, ey, 7, 0, Math.PI * 2); uctx.fillStyle = "#15130B"; uctx.fill(); uctx.lineWidth = 2; uctx.strokeStyle = "#F2D35B"; uctx.stroke();
-    uctx.beginPath(); uctx.arc(ex, ey, 3, 0, Math.PI * 2); uctx.fillStyle = "#F2D35B"; uctx.fill();
-    uctx.font = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; uctx.textAlign = "left";
-    const tw = uctx.measureText(text).width + 16, [qx, qy] = P[Math.max(0, P.length - 12)], bx = ex >= qx ? ex + 12 : ex - 12 - tw, by = ey >= qy ? ey + 6 : ey - 26;   // (on the far side from where the line comes)
-    uctx.fillStyle = "rgba(18, 16, 10, 0.92)"; uctx.beginPath(); uctx.roundRect(bx, by, tw, 20, 2); uctx.fill(); uctx.lineWidth = 1; uctx.strokeStyle = "#B8952F"; uctx.stroke();
-    uctx.fillStyle = "#F2D35B"; uctx.fillRect(bx, by, 3, 20);
-    uctx.fillStyle = "#F4ECD2"; uctx.fillText(text, bx + 9, by + 10.5);
-    uctx.restore();
+      uctx.save(); const k = Math.max(0.9, s);
+      plan.cells.forEach((i, q) => { const st = stateOf[i]; if (q && q < P.length - 1 && st && lineTown(st) === i) railStop(P[q][0], P[q][1], 3.2 * k, "#15130B", "#F2D35B", 1.6 * k); });
+      railStop(P[0][0], P[0][1], 5.4 * k, "#F2D35B", "#15130B", 2 * k); railStop(P[0][0], P[0][1], 2 * k, "#15130B", "#15130B", 1);
+      const [ex, ey] = P[P.length - 1]; railStop(ex, ey, 7 * k, "#15130B", "#F2D35B", 2.2 * k); railStop(ex, ey, 3 * k, "#F2D35B", "#F2D35B", 1);
+      uctx.restore();
     };
   }
-  let railOver = null;
+  let railOver = null, railSeen = "";
   function drawSupplyNet(toScreen, w, h) {
+    if (railSeen !== player.k + ":" + railLines.length) { railSeen = player.k + ":" + railLines.length; const on = new Uint8Array(256); on[player.k] = 1; const was = railLinked.slice(); linkRails(on); for (let st = 1; st <= STATES.length; st++) if (was[st] && stateOwner[st] !== player.k) railLinked[st] = 1; }     // (a save just opened, a country just taken over: before its first day)
+    const rail_ = buildType === "rail";
     // (a state's point: its capital if it has one, else its middle)
     const capIn = new Map(); for (let k = 1; k < C.length; k++) { const i = C[k].capCell; if (C[k].alive && i >= 0 && ctrl[i] === k && stateOf[i]) capIn.set(stateOf[i], i); }
     const c = player, P = (st) => { const [x, y] = cellMerc(capIn.get(st) ?? hubCell[st]); return toScreen(x, y); };
     const inView = ([x, y]) => x > -60 && y > -60 && x < w + 60 && y < h + 60;
     uctx.globalAlpha = 1; uctx.lineCap = "round"; uctx.lineJoin = "round";
-    // the lines laid along their routes: built where their track is laid, dashed where it is still to come
-    const onLine = new Set();
-    for (const ln of railLines) {
-      if (!ln.disp) ln.disp = smoothRoute(ln.cells);
-      const d = ln.disp, n = d.length / 2, mine = ln.k === c.k, col = mine ? "#CFC6AE" : "#8E897C";
-      let run = [], runBuilt = null;
-      for (let q = 0; q < n; q++) {
-        const st = stateOf[ln.cells[q]], b = !!railTrack[ln.cells[q]]; if (st) onLine.add(st);
-        const pt = toScreen(d[2 * q], d[2 * q + 1]);
-        if (runBuilt !== null && b !== runBuilt) { run.push(pt); railPath(run, runBuilt, col); run = []; }
-        runBuilt = b; run.push(pt);
+    // the lines laid: built where their track is laid (red where cut off from the network), gold where they are being laid
+    const onLine = new Set(), z = map.getZoom(), s = Math.max(0.5, Math.min(1.7, 0.62 + 0.36 * (z - 3.4))), jobs = railJobs(), plates = [];
+    const draws = [];
+    railLines.forEach((ln, id) => {
+      const n = ln.cells.length; if (n < 2) return;
+      const d = railDisp(ln), mine = ln.k === c.k, job = jobs.get(id), mk = railMarks(ln, job), pts = []; let seen = false;
+      for (let q = 0; q < n; q++) { const p = toScreen(d[2 * q], d[2 * q + 1]); pts.push(p); if (inView(p)) seen = true; if (stateOf[ln.cells[q]]) onLine.add(stateOf[ln.cells[q]]); }
+      if (!seen) return;
+      const howOf = (q) => { const i = ln.cells[q], st = stateOf[i], own_ = ctrl[i] === c.k; return mk[q] === 1 ? (!railTrack[i] ? "new" : own_ ? (!st || railLinked[st] || !stRail[st] ? "on" : "cut") : "other") : mk[q] === 2 ? "bed" : mk[q] === 3 ? "wait" : ""; };
+      if (job && id === railPlan.look) { uctx.save(); for (const r of wrapRuns(pts)) { polyPath(r); uctx.strokeStyle = "rgba(242, 211, 91, 0.34)"; uctx.lineWidth = 17 * s; uctx.stroke(); } uctx.restore(); }
+      for (let q = 1, a = 0, h = howOf(1); q < n; q++) { const nx = q + 1 < n ? howOf(q + 1) : null; if (nx !== h) { if (h) draws.push([h, pts.slice(a, q + 1)]); a = q; h = nx; } }
+      if (job && mine) {
+        const qs = [...job.values()], e = pts[n - 1], f = pts[Math.max(0, n - 9)], done = railDone(ln, qs);
+        plates.push([e[0], e[1], e[0] >= f[0] ? 1 : -1, done > 0 ? `%${Math.floor(done * 100)} · ${queueDays(c, qs)} gün` : `Sırada · ${queueDays(c, qs)} gün`, done]);
       }
-      if (run.length > 1) railPath(run, runBuilt, col);
-    }
-    // the line planned (where the mouse is): yellow, with its length in states and days
+    });
+    // (what is only planned under what is laid: where two lines share a way, the track shows)
+    for (const how of ["wait", "bed", "other", "cut", "on", "new"]) for (const [h, P] of draws) if (h === how) railPath(P, h, s);
+    // the line planned (where the mouse is)
+    let plan = null;
     if (buildType === "rail" && buildUI.hover && !onNetwork(buildUI.hover)) {
-      const plan = railPlanTo(buildUI.hover);
-      if (plan && plan.fresh.length) {
-        const d = smoothRoute(plan.cells), n = d.length / 2, P = []; for (let q = 0; q < n; q++) P.push(toScreen(d[2 * q], d[2 * q + 1]));
-        drawRailPlan(P, plan);
-      }
+      plan = railPlanTo(buildUI.hover);
+      if (plan && plan.fresh.length) { const d = (plan.d ||= railDisp(plan, false)), P = []; for (let q = 0; q < d.length / 2; q++) P.push(toScreen(d[2 * q], d[2 * q + 1])); drawRailPlan(P, plan, s); }
+    }
+    // the stops: a white one in each town of the network (where a line can begin), a faint one where none leads yet
+    if (buildType === "rail") for (let st = 1; st <= STATES.length; st++) {
+      if (stateOwner[st] !== c.k || stHub[st]) continue; const i = railPoint(st); if (i < 0) continue; const [x, y] = toScreen(...cellMerc(i)); if (!inView([x, y])) continue;
+      if (onNetwork(st) && railTrack[i]) railStop(x, y, (st === buildUI.hover ? 5.2 : 3.6) * Math.max(0.8, s), st === buildUI.hover ? "#F2D35B" : "#F4ECD2", "#15130B", 1.7);
+      else if (z >= 3.9 && !stRail[st] && !railPlanned[i]) railStop(x, y, 2.3 * Math.max(0.8, s), "rgba(242, 211, 91, 0.55)", "rgba(20, 17, 10, 0.7)", 1);
     }
     if (railPlan.start && onNetwork(railPlan.start)) {                 // the start picked: a ring
       const [mx, my] = cellMerc(railPoint(railPlan.start)), [x, y] = toScreen(mx, my);
-      uctx.beginPath(); uctx.arc(x, y, 11, 0, Math.PI * 2); uctx.lineWidth = 4; uctx.strokeStyle = "rgba(20, 18, 12, 0.85)"; uctx.stroke();
-      uctx.lineWidth = 2; uctx.strokeStyle = "#F2D35B"; uctx.stroke();
+      uctx.beginPath(); uctx.arc(x, y, 11, 0, Math.PI * 2); uctx.lineWidth = 4.5; uctx.strokeStyle = "rgba(20, 18, 12, 0.85)"; uctx.stroke();
+      uctx.lineWidth = 2.4; uctx.strokeStyle = "#F2D35B"; uctx.stroke();
     }
+    if (plates.length) { const under = railOver; railOver = () => { for (const p of plates) railPlate(...p); under?.(); }; }
     const segs = [];
     for (let st = 1; st <= STATES.length; st++) {                    // (railways from before the lines: straight)
       const t = railFrom[st]; if (onLine.has(st) || !stRail[st] || !t || !stRail[t] || hubCell[st] < 0 || hubCell[t] < 0) continue;
@@ -18511,8 +18937,8 @@
     }
     for (let st = 1; st <= STATES.length; st++) {
       if (hubCell[st] < 0) continue;
-      const mine = stateOwner[st] === c.k, queued = mine && (queuedIn(c, st, "hub") || queuedIn(c, st, "rail"));
-      if (!stHub[st] && !queued && st !== buildUI.hover) continue;
+      const mine = stateOwner[st] === c.k, queued = mine && queuedIn(c, st, "hub");
+      if (!stHub[st] && !queued && (st !== buildUI.hover || rail_)) continue;
       const [x, y] = P(st); if (!inView([x, y])) continue;
       if (stHub[st]) {
         const s = 10;
@@ -18775,11 +19201,14 @@
       const stx = stateOf[i], mine = stx && stateOwner[stx] === player.k;
       setBuildHover(mine ? stx : 0);
       if (mine) {
-        const s = document.createElement("small"); s.textContent = `Yapı alanı ${stBuilt[stx]}/${stSlots(stx)} · altyapı ${infraOf(stx)}/5 (hız ×${infraMul(stx).toFixed(1).replace(".", ",")})` + (stCoast[stx] ? ` · deniz üssü ${navalOf(stx) ? "var" : "yok"}` : "") + (stAir[stx] ? ` · hava üssü ${stAir[stx]}/${AIR_MAX}` : "") + (stAA[stx] ? ` · uçaksavar ${stAA[stx]}/${AA_MAX}` : "") + (stRad[stx] ? ` · ${RAD_WORD} ${stRad[stx]}/${RAD_MAX}` : "") + ` · demiryolu ${stRail[stx] ? "var" : "yok"}` + (stHub[stx] ? ` · ikmal merkezi${hubOn[stx] || !player.wars.size ? "" : hours < hubReady[stx] ? " (onarımda)" : " (demiryolu bağlantısı yok)"}` : ""); tip.append(s);
+        const isRail = buildType === "rail";
+        const s = document.createElement("small"); s.textContent = isRail ? [stRail[stx] ? (railLinked[stx] ? "Demiryolu var" : "Demiryolu var ama ağınızdan kopuk") : "Demiryolu yok", stHub[stx] ? "ikmal merkezi" : ""].filter(Boolean).join(" · ") : `Yapı alanı ${stBuilt[stx]}/${stSlots(stx)} · altyapı ${infraOf(stx)}/5 (hız ×${infraMul(stx).toFixed(1).replace(".", ",")})` + (stCoast[stx] ? ` · deniz üssü ${navalOf(stx) ? "var" : "yok"}` : "") + (stAir[stx] ? ` · hava üssü ${stAir[stx]}/${AIR_MAX}` : "") + (stAA[stx] ? ` · uçaksavar ${stAA[stx]}/${AA_MAX}` : "") + (stRad[stx] ? ` · ${RAD_WORD} ${stRad[stx]}/${RAD_MAX}` : "") + ` · demiryolu ${stRail[stx] ? "var" : "yok"}` + (stHub[stx] ? ` · ikmal merkezi${hubOn[stx] || !player.wars.size ? "" : hours < hubReady[stx] ? " (onarımda)" : " (demiryolu bağlantısı yok)"}` : ""); tip.append(s);
         const rp = buildType === "rail" && !onNetwork(stx) ? railPlanTo(stx) : null;
         const ok = buildType === "rail" ? onNetwork(stx) || !!(rp && rp.fresh.length) : roomFor(player, stx, buildType) > 0, s2 = document.createElement("small"); s2.className = ok ? "go" : "atk";
         if (buildType === "rail") {
-          s2.textContent = onNetwork(stx) ? (railPlan.start === stx ? "Tık: başlangıcı bırak" : "Tık: demiryolunu buradan başlat") : rp ? (rp.fresh.length ? `Tık: buraya demiryolu (${rp.fresh.length} eyalet, ~${railDays(rp)} gün)` : "Bu güzergâhta demiryolu zaten var") : "Oraya kendi topraklarınızdan demiryolu çekilemiyor";
+          const w = rp && rp.fresh.length ? (rp.sum?.at === hours && rp.sum.hub === railEndHub(rp).length > 0 && rp.sum.n === player.cq.length ? rp.sum : (rp.sum = { ...railSum(rp), at: hours, n: player.cq.length })) : null;
+          s2.textContent = onNetwork(stx) ? (railPlan.start === stx ? "Tık: başlangıcı bırak" : "Tık: hattı buradan başlat") : w ? `Tık: ${STATES[stateOf[rp.cells[0]] - 1]?.name || "ağ"} → ${STATES[stx - 1].name} demiryolu` : rp ? "Bu güzergâhta demiryolu zaten var ya da kuyrukta" : "Oraya kendi topraklarınızdan demiryolu çekilemiyor";
+          if (w) { const s3 = document.createElement("small"); s3.textContent = `${fmt.format(w.km)} km · ${rp.fresh.length} eyalet · ${fmt.format(w.cost)} puan · ~${w.days} gün${w.hub ? " · ikmal merkeziyle" : ""}`; tip.append(s3); }
           tip.append(s2);
         } else {
         s2.textContent = ok ? `Tık: ${BUILD_NAME[buildType].toLocaleLowerCase("tr")} (~${buildDays(player, stx, buildType)} gün)` + (buildType === "hub" || buildType === "rail" ? "" : " · Shift+tık: 5 tane")
@@ -18886,6 +19315,7 @@
     if (!player || moved) return;
     if (drag) { drag = null; el("selbox").hidden = true; map.triggerRepaint(); return; }
     if (tool) { cancelTool(); return; }
+    if (buildUI.on && buildType === "rail" && dropStart()) return;
     if (navSel) { const [x, y] = evPoint(e), ll = map.unproject([x, y]); orderFleetAt(cellAt(ll.lng, fromMapLat(ll.lat))); return; }
     if (!liveSel().size) return;
     const [x, y] = evPoint(e), ll = map.unproject([x, y]);
@@ -20007,7 +20437,7 @@
         pockets: pocketData(),
         navy: navySave(), invasions: invasions.map((v) => ({ id: v.id, port: v.port, t: v.t, start: v.start, ready: v.ready })), aiInv: aiInvData(), beach: beachheads.map((b) => [C[b.k].tag, b.cells]), ctrl: rl(ctrl), own: rl(own), from: rl(takenFrom), home: rl(homeOf), core: rl(core), fac: rl(facHome),
         cas: [...casPair].flatMap((v, i) => (v > 0 ? [[i, Math.round(v)]] : [])), casBase: casBase && [C[casBase[0]].tag, Math.round(casBase[1]), Math.round(casBase[2])], fired: [...fired], flags: flags_,
-        goals: [...warGoals.entries()], stBuilt: [...stBuilt], stInfra: [...stInfra], stFort: [...stFort], stFortDmg: [...stFortDmg].map((v) => Math.round(v * 100) / 100), stNaval: [...stNaval], stAir: [...stAir], stAA: [...stAA], stRad: [...stRad], bombs: [...stBmb].flatMap((v, st) => (v > 0 || stCut[st] > 0 || stAirD[st] > 0 || hours - stRaid[st] < 1440 ? [[st, +v.toFixed(3), +stCut[st].toFixed(3), +stAirD[st].toFixed(2), stRaid[st], stCutB[st]]] : [])), stHub: [...stHub], stRail: [...stRail], railFrom: [...railFrom], railLines: railLines.map((l) => [C[l.k].tag, l.cells]), railTrack: railTrackList.filter((i) => railTrack[i]), hubReady: [...hubReady], hubHolder: [...hubHolder], warPlans: [...warPlans].map(([k, h]) => [C[k].tag, h]), goalReady: [...goalReady].map(([k, h]) => [C[k].tag, h]), tension,
+        goals: [...warGoals.entries()], stBuilt: [...stBuilt], stInfra: [...stInfra], stFort: [...stFort], stFortDmg: [...stFortDmg].map((v) => Math.round(v * 100) / 100), stNaval: [...stNaval], stAir: [...stAir], stAA: [...stAA], stRad: [...stRad], bombs: [...stBmb].flatMap((v, st) => (v > 0 || stCut[st] > 0 || stAirD[st] > 0 || hours - stRaid[st] < 1440 ? [[st, +v.toFixed(3), +stCut[st].toFixed(3), +stAirD[st].toFixed(2), stRaid[st], stCutB[st]]] : [])), stHub: [...stHub], stRail: [...stRail], railFrom: [...railFrom], railLines: railLines.map((l) => [C[l.k]?.tag || "", l.cells, ...(l.done ? [l.paid, l.done] : [])]), railTrack: railTrackList.filter((i) => railTrack[i]), hubReady: [...hubReady], hubHolder: [...hubHolder], warPlans: [...warPlans].map(([k, h]) => [C[k].tag, h]), goalReady: [...goalReady].map(([k, h]) => [C[k].tag, h]), tension,
         aiPlans: [...aiPlans].map(([k, p]) => [C[k].tag, C[p.t].tag, p.ready, p.crisis]), truces: [...truces].filter(([, h]) => h > hours).map(([key, h]) => [C[(key / 256) | 0].tag, C[key % 256].tag, h]), warSince: [...warSince].map(([key, w]) => [C[(key / 256) | 0].tag, C[key % 256].tag, w.h, w.s ?? null, w.prev ?? null, w.at ?? null, w.atk ? C[w.atk].tag : null]),
         factions: [...factionInfo].map(([f, i]) => [f, C[i.leader].tag, i.ideo, i.rgb, i.askedAt || 0]),
         rel: { mod: [...opMod].map(([key, m]) => [C[(key / 256) | 0].tag, C[key % 256].tag, m]), imp: [...opImp].map(([k, v]) => [C[k].tag, v]), improving: [...improving].map((k) => C[k].tag),
@@ -20017,7 +20447,7 @@
         dipAt: C.slice(1).flatMap((c) => (c._dipAt > hours || c._askAt > hours || c._offerAt > hours ? [[c.tag, c._dipAt || 0, c._askAt || 0, c._offerAt || 0]] : [])), log: logItems.slice(0, 50), cards: dipCards.map((x) => [C[x.k].tag, x.title, x.text, x.pic, x.when]),
         countries: C.slice(1).map((c) => ({ tag: c.tag, troops: c.troops, manpower: c.manpower, civ: c.civ, mil: c.mil, cq: c.cq, tq: c.tq, qid: c.qid, equipment: c.equipment, tanks: c.tanks,
           tech: [...c.tech], rs: c.rs.map((x) => (x ? [x.id, x.p] : 0)), rp: c.rp, aiDoc: c.aiDoc ?? null,
-          lines: c.lines, autoLines: c.autoLines || undefined, lineOwe: c.lineOwe || undefined, lineE: c.lineE, lineM: c.lineM, stock: c.stock, rifS: c.rifS, eqS: c.eqS, airL: c.airL || undefined, airK: c.airK || undefined, airD: c.airD || undefined, airH: c.airH || undefined, airAuto: c.airAuto === false ? false : undefined, airM: c === player && c.airM ? { ...c.airM, foe: c.airM.foe ? C[c.airM.foe].tag : 0 } : undefined, raidIn: c.raidIn || undefined, raidF: c.raidF || undefined, aaK: c.aaK || undefined,
+          lines: c.lines, autoLines: c.autoLines || undefined, lineOwe: c.lineOwe || undefined, lineE: c.lineE, lineM: c.lineM, stock: c.stock, rifS: c.rifS, eqS: c.eqS, airL: c.airL || undefined, airK: c.airK || undefined, airD: c.airD || undefined, airH: c.airH || undefined, airAuto: c.airAuto === false ? false : undefined, airM: c === player && c.airM ? { ...c.airM, foe: c.airM.foe ? C[c.airM.foe].tag : 0 } : undefined, raidIn: c.raidIn || undefined, raidF: c.raidF || undefined, aaK: c.aaK || undefined, airSh: c.airSh || undefined, shA: c.shA || undefined,
           tpls: c.tpls, tplNext: c.tplNext, medOn: !!c._medOn, atOn: !!c._atOn, nq: c.nq || [],
           tplUnits: c === player ? null : (() => { const m = {}; for (const u of armies.get(c.k)?.units || []) if (!u.dying) m[u.tpl ?? 0] = (m[u.tpl ?? 0] || 0) + 1; return m; })(),
           divs: c.divs, divs0: c.divs0, rifles: c.rifles, threat: c.threat || 0, train: c.train, cutTotal: c.cutTotal, patron: c.patron || 0,
@@ -20094,7 +20524,7 @@
         c.lines = { ...Object.fromEntries(LINE_IDS.map((id) => [id, 0])), ...s.lines }; c.lineE = { ...Object.fromEntries(LINES.map((l) => [l.id, 1])), ...s.lineE };
         c.lineM = Object.fromEntries(LINES.map((l) => [l.id, s.lineM?.[l.id] ?? bestModel(c, l.id)]));
         c.stock = Object.fromEntries(LINE_IDS.map((id) => [id, LINE[id].models.map((m, n) => s.stock[id]?.[n] || 0)]));
-        c.rifS = s.rifS ?? 1; c.eqS = s.eqS ?? 1; c.autoLines = !!s.autoLines; c.lineOwe = s.lineOwe || null; c.airL = s.airL || null; c.airK = s.airK || 0; c.airD = s.airD || 0; c.airH = s.airH || 0; c.airAuto = s.airAuto !== false; c.airM = s.airM ? { ...s.airM, foe: s.airM.foe ? T(s.airM.foe)?.k || 0 : 0 } : null; c._raid = c._airT = null; c.raidIn = s.raidIn || 0; c.raidF = s.raidF || 0; c.aaK = s.aaK || 0; refreshPower(c);
+        c.rifS = s.rifS ?? 1; c.eqS = s.eqS ?? 1; c.autoLines = !!s.autoLines; c.lineOwe = s.lineOwe || null; c.airL = s.airL || null; c.airK = s.airK || 0; c.airD = s.airD || 0; c.airH = s.airH || 0; c.airAuto = s.airAuto !== false; c.airM = s.airM ? { ...s.airM, foe: s.airM.foe ? T(s.airM.foe)?.k || 0 : 0 } : null; c._raid = c._airT = null; c.raidIn = s.raidIn || 0; c.raidF = s.raidF || 0; c.aaK = s.aaK || 0; c.airSh = s.airSh || null; c.shA = s.shA || null; c._seaHit = null; refreshPower(c);
       } else { c.rifS = c.eqS = 1; initLines(c); }        // (a save from before the production lines)
       // (the division templates; the AI's counters get theirs back as they are made again)
       if (Array.isArray(s.tpls) && s.tpls.length) { c.tpls = s.tpls.map(fixTpl).filter((t) => t.cols.length); c.tplNext = s.tplNext ?? Math.max(...c.tpls.map((t) => t.id)) + 1; }
@@ -20118,12 +20548,12 @@
     for (const a of [stAA, stRad, stBmb, stCut, stCutB, stAirD, stJam]) a.fill(0); stRaid.fill(-1e9);
     if (data.stAA && sameStates) { stAA.set(data.stAA.slice(0, stAA.length)); stRad.set(data.stRad.slice(0, stRad.length)); for (const [st, b, c, d, h, x] of data.bombs || []) { stBmb[st] = b; stCut[st] = c; stAirD[st] = d; stRaid[st] = h; stCutB[st] = x; } }
     if (data.stHub && sameStates) { stHub.set(data.stHub.slice(0, stHub.length)); stRail.set(data.stRail.slice(0, stRail.length)); hubReady.set(data.hubReady.slice(0, hubReady.length)); hubHolder.set(data.hubHolder.slice(0, hubHolder.length)); if (data.railFrom) railFrom.set(data.railFrom.slice(0, railFrom.length)); }
-    railLines.length = 0; for (const [t, cells] of data.railLines || []) if (T(t)) railLines.push({ k: T(t).k, cells, disp: null });
+    railLines.length = 0; for (const [t, cells, paid, done] of data.railLines || []) railLines.push({ k: T(t)?.k || 0, cells: T(t) ? cells : [], ...(done ? { paid, done } : {}) }); railXY.clear();
     for (const i of railTrackList) railTrack[i] = 0; railTrackList = []; railPlanned.fill(0);
     if (data.railTrack) for (const i of data.railTrack) layTrack(i);
     else for (const ln of railLines) for (const i of ln.cells) if (stRail[stateOf[i]]) layTrack(i);    // (a save from before the track)
     for (const c of C.slice(1)) layTrack(c.capCell >= 0 ? c.capCell : 0);
-    for (const c of C.slice(1)) for (const q of c.cq) if (q.type === "rail" && railLines[q.line]) for (const i of railLines[q.line].cells) if (!railTrack[i]) railPlanned[i] = 1;
+    railPlan.start = 0; railSeen = ""; railSync();
     warPlans.clear(); for (const [t, h] of data.warPlans || []) if (T(t)) warPlans.set(T(t).k, h);
     goalReady.clear(); for (const [t, h] of data.goalReady || []) if (T(t)) goalReady.set(T(t).k, h);
     tension = data.tension ?? 0;
@@ -20280,6 +20710,17 @@
       out.supplyOnCountries = C.filter((c, k) => k && supplyOn[k]).map((c) => c.tag).join(","); return out; },
     // (tests: n of the player's divisions put on its side's ground nearest a place; the supply of the ground there)
     placeNear: (n, lon, lat, army = 0) => { const c0 = geoCell(lon, lat); const us = playerUnits().filter((u) => !u.dying && !u.sea && (!army || u.army === army)).slice(0, n); for (const u of us) { const to = nearestBy(c0, (i) => friendP[ctrl[i]] === 1 && (flags[i] & 1) !== 0, (j) => (flags[j] & 1) !== 0, 4000); if (to >= 0) { placeUnit(u, to); u.manual = null; } } retargetPlayer(); computeDensity(); return us.map((u) => u.id); },
+    fleetsRaw: (t) => fleets.filter((f) => f.k === T(t).k),
+    // (try: a raid of nb bombers and nf fighters on a fleet or a convoy, n times over on the same ships: the mean strength taken, the bombers lost, the raids that found it)
+    sea: { try: (tag, id, nb, nf, n = 200, cv = null) => { const c = T(tag), f = cv ? null : fleetById(id), P = c._airP, k0 = c.airSh, o = { dmg: 0, bom: 0, fig: 0, hit: 0, divs: 0 }, hp = f && { ...f.hp }, nn = f && { ...f.n }, st0 = JSON.stringify(c.stock), at = f && [f.at, f.P, f.goal, f.retreat, f.leg, f.prog, f.hitAt, f.st, f.task, f.movedAt];
+        for (let q = 0; q < n; q++) {
+          const b0 = lineStock(c, "bom"), g0 = lineStock(c, "fig"), h0 = f ? hpAll(f) : 0; if (f) f.hitAt = hours - 300; const us = cv ? seaConvoys()[cv - 1] : null, al = us && us.us.map((u) => u.dying);
+          const d0 = us ? C[us.k].divs : 0; seaRaid({ k: c.k, nb, nf, B: nb * P.bom.s * techFx(c).air, F: nf * P.fig.s * techFx(c).air, sea: us ? { cv: us, id: 1 } : { f, id } });
+          if (us) { us.us.forEach((u, i) => { if (u.dying && !al[i]) o.divs++; u.dying = al[i]; u.lost = false; }); C[us.k].divs = d0; } else { if (f.hitAt === hours) o.hit++; o.dmg += h0 - hpAll(f); f.hp = { ...hp }; f.n = { ...nn }; [f.at, f.P, f.goal, f.retreat, f.leg, f.prog, f.hitAt, f.st, f.task, f.movedAt] = at; if (!fleets.includes(f)) fleets.push(f); }
+          o.bom += b0 - lineStock(c, "bom"); o.fig += g0 - lineStock(c, "fig"); c.stock = JSON.parse(st0);
+        }
+        c.airSh = k0; seaSaid.clear(); for (const k in o) o[k] = +(o[k] / n).toFixed(3); return o; },
+      get off() { return seaAirOff; }, set off(v) { seaAirOff = v; airPlan(); }, FX: SEA, sky: (a, b, lon, lat) => seaSky(geoCell(lon, lat), T(a).k, T(b).k), list: () => raids.filter((r) => r.sea).map((r) => ({ k: C[r.k].tag, nb: Math.round(r.nb), nf: Math.round(r.nf), B: Math.round(r.B), on: seaName(r.sea), of: C[r.sea.f ? r.sea.f.k : r.sea.cv.k].tag })), conv: () => seaConvoys().map((e) => [C[e.k].tag, e.us.length, e.w]), sunk: (t) => ({ by: T(t).airSh || null, lost: T(t).shA || null }), hit: (id) => { const f = fleetById(id); return [f.hitAt, f.hitN]; } },
     raid: { get off() { return raidOff; }, set off(v) { raidOff = v; airPlan(); }, FX: RAID, stAA, stRad, stBmb, stCut, stCutB, stAirD, stRaid, stJam, list: () => raids.map((r) => ({ ...r, k: C[r.k].tag, sts: r.sts.map(stTown), of: C[stateOwner[r.sts[0]]]?.tag })), home: () => [...homeZ].map(([q, H]) => [AZ[q].name, ...H.map((e) => `${C[e.k].tag} ${Math.round(e.nf)}`)]),
       planes: () => [...planeAt].map(([key, p]) => [key, p.x, p.y, p.h, p.w, p.wait > 0 ? 1 : 0, p.to, p.F.v]), fly: PLANE_FLY, scr: (x, y) => { const q = map.project(new maplibregl.MercatorCoordinate(x * CELL_M, y * CELL_M).toLngLat()); return [q.x, q.y]; },
       see: (q, t) => radarOver(q, T(t).k), task: (t, v) => setAirTask(t, v), aim: (kind, foe) => { const M = (player.airM ||= { home: 0, bom: 0, esc: 0 }); M.kind = kind; M.foe = foe ? T(foe).k : 0; player._raid = null; airPlan(); }, mend: bombsMend, day: raidBattles, sup: (t, u) => { const c = T(t), f = c.fronts.get(T(u).k); return f ? frontSup(f, c.k) : null; }, aaOf: (t) => aaOf(T(t)), stateId: (name) => STATES.findIndex((s) => s.name === name || s.vp?.[0] === name) + 1, builtOf: (st) => stBuilt[st], look: (st, z = 7) => map.jumpTo({ center: toMap(cLon[hubCell[st]], cLat[hubCell[st]]), zoom: z }),
@@ -20320,10 +20761,11 @@
       battles: () => [...battles].map(([z]) => ZN[z].name), nb: (name) => [...ZN[zoneByName(name)].nb.keys()].map((z) => ZN[z].name),
       route: (tag, a, b) => (zoneRoute(T(tag).k, zoneByName(a), zoneByName(b)) || []).map((z) => ZN[z].name),
       addShips: (tag, t, n) => { const c = T(tag); for (let q = 0; q < n; q++) launchShip(c, t); }, sel: (id) => selectFleet(fleetById(id)), orderAt: (lon, lat) => orderFleetAt(geoCell(lon, lat)),
+      sail: () => fleets.filter((f) => f._v && performance.now() - f._v.t < 300).flatMap((f) => f._v.L.map((e, k) => [f.id, k, ...((p) => [p.x, p.y])(map.project(new maplibregl.MercatorCoordinate(e.x, e.y).toLngLat())), e.h, f.at])),
       fleetXY: (id) => { const h = fleetHits.find((x) => x.id === id); const r = mapEl.getBoundingClientRect(); return h ? [r.left + (h.x0 + h.x1) / 2, r.top + (h.y0 + h.y1) / 2] : null; },
       zoneXY: (name) => { const [lon, lat] = [cLon[ZN[zoneByName(name)].c], cLat[ZN[zoneByName(name)].c]], p = map.project(toMap(lon, lat)), r = mapEl.getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
       selId: () => navSel, dockable: (tag) => { const k = T(tag).k, out = []; for (let st = 1; st <= STATES.length; st++) if (stateOwner[st] === k && stCoast[st] && stHarb[st] >= 0) out.push([STATES[st - 1].name, +cLon[stHarb[st]].toFixed(1), +cLat[stHarb[st]].toFixed(1), ZN[zoneOf[stHarbW[st]]]?.name]); return out; }, seaStat: () => { const r = JSON.parse(JSON.stringify(seaStat)); seaStat.calls = seaStat.seen = seaStat.fails = 0; return r; }, pathCheck: (id) => { const f = fleetById(id); if (!f?.P) return null; let bad = 0; for (let k = 1; k < f.P.length; k++) if (!seeWater(waterNear(f.P[k - 1].i), waterNear(f.P[k].i))) bad++; return { pts: f.P.length, bad, km: Math.round(f.P.reduce((a, q) => a + (q.km || 0), 0)) }; }, sendMs: (id, name) => { const t0 = performance.now(), ok = sendFleet(fleetById(id), { z: zoneByName(name) }); return [ok, Math.round(performance.now() - t0)]; },
-      hide: (on) => { fleetsOff = !!on; }, zoneNames: () => ZN.slice(1).map((z) => z.name), seaZoneList: () => SEA_ZONES.map((z) => z[0]),
+      zoneCell: (name) => ZN[zoneByName(name)].c, hide: (on) => { fleetsOff = !!on; }, zoneNames: () => ZN.slice(1).map((z) => z.name), seaZoneList: () => SEA_ZONES.map((z) => z[0]),
       navyTrip: (old) => { const d = JSON.parse(JSON.stringify(navySave())); if (old) for (const f of d.fleets) { f.z = 5; f.task = f.task ? 7 : 0; if (f.goal && f.goal.z) f.goal = { z: 7 }; } navyLoad(d); return fleets.map((f) => [C[f.k].tag, f.name, f.at, ZN[fleetZone(f)]?.name || null, ZN[f.task]?.name || null]); },
       fleetLL: (id) => { const c = fleetCell(fleetById(id)); return [cLon[c], cLat[c]]; },
       geoXY: (lon, lat) => { const p = map.project(toMap(lon, lat)), r = mapEl.getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
@@ -20398,6 +20840,7 @@
       queue: (st, n = 1) => { const o = buildType; buildType = "fort"; const r = queueBuild(st, n); buildType = o; return r; }, taken: (t, e, sts) => { const S = sts && new Set(sts); let n = 0; for (let q = 0; q < landIdx.length; q++) { const i = landIdx[q]; if (homeOf[i] === T(e).k && ctrl[i] === T(t).k && (!S || S.has(stateOf[i]))) n++; } return n; }, cq: (t) => T(t).cq.filter((q) => q.type === "fort").map((q) => ({ st: q.st, cost: q.cost, cp: q.cp })) },
     openBuild: (type) => { openPanel("production"); prodTab = "build"; buildProduction(); buildType = type; refreshProduction(); },
     queueState: (st) => queueBuild(st), hoverState: (st) => setBuildHover(st), railLines, railPlanTo: (st) => { const p = railPlanTo(st); return p && { from: p.from ? STATES[p.from - 1].name : "ağ", cells: p.cells.length, fresh: p.fresh.map((x) => STATES[x.st - 1].name + ":" + x.n) }; },
+    rail: { plan: (t, to, from = 0) => planRail(T(t).k, from, to), sum: (st) => { const p = railPlanTo(st); return p && railSum(p); }, disp: (p) => [...railDisp(p, false)], open: () => [railOpen, railCount()], planned: () => railPlanned.reduce((s, v) => s + v, 0), town: lineTown, land: () => sceneRailPairs().map((r) => { if (!r.tried) findRoute(r); return r.route; }).filter(Boolean), marks: () => { const j = railJobs(); return railLines.map((l, id) => [...railMarks(l, j.get(id))].join("")); }, hubsOn: () => [...hubOn].reduce((s, v) => s + v, 0) },
     railWhy: (st) => { const k = player.k, b = railPoint(st); return { name: STATES[st - 1].name, owner: C[stateOwner[st]]?.tag, point: b, pointHolder: C[ctrl[b]]?.tag, city: stCity[st], hub: hubCell[st], route: !!railRoute(k, b, 0) }; },
     queueAt: (lon, lat) => { const m = toMap(lon, lat); return queueBuild(stateOf[cellAt(m[0], fromMapLat(m[1]))]); },
     stateOf, STATES, flags, stateOwner: () => stateOwner,      // tests: the map audit
@@ -20405,6 +20848,7 @@
     cellOf: (lon, lat) => { const m = toMap(lon, lat); return cellAt(m[0], fromMapLat(m[1])); },
     ownerAt: (lon, lat) => { const m = toMap(lon, lat), i = cellAt(m[0], fromMapLat(m[1])); return i < 0 ? null : C[ctrl[i]]?.tag ?? null; },
   });
+  layStartRail();
   // A real setter (Object.assign would copy only its current value): tests turn on automatic event choices.
   Object.defineProperty(window.game, "supplied", { get: () => supplied });          // (swapped as the day's supply is done)
   Object.defineProperty(window.game, "supDist", { get: () => supDist });
