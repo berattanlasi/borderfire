@@ -387,6 +387,71 @@
   .nq .qr .bar2 { grid-column: 1 / -1; height: 4px; }
   .nq .qr.wait .bar2 { opacity: 0.4; }
   .fls { display: grid; gap: 6px; }
+  /* the air force's panel, and an army's aircraft over its tools */
+  .side[data-p="air"] .stat.bad b { color: var(--bad-hi); }
+  .side[data-p="air"] .note.warn { color: var(--warn); }
+  .side[data-p="air"] .secH { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .side[data-p="air"] .secH .btn { font-size: var(--fs-xs); padding: 4px 10px; }
+  .side[data-p="air"] #avAuto[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+  .avt { display: grid; gap: 5px; }
+  .avt button { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 5px 10px 5px 5px; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+                background: var(--s-3); border: 1px solid var(--line); border-left: 3px solid var(--lc); border-radius: var(--r); box-shadow: var(--bevel); }
+  .avt button:hover { border-color: var(--gold); border-left-color: var(--lc); }
+  .avt .avp { display: block; width: 92px; height: 50px; background: radial-gradient(ellipse at 50% 60%, #4B5444, #23281F); border-radius: 2px; overflow: hidden; }
+  .avt .avp img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .avt .locked .avp img { filter: grayscale(1) brightness(0.5); }
+  .avt .avx { display: grid; gap: 1px; min-width: 0; }
+  .avt .avx b { font: 600 var(--fs-md) var(--font-ui); }
+  .avt .avx small { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .avt .avx .avm { color: var(--ink-2); }
+  .avt em { font-style: normal; display: grid; justify-items: end; gap: 2px; }
+  .avt em b { font: 500 var(--fs-lg) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--gold); }
+  .avt em u { text-decoration: none; font-size: var(--fs-2xs); color: var(--muted); white-space: nowrap; }
+  .ava, .avz { display: grid; gap: 4px; }
+  .ava button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 6px 9px 6px 7px; text-align: left; font: inherit; color: var(--text); cursor: pointer; background: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); }
+  .ava button:hover, .avz button:hover { border-color: var(--gold); }
+  .ava .em { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--ac); color: #15160F; font: 700 var(--fs-sm) var(--font-mono); }
+  .ava .nm { display: grid; min-width: 0; }
+  .ava .nm b { font: 600 var(--fs-md) var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ava .nm small, .avz small { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ava small.ok, .avz small.ok, .airpop small.ok { color: var(--ok-hi); } .ava small.bad, .avz small.bad, .airpop small.bad { color: var(--bad-hi); } .ava small.warn, .avz small.warn, .airpop small.warn { color: var(--warn); }
+  .ava .ct { display: flex; gap: 8px; }
+  .ava .ct i { font: 500 var(--fs-sm) var(--font-mono); font-variant-numeric: tabular-nums; min-width: 26px; text-align: right; border-bottom: 2px solid var(--lc); padding-bottom: 1px; }
+  .avz button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 8px; padding: 6px 9px 7px; text-align: left; font: inherit; color: var(--text); cursor: pointer; background: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); }
+  .avz b { font: 600 var(--fs-md) var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .avz .zb { height: 6px; background: var(--bad); border-radius: 1px; overflow: hidden; align-self: center; } .avz .zb i { display: block; height: 100%; background: var(--ok); } .avz .zb.no { background: var(--s-1); }
+  .avz em { font: 500 var(--fs-xs) var(--font-mono); font-style: normal; color: var(--ink-2); white-space: nowrap; }
+  body:has(#airPop:not([hidden])) .selp { display: none; }
+  .airpop .ap-rows { display: grid; gap: 4px; }
+  .airpop .ap-r { display: grid; grid-template-columns: 62px 132px 26px minmax(60px, 1fr) 26px 48px; align-items: center; gap: 7px; }
+  .airpop .ap-r.off { opacity: 0.45; }
+  .airpop .ap-r img { width: 62px; height: 34px; object-fit: contain; background: radial-gradient(ellipse at 50% 60%, #4B5444, #23281F); border-radius: 2px; border-left: 2px solid var(--lc); box-sizing: border-box; }
+  .airpop .nm { display: grid; min-width: 0; } .airpop .nm b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .airpop .nm small { color: var(--muted); font-size: var(--fs-2xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .airpop .ap-r .btn { width: 26px; height: 26px; padding: 0; font-size: 16px; line-height: 1; }
+  .airpop .ap-r input { width: 100%; margin: 0; accent-color: var(--gold); cursor: pointer; }
+  .airpop .ap-r .n { text-align: right; font: 500 var(--fs-md) var(--font-mono); font-variant-numeric: tabular-nums; }
+  /* (little room, a narrow window with a panel open: each kind on two lines; the army's tools go on in a second row) */
+  .airpop { container-type: inline-size; }
+  @container (max-width: 400px) {
+    .airpop .ap-r { grid-template-columns: 48px 24px minmax(40px, 1fr) 24px 40px; gap: 4px 5px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+    .airpop .ap-r img { grid-row: 1 / 3; width: 48px; height: 30px; } .airpop .ap-r .nm { grid-column: 2 / -1; } .airpop .ap-r .btn { width: 24px; height: 24px; }
+    .airpop .sp-q { flex-wrap: wrap; } .airpop .sp-q button { flex: 1 1 40%; } .airpop .sp-h { flex-wrap: wrap; } .airpop .sp-h small { order: 3; flex: 1 1 100%; } .airpop .sp-h .x { margin-left: auto; }
+  }
+  /* (seven buttons on the left: smaller in a lower window, and the box of the chosen divisions ends under them) */
+  @media (min-width: 821px) {
+    .selp:not(#_) { max-height: calc(100vh - 604px); }
+    body:has(.side:not([hidden])) .selp:not(#_) { max-height: calc(100vh - var(--trayh, 170px) - 80px); }
+  }
+  @media (min-width: 821px) and (max-height: 1000px) {
+    .menu:not(#_) { gap: 4px; } .menu:not(#_) button { padding: 6px 4px 5px; gap: 3px; } .menu:not(#_) button .ic { width: 19px; height: 19px; }
+    body:not(:has(.side:not([hidden]))) .selp:not(#_) { max-height: calc(100vh - 486px); }
+  }
+  @media (min-width: 821px) and (max-height: 890px) {
+    .menu:not(#_) { gap: 3px; } .menu:not(#_) button { padding: 4px 4px 3px; gap: 1px; } .menu:not(#_) button .ic { width: 17px; height: 17px; }
+    body:not(:has(.side:not([hidden]))) .selp:not(#_) { max-height: calc(100vh - 410px); }
+  }
+  @media (min-width: 821px) and (max-height: 800px) { body:not(:has(.side:not([hidden]))) .selp .hint { display: none; } body:not(:has(.side:not([hidden]))) .selp .btn { padding-left: 6px; padding-right: 6px; } }
+  @media (max-width: 1260px) { .tray .tools { flex-wrap: wrap; justify-content: center; } .tray .tools .tool { min-height: 44px; } .tray .tools .tid { min-height: 44px; min-width: 120px !important; } .tray .tools .exec { flex: 1 0 96px; } }
   .fl { background: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px 9px; display: grid; gap: 7px; cursor: pointer; box-shadow: var(--bevel); }
   .fl:hover { border-color: var(--line-hi); }
   .fl.on { border-color: var(--brass-hi); box-shadow: inset 3px 0 0 var(--brass-hi), var(--bevel); background: linear-gradient(90deg, var(--brass-tint), transparent 60%), var(--s-3); }
@@ -606,6 +671,7 @@
   .front .t { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .front .t strong { font-family: var(--font-head); font-weight: 500; font-size: var(--fs-md); letter-spacing: 0.03em; }
   .front .t span { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); }
+  .front .sky { font-size: var(--fs-xs); color: var(--muted); } .front .sky.ok { color: var(--ok-hi); } .front .sky.bad { color: var(--bad-hi); } .front .sky.warn { color: var(--warn); }
   .front .t span.sup.low { color: var(--bad-hi); } .front .t span.sup.mid { color: var(--gold); }
   .front .vs { font-family: var(--font-mono); font-size: var(--fs-sm); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
   .front .fa { display: flex; gap: 6px; align-items: center; }
@@ -1447,6 +1513,7 @@
   <symbol id="i-prod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.2"/></symbol>
   <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="16" rx="1"/><path d="M17 8h4v10a2 2 0 0 1-2 2H5M6.5 8.5h7M6.5 12h7M6.5 15.5h4.5"/></symbol>
   <symbol id="i-navy" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2"/><path d="M12 6.6V21M7.5 10.5h9M4.5 14c0 4 3.4 7 7.5 7s7.5-3 7.5-7"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M12 2.8c.9 0 1.4 1.3 1.4 3v3.4l7.6 4.6v2l-7.6-2.2v4.2l2.4 1.8v1.5L12 20.2l-3.8.9v-1.5l2.4-1.8v-4.2L3 15.8v-2l7.6-4.6V5.8c0-1.7.5-3 1.4-3z"/></symbol>
   <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6L5 19.2A1.2 1.2 0 0 0 6 21h12a1.2 1.2 0 0 0 1-1.8L13.5 9V3M7.6 15h8.8"/></symbol>
   <symbol id="i-game" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h8V4M7 20v-6.5h10V20"/></symbol>
@@ -1485,6 +1552,7 @@
   <button data-p="production" aria-pressed="false" title="Üretim (E)"><svg class="ic"><use href="#i-prod"/></svg>Üretim<kbd>E</kbd></button>
   <button data-p="research" aria-pressed="false" title="Araştırma (Y)"><svg class="ic"><use href="#i-lab"/></svg>Araştırma<kbd>Y</kbd></button>
   <button data-p="navy" aria-pressed="false" title="Donanma (U)"><svg class="ic"><use href="#i-navy"/></svg>Donanma<kbd>U</kbd></button>
+  <button data-p="air" aria-pressed="false" title="Hava kuvvetleri (I)"><svg class="ic"><use href="#i-air"/></svg>Hava<kbd>I</kbd></button>
   <button data-p="news" aria-pressed="false" title="Haberler (R)"><svg class="ic"><use href="#i-news"/></svg>Haberler<kbd>R</kbd><span class="badge" id="newsBadge" hidden></span></button>
   <button data-p="game" aria-pressed="false" title="Oyun (T)"><svg class="ic"><use href="#i-game"/></svg>Oyun<kbd>T</kbd></button>
 </nav>
@@ -1547,6 +1615,7 @@
 <div class="tray" id="tray" hidden>
   <div class="hintbar" id="hintbar" hidden><span id="hintText"></span><button class="btn gold" id="hintGo" hidden>Çıkarmayı başlat</button><button class="btn" id="hintCancel">Vazgeç · Esc</button></div>
   <div class="splitpop" id="splitPop" hidden role="dialog" aria-label="Cephelere dağıt"></div>
+  <div class="splitpop airpop" id="airPop" hidden role="dialog" aria-label="Ordunun uçakları"></div>
   <div class="tools" id="tools" hidden role="toolbar" aria-label="Savaş planı">
     <div class="tid"><span class="emb" id="tEmb"></span><div><strong id="tName"></strong><small id="tSub"></small></div></div>
     <button class="tool" data-t="front" title="Cephe hattı (Z): sınır boyunca sürükleyin; sınıra bir kez tıklarsanız o ülkeyle bütün sınır"><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M3 15H29" stroke="#15160F" stroke-width="6" stroke-linecap="round"/><path d="M6 14L9 6L12 14ZM14 14L17 6L20 14ZM22 14L25 6L28 14Z" fill="#E8C547" stroke="#15160F" stroke-width="1"/><path d="M3 15H29" stroke="#E8C547" stroke-width="3" stroke-linecap="round"/></svg><span>Cephe hattı</span><kbd>Z</kbd></button>
@@ -1555,6 +1624,7 @@
     <button class="tool" id="toolClear" title="Ordunun bütün hatlarını sil (Delete)"><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M10 4L22 18M22 4L10 18" stroke="#C9BFA2" stroke-width="2.8" stroke-linecap="round"/></svg><span>Emirleri sil</span><kbd>Del</kbd></button>
     <button class="tool" id="toolSplit" title="Cephelere dağıt: ordunun tümenlerini savaştığınız cephelere bölüştürün; her cephe için bir ordu kurulur"><svg viewBox="0 0 32 22" aria-hidden="true"><g fill="none" stroke="#C9BFA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11H13"/><path d="M13 11L26 4M13 11L26 18"/><path d="M22 3L26 4L24 8M22 19L26 18L24 14"/></g></svg><span>Cephelere dağıt</span></button>
     <button class="tool" id="toolAuto" aria-pressed="false" title="Yeni cepheler: açıkken, hiçbir ordunuzun tutmadığı yeni bir cephe açılınca (savaşa giren bir ülke, yeni bir çıkarma) bu ordu tümenlerinin bir kısmını oraya yeni bir ordu olarak kendiliğinden ayırır"><svg viewBox="0 0 32 22" aria-hidden="true"><g fill="none" stroke="#C9BFA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16H18"/><path d="M18 16L26 8"/><circle cx="26" cy="7" r="3.2"/><path d="M26 5.4V8.6M24.4 7H27.6"/></g></svg><span>Yeni cepheler</span></button>
+    <button class="tool" id="toolAir" aria-pressed="false" title="Uçaklar: bu orduya avcı, taarruz ve bombardıman uçağı verin; ordunun cephesinde kendiliğinden savaşırlar"><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M16 1.5c.8 0 1.2 1.1 1.2 2.6v3.3l8.3 4.6v1.8l-8.3-2v4l2.6 1.7v1.4L16 18.2l-3.8.7v-1.4l2.6-1.7v-4l-8.3 2V12l8.3-4.6V4.1c0-1.5.4-2.6 1.2-2.6z" fill="none" stroke="#C9BFA2" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Uçaklar</span><kbd id="toolAirN">&nbsp;</kbd></button>
     <button class="tool" id="toolDisband" title="Orduyu dağıt: tümenleri ordusuz kalır"><svg viewBox="0 0 32 22" aria-hidden="true"><g fill="none" stroke="#C9BFA2" stroke-width="1.6"><rect x="3" y="4" width="8" height="6"/><rect x="21" y="3" width="8" height="6"/><rect x="12" y="13" width="8" height="6"/></g></svg><span>Dağıt</span><kbd>&nbsp;</kbd></button>
     <button class="exec" id="exec"><b id="execB">Saldır</b><small id="execS"></small></button>
   </div>
@@ -1682,6 +1752,8 @@
   const FLAG_IMG = FLAGX ? "flags_ideo.png" : "flags.png";
   // The cities named on the map (Natural Earth's, with their Turkish names; in 1936 the names of the time, and none
   // that did not stand yet): [name, lon, lat, people, capital, name in 1936].
+  // (the air force's: HOI4's air zones, air bases and aircraft of the start; made by build_air.py)
+  const AIR_DATA = await fetch("game/air.json", fresh).then((r) => (r.ok ? r.json() : null)).catch(() => null) || { zones: {}, base: {} };
   const cityRows = await fetch("game/cities.json", fresh).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const packs = new Map();
   const pack = (name) => { if (!packs.has(name)) { const p = get(`tiles/${name}.json`); p.catch(() => packs.delete(name)); packs.set(name, p); } return packs.get(name); };
@@ -1881,9 +1953,9 @@
   // Construction (HOI4): civilian factories build. Each project takes up to 15 of them, each giving 5
   // construction points a day; a military factory costs 7 200 points, a civilian one 10 800. Every state
   // has building slots by its kind (HOI4's state categories).
-  const CP_PER_CIV = 5, CIV_PER_PROJECT = 15, BUILD_COST = { mil: 7200, civ: 10800, infra: 6000, naval: 5000, hub: 9000, rail: 1500, dock: 6400, fort: 2500 };
+  const CP_PER_CIV = 5, CIV_PER_PROJECT = 15, BUILD_COST = { mil: 7200, civ: 10800, infra: 6000, naval: 5000, hub: 9000, rail: 1500, dock: 6400, fort: 2500, air: 1250 };
   const SLOTS = { wasteland: 0, enclave: 0, tiny_island: 0, pastoral: 1, small_island: 1, rural: 2, large_island: 3, town: 4, large_town: 5, city: 6, large_city: 8, metropolis: 10, megalopolis: 12 };
-  const BUILD_NAME = { mil: "Askerî fabrika", civ: "Sivil fabrika", infra: "Altyapı", naval: "Deniz üssü", hub: "İkmal merkezi", rail: "Demiryolu", dock: "Tersane", fort: "Kale" };
+  const BUILD_NAME = { mil: "Askerî fabrika", civ: "Sivil fabrika", infra: "Altyapı", naval: "Deniz üssü", hub: "İkmal merkezi", rail: "Demiryolu", dock: "Tersane", fort: "Kale", air: "Hava üssü" };
   const C = [null, ...world.countries.map((c, n) => ({
     k: n + 1, tag: c.tag, name: c.name, color: c.color, rgb: rgb(c.color), pop: c.pop, capital: c.capital,
     capCell: c.capital ? c.capital.cell[1] * W + c.capital.cell[0] : -1, cap0: c.capital ? c.capital.cell[1] * W + c.capital.cell[0] : -1,
@@ -3668,6 +3740,7 @@
         // supply on both sides, and the battle marked where it is fought (it wears down both sides' divisions).
         const byDiv = a === pk || b === pk || !histMode;
         if (byDiv) { sAtk *= supF(i + d); if (supplied[i]) sDef *= supF(i); }
+        if (airZ[azOf[i]]) { const ap = airPair(azOf[i], b, a); if (ap) { sAtk *= ap.atk; sDef *= ap.def; } }      // (the sky over it: see "the air force")
         sAtk *= techFx(C[b]).atk; sDef *= techFx(C[a]).def;      // (research: doctrine, fortification; the battalions count in the divisions)
         const fcut = fortCut(i, a, b); if (fcut > 0) sAtk *= 1 - fcut;   // (a fort: see fortCut)
         // (the ideology on its own core ground: a neutral defends it 15 % the stronger, a democracy 10 % in a war it did
@@ -3872,7 +3945,7 @@
   function daily() {
     dayAt = performance.now();
     if (Math.floor(hours / 24) % 7 === 0) { occupationIndustry(); dayMark("occInd"); absorbEnclaves(); dayMark("enclaves"); }
-    warPlansStep(); dayMark("warPlans"); pruneArmies(); dayMark("prune"); politicsDaily(); dayMark("politics"); aidDaily(); allyFrontsDaily(); dayMark("allyFronts"); researchDaily(); navalDaily(); dayMark("naval"); fortsDaily();
+    warPlansStep(); dayMark("warPlans"); pruneArmies(); dayMark("prune"); politicsDaily(); dayMark("politics"); aidDaily(); allyFrontsDaily(); dayMark("allyFronts"); researchDaily(); navalDaily(); dayMark("naval"); airDaily(); dayMark("air"); fortsDaily();
     raiseTension(-0.03); addThreat(-0.05); dayMark("misc");
     if (Math.floor(hours / 24) % 7 === 3) { tensionWeekly(); dayMark("tensionW"); aidWeekly(); aiWarsWeekly(); dayMark("aiWarsW"); relationsWeekly(); dayMark("relW"); heldWeekly(); dayMark("heldW"); }
     aiInvasionsWeekly(Math.floor(hours / 24) % 7); dayMark("aiInv");            // (each country on a day of its own of the week)
@@ -4327,6 +4400,7 @@
         if (q.type === "rail") { stRail[q.st] = 1; const ln = railLines[q.line]; if (ln) { for (const i of ln.cells) if (stateOf[i] === q.st) layTrack(i); } else railFrom[q.st] = railJoin(q.st); if (c === player) info(`${STATES[q.st - 1].name}: demiryolu tamamlandı.`); continue; }
         if (q.type === "infra") { stInfra[q.st] = Math.min(5, stInfra[q.st] + 1); if (c === player) info(`${STATES[q.st - 1].name}: altyapı ${stInfra[q.st]}. seviyeye çıktı (inşaat hızı %${Math.round(infraMul(q.st) * 100)}).`); continue; }
         if (q.type === "fort") { stFort[q.st] = Math.min(FORT_MAX, stFort[q.st] + 1); if (c === player) info(`${STATES[q.st - 1].name}: kale ${stFort[q.st]}. seviyeye çıktı (buraya saldıranın gücü −%${Math.round(100 * FORT_STEP * stFort[q.st])}).`); continue; }
+        if (q.type === "air") { stAir[q.st] = Math.min(AIR_MAX, stAir[q.st] + 1); if (c === player) info(`${STATES[q.st - 1].name}: hava üssü ${stAir[q.st]}. seviyeye çıktı (${fmt.format(stAir[q.st] * AIR_PER)} uçaklık).`); continue; }
         if (q.type === "dock") { stDock[q.st]++; stBuilt[q.st]++; countDocks(); if (c === player) info(`${STATES[q.st - 1].name}: tersane tamamlandı (${dockCount[c.k]} tersane).`); continue; }
         c[q.type]++; stBuilt[q.st]++;
         if (c === player) info(`${STATES[q.st - 1].name}: yeni ${BUILD_NAME[q.type].toLocaleLowerCase("tr")} tamamlandı (${q.type === "mil" ? c.mil + " askerî" : c.civ + " sivil"}).`);
@@ -4343,6 +4417,7 @@
     if (Math.floor(hours / 24) % 7 === 0 && !c.cq.some((q) => q.type === "naval") && !hasPort(c)) {
       const st = portState(c); if (st) c.cq.unshift({ id: ++c.qid, type: "naval", cp: 0, st });
     }
+    if (Math.floor(hours / 24) % 3 === c.k % 3) { const st = aiAirState(c); if (st) c.cq.unshift({ id: ++c.qid, type: "air", cp: 0, st }); }
     while (c.cq.length < want) {
       // (a fort level now and then at war or threatened, two projects at most at once, on a state facing the enemy)
       if ((c.wars.size || aimedAt(c.k)) && Math.random() < 0.12 && c.cq.filter((q) => q.type === "fort").length < 2) { const fs_ = aiFortState(c); if (fs_) { c.cq.push({ id: ++c.qid, type: "fort", cp: 0, st: fs_, cost: fortNextCost(c, fs_) }); continue; } }
@@ -6649,7 +6724,7 @@
   // doctrines (as HOI4's) exclude one another. Work stopped on a technology is kept. The AI researches too (industry
   // first, its own doctrine, nothing more than a year early).
   const TECH_Y0 = MODERN ? 2026 : WW1 ? 1914 : 1936, ERA = MODERN ? "modern" : WW1 ? "1914" : "1936";
-  const TECH_TABS = [["ind", "Sanayi"], ["army", "Kara kuvvetleri"], ["doc", "Kara doktrini"], ["staff", "Kurmay ve lojistik"], ["spec", "Siyaset ve harekât"]];
+  const TECH_TABS = [["ind", "Sanayi"], ["army", "Kara kuvvetleri"], ["air", "Hava kuvvetleri"], ["doc", "Kara doktrini"], ["staff", "Kurmay ve lojistik"], ["spec", "Siyaset ve harekât"]];
   const TECH_YEARS = 10;          // (the scenario's first year and the nine after it)
   // (1910: 1914's technologies from 1910 on, the first ones over the years before the war, tanks and the rest near their time)
   const TIER_YEAR = Array.from({ length: TECH_YEARS }, (_, n) => (WW10 ? [1910, 1912, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922][n] : TECH_Y0 + n));
@@ -6658,6 +6733,7 @@
     army: ["Piyade", "Topçu", "Tanksavar", "Zırh", "Motorlu", "Tahkimat", "İstihkam", "Sağlık", { "1914": "Kimyasal harp", "1936": "Destek silahları", modern: "İHA ve elektronik harp" }[ERA]],
     doc: { "1914": ["Sızma taktikleri", "Ateş üstünlüğü", "Metodik muharebe", "Taarruz ruhu"], "1936": ["Hareketli savaş", "Üstün ateş gücü", "Büyük savaş planı", "Kitle saldırısı"],
            modern: ["Çok alanlı muharebe", "Hassas ateş", "Ağ merkezli harp", "Halk savunması"] }[ERA],
+    air: ["Avcı", "Taarruz uçağı", "Bombardıman uçağı", "Yer hizmetleri", "Pilot eğitimi"],
     staff: ["Eğitim", "Seferberlik", "Komuta", "Kurmay", "İstihbarat"],
     spec: ["Propaganda", "Çıkarma", "İşgal idaresi"],
   };
@@ -6691,6 +6767,12 @@
     ["spec", "prop1", 0, null, { prop: 0.25 }], ["spec", "prop2", 0, "prop1", { prop: 0.2 }], ["spec", "prop3", 0, "prop2", { prop: 0.15 }],
     ["spec", "inv1", 1, null, { inv: -0.15 }], ["spec", "inv2", 1, "inv1", { inv: -0.15 }], ["spec", "inv3", 1, "inv2", { inv: -0.1 }],
     ["spec", "occ1", 2, null, { occ: 0.07 }], ["spec", "occ2", 2, "occ1", { occ: 0.07 }], ["spec", "occ3", 2, "occ2", { occ: 0.06 }],
+    // (the air force, 30 December 2026; their pictures in an atlas of their own, by AIR_PICS)
+    ["air", "fig1", 0, null, {}], ["air", "fig2", 0, "fig1", {}], ["air", "fig3", 0, "fig2", {}], ["air", "fig4", 0, "fig3", {}],
+    ["air", "cas1", 1, null, {}], ["air", "cas2", 1, "cas1", {}], ["air", "cas3", 1, "cas2", {}],
+    ["air", "bom1", 2, null, {}], ["air", "bom2", 2, "bom1", {}], ["air", "bom3", 2, "bom2", {}],
+    ["air", "gnd1", 3, null, { range: 0.1 }], ["air", "gnd2", 3, "gnd1", { range: 0.15 }], ["air", "gnd3", 3, "gnd2", { range: 0.15, air: 0.05 }],
+    ["air", "pil1", 4, null, { air: 0.1 }], ["air", "pil2", 4, "pil1", { air: 0.1 }], ["air", "pil3", 4, "pil2", { air: 0.1 }],
   ];
   // Each scenario's technologies: the year (0-9 after its first) and the name of every place.
   const TECH_ERA = {
@@ -6710,6 +6792,11 @@
       eng1: [0, "İstihkam birlikleri"], eng2: [2, "Duba köprüler"], eng3: [4, "Lağımcı bölükleri"],
       med1: [0, "Sahra hastaneleri"], med2: [2, "Motorlu ambulanslar"], med3: [4, "Kan nakli"],
       sw1: [1, "Zehirli gaz"], sw2: [2, "Gaz maskeleri"], sw3: [3, "Hardal gazı"],
+      fig1: [1, "Keşif uçakları"], fig2: [2, "Çift kanatlı avcılar"], fig3: [4, "Üç kanatlı avcılar"], fig4: [7, "Gelişmiş avcılar"],
+      cas1: [3, "Taarruz uçakları"], cas2: [5, "Zırhlı taarruz uçakları"], cas3: [8, "Tek kanatlı taarruz uçakları"],
+      bom1: [3, "İki motorlu bombardıman uçakları"], bom2: [4, "Dev bombardıman uçakları"], bom3: [7, "Uzun menzilli bombardıman uçakları"],
+      gnd1: [2, "Çayır meydanlar"], gnd2: [5, "Hangarlar ve atölyeler"], gnd3: [8, "İleri meydanlar"],
+      pil1: [2, "Uçuş okulları"], pil2: [4, "Filo hâlinde uçuş"], pil3: [6, "Hava muharebe taktikleri"],
       mobile: [2, "Sızma taktikleri"], blitz: [4, "Hücum taburları"], blitz2: [6, "Derinlemesine sızma"], blitz3: [8, "Hareketli harp"],
       fire: [1, "Ateş üstünlüğü"], barrage: [3, "Yürüyen baraj"], fire2: [5, "Topçu-piyade iş birliği"], fire3: [7, "Esnek savunma"],
       gbp1: [1, "Metodik muharebe"], gbp2: [3, "Isır ve tut"], gbp3: [5, "Planlı taarruz"], gbp4: [7, "Birleşik silahlar"],
@@ -6739,6 +6826,11 @@
       eng1: [1, "İstihkam birlikleri"], eng2: [3, "Seyyar köprüler"], eng3: [6, "Yüzer araçlar"],
       med1: [1, "Sahra hastaneleri"], med2: [4, "Kan bankaları"], med3: [7, "Penisilin"],
       sw1: [0, "Havan topları"], sw2: [2, "Ağır makineli tüfekler"], sw3: [4, "Alev makineleri"],
+      fig1: [0, "Tek kanatlı avcılar"], fig2: [4, "Gelişmiş avcılar"], fig3: [6, "Uzun menzilli avcılar"], fig4: [8, "Jet avcılar"],
+      cas1: [1, "Pike bombardıman uçakları"], cas2: [4, "Zırhlı taarruz uçakları"], cas3: [7, "Roketli taarruz uçakları"],
+      bom1: [0, "Orta bombardıman uçakları"], bom2: [4, "Ağır bombardıman uçakları"], bom3: [7, "Stratejik bombardıman uçakları"],
+      gnd1: [1, "Hava meydanları"], gnd2: [3, "Beton pistler ve kuleler"], gnd3: [5, "İleri meydanlar"],
+      pil1: [0, "Uçuş okulları"], pil2: [3, "Dörtlü kol uçuşu"], pil3: [6, "Hava muharebe taktikleri"],
       mobile: [2, "Hareketli savaş"], blitz: [4, "Yıldırım savaşı"], blitz2: [6, "Kuşatma harekâtı"], blitz3: [8, "Derin yarma"],
       fire: [2, "Üstün ateş gücü"], barrage: [4, "Topçu barajı"], fire2: [6, "Yoğun topçu ateşi"], fire3: [8, "Derinlemesine savunma"],
       gbp1: [2, "Büyük savaş planı"], gbp2: [4, "Sistematik taarruz"], gbp3: [6, "Tahkimli cephe"], gbp4: [8, "Birleşik silahlar planlaması"],
@@ -6768,6 +6860,11 @@
       eng1: [0, "Muharebe istihkamı"], eng2: [2, "Hızlı köprü sistemleri"], eng3: [5, "Amfibi geçiş araçları"],
       med1: [0, "Muharebe sağlık ekipleri"], med2: [3, "Tıbbi tahliye sistemleri"], med3: [6, "Rejeneratif tıp"],
       sw1: [0, "Taktik İHA'lar"], sw2: [2, "Elektronik harp"], sw3: [4, "Dolaşan mühimmat"],
+      fig1: [0, "4. nesil avcılar"], fig2: [1, "4,5. nesil avcılar"], fig3: [3, "5. nesil avcılar"], fig4: [8, "6. nesil avcılar"],
+      cas1: [0, "Tank avcısı uçaklar"], cas2: [1, "Silahlı İHA'lar"], cas3: [5, "Sürü İHA'lar"],
+      bom1: [0, "Süpersonik bombardıman uçakları"], bom2: [2, "Seyir füzeli bombardıman uçakları"], bom3: [6, "Hayalet bombardıman uçakları"],
+      gnd1: [0, "Sertleştirilmiş sığınaklar"], gnd2: [2, "Havada yakıt ikmali"], gnd3: [5, "Dağınık üslenme"],
+      pil1: [0, "Simülatör eğitimi"], pil2: [3, "Ağ merkezli hava harbi"], pil3: [6, "Yapay zekâ kanat arkadaşı"],
       mobile: [1, "Çok alanlı muharebe"], blitz: [3, "Hızlı manevra"], blitz2: [5, "Derin taarruz"], blitz3: [8, "Otonom sürü taktikleri"],
       fire: [1, "Hassas ateş"], barrage: [3, "Uzun menzilli ateş"], fire2: [5, "Algılayıcı-atıcı ağı"], fire3: [7, "Bölge engelleme"],
       gbp1: [1, "Ağ merkezli harp"], gbp2: [3, "Ortak harekât planlaması"], gbp3: [5, "Yapay zekâ destekli kurmay"], gbp4: [7, "Bilgi üstünlüğü"],
@@ -6792,7 +6889,7 @@
   const docBranch = (t) => (t.tab === "doc" ? t.row : -1);
   const FX_NAMES = { build: "İnşaat hızı", mil: "Askerî üretim", atk: "Saldırı", def: "Savunma", tank: "Tank etkisi", train: "Eğitim süresi", org: "Organizasyon toparlanması", march: "Yürüyüş hızı", slot: "Araştırma yuvası",
                      cg: "Tüketim malları", river: "Düşmanın nehir avantajı", man: "İnsan gücü", plan: "Saldırı planı bonusu", rsp: "Araştırma hızı",
-                     eff: "Üretim verimi artışı", ret: "Model değişiminde korunan verim", prop: "Propaganda etkisi", inv: "Çıkarma hazırlığı", occ: "İşgal edilen topraktan sanayi" };
+                     eff: "Üretim verimi artışı", ret: "Model değişiminde korunan verim", prop: "Propaganda etkisi", inv: "Çıkarma hazırlığı", air: "Hava gücü", range: "Uçak menzili", occ: "İşgal edilen topraktan sanayi" };
   const FX_DESC = {
     build: "Fabrika, demiryolu ve tahkimat inşaatının hızı (sizin ve yapay zekânın inşaatı).",
     mil: "Askerî fabrikaların günlük tüfek üretimi.",
@@ -6811,13 +6908,15 @@
     march: "Tümenlerin yürüyüş hızı.",
     prop: "Başka bir ideoloji için ya da kendi hükümetiniz için yürüttüğünüz propagandanın günlük etkisi.",
     inv: "Deniz çıkarmasından önce limanda geçen hazırlık süresi.",
+    air: "Uçaklarınızın hava savaşındaki ve kara desteğindeki gücü (pilotların eğitimi).",
+    range: "Uçakların üslerinden ne kadar uzağa gidebildiği.",
     occ: "İşgal ettiğiniz topraktaki fabrikalardan size kalan pay (temelde %50; puan olarak artar).",
   };
   // (the effects told in points rather than per cent of themselves, and those that are better lower)
   const FX_POINTS = new Set(["ret", "occ"]);
   const fxOne = (k, v) => (k === "slot" ? `+${v} araştırma yuvası` : `${FX_NAMES[k]} ${v > 0 ? "+" : "−"}${FX_POINTS.has(k) ? "" : "%"}${Math.round(Math.abs(v) * 100)}${FX_POINTS.has(k) ? " puan" : ""}`);
   const fxText = (fx_) => Object.entries(fx_).map(([k, v]) => fxOne(k, v)).join(", ");
-  const NO_TECH = { build: 1, mil: 1, atk: 1, def: 1, tank: 1, train: 1, org: 1, march: 1, cg: 1, river: 1, man: 1, plan: 1, rsp: 1, eff: 1, ret: 1, prop: 1, inv: 1, occ: 1, slots: 3 };
+  const NO_TECH = { build: 1, mil: 1, atk: 1, def: 1, tank: 1, train: 1, org: 1, march: 1, cg: 1, river: 1, man: 1, plan: 1, rsp: 1, eff: 1, ret: 1, prop: 1, inv: 1, occ: 1, air: 1, range: 1, slots: 3 };
   const techFx = (c) => c.tfx || NO_TECH;
   // How far research takes each effect: everything researched, the best of the four doctrines for that effect.
   const FX_LOWER = new Set(["cg", "river", "train", "inv"]);
@@ -6841,9 +6940,9 @@
   // smallest nothing; and what each was known for (HOI4's starting technologies), with their prerequisites.
   const TECH_START_PLUS = {
     "1914": { GER: "art2 fort2 eff1", ENG: "inv1 prod2", FRA: "fort2 inf2", RUS: "man2", USA: "prod2 motor", AUH: "art2", JAP: "inv1" },
-    "1936": { GER: "tank1 motor radio art1 at1", ENG: "radio inv1 motor", USA: "motor prod2 eff1", SOV: "tank1 art1 man1", JAP: "inv1 inf2", FRA: "fort1 fort2 art1", ITA: "tank1 sw2", CZE: "tank1 at1 fort1", POL: "fort1" },
-    modern: { USA: "tank2 at2 art2 int2 command sw2 inv1", PRC: "art2 int2 prod2 sw1 inv1", SOV: "art2 at2 sw2 int2", ENG: "int2 inv1", FRA: "art2 inv1", GER: "tank2 prod2", JAP: "prod2 eff1",
-              KOR: "tank2 prod2", RAJ: "art2", ISR: "tank2 at2 sw2 int2", TUR: "sw2", PER: "sw3", UKR: "sw3 at2 man2", CHI: "prod2 eff1", ITA: "prod2" },
+    "1936": { GER: "tank1 motor radio art1 at1 cas1", ENG: "radio inv1 motor", USA: "motor prod2 eff1", SOV: "tank1 art1 man1 fig1 bom1", JAP: "inv1 inf2", FRA: "fort1 fort2 art1 fig1 bom1", ITA: "tank1 sw2", CZE: "tank1 at1 fort1", POL: "fort1" },
+    modern: { USA: "tank2 at2 art2 int2 command sw2 inv1 fig3! cas2! bom3!", PRC: "art2 int2 prod2 sw1 inv1 fig3! cas2! bom2!", SOV: "art2 at2 sw2 int2 fig2! cas2! bom2!", ENG: "int2 inv1 fig2!", FRA: "art2 inv1 fig2!", GER: "tank2 prod2 fig2!", JAP: "prod2 eff1 fig2!",
+              KOR: "tank2 prod2 fig2!", RAJ: "art2 fig2!", ISR: "tank2 at2 sw2 int2 fig2! cas2!", TUR: "sw2 fig1! cas2!", PER: "sw3 cas2!", UKR: "sw3 at2 man2 fig1! cas2!", CHI: "prod2 eff1 fig1!", ITA: "prod2 fig2!", PAK: "fig1!", EGY: "fig1!", SAU: "fig2!", UAE: "fig2!", GRE: "fig1!", POL: "fig1!", SPR: "fig2!", SWE: "fig2!", CAN: "fig1!", AST: "fig2!", HOL: "fig2!", BEL: "fig1!", NOR: "fig2!", DEN: "fig2!", FIN: "fig1!", BRA: "fig1!", SNG: "fig1!", SIA: "fig1!" },
   }[ERA];
   // Nothing from after the scenario's first year: the great powers have all of that year's technologies, the other
   // 3-slot countries its industry, rifles and training, the larger 2-slot ones a little of it, the smallest none. What a
@@ -6858,7 +6957,9 @@
           (lvl > 0 && ["inf1", "build1"].includes(t.id))) got.add(t.id);
     }
     const add = (t) => { if (!t || got.has(t.id)) return; if (t.pre) add(TECH.get(t.pre)); if (t.tier === 0 && !t.fx.slot) got.add(t.id); else rp[t.id] = Math.max(rp[t.id] || 0, Math.round(t.base * 0.5)); };
-    for (const id of (TECH_START_PLUS[c.tag] || "").split(" ").filter(Boolean)) add(TECH.get(id));
+    // (an "!": had in full, its prerequisites too, whatever its year: the aircraft of 2026 that fly already)
+    const full = (t) => { for (; t; t = t.pre && TECH.get(t.pre)) { got.add(t.id); delete rp[t.id]; } };
+    for (const id of (TECH_START_PLUS[c.tag] || "").split(" ").filter(Boolean)) if (id.endsWith("!")) full(TECH.get(id.slice(0, -1))); else add(TECH.get(id));
     return { got, rp };
   }
   // The pictures of the technologies (as HOI4's equipment pictures): one atlas a scenario, the equipment cut out
@@ -6873,11 +6974,23 @@
     img.decode().then(() => {
       const cv = document.createElement("canvas"); cv.width = TECH_ART.w; cv.height = TECH_ART.h; const g = cv.getContext("2d");
       for (const t of TECHS) {
+        if (t.tab === "air") continue;
         g.clearRect(0, 0, cv.width, cv.height);
         g.drawImage(img, (t.pic % TECH_ART.cols) * TECH_ART.w, Math.floor(t.pic / TECH_ART.cols) * TECH_ART.h, TECH_ART.w, TECH_ART.h, 0, 0, TECH_ART.w, TECH_ART.h);
         TECH_ART.url.set(t.id, cv.toDataURL("image/webp", 0.92));
       }
       TECH_ART.ready = true;
+      if (!el("research")?.hidden) { el("rGrid").dataset.sig = ""; el("rSlots").dataset.sig = ""; refreshResearch(); }
+    }).catch(() => {});
+  })();
+  // (the aircraft: an atlas of their own, five to a row; the first three are the old models, which no technology opens)
+  const AIR_PICS = ["fig0", "fig1", "fig2", "fig3", "fig4", "cas0", "cas1", "cas2", "cas3", "bom0", "bom1", "bom2", "bom3", "gnd1", "gnd2", "gnd3", "pil1", "pil2", "pil3"];
+  (function loadAirArt() {
+    const img = new Image(); img.src = `game/tech/${ERA}_air.webp`;
+    img.decode().then(() => {
+      const cv = document.createElement("canvas"), w = TECH_ART.w, h = TECH_ART.h; cv.width = w; cv.height = h; const g = cv.getContext("2d");
+      AIR_PICS.forEach((id, n) => { g.clearRect(0, 0, w, h); g.drawImage(img, (n % 5) * w, Math.floor(n / 5) * h, w, h, 0, 0, w, h); TECH_ART.url.set(id, cv.toDataURL("image/webp", 0.92)); });
+      TECH_ART.air = true;
       if (!el("research")?.hidden) { el("rGrid").dataset.sig = ""; el("rSlots").dataset.sig = ""; refreshResearch(); }
     }).catch(() => {});
   })();
@@ -6922,7 +7035,7 @@
   }
   // (the AI: industry and research institutes first, then the army and its own doctrine, nothing more than a year
   // early; it leaves aside what only the player's armies use: the attack plan, occupied industry)
-  const AI_TECH_W = { ind: [1.5, 1.5, 1.1, 2.2, 0.8, 1.2], army: [1.2, 1.1, 1.0, 1.0, 1.0, 1.0, 0.8, 0.9, 1.0], doc: [1, 1, 1, 1], staff: [1.0, 0.9, 1.0, 0.15, 0.6], spec: [0.35, 0.25, 0] };
+  const AI_TECH_W = { ind: [1.5, 1.5, 1.1, 2.2, 0.8, 1.2], army: [1.2, 1.1, 1.0, 1.0, 1.0, 1.0, 0.8, 0.9, 1.0], air: [1.1, 0.8, 0.6, 0.6, 0.7], doc: [1, 1, 1, 1], staff: [1.0, 0.9, 1.0, 0.15, 0.6], spec: [0.35, 0.25, 0] };
   function aiDoctrine(c) {
     if (c.aiDoc != null) return c.aiDoc;
     const fac = (c.civ || 0) + (c.mil || 0), pref = c.ideo === "fas" ? 0 : c.ideo === "dem" ? 1 : c.ideo === "kom" ? 3 : 2;
@@ -6936,11 +7049,12 @@
     const open = (ahead) => TECHS.filter((t) => !techBlock(c, t) && t.year <= yr + ahead && (t.tab !== "doc" || t.row === doc) && (AI_TECH_W[t.tab]?.[t.row] ?? 1) > 0);
     let can = open(1); if (can.length < free) can = open(2);
     const atW = can.some((t) => t.tab === "army" && t.row === 2) && foeTankShare(c) >= 0.06 ? 1.6 : 1;   // (anti-tank guns sooner against many tanks)
+    const airW = milOf(c) < 4 ? 0.3 : 1;            // (aircraft: little use to a country without the factories for them)
     for (let n = 0; n < free && can.length; n++) {
       let best = null, bv = 0;
       for (const t of can) {
         if (researching(c, t.id)) continue;
-        const v = (AI_TECH_W[t.tab]?.[t.row] ?? 1) * (t.tab === "army" && t.row === 2 ? atW : 1) * (t.year <= yr ? 1.5 : 1) * (0.6 + Math.random()) * (100 / techDays(t));
+        const v = (AI_TECH_W[t.tab]?.[t.row] ?? 1) * (t.tab === "army" && t.row === 2 ? atW : t.tab === "air" ? airW : 1) * (t.year <= yr ? 1.5 : 1) * (0.6 + Math.random()) * (100 / techDays(t));
         if (v > bv) { bv = v; best = t; }
       }
       if (!best || !startResearch(c, best.id)) break;
@@ -7034,7 +7148,7 @@
     const left = researchLeft(c);
     el("rSub").textContent = `${yr} · ${c.rs.filter(Boolean).length}/${c.rs.length} yuva dolu · ${TECHS.filter((t) => c.tech.has(t.id)).length}/${TECHS.length} teknoloji` + (left === "done" ? " · ağaç tamamlandı" : "");
     // the slots
-    const ssig = TECH_ART.ready + "|" + left + "|" + c.rs.map((s) => (s ? `${s.id}:${Math.floor((100 * s.p) / techDays(TECH.get(s.id)))}` : "-")).join(",");
+    const ssig = TECH_ART.ready + "" + TECH_ART.air + "|" + left + "|" + c.rs.map((s) => (s ? `${s.id}:${Math.floor((100 * s.p) / techDays(TECH.get(s.id)))}` : "-")).join(",");
     const slots = el("rSlots");
     if (slots.dataset.sig !== ssig) {
       slots.dataset.sig = ssig; slots.innerHTML = "";
@@ -7056,7 +7170,7 @@
     // the tree (as HOI4's): the years across the top, a row a line under its faded name, the equipment as wide tiles
     // with its name, the rest as small square icons with their number; green done, gold open, grey locked
     const list = TECHS.filter((t) => t.tab === researchTab), rows = TECH_ROWS[researchTab];
-    const gsig = TECH_ART.ready + "|" + researchTab + "|" + yr + "|" + list.map((t) => `${t.id}:${techBlock(c, t)}:${c.rp?.[t.id] || 0}`).join(",") + "|" + ssig + "|" + c.rs.some((s) => !s);
+    const gsig = TECH_ART.ready + "" + TECH_ART.air + "|" + researchTab + "|" + yr + "|" + list.map((t) => `${t.id}:${techBlock(c, t)}:${c.rp?.[t.id] || 0}`).join(",") + "|" + ssig + "|" + c.rs.some((s) => !s);
     const grid = el("rGrid");
     if (grid.dataset.sig !== gsig) {
       grid.dataset.sig = gsig; grid.innerHTML = "";
@@ -7093,7 +7207,7 @@
     // the effects so far
     const f = techFx(c), pc = (k, v) => { const d = Math.round(Math.abs(v - 1) * 100); return d === 0 ? (FX_POINTS.has(k) ? "0" : "%0") : `${v >= 1 ? "+" : "−"}${FX_POINTS.has(k) ? d : "%" + d}`; };
     el("rFx").innerHTML = "";
-    for (const k of ["build", "mil", "eff", "ret", "cg", "rsp", "atk", "def", "tank", "river", "train", "man", "org", "plan", "march", "prop", "inv", "occ"]) {
+    for (const k of ["build", "mil", "eff", "ret", "cg", "rsp", "atk", "def", "tank", "river", "train", "man", "org", "plan", "march", "air", "range", "prop", "inv", "occ"]) {
       if (Math.abs(FX_MAX[k] - 1) < 1e-6) continue;      // (an effect now made by equipment, not research)
       const v = f[k], max = FX_MAX[k], got = Math.abs(v - 1) / Math.max(1e-6, Math.abs(max - 1));
       const s = document.createElement("span"); s.className = Math.abs(v - 1) > 1e-6 ? "on" : ""; s.innerHTML = `<small></small><b></b><i class="rfm"><i></i></i><em></em>`;
@@ -7150,6 +7264,23 @@
               tank: ["Eski tanklar", "3. nesil tank", "Modernize tank", "Aktif korumalı tank", "4. nesil tank", "İnsansız tank"],
               truck: ["Taktik kamyon", "Zırhlı muharebe aracı", "İnsansız kara aracı"], med: ["İlk yardım setleri", "Muharebe sağlık ekipleri", "Tıbbi tahliye sistemleri", "Rejeneratif tedavi"] },
   }[ERA] || {};
+  // Aircraft (30 December 2026): three lines more, their models by the scenario: [name, technology, strength, factory-days
+  // each, picture, range in km (HOI4's)]. What they do: "the air force", below.
+  const AIR_IDS = ["fig", "cas", "bom"];
+  const AIR_LINES = [
+    { id: "fig", name: "Avcı uçağı", unit: "avcı", models: {
+      "1914": [["Keşif uçağı", "fig1", 0.6, 2.2, "fig1", 350], ["Çift kanatlı avcı", "fig2", 1.0, 2.4, "fig2", 400], ["Üç kanatlı avcı", "fig3", 1.35, 2.5, "fig3", 400], ["Gelişmiş avcı", "fig4", 1.7, 2.7, "fig4", 500]],
+      "1936": [["Çift kanatlı avcı", null, 0.7, 2.4, "fig0", 570], ["Tek kanatlı avcı", "fig1", 1.0, 2.6, "fig1", 700], ["Gelişmiş avcı", "fig2", 1.4, 2.9, "fig2", 1000], ["Uzun menzilli avcı", "fig3", 1.8, 3.2, "fig3", 1500], ["Jet avcı", "fig4", 2.6, 4.0, "fig4", 1100]],
+      modern: [["3. nesil avcı", null, 0.6, 5, "fig0", 900], ["4. nesil avcı", "fig1", 1.0, 6, "fig1", 1300], ["4,5. nesil avcı", "fig2", 1.4, 7, "fig2", 1500], ["5. nesil avcı", "fig3", 2.1, 9, "fig3", 1500], ["6. nesil avcı", "fig4", 3.0, 12, "fig4", 2000]] }[ERA] },
+    { id: "cas", name: "Taarruz uçağı", unit: "taarruz uçağı", models: {
+      "1914": [["Taarruz uçağı", "cas1", 0.8, 2.4, "cas1", 350], ["Zırhlı taarruz uçağı", "cas2", 1.2, 2.7, "cas2", 400], ["Tek kanatlı taarruz uçağı", "cas3", 1.6, 3.0, "cas3", 500]],
+      "1936": [["Çift kanatlı taarruz uçağı", null, 0.7, 2.4, "cas0", 500], ["Pike bombardıman uçağı", "cas1", 1.0, 2.7, "cas1", 700], ["Zırhlı taarruz uçağı", "cas2", 1.4, 3.0, "cas2", 800], ["Roketli taarruz uçağı", "cas3", 1.8, 3.3, "cas3", 1000]],
+      modern: [["Eski taarruz uçağı", null, 0.7, 5, "cas0", 800], ["Tank avcısı uçak", "cas1", 1.1, 5.5, "cas1", 1000], ["Silahlı İHA", "cas2", 1.2, 3, "cas2", 1300], ["Sürü İHA", "cas3", 1.8, 3, "cas3", 1000]] }[ERA] },
+    { id: "bom", name: "Bombardıman uçağı", unit: "bombardıman uçağı", models: {
+      "1914": [["İki motorlu bombardıman uçağı", "bom1", 0.8, 4.5, "bom1", 700], ["Dev bombardıman uçağı", "bom2", 1.3, 7, "bom2", 900], ["Uzun menzilli bombardıman uçağı", "bom3", 1.7, 6, "bom3", 1400]],
+      "1936": [["Eski bombardıman uçağı", null, 0.7, 4.0, "bom0", 1400], ["Orta bombardıman uçağı", "bom1", 1.0, 4.4, "bom1", 2400], ["Ağır bombardıman uçağı", "bom2", 1.5, 6.5, "bom2", 3500], ["Stratejik bombardıman uçağı", "bom3", 2.1, 8, "bom3", 4500]],
+      modern: [["Turboprop bombardıman uçağı", null, 0.8, 12, "bom0", 4500], ["Süpersonik bombardıman uçağı", "bom1", 1.2, 16, "bom1", 5000], ["Seyir füzeli bombardıman uçağı", "bom2", 1.7, 18, "bom2", 6000], ["Hayalet bombardıman uçağı", "bom3", 2.6, 26, "bom3", 6000]] }[ERA] },
+  ];
   const LINES = [
     { id: "inf", name: "Piyade teçhizatı", unit: "tüfek", models: [
       ["Eski tüfekler", null, 1.0, 1.0, "inf1"], ["Piyade silahları I", "inf1", 1.03, 1.05, "inf1"], ["Piyade silahları II", "inf2", 1.06, 1.1, "inf2"],
@@ -7166,15 +7297,17 @@
       ["Kamyon", null, 1.0, 0.1, "motor"], ["Yarı paletli", "mech", 1.3, 0.16, "mech"], ["Zırhlı personel taşıyıcı", "mech2", 1.6, 0.25, "mech2"]] },
     { id: "med", name: "Sağlık ekipmanı", unit: "sağlık seti", per: 0, models: [
       ["İlk yardım setleri", null, 1.0, 0.04, "med1"], ["Sahra hastanesi donanımı", "med1", 1.3, 0.05, "med1"], ["Kan nakli setleri", "med2", 1.6, 0.06, "med2"], ["Penisilin", "med3", 2.0, 0.07, "med3"]] },
-  ].map((l) => ({ ...l, models: l.models.map(([name, tech, sv, cost, pic], n) => ({ name: MODEL_NAMES[l.id]?.[n] || name, tech, s: sv, cost: l.id === "inf" ? cost / RIFLES_PER_FACTORY : cost, pic })) }));
+    ...AIR_LINES,
+  ].map((l) => ({ ...l, models: l.models.map(([name, tech, sv, cost, pic, range], n) => ({ name: MODEL_NAMES[l.id]?.[n] || name, tech, s: sv, range, cost: l.id === "inf" ? cost / RIFLES_PER_FACTORY : cost, pic })) }));
   const LINE = Object.fromEntries(LINES.map((l) => [l.id, l]));
-  const LINE_IDS = ["art", "at", "tank", "truck", "med"];   // (all but the rifles': an AI country's rifle line takes the factories these leave)
+  const LAND_IDS = ["art", "at", "tank", "truck", "med"], LAND_ALL = ["inf", ...LAND_IDS];   // (what the divisions use)
+  const LINE_IDS = [...LAND_IDS, ...AIR_IDS];   // (all but the rifles': an AI country's rifle line takes the factories these leave)
   const LINE_ALL = ["inf", ...LINE_IDS];
   const MODEL_OF = new Map(); for (const l of LINES) l.models.forEach((m, n) => { if (m.tech) MODEL_OF.set(m.tech, [l, n]); });
   const modelOpen = (c, m) => !m.tech || !!c.tech?.has(m.tech);
   function bestModel(c, id) { const ms = LINE[id].models; for (let n = ms.length - 1; n >= 0; n--) if (modelOpen(c, ms[n])) return n; return -1; }
   // What the divisions need: from their battalions (division templates, below); before the first count, as infantry divisions.
-  const lineNeed = (c, id) => (c.need ? c.need[id] || 0 : id === "tank" ? 0 : c.divs * (LINE[id].per || 0));
+  const lineNeed = (c, id) => (AIR_IDS.includes(id) ? airNeed(c, id) : c.need ? c.need[id] || 0 : id === "tank" ? 0 : c.divs * (LINE[id].per || 0));
   const lineStock = (c, id) => (c.stock?.[id] || []).reduce((a, v) => a + v, 0);
   function lineFac(c, id) {
     if (!c.lines) return id === "inf" ? milOf(c) : 0;
@@ -7258,7 +7391,7 @@
   function loseEquip(c, f) {
     if (!c.stock || f <= 0) return;
     f = Math.min(1, f);
-    for (const id of LINE_IDS) { const g = id === "tank" ? Math.min(1, f * 1.2) : f; const st = c.stock[id]; for (let n = 0; n < st.length; n++) st[n] *= 1 - g; }
+    for (const id of LAND_IDS) { const g = id === "tank" ? Math.min(1, f * 1.2) : f; const st = c.stock[id]; for (let n = 0; n < st.length; n++) st[n] *= 1 - g; }
   }
   // The AI: newer models in peace or with the line at full efficiency; factories by what the army lacks, rifles first.
   function aiLines(c) {
@@ -7269,7 +7402,15 @@
     if (m < 4) { for (const x of LINE_IDS) c.lines[x] = 0; return; }
     const short = c.troops - c.equipment > 0.15 * c.troops || (c.tq.length > 2 && c.rifles < DIV_MEN);
     const want = { art: 0.1, at: 0.05, tank: m >= 10 ? 0.08 : 0.03, truck: 0.03, med: 0.03 };
-    for (const x of LINE_IDS) {
+    // (aircraft: about a fifth of the factories while it is short of them, a little in peace, the least when rifles run short)
+    for (const x of AIR_IDS) {
+      if (airOff || bestModel(c, x) < 0) { c.lines[x] = 0; continue; }
+      const need = airNeed(c, x), cov = need > 0 ? lineStock(c, x) / need : 2;
+      let n = m * AIR_SHARE[x] * (short ? 0.3 : 1) * (cov >= 1.2 ? 0.1 : cov >= 0.9 ? 0.5 : 1) * (c.wars.size ? 1 : 0.7);
+      if (m >= 8 && !short && cov < 0.9 && x !== "bom") n = Math.max(1, n);
+      setLineFac(c, x, n);
+    }
+    for (const x of LAND_IDS) {
       if (bestModel(c, x) < 0) { c.lines[x] = 0; continue; }
       let need = lineNeed(c, x);
       if (x === "tank" || x === "truck") need = Math.max(need, aiArmTarget(c) * (x === "tank" ? 200 : 400) + (x === "truck" ? aiMotTarget(c) * 900 : 0));     // (tanks and trucks for the armoured and motorised divisions it wants)
@@ -7282,12 +7423,13 @@
   // The player's "share out by what is missing": each open line's shortfall in factory-days (what the divisions and the
   // training queue need, with a tenth over for losses, less what the divisions and the depot hold), the factories shared
   // out in proportion so that every shortfall closes about the same day; what is left by what new divisions need.
-  const LINE_RESERVE = 1.1;
+  const LINE_RESERVE = 1.1, AIR_SHARE = { fig: 0.1, cas: 0.05, bom: 0.05 };
   function lineGap(c, id) {
     let q = 0;
     for (const x of c.tq) q += id === "inf" ? Math.max(0, qMen(x) - (x.eq || 0)) : c.tplStatic?.get(tplOf(c, x.tpl).id)?.eq[id] || 0;
     if (id === "inf") return Math.max(0, c.troops * (c.wars.size ? LINE_RESERVE : 1) + q - c.equipment - c.rifles);
     if (bestModel(c, id) < 0) return 0;
+    if (AIR_IDS.includes(id)) return Math.max(0, airNeed(c, id) - lineStock(c, id));
     return Math.max(0, (lineNeed(c, id) + q) * LINE_RESERVE - lineStock(c, id));
   }
   // (a factory's day on a line at full efficiency)
@@ -7296,32 +7438,44 @@
   // a line than closes its shortfall in a month, or than it has; what is over goes by what a new division of the first
   // template takes to arm. The rifles, which every new division needs most of, keep a quarter at least.
   function planLines(c) {
-    const m = milOf(c), F = {}, want = {}, mix = {}, idle = idleFac(c);
-    let sum = 0, now = 0;
+    // (the aircraft first, a slice of their own, a fifth of the factories at most, so that the army's own share-out is as it was)
+    const M = milOf(c), F = {}, want = {}, mix = {}, idle = idleFac(c), airWant = {};
+    let sum = 0, now = 0, ma = 0;
+    for (const id of AIR_IDS) {
+      const r = lineRate(c, id), g = r > 0 ? lineGap(c, id) : 0;
+      ma += airWant[id] = M < 4 || g < 0.5 ? 0 : Math.min(Math.ceil(g / r / 90), Math.max(id === "fig" ? 1 : 0, Math.round(M * AIR_SHARE[id] * (c.wars.size ? 1 : 0.7))));
+    }
+    const m = M - ma;
     const eq = c.tplStatic?.get(c.tpls[0].id);
-    for (const id of LINE_ALL) {
+    for (const id of LAND_ALL) {
       const r = lineRate(c, id), g = lineGap(c, id); F[id] = r > 0 ? g / r : 0; sum += F[id]; want[id] = 0;
       mix[id] = r > 0 && eq ? (id === "inf" ? eq.men : eq.eq[id] || 0) / r : id === "inf" ? 1 : 0;
       if (g > 0.5) now = Math.max(now, lineFac(c, id) > 0 && r > 0 ? F[id] / lineFac(c, id) : Infinity);
     }
     if (!c.lines || m <= 0 || (sum <= 0 && !idle)) return null;
+    Object.assign(want, airWant);
     // (n factories in the proportions of W, the largest remainders first)
     const share = (n, W) => {
-      const t = LINE_ALL.reduce((a, x) => a + W[x], 0); if (!(t > 0) || n <= 0) return;
-      const add = LINE_ALL.map((id) => [id, (n * W[id]) / t]); let left = n;
+      const t = LAND_ALL.reduce((a, x) => a + W[x], 0); if (!(t > 0) || n <= 0) return;
+      const add = LAND_ALL.map((id) => [id, (n * W[id]) / t]); let left = n;
       for (const [id, v] of add) { want[id] += Math.floor(v); left -= Math.floor(v); }
       for (const [id] of add.filter(([, v]) => v > 0).sort((a, b) => (b[1] % 1) - (a[1] % 1)).slice(0, left)) want[id]++;
     };
-    const most = () => LINE_ALL.reduce((a, x) => (want[x] > want[a] ? x : a));
+    const most = () => LAND_ALL.reduce((a, x) => (want[x] > want[a] ? x : a));
     if (sum > 0) {
       share(m, F);
-      for (const id of LINE_ALL) if (F[id] > 0 && !want[id]) { const d = most(); if (want[d] > 1) { want[d]--; want[id] = 1; } }   // (a shortfall gets one factory at least)
+      for (const id of LAND_ALL) if (F[id] > 0 && !want[id]) { const d = most(); if (want[d] > 1) { want[d]--; want[id] = 1; } }   // (a shortfall gets one factory at least)
       let over = 0;
-      for (const id of LINE_ALL) { const cap = Math.max(Math.ceil(F[id] / 30), Math.min(lineFac(c, id), want[id])); if (want[id] > cap) { over += want[id] - cap; want[id] = cap; } }
+      for (const id of LAND_ALL) { const cap = Math.max(Math.ceil(F[id] / 30), Math.min(lineFac(c, id), want[id])); if (want[id] > cap) { over += want[id] - cap; want[id] = cap; } }
       share(over, mix);
       while (want.inf < Math.floor(m / 4)) { const d = most(); if (d === "inf") break; want[d]--; want.inf++; }
-    } else { for (const id of LINE_ALL) want[id] = lineFac(c, id); share(idle, mix); }
-    let days = Math.ceil(Math.max(...LINE_ALL.map((id) => (F[id] > 0 ? F[id] / Math.max(1, want[id]) : 0))));
+    } else {
+      // (nothing short: the lines stay; the idle factories go to the aircraft first, up to their slice, the rest by what new divisions need)
+      let left = idle;
+      for (const id of AIR_IDS) { const had = lineFac(c, id), add = Math.min(left, Math.max(0, airWant[id] - had)); want[id] = had + add; left -= add; }
+      for (const id of LAND_ALL) want[id] = lineFac(c, id); share(left, mix);
+    }
+    let days = Math.ceil(Math.max(...LAND_ALL.map((id) => (F[id] > 0 ? F[id] / Math.max(1, want[id]) : 0))));
     now = isFinite(now) ? Math.ceil(now) : Infinity;
     if (sum > 0 && !idle && days > 30 && now < days) { for (const id of LINE_ALL) want[id] = lineFac(c, id); days = now; }   // (never a share-out slower than the one in place; under a month, slower by design: the cap above)
     return { want, idle, gap: sum > 0, days, now };
@@ -7346,7 +7500,7 @@
   // The start: old guns for four fifths of the army's needs (half until 23 December 2026), trucks for a third, the tanks the data gives; the AI's share of
   // factories for every country (the player's to change); every line at full efficiency.
   function initLines(c) {
-    c.lines = { art: 0, at: 0, tank: 0, truck: 0, med: 0 };
+    c.lines = Object.fromEntries(LINE_IDS.map((id) => [id, 0]));
     c.lineE = Object.fromEntries(LINES.map((l) => [l.id, 1]));
     c.lineM = Object.fromEntries(LINES.map((l) => [l.id, bestModel(c, l.id)]));
     c.stock = Object.fromEntries(LINE_IDS.map((id) => [id, LINE[id].models.map(() => 0)]));
@@ -7356,6 +7510,7 @@
     c._armLeft = Math.min(Math.floor((c.tanks || 0) / 200), Math.floor(c.divs * 0.2));
     c.stock.art[0] = c.divs * 24 * 0.8; c.stock.tank[0] = c._armLeft * 200; c.stock.truck[0] = c._armLeft * 500;
     c.rifS = c.rifS ?? 1; c.eqS = c.eqS ?? 1;
+    airStart(c);
     aiLines(c);
     for (const l of LINES) c.lineE[l.id] = 1;
     refreshPower(c);
@@ -7365,6 +7520,257 @@
     const m = MODEL_OF.get(t.id), fxs = fxText(t["fx"]);
     const mt = m ? `Yeni ${m[0].unit} modeli: ${m[0].models[m[1]].name} · güç ${m[0].models[m[1]].s.toFixed(2).replace(".", ",")}` : "";
     return [mt, fxs].filter(Boolean).join(" · ");
+  }
+
+  // ================================================================ the air force (stage 1, 30 December 2026, at the player's wish)
+  // Aircraft as HOI4's, told simply. Three kinds, made on production lines of their own and kept in the stock like the
+  // army's equipment: fighters win the air, ground-attack aircraft and bombers help the divisions below them. The
+  // player's belong to armies ("200 fighters to the 1st Army") and fight by themselves over that army's front; the AI's
+  // are shared out over its fronts by the troops on them. The land is cut into HOI4's strategic regions (air zones).
+  // Each day: every group flies from the nearest air bases of its side with room (200 aircraft a level), at full
+  // effect up to half its aircraft's range, none beyond it; in each zone the two sides' fighters are weighed against
+  // each other (numbers, models, pilots): the superiority. Under the enemy's sky a side attacks and defends up to 35 %
+  // the weaker and marches up to 30 % the slower (HOI4: ENEMY_AIR_SUPERIORITY_IMPACT -0.35, _SPEED_IMPACT -0.3); ground
+  // attack adds up to 25 % to its side's strength (AIR_SUPPORT_BASE 0.25), less under the enemy's sky. Aircraft are
+  // lost to the enemy's fighters, to the fire from the ground and to accidents, and made good from the lines. (Later
+  // stages: bombing of factories and railways, anti-aircraft guns and radar; aircraft against ships; paratroopers.)
+  let airOff = false;                                       // (tests: a world without aircraft)
+  const AIR_MAX = 10, AIR_PER = 200, stAir = new Uint8Array(STATES.length + 1);
+  const AIR_FX = { def: 0.35, spd: 0.3, cas: 0.25, casDiv: 8, hit: 0.008, flak: 0.003, crash: 0.001 };
+  const airRoom = (c, st) => Math.max(0, AIR_MAX - stAir[st] - queuedIn(c, st, "air"));
+  // ---- the zones: HOI4's strategic regions, by the states in them; each named by its biggest town
+  const AZ = [null], azOf = new Uint8Array(N), stAz = new Uint8Array(STATES.length + 1);
+  {
+    const zOf = new Map(), ix = new Map(); for (const [z, ids] of Object.entries(AIR_DATA.zones)) for (const id of ids) zOf.set(id, z);
+    for (let st = 1; st <= STATES.length; st++) {
+      const z = zOf.get(STATES[st - 1].id) ?? "0"; if (!ix.has(z) && AZ.length < 256) { ix.set(z, AZ.length); AZ.push({ id: z, st: 0, vp: -1, cells: 0, km2: 0, sts: [], c: 0, name: "" }); }
+      const q = ix.get(z) || 1, a = AZ[q], vp = STATES[st - 1].vp?.[1] || 0; stAz[st] = q; a.sts.push(st); if (vp > a.vp) { a.vp = vp; a.st = st; }
+    }
+    const sx = new Float64Array(AZ.length), sy = new Float64Array(AZ.length), bd = new Float64Array(AZ.length).fill(Infinity), x0 = new Int32Array(AZ.length).fill(-1);
+    // (a zone over the date line: its cells counted from its first one)
+    const X = (i, q) => { let x = i % W; if (x0[q] < 0) x0[q] = x; const d = x - x0[q]; return d > W / 2 ? x - W : d < -W / 2 ? x + W : x; };
+    for (const i of landIdx) { const q = stAz[stateOf[i]]; if (!stateOf[i] || !q) continue; azOf[i] = q; const a = AZ[q], k = cellKm(i); a.cells++; a.km2 += k * k; sx[q] += X(i, q); sy[q] += (i / W) | 0; }
+    for (const i of landIdx) { const q = azOf[i]; if (!q) continue; const d = (X(i, q) - sx[q] / AZ[q].cells) ** 2 + (((i / W) | 0) - sy[q] / AZ[q].cells) ** 2; if (d < bd[q]) { bd[q] = d; AZ[q].c = i; } }
+    for (const a of AZ) if (a) { const S = STATES[a.st - 1] || STATES[a.sts[0] - 1]; a.name = (S?.vp?.[1] > 0 && S.vp[0]) || S?.name || ""; a.need = 40 + a.km2 / 2500; }      // (need: aircraft for a full hold of its sky)
+  }
+  // ---- the start: HOI4's air bases of 1936 (2026 too, but every country has one), its aircraft; none in 1910
+  for (let st = 1; st <= STATES.length; st++) { const S = STATES[st - 1]; stAir[st] = WW1 ? (/city|metropolis|megalopolis/.test(S.category) && (S.vp?.[1] || 0) >= 5 ? 1 : 0) : AIR_DATA.base[S.id] || 0; }
+  const stAir0 = stAir.slice();
+  const airPlanes = (c) => AIR_IDS.reduce((a, id) => a + lineStock(c, id), 0);
+  const airCap = (c) => { let n = 0; for (let st = 1; st <= STATES.length; st++) if (stAir[st] && stateOwner[st] === c.k) n += stAir[st] * AIR_PER; return n; };
+  function airStart(c) {
+    const st = AIR_DATA[Y1936 ? "1936" : MODERN ? "2026" : ""]?.[c.tag]; if (!st || !c.alive) return;
+    AIR_IDS.forEach((id, n) => {
+      const b = bestModel(c, id), S = c.stock[id]; if (b < 0 || !st[n]) return;
+      const mix = b === 0 ? [1] : MODERN && b > 1 ? [0.25, 0.45, 0.3] : [0.4, 0.6]; mix.forEach((f, k) => { S[b - k] += Math.round(st[n] * f); });
+    });
+  }
+  // (every country a base at its capital at least; room for the aircraft it has)
+  function airBasesStart(c) {
+    if (!c.alive) return;
+    const cap = c.capCell >= 0 ? stateOf[c.capCell] : 0, own = []; for (let st = 1; st <= STATES.length; st++) if (stateOwner[st] === c.k) own.push(st);
+    if (!own.length) return;
+    const home = own.includes(cap) ? cap : own[0]; if (!own.some((st) => stAir[st])) stAir[home] = MODERN ? 2 : 1;
+    const by = own.filter((st) => stAir[st]).concat(own.filter((st) => !stAir[st]).sort((a, b) => stSlots(b) - stSlots(a)));
+    for (let g = 0, need = airPlanes(c) * 1.1; g < 200 && airCap(c) < need; g++) { const st = by.find((s) => stAir[s] <= Math.floor(g / Math.min(4, by.length)) && stAir[s] < AIR_MAX) || by.find((s) => stAir[s] < AIR_MAX); if (!st) break; stAir[st]++; }
+  }
+  // What a country would have: by its divisions, no more than its factories can keep up (the AI's lines, "share out by
+  // what is missing", the panel's advice).
+  const AIR_NEED = { fig: 1, cas: 0.4, bom: 0.35 }, AIR_FAC = MODERN ? 12 : WW1 ? 15 : 25;
+  const airNeed = (c, id) => (airOff ? 0 : Math.round(Math.min(c.divs * 8, milOf(c) * AIR_FAC) * AIR_NEED[id]));
+  // (a kind's numbers, mean strength and range)
+  function airKind(c, id) {
+    const S = c.stock?.[id]; let n = 0, s = 0, r = 0, top = 0; if (S) for (let k = 0; k < S.length; k++) if (S[k] > 0) { const m = LINE[id].models[k]; n += S[k]; s += S[k] * m.s; r += S[k] * m.range; if (S[k] > S[top]) top = k; }
+    return n > 0 ? { n, s: s / n, r: (r / n) * techFx(c).range, top } : { n: 0, s: 0, r: 0, top: 0 };
+  }
+  // ---- who flies where. A group: { k, q (zone), cell (the front there), fig, cas, bom, rdy, r (the player's army) }
+  let airZ = AZ.map(() => null), airPairs = new Map(), airDrags = new Map(), airDivs = new Map();
+  const airKm = new Map(), airDist = (st, fs) => { const key = st * 4096 + fs; let d = airKm.get(key); if (d === undefined) airKm.set(key, (d = hubCell[st] < 0 || hubCell[fs] < 0 ? 1e9 : km(hubCell[st], hubCell[fs]))); return d; };
+  const airEff = (d, R) => (R <= 0 || d >= R ? 0 : d <= R / 2 ? 1 : 2 * (1 - d / R));
+  // (the zones over a line of cells facing b: a battle is fought under the sky of the ground attacked, so half of each
+  // cell's weight goes to its own zone, half to that of the enemy's ground across from it: zone -> { w, cells })
+  function skyOf(L, b) {
+    const by = new Map(), step = Math.max(1, (L.length / 60) | 0); let n = 0;
+    const add = (q, i, w) => { if (!q) return; n += w; const e = by.get(q); if (e) { e.w += w; e.cells.push(i); } else by.set(q, { w, cells: [i] }); };
+    for (let x = 0; x < L.length; x += step) { const i = L[x], q = azOf[i]; let j = -1; if (b) for (const d of NB) if (ctrl[i + d] === b) { j = i + d; break; } const q2 = j >= 0 ? azOf[j] : 0; if (q2 && q2 !== q) { add(q, i, 0.5); add(q2, i, 0.5); } else add(q, i, 1); }
+    for (const e of by.values()) e.w /= n; return by;
+  }
+  const skyPts = (l) => [0.5, 0.15, 0.85, 0.33, 0.67].map((f) => l[Math.min(l.length - 1, Math.floor(l.length * f))]);      // (where along it its aircraft fly their rounds)
+  function airFronts() {
+    const out = [];
+    for (let k = 1; k < C.length; k++) {
+      const c = C[k]; if (!c.alive || !c.wars.size) continue;
+      for (const [b, fr] of c.fronts) {
+        const L = fr.cells; if (!(fr.km > 0) || !L?.length || !c.wars.has(b)) continue;
+        for (const [q, e] of skyOf(L, b)) out.push({ a: k, b, q, w: Math.max(fr.troops, 5000) * e.w, cell: e.cells[e.cells.length >> 1], pts: skyPts(e.cells), atk: !!fr.attack });
+      }
+    }
+    return out;
+  }
+  const unitArmies = () => { const m = new Map(); for (const u of playerUnits()) { const l = m.get(u.army || 0); if (l) l.push(u); else m.set(u.army || 0, [u]); } return m; };
+  // The player's army's sky: the zones along its front line, else those where its divisions meet the enemy: [[zone, share, cell, places]].
+  function armySky(r, us) {
+    if (!player.wars.size) return [];
+    let cells = r.front && r.cells?.length && player.wars.has(r.front.enemy) ? r.cells : null;
+    if (!cells) { cells = []; for (const u of us || []) { const q = azOf[u.cell]; if (q && !u.sea && [...player.wars].some((e) => airDivs.get(q * 256 + e))) cells.push(u.cell); } }
+    return [...skyOf(cells, cells === r.cells ? r.front.enemy : 0)].map(([q, e]) => [q, e.w, e.cells[e.cells.length >> 1], skyPts(e.cells)]);
+  }
+  const airOf = (r) => (r.air ||= { fig: 0, cas: 0, bom: 0 });
+  // (shared out by itself: to the armies at the front by their divisions, those attacking half as much again; at peace to
+  // the armies on a border)
+  function airShareOut(by = unitArmies()) {
+    const L = plans.armies.map((r) => { const n = by.get(r.id)?.length || 0, sky = armySky(r, by.get(r.id)).length > 0; return [r, n * (sky ? (r.attack ? 1.5 : 1) : player.wars.size ? 0 : r.front ? 1 : 0)]; }), sum = L.reduce((a, x) => a + x[1], 0);
+    for (const id of AIR_IDS) { const n = Math.floor(lineStock(player, id)); let left = n; L.forEach(([r, w]) => { const v = sum > 0 ? Math.min(left, Math.round((n * w) / sum)) : 0; airOf(r)[id] = v; left -= v; }); }
+  }
+  function airGroups(c, fronts, reach) {
+    const P = { fig: airKind(c, "fig"), cas: airKind(c, "cas"), bom: airKind(c, "bom") }, tot = P.fig.n + P.cas.n + P.bom.n; c._airP = P; c._airWant = -1;
+    if (tot < 1 || !c.wars.size) return [];
+    if (c === player) {
+      const by = unitArmies(); if (c.airAuto !== false) airShareOut(by);
+      const sum = { fig: 0, cas: 0, bom: 0 }; for (const r of plans.armies) for (const id of AIR_IDS) sum[id] += airOf(r)[id];
+      const f = Object.fromEntries(AIR_IDS.map((id) => [id, sum[id] > 0 ? Math.min(1, P[id].n / sum[id]) : 0])), out = [];
+      for (const r of plans.armies) {
+        const a = airOf(r); if (!(a.fig + a.cas + a.bom)) continue;
+        const sky = armySky(r, by.get(r.id)), main = sky.length ? sky.reduce((x, y) => (y[1] > x[1] ? y : x))[0] : 0;
+        if (main && r.airQ && r.airQ !== main) r.airR = Math.min(r.airR ?? 1, 0.6);        // (moved to another zone: a few days to settle)
+        if (main) r.airQ = main;
+        for (const [q, w, cell, pts] of sky) out.push({ k: c.k, q, cell, pts, fig: a.fig * f.fig * w, cas: a.cas * f.cas * w, bom: a.bom * f.bom * w, rdy: r.airR ?? 1, r });
+      }
+      if (out.length || c.airAuto === false || plans.armies.length) return out;              // (no army at all: over its fronts, as the AI's)
+    }
+    // (the AI: its own fronts by their troops, an ally's against a common enemy a third as much; only what its aircraft reach)
+    const by = new Map();
+    for (const f of fronts) {
+      const own = f.a === c.k; if (!own && !(c.wars.has(f.b) && navFriend(c.k, f.a))) continue;
+      const w = f.w * (own ? 1 : 0.35), e = by.get(f.q); if (e) { e.w += w; if (f.atk && own) e.atk = true; if (own && !e.own) { e.cell = f.cell; e.pts = f.pts; e.own = true; } } else by.set(f.q, { q: f.q, w, cell: f.cell, pts: f.pts, atk: f.atk && own, own });
+    }
+    let L = [...by.values()].sort((a, b) => b.w - a.w); if (!L.length) return [];
+    for (const e of L) { e.d = reach(c.k, stateOf[e.cell]); if (e.own && c._airWant < 0 && airEff(e.d, P.fig.r) < 0.6) c._airWant = e.cell; }
+    L = L.filter((e) => e.d < Math.max(P.fig.r, P.cas.r, P.bom.r)).slice(0, Math.max(1, Math.min(10, Math.ceil(tot / 50)))); if (!L.length) return [];
+    const share = (id, g) => { const V = L.map((e) => (e.d < P[id].r ? e.w * g(e) : 0)), s = V.reduce((a, v) => a + v, 0); return V.map((v) => (s > 0 ? (P[id].n * v) / s : 0)); };
+    const F = share("fig", () => 1), G = share("cas", (e) => (e.atk ? 2 : 1)), B = share("bom", (e) => (e.atk ? 2 : 1));
+    return L.map((e, n) => ({ k: c.k, q: e.q, cell: e.cell, pts: e.pts, fig: F[n], cas: G[n], bom: B[n], rdy: 1 }));
+  }
+  // The day's flights: groups made, based, put into the zones. (Also at the start and after loading, without its losses.)
+  function airPlan() {
+    airZ = AZ.map(() => null); airPairs.clear(); airDrags.clear(); airDivs.clear();
+    for (const c of C) if (c) { c._airG = []; c.airGround = 0; }
+    if (airOff) return;
+    for (const [k, a] of armies) for (const u of a.units) if (!u.dying && !u.sea) { const q = azOf[u.cell]; if (q) airDivs.set(q * 256 + k, (airDivs.get(q * 256 + k) || 0) + (a.w || 1)); }
+    // (each country's bases, and those of its friends it may use once their own aircraft are in)
+    const bases = new Map(), free = new Float64Array(STATES.length + 1);
+    for (let st = 1; st <= STATES.length; st++) if (stAir[st] && stateOwner[st]) { free[st] = stAir[st] * AIR_PER; const l = bases.get(stateOwner[st]); if (l) l.push(st); else bases.set(stateOwner[st], [st]); }
+    const usable = new Map(), useOf = (k) => { let l = usable.get(k); if (!l) { l = [...(bases.get(k) || [])]; for (const [o, s] of bases) if (o !== k && navFriend(k, o)) l.push(...s); usable.set(k, l); } return l; };
+    const reach = (k, fs) => { let d = 1e9; if (fs) for (const st of useOf(k)) d = Math.min(d, airDist(st, fs)); return d; };
+    const fronts = airFronts(), all = [];
+    for (let k = 1; k < C.length; k++) if (C[k].alive && C[k].wars.size) { const G = airGroups(C[k], fronts, reach); C[k]._airG = G; all.push(...G); }
+    for (const g of all) { g.f = { fig: 0, cas: 0, bom: 0 }; g.e = { fig: 0, cas: 0, bom: 0 }; g.base = 0; g.fs = stateOf[g.cell]; }
+    for (const ally of [false, true]) for (const g of all) {
+      const P = C[g.k]._airP, L = (ally ? useOf(g.k) : bases.get(g.k)) || []; if (!L.length || g.f.fig + g.f.cas + g.f.bom >= g.fig + g.cas + g.bom - 0.5) continue;
+      const near = L.filter((st) => free[st] > 0).map((st) => [airDist(st, g.fs), st]).sort((a, b) => a[0] - b[0]);
+      for (const id of AIR_IDS) for (const [d, st] of near) {
+        const left = g[id] - g.f[id]; if (left < 0.5) break;
+        const ef = airEff(d, P[id].r); if (ef <= 0.02) break;
+        const n = Math.min(left, free[st]); if (n <= 0) continue;
+        free[st] -= n; g.f[id] += n; g.e[id] += n * ef; if (!g.base) g.base = st;
+      }
+    }
+    for (const g of all) {
+      const c = C[g.k], P = c._airP, a = techFx(c).air * g.rdy; c.airGround += g.fig + g.cas + g.bom - g.f.fig - g.f.cas - g.f.bom;
+      if (g.f.fig + g.f.cas + g.f.bom < 0.5) continue;
+      const Z = (airZ[g.q] ||= []); let e = Z.find((x) => x.k === g.k); if (!e) Z.push((e = { k: g.k, cell: g.cell, base: g.base, nf: 0, nc: 0, nb: 0, F: 0, G: 0 }));
+      e.nf += g.f.fig; e.nc += g.f.cas; e.nb += g.f.bom; e.F += g.e.fig * P.fig.s * a; e.G += (g.e.cas * P.cas.s + 0.6 * g.e.bom * P.bom.s) * a;
+    }
+  }
+  // ---- what it does to the battles
+  // Over zone q, b attacking a: { s: b's superiority (-1 to 1), atk, def: the multipliers of the two sides' strength }, or null.
+  function airPair(q, b, a) {
+    const Z = airZ[q]; if (!Z) return null;
+    const key = q * 65536 + b * 256 + a; let p = airPairs.get(key); if (p !== undefined) return p;
+    let A = 0, B = 0, ga = 0, gb = 0, da = airDivs.get(q * 256 + a) || 0, db = airDivs.get(q * 256 + b) || 0;
+    for (const e of Z) {
+      if (e.k === b || (e.k !== a && navFriend(e.k, b) && C[e.k].wars.has(a))) { B += e.F; gb += e.G; }
+      else if (e.k === a || (navFriend(e.k, a) && C[e.k].wars.has(b))) { A += e.F; ga += e.G; }
+    }
+    if (A + B + ga + gb < 1) p = null;
+    else {
+      const s = A + B > 0 ? ((B - A) / (A + B)) * Math.min(1, (A + B) / AZ[q].need) : 0;
+      const cas = (g, foes, sky) => AIR_FX.cas * Math.min(1, g / (AIR_FX.casDiv * Math.max(1, foes))) * (1 - 0.7 * Math.max(0, -sky));
+      const cb = cas(gb, da, s), ca = cas(ga, db, -s);
+      p = { s, cb, ca, atk: (1 - AIR_FX.def * Math.max(0, -s)) * (1 + cb), def: (1 - AIR_FX.def * Math.max(0, s)) * (1 + ca) };
+    }
+    airPairs.set(key, p); return p;
+  }
+  // (zone q's sky for country k: its own side's and its enemies' fighters; s from -1, the enemy's, to 1, its own)
+  function airSky(q, k) {
+    const Z = airZ[q]; if (!Z) return null;
+    const key = q * 256 + k; let p = airDrags.get(key); if (p !== undefined) return p;
+    let own = 0, foe = 0, n = 0, m = 0; for (const e of Z) { if (C[k].wars.has(e.k)) { foe += e.F; m += e.nf + e.nc + e.nb; } else if (navFriend(e.k, k)) { own += e.F; n += e.nf + e.nc + e.nb; } }
+    p = n + m < 1 ? null : { own, foe, n, m, s: own + foe > 0 ? ((own - foe) / (own + foe)) * Math.min(1, (own + foe) / AZ[q].need) : 0 };
+    airDrags.set(key, p); return p;
+  }
+  const airMarch = (u) => { const q = azOf[u.cell]; if (!q || !airZ[q] || !C[u.k].wars.size) return 1; const p = airSky(q, u.k); return p && p.s < 0 ? 1 + AIR_FX.spd * p.s : 1; };
+  // ---- the day: yesterday's flights' losses, then today's flights
+  function airLose(c, id, n, by) {
+    const S = c.stock[id], t = lineStock(c, id); if (!(n > 0) || !(t > 0)) return 0; n = Math.min(n, t); const f = 1 - n / t; for (let k = 0; k < S.length; k++) S[k] *= f;
+    (c.airL ||= { fig: 0, cas: 0, bom: 0 })[id] += n; c._airDay += n; return n;
+  }
+  function airBattles() {
+    for (const c of C) if (c) { c._airDay = 0; c._airHit = 0; }
+    for (let q = 1; q < airZ.length; q++) {
+      const Z = airZ[q]; if (!Z) continue;
+      const hits = [];
+      for (const e of Z) {
+        const c = C[e.k]; if (!c.alive || !c.stock) continue;
+        const n = e.nf + e.nc + e.nb; let foe = 0, own = 0, mates = 0, guns = 0;
+        for (const x of Z) { if (c.wars.has(x.k)) foe += x.F; else if (x.k === e.k || navFriend(x.k, e.k)) { own += x.F; mates += x.nf + x.nc + x.nb; } }
+        for (const w of c.wars) guns += airDivs.get(q * 256 + w) || 0;
+        const ql = Math.max(0.5, c._airP?.fig.s || 1) * techFx(c).air;
+        let shot = 0;
+        if (foe > 0 && n > 0) {
+          // (their fighters' work of the day, shared out over our side's aircraft there; our fighters keep them off the rest)
+          const cover = Math.min(1, own / foe), k = Math.min(0.05 * n, (AIR_FX.hit * foe * n) / Math.max(1, mates) / ql), wf = e.nf, wc = e.nc * 1.6 * (1 - 0.6 * cover), wb = e.nb * 1.3 * (1 - 0.6 * cover), w = wf + wc + wb || 1;
+          for (const [id, v] of [["fig", wf], ["cas", wc], ["bom", wb]]) shot += airLose(c, id, (k * v) / w);
+          for (const x of Z) if (c.wars.has(x.k)) hits.push([x.k, (shot * x.F) / foe]);
+        }
+        const fk = guns > 0 ? AIR_FX.flak * Math.min(1, guns / 5) : 0;
+        airLose(c, "fig", e.nf * AIR_FX.crash); airLose(c, "cas", e.nc * (AIR_FX.crash + fk)); airLose(c, "bom", e.nb * (AIR_FX.crash + fk * 0.6));
+      }
+      for (const [k, v] of hits) { C[k].airK = (C[k].airK || 0) + v; C[k]._airHit += v; }
+    }
+    for (const c of C) if (c) { c.airD = 0.85 * (c.airD || 0) + 0.15 * c._airDay; c.airH = 0.85 * (c.airH || 0) + 0.15 * c._airHit; }      // (a week's mean a day)
+  }
+  function airDaily() {
+    if (airOff) return;
+    airBattles();
+    if (player) for (const r of plans.armies) if (r.airR != null && r.airR < 1) r.airR = Math.min(1, r.airR + 0.2);
+    airPlan();
+  }
+  // The AI's next air base: where its aircraft are short of room, or too far from the front that matters most.
+  function aiAirState(c) {
+    if (airOff || c.cq.filter((q) => q.type === "air").length >= 2) return 0;
+    const n = airPlanes(c), want = c._airWant ?? -1; if (n < 20 && !(c.lines?.fig > 0)) return 0;
+    const cap = airCap(c), full = cap < n * 1.1 || c.airGround > n * 0.1; if (!full && !(want >= 0 && c.wars.size)) return 0;
+    const at = want >= 0 ? stateOf[want] : c.capCell >= 0 ? stateOf[c.capCell] : 0; if (!at) return 0;
+    let best = 0, bv = Infinity;
+    for (let st = 1; st <= STATES.length; st++) {
+      if (stateOwner[st] !== c.k || airRoom(c, st) <= AIR_MAX - 6 || (want >= 0 && c.wars.size && stNb[st].some((t) => c.wars.has(stateOwner[t])))) continue;
+      const v = airDist(st, at) + 40 * stAir[st]; if (v < bv) { bv = v; best = st; }
+    }
+    return best;
+  }
+  // (a save from before the aircraft: every country what it would have by then, the technologies of the years gone by, HOI4's bases)
+  function airOldSave() {
+    const yr = curYear(); stAir.set(stAir0);
+    for (const c of C.slice(1)) {
+      c.airL = null; c.airK = c.airD = c.airH = 0; c.airAuto = true; if (!c.alive || !c.stock) continue;
+      const late = researchBase(c) >= 4 ? 1 : researchBase(c) === 3 ? 2 : 4; for (const t of TECHS) if (t.tab === "air" && t.year <= yr - late) c.tech.add(t.id);
+      for (const id of startTech(c).got) if (TECH.get(id).tab === "air") c.tech.add(id);
+      recomputeTech(c);
+      for (const id of AIR_IDS) { const b = bestModel(c, id); c.stock[id] = LINE[id].models.map(() => 0); c.lineM[id] = b; c.lineE[id] = 1; c.lines[id] = 0; }
+      airStart(c); for (const id of AIR_IDS) { const b = bestModel(c, id), n = milOf(c) >= 4 ? Math.round(airNeed(c, id) * 0.6 - lineStock(c, id)) : 0; if (b >= 0 && n > 0) c.stock[id][b] += n; }      // (what it had at the start, and no fewer than its army needs)
+      airBasesStart(c);
+    }
   }
 
   // ================================================================ division templates (as HOI4's division designer)
@@ -7595,6 +8001,7 @@
   // (each country's templates, and the next to join from training)
   for (const c of C.slice(1)) { c.tpls ||= defaultTpls(); c.tplNext ??= c.tpls.length; c.spawnTpl ||= []; indexTpls(c); }
   for (const c of C.slice(1)) initLines(c);
+  for (const c of C.slice(1)) airBasesStart(c);
 
   // ================================================================ events (history)
   const regionCache = new Map();
@@ -8802,11 +9209,12 @@
     if (e.code === "Space") { e.preventDefault(); setSpeed(speed ? 0 : lastSpeed); }
     if (/^Digit[1-5]$/.test(e.code)) setSpeed(Number(e.code.slice(5)));
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const PANELKEYS = { KeyQ: "diplomacy", KeyE: "production", KeyU: "navy", KeyR: "news", KeyT: "game" };
+    const PANELKEYS = { KeyQ: "diplomacy", KeyE: "production", KeyU: "navy", KeyI: "air", KeyR: "news", KeyT: "game" };
     if (PANELKEYS[e.code]) togglePanel(PANELKEYS[e.code]);
     if (e.code === "KeyY") toggleResearch();
     if (splitState && (e.code === "Enter" || e.code === "NumpadEnter")) { e.preventDefault(); sendSplit(); return; }
     if (splitState && e.code === "Escape") { e.preventDefault(); closeSplit(); return; }
+    if (airPop && e.code === "Escape") { e.preventDefault(); closeAirPop(); return; }
     if (tool?.type === "invade" && (e.code === "Enter" || e.code === "NumpadEnter")) { e.preventDefault(); startInvasions(); return; }
     if (tool?.type === "invade" && e.code === "Backspace" && tool.pts.length) { e.preventDefault(); tool.pts.pop(); invHint(); map.triggerRepaint(); return; }
     if (e.code === "Escape" && !el("divd").hidden) { closeDesigner(); return; }
@@ -9303,16 +9711,29 @@
     const lowSup = [];
     if (player?.alive) for (const [b, fr] of activeFronts()) { const v = frontSup(fr, player.k), key = `sup:${b}`; if (v >= 0.7) alertSeen.delete(key); else if (v < 0.5 && !alertSeen.has(key)) lowSup.push({ b, fr, v: Math.round(100 * v), key }); }
     const founds = player?.alive ? readyForms(player) : [];
-    const sig = founds.join() + "|" + player?.ideo + "|" + list.map(([c, p]) => `${c.k}:${Math.max(0, Math.ceil((p.ready - hours) / 24))}`).join(",") + `|r${canTech ? idle : 0}|f${facs}|` + opens.map((o) => o.key + o.km).join(",") + "|m" + ups.map((l) => l.id + bestModel(player, l.id)).join(",") + "|d" + cards.map((x) => x.id).join(",") + ":" + dipCards.length + "|s" + lowSup.map((x) => x.b + ":" + Math.round(x.v / 10)).join(",");
+    // (aircraft that do not fly though there is a war: in no army, or with no room at a base that reaches the front)
+    let airIdle = 0, airNo = 0;
+    if (player?.alive && player.wars.size && !airOff) {
+      const n = airPlanes(player); if (player.airAuto === false && plans.armies.length) airIdle = AIR_IDS.reduce((t, id) => t + airFree(id), 0); airNo = player.airGround || 0;
+      if (airIdle < Math.max(30, n * 0.2)) { airIdle = 0; alertSeen.delete("airIdle"); } else if (alertSeen.has("airIdle")) airIdle = 0;
+      if (airNo < Math.max(30, n * 0.2)) { airNo = 0; alertSeen.delete("airNo"); } else if (alertSeen.has("airNo")) airNo = 0;
+    }
+    const sig = founds.join() + "|" + player?.ideo + "|" + list.map(([c, p]) => `${c.k}:${Math.max(0, Math.ceil((p.ready - hours) / 24))}`).join(",") + `|r${canTech ? idle : 0}|f${facs}|` + opens.map((o) => o.key + o.km).join(",") + "|m" + ups.map((l) => l.id + bestModel(player, l.id)).join(",") + "|d" + cards.map((x) => x.id).join(",") + ":" + dipCards.length + "|s" + lowSup.map((x) => x.b + ":" + Math.round(x.v / 10)).join(",") + `|a${Math.round(airIdle / 20)}:${Math.round(airNo / 20)}`;
     if (box.dataset.sig === sig) return;
     box.dataset.sig = sig; box.innerHTML = "";
-    document.body.classList.toggle("has-alerts", list.length > 0 || !!canTech || facs > 0 || opens.length > 0 || ups.length > 0 || cards.length > 0 || lowSup.length > 0 || founds.length > 0);
+    document.body.classList.toggle("has-alerts", list.length > 0 || !!canTech || facs > 0 || opens.length > 0 || ups.length > 0 || cards.length > 0 || lowSup.length > 0 || founds.length > 0 || airIdle > 0 || airNo > 0);
     for (const id of founds) {
       const b = document.createElement("button"); b.className = "info"; b.title = "Diplomasi panelini aç";
       b.innerHTML = `<svg class="ic"><use href="#i-diplo"/></svg><span class="flag"></span><span><b></b><small>Gereken bütün şehirler sizin</small></span>`;
       formFlagEl(b.querySelector(".flag"), id, player.ideo); b.querySelector("b").textContent = `Kurabilirsiniz: ${formName(id, player.ideo)}`;
       b.addEventListener("click", () => { openPanel("diplomacy", player); el("sideBody").querySelector(".formsec")?.scrollIntoView({ block: "start" }); });
       box.append(b);
+    }
+    for (const [n, key, head, text] of [[airIdle, "airIdle", "uçak hiçbir orduda değil", "Hava panelinden ordulara dağıtın ya da «Otomatik»i açın"], [airNo, "airNo", "uçak kalkamıyor", "Cepheye yetişen hava üssünde yer yok: cepheye yakın bir eyalete üs kurun"]]) {
+      if (n < 1) continue;
+      const b = document.createElement("button"); b.className = "info"; b.title = "Hava panelini aç (I)"; b.innerHTML = `<svg class="ic"><use href="#i-air"/></svg><span><b></b><small></small></span>`;
+      b.querySelector("b").textContent = `${airN(n)} ${head}`; b.querySelector("small").textContent = text;
+      b.addEventListener("click", () => { alertSeen.add(key); openPanel("air"); renderAlerts(); }); box.append(b);
     }
     for (const x of lowSup) {
       const c = C[x.b], b = document.createElement("button");
@@ -9427,6 +9848,7 @@
     const p = el("side").dataset.p;
     if (p === "production" && !el("side").hidden) refreshProduction();
     if (p === "navy" && !el("side").hidden) refreshNavy();
+    if (p === "air" && !el("side").hidden) refreshAir();
     if (p === "diplomacy" && !el("side").hidden && panelCountry) refreshDiplomacy();
   }
   // Hover cards for the top bar: what stands behind each number (kept up to date while shown); a click on a
@@ -9470,11 +9892,12 @@
     for (const b of el("menu").children) b.setAttribute("aria-pressed", String(b.dataset.p === p));
     body.innerHTML = ""; side.classList.remove("wide");
     if (p !== "production") setBuildMode(false);
-    const title = { diplomacy: ["diplo", "Diplomasi"], production: ["prod", "Üretim"], navy: ["navy", "Donanma"], news: ["news", "Haberler"], game: ["game", "Oyun"] }[p];
+    const title = { diplomacy: ["diplo", "Diplomasi"], production: ["prod", "Üretim"], navy: ["navy", "Donanma"], air: ["air", "Hava kuvvetleri"], news: ["news", "Haberler"], game: ["game", "Oyun"] }[p];
     el("sideTitle").innerHTML = `<svg class="ic"><use href="#i-${title[0]}"/></svg>${title[1]}`;
     if (p === "diplomacy") { panelCountry = country || panelCountry || player; buildDiplomacy(); }
     if (p === "production") buildProduction();
     if (p === "navy") buildNavy();
+    if (p === "air") buildAir();
     if (p === "news") buildNews();
     if (p === "game") buildGameMenu();
   }
@@ -9856,12 +10279,13 @@
   }
 
   // ---- the buildings' looks and words (icons: the building in the panel's ink, its colour in the details)
-  const BUILD_ORDER = ["civ", "mil", "infra", "fort", "naval", "dock", "hub", "rail"];
+  const BUILD_ORDER = ["civ", "mil", "infra", "fort", "air", "naval", "dock", "hub", "rail"];
   const BUILD_UI = {
     civ: { ac: "#E3C66A", where: "Her eyalete · yapı alanı", what: "İnşaat yapar ve halkın tüketim mallarını karşılar. Ne kadar çok sivil fabrikanız varsa o kadar çok proje aynı anda yürür." },
     mil: { ac: "#A5BC74", where: "Her eyalete · yapı alanı", what: "Ordunun ekipmanını üretir: tüfek, top, tanksavar, tank, kamyon. Üretim sekmesinden hatlara dağıtılır." },
     infra: { ac: "#C9BFA2", where: "Her eyalete · en çok 5 seviye", what: "Yollar ve köprüler: o eyaletteki inşaatı her seviyede %20 hızlandırır." },
     fort: { ac: "#B9B7AF", where: "Her eyalete · en çok 5 seviye", what: "Eyaletteki toprağa karadan saldıranın da denizden çıkarma yapanın da gücünü her seviyede %10 azaltır (5. seviyede yarı yarıya). Birkaç yönden saldırılırsa (çıkıntı, kuşatma) daha az sayılır; saldıranın topçusu ve istihkamı etkisini azaltır. Savaştıkça hasar görür, sessiz kalınca onarılır. Eyaleti kim tutarsa kale onundur. Her seviye bir öncekinden pahalıdır." },
+    air: { ac: "#8FC0C4", where: "Her eyalete · en çok 10 seviye", what: `Uçaklar buradan kalkar: bir seviye ${AIR_PER} uçak alır. Cepheye yakın kurun: üs, uçağın menzilinin yarısından uzaktaysa etkisi azalır, menzil dışındaki cepheye uçulamaz. Müttefikleriniz de kullanabilir.` },
     naval: { ac: "#8DB7D6", where: "Yalnızca kıyı eyaletlerine · bir kez", what: "Liman: çıkarma ve deniz nakli buradan yapılır, donanma burada demirler ve onarılır, çevresindeki tümenleri besler." },
     dock: { ac: "#7FB0D4", where: "Yalnızca kıyı eyaletlerine · yapı alanı", what: "Gemi yapar (Donanma paneli, U). Bir gemide en çok 10 tersane çalışır; tersane arttıkça aynı anda daha çok gemi yapılır." },
     hub: { ac: "#E0A35A", where: "Her eyalete · bir kez", what: "Çevresindeki ~350 km'deki tümenleri tam güçle besler. Demiryoluyla başkente ya da bir deniz üssüne bağlıysa çalışır." },
@@ -9872,6 +10296,7 @@
     mil: '<path d="M2 29h28v1.6H2z"/><path d="M3 29V15l6-4.2v4.2l6-4.2v4.2l6-4.2V29z"/><path d="M22.5 29V5.5h4.5V29z"/><path class="a" d="M6 27v-5.5l2-3 2 3V27zM11.5 27v-5.5l2-3 2 3V27zM17 27v-5.5l2-3 2 3V27z"/>',
     infra: '<path d="M10 30L14.2 2h3.6L22 30z"/><path class="d" d="M15.4 5h1.2v3h-1.2zM15.2 11h1.6v3.6h-1.6zM15 18h2v4.2h-2zM14.8 25.5h2.4v4.5h-2.4z"/><path class="b" d="M4 30L11 6h1.3L6.2 30zM28 30L21 6h-1.3l6.1 24z"/>',
     fort: '<path d="M2 28.4h28V30H2z"/><path d="M4.5 28.4V15.2a4.6 4.6 0 0 1 4.6-4.6h13.8a4.6 4.6 0 0 1 4.6 4.6v13.2z"/><path class="b" d="M4.5 15.2a4.6 4.6 0 0 1 4.6-4.6h13.8a4.6 4.6 0 0 1 4.6 4.6v1.2H4.5z" opacity=".35"/><path class="d" d="M16.4 18.6h11.1v2.6H16.4z"/>',      // (the fort as on the map: HOI4's icon, a block with its gun slit)
+    air: '<path d="M2 28.4h28V30H2z"/><path d="M3.5 28.4V19a7.5 7.5 0 0 1 15 0v9.4z"/><path class="d" d="M6.5 28.4V20a4.5 4.5 0 0 1 9 0v8.4z"/><path d="M22.8 28.4V15h3.4v13.4z"/><path class="a" d="M21 9.5h7V15h-7z"/><path class="b" d="M20.4 8h8.2v1.5h-8.2z"/><path class="b" d="M11 1.6c.5 0 .8.7.8 1.6v1.3l4.4 2v1.2l-4.4-.8v1.7l1.4.8v.8L11 9.800l-2.200.4v-.8l1.400-.8V6.900l-4.400.8V6.500l4.400-2V3.200c0-.9.300-1.600.800-1.600z"/>',
     naval: '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="6" r="2.8"/><path d="M16 9v19.5M10.5 13.5h11M6 19.5c0 5.6 4.5 9 10 9s10-3.4 10-9"/></g><path class="b" d="M3 19.5l3-3.6 3 3.6zM23 19.5l3-3.6 3 3.6z"/>',
     dock: '<path d="M6.5 23V4.5H9V23z"/><path d="M6.5 4.5h19V7h-19z"/><path class="b" d="M21.6 7h1.1v8.5h-1.1z"/><path class="b" d="M20 15.5h4.3v1.6H20z"/><path d="M3 23h26l-3.2 5.5H6.2z"/><path d="M13 23v-3.2h5.5V23zM20 23v-2h2.5v2z"/><path class="b" d="M1.5 29.6h29v1.4h-29z" opacity=".8"/>',
     hub: '<path d="M2.5 29V13.5L16 6l13.5 7.5V29z"/><path class="d" d="M10 29v-9.5h12V29z"/><path class="a" d="M11.2 25.6h4.4v3.4h-4.4zM16.4 25.6h4.4v3.4h-4.4zM13.8 21.6h4.4v3.4h-4.4z"/><path class="a" d="M14.6 10.6h2.8v1.4h-2.8z"/>',
@@ -9909,7 +10334,7 @@
     const tab = el("ptab");
     if (prodTab === "build") {
       tab.innerHTML = `<p class="note">Bir yapı seçin, sonra haritada eyaletlerinize tıklayın (Shift+tık: 5 tane).</p>
-        <details class="help"><summary>İnşaat nasıl işler?</summary><p>Her projede en fazla ${CIV_PER_PROJECT} sivil fabrika çalışır, her biri günde ${CP_PER_CIV} inşaat puanı verir; eyaletin altyapısı hızı seviye başına %20 artırır. Fabrikalar eyaletin yapı alanına sığmalı. Çıkarma ve deniz nakli yalnızca deniz üssü olan kıyılardan yapılır; denize kıyısı olan bir eyalete deniz üssü bir kez kurulur. Tümenler başkentten, deniz üslerinden ve ikmal merkezlerinden ~350 km'ye kadar tam güçle beslenir. Başlangıçta tek ikmal merkezi başkenttir; demiryolunu siz döşersiniz: Demiryolu seçiliyken ağınızdaki bir eyalete tıklayıp başlangıcı seçin (seçmezseniz en yakın demiryolundan başlar), sonra gideceği eyalete tıklayın; hat arazinin şekline göre çizilir ve geçtiği eyaletler sırayla inşa edilir. Kale bir eyalete 5 seviyeye kadar kurulur: her seviye o eyalette karadan saldıranın ve denizden çıkarma yapanın gücünü %10 azaltır; birkaç yönden saldırı, topçu ve istihkam bunu azaltır, savaşta hasar görür ve sonra onarılır. Bir ikmal merkezi ancak demiryoluyla başkente ya da bir deniz üssüne bağlıysa çalışır. İkisini de işgal ettiğiniz eyaletlere kurabilirsiniz; ele geçirilen merkez 14 gün onarımdan sonra çalışır.</p></details>
+        <details class="help"><summary>İnşaat nasıl işler?</summary><p>Her projede en fazla ${CIV_PER_PROJECT} sivil fabrika çalışır, her biri günde ${CP_PER_CIV} inşaat puanı verir; eyaletin altyapısı hızı seviye başına %20 artırır. Fabrikalar eyaletin yapı alanına sığmalı. Çıkarma ve deniz nakli yalnızca deniz üssü olan kıyılardan yapılır; denize kıyısı olan bir eyalete deniz üssü bir kez kurulur. Uçaklar hava üslerinden kalkar (bir seviye 200 uçak, eyalete en çok 10 seviye). Tümenler başkentten, deniz üslerinden ve ikmal merkezlerinden ~350 km'ye kadar tam güçle beslenir. Başlangıçta tek ikmal merkezi başkenttir; demiryolunu siz döşersiniz: Demiryolu seçiliyken ağınızdaki bir eyalete tıklayıp başlangıcı seçin (seçmezseniz en yakın demiryolundan başlar), sonra gideceği eyalete tıklayın; hat arazinin şekline göre çizilir ve geçtiği eyaletler sırayla inşa edilir. Kale bir eyalete 5 seviyeye kadar kurulur: her seviye o eyalette karadan saldıranın ve denizden çıkarma yapanın gücünü %10 azaltır; birkaç yönden saldırı, topçu ve istihkam bunu azaltır, savaşta hasar görür ve sonra onarılır. Bir ikmal merkezi ancak demiryoluyla başkente ya da bir deniz üssüne bağlıysa çalışır. İkisini de işgal ettiğiniz eyaletlere kurabilirsiniz; ele geçirilen merkez 14 gün onarımdan sonra çalışır.</p></details>
         <div class="bld" id="bld">${BUILD_ORDER.map((t) => `<button data-b="${t}" style="--ac: ${BUILD_UI[t].ac}"><span class="bi">${bldIcon(t)}</span><span class="bt"><b>${BUILD_NAME[t]}</b><small>${BUILD_UI[t].where}</small></span><em>${bldCost(t)}</em></button>`).join("")}</div>
         <div class="bldi" id="bldi"></div>
         <div class="stats two">
@@ -9925,7 +10350,7 @@
     } else if (prodTab === "prod") {
       tab.innerHTML = `<div class="pdist" id="pdist"><div class="pdh"><b id="pF"></b><span id="pFx"></span></div><div class="pbar" id="pbar"></div><div class="pleg" id="pleg"></div>
         <div class="pplan"><button class="btn gold" id="pPlan" title="Fabrikaları hatların eksiğine göre dağıtır: tümenlerin ve eğitimdeki tümenlerin ihtiyacı, kayıplar için %10 fazlasıyla; her eksik aşağı yukarı aynı günde kapanır. Fabrika alan hattın verimi bir süre düşer.">Eksiklere göre dağıt</button><button class="btn" id="pAuto" aria-pressed="false" title="Açıkken fabrikalar her hafta kendiliğinden eksiklere göre dağıtılır (verim düşmesin diye yalnız belirgin farklarda). Elle − / + yaparsanız kapanır.">Otomatik</button><small id="pPlanX"></small></div></div>
-        <details class="help"><summary>Üretim nasıl işler?</summary><p>Askerî fabrikalarınızı hatlara siz dağıtırsınız: − / + (Shift ile 5) ya da fabrika kutularına tıklayarak. Yeni yapılan ya da bir hattan çıkarılan fabrika boşta bekler, bir hatta verilene kadar üretmez. «Eksiklere göre dağıt» fabrikaları hatların eksiğine göre bölüştürür (tümenlerin ve eğitimdeki tümenlerin ihtiyacı, kayıplar için %10 fazlası); «Otomatik» açıkken bunu her hafta kendisi yapar. Araştırma yeni modeller açar: yeni modele geçen hattın verimi %40'a düşer, iki üç ayda toparlanır; bir hatta yeni eklenen fabrikalar da yarı verimle başlar. Üretilenler önce tümenlerin eksiğini kapatır, fazlası depoda bekler; tümenler önce en iyi modeli kullanır. Ne kadar ekipman gerektiği tümen şablonlarınızdaki taburlardan gelir (Tümenler sekmesi): topçu taburu 12 top, tanksavar taburu 12 tanksavar, tank taburu 50 tank, motorlu tabur 100 kamyon, sağlık bölüğü 50 sağlık seti ister. Savaşta tüfeğin modeli tümenlerin gücünü, taburların ekipmanı da kendi etkisini artırır; sağlık bölükleri yaralıların bir kısmını geri getirir. Ekipman kaybedilen askerle birlikte kaybolur. Sert askere alma yasaları üretimi düşürür (şimdi: <span id="pL"></span>).</p></details>
+        <details class="help"><summary>Üretim nasıl işler?</summary><p>Askerî fabrikalarınızı hatlara siz dağıtırsınız: − / + (Shift ile 5) ya da fabrika kutularına tıklayarak. Yeni yapılan ya da bir hattan çıkarılan fabrika boşta bekler, bir hatta verilene kadar üretmez. «Eksiklere göre dağıt» fabrikaları hatların eksiğine göre bölüştürür (tümenlerin ve eğitimdeki tümenlerin ihtiyacı, kayıplar için %10 fazlası); «Otomatik» açıkken bunu her hafta kendisi yapar. Araştırma yeni modeller açar: yeni modele geçen hattın verimi %40'a düşer, iki üç ayda toparlanır; bir hatta yeni eklenen fabrikalar da yarı verimle başlar. Üretilenler önce tümenlerin eksiğini kapatır, fazlası depoda bekler; tümenler önce en iyi modeli kullanır. Ne kadar ekipman gerektiği tümen şablonlarınızdaki taburlardan gelir (Tümenler sekmesi): topçu taburu 12 top, tanksavar taburu 12 tanksavar, tank taburu 50 tank, motorlu tabur 100 kamyon, sağlık bölüğü 50 sağlık seti ister. Savaşta tüfeğin modeli tümenlerin gücünü, taburların ekipmanı da kendi etkisini artırır; sağlık bölükleri yaralıların bir kısmını geri getirir. Uçaklar tümenlere değil ordulara verilir: önerilen sayı tümenlerinize ve fabrikalarınıza göredir. Ekipman kaybedilen askerle birlikte kaybolur. Sert askere alma yasaları üretimi düşürür (şimdi: <span id="pL"></span>).</p></details>
         <div class="plines" id="plines"></div>
         <div class="stats">
           <div class="stat"><small>Depoda</small><b id="pS"></b><em>tüfek</em></div>
@@ -9984,12 +10409,13 @@
   // The production lines: the factories' share-out (a bar), then a card a line: its picture and model, its efficiency,
   // what the divisions have of what they need (beyond that: the depot), the day's output, the factories (− / +), and
   // the newer model to move to. Drawn once, its numbers updated in place.
-  const LINE_COLOR = { inf: "#C9A75A", art: "#C8704F", at: "#86AE5C", tank: "#6F95BC", truck: "#A79A80", med: "#C9CFC4" };
+  const LINE_COLOR = { inf: "#C9A75A", art: "#C8704F", at: "#86AE5C", tank: "#6F95BC", truck: "#A79A80", med: "#C9CFC4", fig: "#62A7B5", cas: "#B58BC4", bom: "#8A84C9" };
   const num1 = (v) => (v >= 100 ? fmt.format(Math.round(v)) : v >= 10 ? v.toFixed(0) : v.toFixed(1).replace(".", ","));
   // (in the divisions: up to what they need; the rest in the depot)
   function lineHeld(c, id) {
     if (id === "inf") return { have: c.equipment, need: c.troops, depot: c.rifles };
     const need = lineNeed(c, id), all = lineStock(c, id);
+    if (AIR_IDS.includes(id)) return { have: all, need, depot: (c._airG || []).reduce((t, g) => t + (g.f?.[id] || 0), 0) };       // (aircraft: what one has of what the army would have it, and how many fly)
     return { have: Math.min(all, need), need, depot: Math.max(0, all - need) };
   }
   function buildLines() {
@@ -10012,8 +10438,8 @@
       const d = document.createElement("div"); d.className = "pline"; d.dataset.l = l.id; d.style.setProperty("--lc", LINE_COLOR[l.id]);
       d.innerHTML = `<div class="ppic"><img alt="" loading="lazy"><span></span></div>
         <div class="pmain"><div class="ptop"><b></b><em class="pst"></em><span class="peff" title="Üretim verimi: yeni modele geçen ya da yeni fabrika alan hat düşük verimle başlar, yavaşça toparlanır"><small>Verim</small><span class="pe"><i></i></span><b></b></span></div>
-          <div class="prow"><small>Tümenlerde</small><div class="bar2"><i></i></div><b class="ph"></b></div>
-          <div class="pchips"><span><small>Depoda</small><b class="pd"></b></span><span><small>Haftada</small><b class="po"></b></span><span class="pneed"><small>Eksik</small><b class="pshort"></b></span></div>
+          <div class="prow"><small>${AIR_IDS.includes(l.id) ? "Elinizde" : "Tümenlerde"}</small><div class="bar2"><i></i></div><b class="ph"></b></div>
+          <div class="pchips"><span><small>${AIR_IDS.includes(l.id) ? "Görevde" : "Depoda"}</small><b class="pd"></b></span><span><small>Haftada</small><b class="po"></b></span><span class="pneed"><small>Eksik</small><b class="pshort"></b></span></div>
           <div class="ppips"></div>
           <div class="pmeta"></div><button class="btn gold pup" hidden></button></div>
         <div class="pfac"><button class="p">+</button><b class="n"></b><small>fabrika</small><button class="m" title="Fabrika çıkar (Shift: 5): boşta bekler">−</button></div>`;
@@ -10077,7 +10503,7 @@
       d.querySelector(".prow i").style.width = `${Math.round(cov * 100)}%`;
       setText(d.querySelector(".ph"), h.need > 0 ? `${fmt.format(Math.round(h.have))} / ${fmt.format(Math.round(h.need))}` : "—");
       const out = (id === "inf" ? rifleOutput(c) : lineOutput(c, id)) * prodMul(c);
-      const per = { inf: "asker başına 1 tüfek", art: "topçu taburu başına 12", at: "tanksavar taburu başına 12", tank: "tank taburu başına 50", truck: "motorlu tabur başına 100", med: "sağlık bölüğü başına 50" }[id];
+      const per = { inf: "asker başına 1 tüfek", art: "topçu taburu başına 12", at: "tanksavar taburu başına 12", tank: "tank taburu başına 50", truck: "motorlu tabur başına 100", med: "sağlık bölüğü başına 50", fig: "ordulara verilir, göğü tutar (Hava paneli, I)", cas: "ordulara verilir, tümenlere destek olur (Hava paneli, I)", bom: "ordulara verilir, cepheyi uzaktan bombalar (Hava paneli, I)" }[id];
       setHTML(d.querySelector(".pmeta"), open ? per[0].toLocaleUpperCase("tr") + per.slice(1) + "." : `${TECH.get(l.models[0].tech)?.name || "Araştırma"} araştırılınca açılır.`);
       // (the tag, the boxes, the factories)
       const short = Math.max(0, h.need - h.have), days = out > 0 ? Math.ceil(short / out) : Infinity, st = d.querySelector(".pst");
@@ -10286,7 +10712,7 @@
   function renderDvNums() {
     const box = el("dvNums"), c = player; if (!box || !c || !dv.draft) return;
     const saved = dv.id == null ? null : tplOf(c, dv.id), t = dv.try?.d || dv.draft, from = dv.try ? dv.draft : saved;
-    const kit = { pow: Object.fromEntries(LINE_IDS.map((l) => [l, LINE[l].models[Math.max(0, bestModel(c, l))].s])), cov: {} };
+    const kit = { pow: Object.fromEntries(LAND_IDS.map((l) => [l, LINE[l].models[Math.max(0, bestModel(c, l))].s])), cov: {} };
     const st = (x) => (x && x.cols.length ? tplStats(c, x, kit) : null), f = st(t), b = st(from);
     const same = !!from && JSON.stringify([t.cols, t.sup]) === JSON.stringify([from.cols, from.sup]);
     const head = dv.try ? dv.try.label : !saved ? "Yeni şablon" : same ? "Tümenin değerleri" : "Kayıtlı şablona göre";
@@ -10320,7 +10746,7 @@
     // the army's stocks against this design, were its divisions of it
     const a = unitsReady ? armies.get(c.k) : null, live = a ? a.units.filter((u) => !u.dying).length : 0, nDiv = saved && live ? ((tplUnits(c).get(dv.id) || 0) * c.divs) / live : 0;
     const s0 = saved && tplStats(null, saved).eq, now = { pow: {}, cov: {} };
-    for (const l of LINE_IDS) { const need = Math.max(f.eq[l] || 0, lineNeed(c, l) + nDiv * ((f.eq[l] || 0) - (s0?.[l] || 0))); now.cov[l] = need > 0 ? Math.min(1, lineStock(c, l) / need) : 1; now.pow[l] = linePower(c, l, need); }
+    for (const l of LAND_IDS) { const need = Math.max(f.eq[l] || 0, lineNeed(c, l) + nDiv * ((f.eq[l] || 0) - (s0?.[l] || 0))); now.cov[l] = need > 0 ? Math.min(1, lineStock(c, l) / need) : 1; now.pow[l] = linePower(c, l, need); }
     const g = tplStats(c, t, now), short = DV_LINES.filter(([l]) => f.eq[l] > 0 && now.cov[l] < 0.6);
     const row = (name, v, w, dir, show, cl = "", why = "") => `<dt${why ? ` title="${why}"` : ""}>${name}</dt>${diff(v, w, dir, show)}<dd class="${cl}">${show(v)}</dd>`;
     box.innerHTML = `<p class="dvh dvcmp${dv.try ? " try" : ""}">${head}</p>
@@ -10468,7 +10894,7 @@
   // Building: the type picked, then projects put in a state by clicking it on the map (Shift: five).
   let buildType = "civ";
   const buildDays = (c, st, type) => { const u = Math.min(CIV_PER_PROJECT, Math.max(1, freeCiv(c))); return Math.ceil(projectCost({ type, cost: type === "fort" ? fortNextCost(c, st) : 0 }) / (u * buildRate(c, st))); };
-  const roomFor = (c, st, type) => (type === "dock" ? (stCoast[st] && stHarb[st] >= 0 ? freeIn(c, st) : 0) : type === "infra" ? infraRoom(c, st) : type === "fort" ? fortRoom(c, st) : type === "naval" ? navalRoom(c, st) : type === "hub" ? hubRoom(c, st) : type === "rail" ? railRoom(c, st) : freeIn(c, st));
+  const roomFor = (c, st, type) => (type === "dock" ? (stCoast[st] && stHarb[st] >= 0 ? freeIn(c, st) : 0) : type === "infra" ? infraRoom(c, st) : type === "fort" ? fortRoom(c, st) : type === "air" ? airRoom(c, st) : type === "naval" ? navalRoom(c, st) : type === "hub" ? hubRoom(c, st) : type === "rail" ? railRoom(c, st) : freeIn(c, st));
   function queueBuild(st, n = 1) {
     const c = player, S = STATES[st - 1];
     if (!st || stateOwner[st] !== c.k) { toast("Yalnızca kendi eyaletlerinize inşa edebilirsiniz."); return false; }
@@ -10479,7 +10905,7 @@
       c.cq.push({ id: ++c.qid, type: buildType, cp: 0, st, ...(buildType === "fort" ? { cost: fortNextCost(c, st) } : {}) }); added++;
     }
     if (!added) {
-      toast(buildType === "dock" && !(stCoast[st] && stHarb[st] >= 0) ? `${S.name}: denize kıyısı yok, tersane kurulamaz.` : buildType === "infra" ? `${S.name}: altyapı en üst seviyede (5).` : buildType === "fort" ? `${S.name}: kale en üst seviyede (5, kuyruktakiler dahil).` : buildType === "naval" ? (stCoast[st] ? `${S.name}: ${stNaval[st] ? "zaten bir deniz üssü var" : "deniz üssü zaten kuyrukta"}.` : `${S.name}: denize kıyısı yok, deniz üssü kurulamaz.`)
+      toast(buildType === "dock" && !(stCoast[st] && stHarb[st] >= 0) ? `${S.name}: denize kıyısı yok, tersane kurulamaz.` : buildType === "infra" ? `${S.name}: altyapı en üst seviyede (5).` : buildType === "fort" ? `${S.name}: kale en üst seviyede (5, kuyruktakiler dahil).` : buildType === "air" ? `${S.name}: hava üssü en üst seviyede (${AIR_MAX}, kuyruktakiler dahil).` : buildType === "naval" ? (stCoast[st] ? `${S.name}: ${stNaval[st] ? "zaten bir deniz üssü var" : "deniz üssü zaten kuyrukta"}.` : `${S.name}: denize kıyısı yok, deniz üssü kurulamaz.`)
         : buildType === "hub" ? `${S.name}: ${stHub[st] ? "zaten bir ikmal merkezi var" : "ikmal merkezi zaten kuyrukta"}.` : buildType === "rail" ? `${S.name}: ${stRail[st] ? "zaten demiryolu var" : queuedIn(c, st, "rail") ? "demiryolu zaten kuyrukta" : "demiryolu yalnızca demiryolu olan (ya da kuyrukta bekleyen) bir eyaletin yanına ya da deniz üssü olan bir eyalete döşenir"}.`
         : `${S.name}: boş yapı alanı yok (${stBuilt[st]}/${stSlots(st)} dolu).`);
       return false;
@@ -10520,7 +10946,7 @@
       renderTplCards();
       const eqBox = el("dEq");
       if (eqBox && c.lines) {
-        if (!eqBox.childElementCount) for (const l of LINES) { const r = document.createElement("div"); r.className = "eqr"; r.dataset.l = l.id; r.style.setProperty("--lc", LINE_COLOR[l.id]); r.innerHTML = `<span></span><b></b><div class="bar2"><i></i></div>`; r.querySelector("span").textContent = l.name; eqBox.append(r); }
+        if (!eqBox.childElementCount) for (const l of LINES.filter((x) => LAND_ALL.includes(x.id))) { const r = document.createElement("div"); r.className = "eqr"; r.dataset.l = l.id; r.style.setProperty("--lc", LINE_COLOR[l.id]); r.innerHTML = `<span></span><b></b><div class="bar2"><i></i></div>`; r.querySelector("span").textContent = l.name; eqBox.append(r); }
         for (const r of eqBox.children) {
           const l = LINE[r.dataset.l], h = lineHeld(c, l.id), cov = h.need > 0 ? Math.min(1, h.have / h.need) : 0;
           const best = l.id === "inf" ? null : l.models.map((m, n) => [m, c.stock[l.id][n]]).filter(([, v]) => v >= 0.5).sort((x, y) => y[0].s - x[0].s)[0];
@@ -10560,7 +10986,7 @@
       box.append(d);
     });
   }
-  const KEYS = [["Boşluk", "Duraklat / devam"], ["1 – 5", "Oyun hızı"], ["Q E R T Y", "Diplomasi, Üretim, Haberler, Oyun"], ["Sol tık", "Tümen ya da ülke seç"],
+  const KEYS = [["Boşluk", "Duraklat / devam"], ["1 – 5", "Oyun hızı"], ["Q E Y U I R T", "Diplomasi, Üretim, Araştırma, Donanma, Hava, Haberler, Oyun"], ["Sol tık", "Tümen ya da ülke seç"],
     ["Sağ tık", "Seçili tümenlere emir: yürü ya da saldır"], ["Shift + sürükle", "Kutuyla tümen seç"], ["Z X C", "Cephe, taarruz, geri çekilme hattı"], ["V", "Deniz çıkarması"],
     ["Delete", "Ordunun emirlerini sil"], ["W A S D", "Haritayı kaydır"], ["Tekerlek", "Yakınlaştır"], ["1'in solu", "Komut paneli"], ["Esc", "Seçimi bırak ya da paneli kapat"]];
   const keysHtml = () => KEYS.map(([k, t]) => `<kbd>${k}</kbd><span>${t}</span>`).join("");
@@ -10660,7 +11086,7 @@
       if (!active.length) { const d = document.createElement("div"); d.className = "empty"; d.textContent = player.wars.size ? "Düşmanla ortak sınırınız yok. Müttefiklerinizin cephesine ordu gönderebilirsiniz: bir ordu seçip Cephe (Z) ile müttefikin düşmanla sınırına tıklayın." : "Barıştasınız. Bir ülkeye tıklayıp Diplomasi panelinden savaş ilan edebilirsiniz."; list.append(d); return; }
       for (const [b, al] of active) {
         const box = document.createElement("div"); box.className = "front"; box.dataset.b = b; if (al) box.dataset.ally = "1";
-        box.innerHTML = `<div class="t"><strong></strong><span class="sup"></span><span class="km"></span></div><div class="vs"><span class="mine"></span><span class="ratio"></span><span class="theirs"></span></div><div class="fa" hidden><button></button><small></small></div>`;
+        box.innerHTML = `<div class="t"><strong></strong><span class="sup"></span><span class="km"></span></div><div class="sky" hidden></div><div class="vs"><span class="mine"></span><span class="ratio"></span><span class="theirs"></span></div><div class="fa" hidden><button></button><small></small></div>`;
         box.querySelector("strong").textContent = C[b].name;
         box.querySelector(".fa button").addEventListener("click", (ev) => { ev.stopPropagation(); frontAttack(b); });
         box.title = "Tıklayın: cepheyi haritada göster";
@@ -10681,6 +11107,7 @@
       const sp = box.querySelector(".sup"), sv = Math.round(100 * frontSup(fr, player.k));
       setText(sp, `ikmal %${sv}`); sp.className = "sup" + (sv < 50 ? " low" : sv < 80 ? " mid" : "");
       sp.title = sv < 80 ? "Cephedeki tümenleriniz ikmal menzilinin dışında: savunma ve saldırı gücü ikmalle düşer. Cepheye yakın bir eyalete demiryolu ve ikmal merkezi kurun (Üretim › İnşaat)." : "Cephedeki tümenlerinizin ikmali yeterli.";
+      frontSkyBox(box, fr.cells, b);
       box.querySelector(".mine").textContent = fmt.format(Math.round(fr.troops));
       box.querySelector(".theirs").textContent = fmt.format(Math.round(en?.troops || 0));
       const ratio = (fr.troops * quality(player)) / Math.max((en?.troops || 0) * quality(C[b]), 1);
@@ -10700,12 +11127,19 @@
     box.querySelector(".km").textContent = `${fmt.format(Math.round(line))} km`;
     const sp = box.querySelector(".sup"); setText(sp, "müttefik cephesi"); sp.className = "sup";
     sp.title = `Ordularınız ${names ? `${names} sınırında` : "müttefikinizin sınırında"} ${C[b].name} ile karşı karşıya.`;
+    frontSkyBox(box, rs.flatMap((r) => r.cells), b);
     box.querySelector(".mine").textContent = fmt.format(Math.round(mine));
     box.querySelector(".theirs").textContent = fmt.format(Math.round(theirs));
     const ratio = (mine * quality(player)) / Math.max(theirs * quality(C[b]), 1), r = box.querySelector(".ratio");
     r.textContent = `${ratio.toFixed(1).replace(".", ",")}×`;
     r.style.color = ratio >= 1.2 ? "var(--green)" : ratio < 0.8 ? "#E07A6C" : "var(--muted)";
     frontButton(box, b);
+  }
+  // (the sky over a front, in a line of its own while aircraft fly there)
+  function frontSkyBox(box, cells, b) {
+    const s = frontSky(cells, b), d = box.querySelector(".sky"); d.hidden = s == null; if (s == null) return;
+    const [t, cls] = airWord(s); setText(d, `Gökyüzü: ${t.toLocaleLowerCase("tr")}`); d.className = "sky " + cls;
+    d.title = cls === "bad" ? "Düşman avcıları üstün: tümenleriniz bu cephede daha zayıf savaşır ve yavaş ilerler. Orduya avcı uçağı verin ya da daha çok üretin." : cls === "ok" ? "Avcılarınız üstün: düşman tümenleri bu cephede daha zayıf savaşır." : "İki tarafın avcıları birbirini dengeliyor.";
   }
   function frontButton(box, b) {
     {
@@ -10827,6 +11261,7 @@
     const us = byArmy.get(r ? r.id : 0) || NO_UNITS, n = [0, 0, 0]; let o = 0; for (const u of us) { n[unitKind(u)]++; o += u.org ?? 1; }
     const rows = KIND_NM.map((t, k) => [t, n[k]]).filter((x) => x[1]).map(([t, k]) => [t, fmt.format(k)]);
     if (us.length) rows.push(["Asker", short(us.length * menPerDiv())], ["Organizasyon", `%${Math.round((100 * o) / us.length)}`]);
+    if (r && airSum(r.air) >= 1) rows.push(["Uçak", AIR_IDS.filter((id) => r.air[id] >= 1).map((id) => `${airN(r.air[id])} ${AIR_SHORT[id]}`).join(" · ")], ["Gökyüzü", armyAirText(r)[0]]);
     if (r?.offense || r?.plan > 0.005) rows.push(["Hazırlık", `%${Math.round(r.plan * 100)}`]);
     const html = `<h6>${r ? r.name : "Ordusuz tümenler"}</h6>` + kv([...(r ? [["Durum", armyState(r, us).text]] : []), ...rows]) +
       `<p>${r ? (plans.reinforce === r.id ? "Yeni tümenler bu orduya katılıyor. " : "") + "Tık: orduyu seç · Shift+tık: seçime ekle · Çift tık: orduya git · Ctrl+tık: seçili tümenleri bu orduya kat" : "Hiçbir orduya bağlı değiller. Tık: hepsini seç · Shift+tık: seçime ekle"}</p>`;
@@ -10967,6 +11402,7 @@
     const r = armyById(plans.sel), t = el("tools");
     t.hidden = !r || !player;
     if (splitState && splitState.r !== r) closeSplit();
+    if (airPop && airPop !== r?.id) closeAirPop();
     if (r) el("toolAuto").setAttribute("aria-pressed", String(!!r.autoFronts));
     if (t.hidden) return;
     const emb = el("tEmb"); emb.textContent = armyNum(r); emb.style.background = armyColor(r);
@@ -10976,6 +11412,7 @@
     el("toolClear").disabled = !r.front && !r.fallback && !r.offense;
     { const nf = activeFronts().length, nd = us.filter((u) => u.army === r.id && !u.sea).length, sp = el("toolSplit");
       sp.disabled = nf < 2 || nd < 2; sp.title = nf < 2 ? "Cephelere dağıt: birden çok düşmanla ortak sınırınız olunca" : nd < 2 ? "Cephelere dağıt: orduda en az iki tümen olmalı" : `Cephelere dağıt: ordunun ${nd} tümenini ${nf} cepheye bölüştürün; her cephe için bir ordu kurulur`; }
+    el("toolAir").hidden = airOff; setText(el("toolAirN"), airSum(r.air) >= 1 ? airN(airSum(r.air)) : "–"); if (airPop) renderAirPop();
     const ex = el("exec"), atWar = !!r.front && player.wars.has(r.front.enemy), n = us.filter((u) => u.army === r.id).length;
     let b, s, dis = false, cls = "exec", why = "";
     if (r.attack || r.retreat) { b = "Durdur"; s = r.attack ? "taarruzu kes, hatta kal" : "çekilmeyi kes"; cls += " stop"; }
@@ -11234,7 +11671,7 @@
       const due = Math.min(l.length, Math.max(dens >= 0.5 ? 1 : 0, Math.round(lineIn.get(s) * dens)));
       l.sort((p, q) => farOff.get(q) - farOff.get(p)); for (let n = 0; n < due; n++) locked.add(l[n]);
     }
-    let pool = us.slice(); const made = [];
+    let pool = us.slice(); const made = [], air0 = { ...airOf(r) };
     for (const [b, c] of rows) {
       if (b === keep[0]) continue;
       const pts = sample(b), dist = (u) => Math.min(...pts.map((i) => km(u.dest, i)));
@@ -11247,6 +11684,7 @@
       const r2 = { id: plans.next++, num: freeArmyNum(), name: "", front: { enemy: b, a: at, b: at, whole: true }, offense: null, fallback: null, attack: false, retreat: false, side: 1, plan: 0, planUsed: 0, cells: [], chains: [], fbCells: [], geo: null };
       r2.name = `${r2.num}. Ordu`;
       for (const u of take) { u.army = r2.id; u.role = "army"; u.manual = null; }
+      r2.air = Object.fromEntries(AIR_IDS.map((id) => [id, Math.floor((air0[id] * take.length) / n)])); for (const id of AIR_IDS) r.air[id] -= r2.air[id];      // (its aircraft with its divisions)
       plans.armies.push(r2); made.push([r2, b, take.length]);
     }
     // (the army itself: the front it keeps; another one than it held, the whole border with that enemy)
@@ -11272,6 +11710,7 @@
     if (fronts.length < 2) { toast("Birden çok düşmanla ortak sınırınız yok: dağıtılacak cephe yok."); return; }
     if (n < 2) { toast("Orduda dağıtılacak tümen yok."); return; }
     const enemyMen = (b) => Math.max(0, C[b].fronts.get(player.k)?.troops || 0);
+    closeAirPop();
     splitState = { r, n, mode: "need", mark, rows: fronts.map(([b, fr]) => ({ b, km: fr.km, men: enemyMen(b), ours: fr.troops || 0, on: true, c: 0 })) };
     splitShare("need"); renderSplit(); el("splitPop").hidden = false;
   }
@@ -13102,9 +13541,9 @@
   // of zones), their stairs smoothed away (through the edges' middles, thinned, rounded twice); each zone's rows of
   // cells, for its fill; a point well inside it for its name. (Until 3 December 2026 the borders were the cells' stairs,
   // drawn faint: the player could hardly see where a zone ended.)
-  let zoneGeo = null;
-  function zoneGeometry() {
-    if (zoneGeo) return zoneGeo;
+  let zoneGeo = null, airGeo = null;
+  const zoneGeometry = () => zoneGeo || (zoneGeo = zoneShapes(zoneOf, ZN)), airGeometry = () => airGeo || (airGeo = zoneShapes(azOf, AZ));
+  function zoneShapes(zoneOf, ZN) {
     const cd = G.cellDeg, lon0 = cLon[0] - cd / 2;
     const cornerY = (k) => (k <= 0 ? rowMercY[0] - (rowMercY[1] - rowMercY[0]) / 2 : k >= H ? rowMercY[H - 1] + (rowMercY[H - 1] - rowMercY[H - 2]) / 2 : (rowMercY[k - 1] + rowMercY[k]) / 2);
     const mercY = (yf) => { const k = Math.floor(yf), t = yf - k; return t ? cornerY(k) + (cornerY(k + 1) - cornerY(k)) * t : cornerY(k); };
@@ -13168,7 +13607,7 @@
       const q = zoneOf[i]; if (!q) continue; const c = ZN[q].c; let dx = Math.abs((i % W) - (c % W)); dx = Math.min(dx, W - dx);
       const v = Math.min(dist[i], 40) - 0.02 * Math.hypot(dx, ((i / W) | 0) - ((c / W) | 0)); if (v > lv[q]) { lv[q] = v; lab[q] = i; }
     }
-    return (zoneGeo = { lines, runs, lab, mercX, cornerY, all: null, outline: new Map(), fill: new Map() });
+    return { lines, runs, lab, mercX, cornerY, all: null, outline: new Map(), fill: new Map() };
   }
   // (drawing in map units: the path drawn once for each copy of the world on the screen, the canvas turned to the map;
   // under the camera's tilt, where no such turn will do, point by point)
@@ -13191,8 +13630,8 @@
     }
     for (const [lw, c] of styles) { uctx.lineWidth = lw; uctx.strokeStyle = c; uctx.stroke(); }
   }
-  function fillZone(V, q, color) {
-    const Z = zoneGeometry(), R = Z.runs[q]; if (!R?.length) return;
+  function fillZone(V, q, color, Z = zoneGeometry()) {
+    const R = Z.runs[q]; if (!R?.length) return;
     uctx.fillStyle = color;
     if (!V.pm) {
       let p = Z.fill.get(q);
@@ -13208,8 +13647,8 @@
     }
     uctx.fill();
   }
-  function outlineZone(V, q, styles) {
-    const Z = zoneGeometry(), list = Z.lines.filter((L) => L.a === q || L.b === q);
+  function outlineZone(V, q, styles, Z = zoneGeometry()) {
+    const list = Z.lines.filter((L) => L.a === q || L.b === q);
     strokeLines(V, list, () => { let p = Z.outline.get(q); if (!p) Z.outline.set(q, (p = linesPath(list))); return p; }, styles);
   }
   // (the zone under the mouse, while the seas are shown)
@@ -13598,6 +14037,263 @@
     v.seaWait = true; return true;
   }
 
+  // ================================================================ the air force on the screen (30 December 2026)
+  // The Hava panel (I), the aircraft of an army (the Uçaklar button on its tools), the air zones on the map while either
+  // is open, and the aircraft themselves over the front up close.
+  const AIR_ROLE = { fig: "Düşman uçaklarını düşürür", cas: "Tümenlere yakın destek verir", bom: "Cepheyi uzaktan bombalar" };
+  const AIR_SHORT = { fig: "avcı", cas: "taarruz", bom: "bombardıman" };
+  const airView = () => !!player && !airOff && ((el("side").dataset.p === "air" && !el("side").hidden) || airPop > 0);
+  const airN = (n) => fmt.format(Math.round(n));
+  const airSum = (a) => AIR_IDS.reduce((t, id) => t + (a?.[id] || 0), 0);
+  // (a sky's standing in a word: s, the superiority, from the enemy's full hold, -1, to one's own, 1)
+  const airWord = (s) => (s > 0.12 ? [`Bizde %${Math.round(100 * s)}`, "ok"] : s < -0.12 ? [`Düşmanda %${Math.round(-100 * s)}`, "bad"] : ["Çekişmeli", "warn"]);
+  // What an army's aircraft are doing: { has: given to it, up: flying, q: its main zone, cell, s }.
+  function armyAir(r) {
+    const has = airSum(r.air), G = (player._airG || []).filter((g) => g.r === r); let up = 0, top = null;
+    for (const g of G) { const n = airSum(g.f); up += n; if (!top || airSum(g) > airSum(top)) top = g; }
+    return { has, up, q: top?.q || 0, cell: top?.cell ?? -1, s: top ? airSky(top.q, player.k)?.s ?? 0 : 0 };
+  }
+  function armyAirText(r) {
+    const a = armyAir(r); if (a.has < 1) return ["Uçağı yok", ""];
+    if (!player.wars.size) return ["Barışta: üslerinde bekliyor", ""];
+    if (!a.q) return ["Cephede değil: üslerinde bekliyor", "warn"];
+    if (a.up < 1) return [`${AZ[a.q].name}: yetişen üs yok`, "bad"];
+    const [t, cls] = airWord(a.s); return [`${AZ[a.q].name} · ${t.toLocaleLowerCase("tr")}`, cls];
+  }
+  // Aircraft given to an army by hand, v of a kind: from those in no army, the rest from the other armies by their share.
+  // New ones need a few days to settle (r.airR); by hand once, the sharing out by itself stops.
+  function giveAir(r, id, v) {
+    const c = player, tot = Math.floor(lineStock(c, id)); v = Math.max(0, Math.min(tot, Math.round(v)));
+    if (c.airAuto !== false) { c.airAuto = false; info("Uçakları artık siz dağıtıyorsunuz. Yeniden kendiliğinden dağıtılsın isterseniz Hava panelinden (I) «Otomatik»i açın."); }
+    const day = Math.floor(hours / 24), a = airOf(r); if (r._ad !== day) { r._ad = day; r._a0 = { ...a }; r._r0 = r.airR ?? 1; }
+    const O = plans.armies.filter((x) => x !== r), sum = O.reduce((t, x) => t + airOf(x)[id], 0); let over = Math.max(0, sum + v - tot);
+    if (over > 0) for (const x of O) { const k = Math.min(airOf(x)[id], Math.ceil((over * airOf(x)[id]) / Math.max(1, sum))); airOf(x)[id] -= k; }
+    a[id] = v;
+    const n = airSum(a), add = Math.min(n, AIR_IDS.reduce((t, x) => t + Math.max(0, a[x] - (r._a0[x] || 0)), 0)); r.airR = n > 0 ? ((n - add) * r._r0 + add * 0.5) / n : 1;
+    airPlan();
+  }
+  function setAirAuto(on) { player.airAuto = on; airPlan(); info(on ? "Uçaklar artık her gün ordularınıza kendiliğinden dağıtılır: cephedeki tümenlere göre, taarruz edene daha çok." : "Uçakları siz dağıtacaksınız: bir ordu seçip araç çubuğundaki «Uçaklar»a tıklayın."); refreshAir(); renderAirPop(); map.triggerRepaint(); }
+  const airFree = (id) => Math.max(0, Math.floor(lineStock(player, id)) - plans.armies.reduce((t, r) => t + (r.air?.[id] || 0), 0));
+  // ---- the panel
+  function buildAir() {
+    const body = el("sideBody");
+    if (airOff) { body.innerHTML = '<p class="note">Bu dünyada uçak yok.</p>'; return; }
+    body.innerHTML = `<div class="stats">
+        <div class="stat"><small>Uçak</small><b id="avN"></b><em id="avNx"></em></div>
+        <div class="stat"><small>Üslerde yer</small><b id="avC"></b><em id="avCx"></em></div>
+        <div class="stat"><small>Son hafta kayıp</small><b id="avL"></b><em id="avLx"></em></div>
+      </div>
+      <div class="avt" id="avT">${AIR_IDS.map((id) => `<button data-l="${id}" style="--lc:${LINE_COLOR[id]}" title="Üretim hattını aç"><span class="avp"><img alt=""></span><span class="avx"><b>${LINE[id].name}</b><small></small><small class="avm"></small></span><em></em></button>`).join("")}</div>
+      <p class="note" id="avNo" hidden></p>
+      <div class="sec"><div class="secH"><p class="h">Orduların uçakları</p><button class="btn" id="avAuto" aria-pressed="false" title="Açıkken uçaklar her gün cephedeki tümenlere göre dağıtılır; taarruz eden ordu daha çok alır. Bir orduya elle uçak verince kapanır."></button></div>
+        <p class="note" id="avF"></p><div class="ava" id="avA"></div></div>
+      <div class="sec" id="avZs"><p class="h">Cephelerin göğü</p><div class="avz" id="avZ"></div></div>
+      <div class="sec"><div class="secH"><p class="h">Hava üsleri</p><button class="btn gold" id="avB">Hava üssü kur</button></div><p class="note" id="avBx"></p></div>
+      <details class="help"><summary>Hava kuvvetleri nasıl işler?</summary><p>Uçakları askerî fabrikalar üretir (Üretim sekmesi), yeni modelleri araştırma açar. Uçaklar ordulara verilir ve o ordunun cephesinde kendiliğinden savaşır: bir ordu seçin, araç çubuğundaki «Uçaklar»a tıklayın. Harita hava bölgelerine ayrılır; bir bölgede hangi tarafın avcıları güçlüyse gök onundur. Düşmanın göğü altında savaşan tümenler %${Math.round(100 * AIR_FX.def)}'e kadar daha zayıf saldırır ve savunur, %${Math.round(100 * AIR_FX.spd)}'a kadar daha yavaş ilerler. Taarruz ve bombardıman uçakları kendi tümenlerinin gücünü %${Math.round(100 * AIR_FX.cas)}'e kadar artırır; düşman avcıları göğü tutuyorsa bunun çoğu boşa gider. Her uçak bir hava üssünden kalkar: bir seviye ${AIR_PER} uçak alır, bir eyalete en çok ${AIR_MAX} seviye kurulur. Üs, uçağın menzilinin yarısından uzaktaysa etkisi azalır, menzilin dışındaysa uçak kalkamaz. Uçaklar müttefik üslerini de kullanır. Kayıplar üretimle yerine gelir.</p></details>`;
+    for (const b of body.querySelectorAll("#avT button")) b.addEventListener("click", () => { prodTab = "prod"; openPanel("production"); el("plines")?.querySelector(`[data-l="${b.dataset.l}"]`)?.scrollIntoView({ block: "center" }); });
+    el("avAuto").addEventListener("click", () => setAirAuto(player.airAuto === false));
+    el("avB").addEventListener("click", () => { buildType = "air"; prodTab = "build"; openPanel("production"); });
+    refreshAir();
+  }
+  function refreshAir() {
+    if (!player || el("side").dataset.p !== "air" || el("side").hidden || !el("avN")) return;
+    const c = player, n = airPlanes(c), up = (c._airG || []).reduce((t, g) => t + airSum(g.f), 0), cap = airCap(c), war = c.wars.size > 0;
+    setText(el("avN"), airN(n)); setText(el("avNx"), war ? `${airN(up)} görevde` : "barışta");
+    setText(el("avC"), airN(cap)); setText(el("avCx"), cap ? (n > cap ? "yetmiyor" : `%${Math.round((100 * n) / cap)} dolu`) : "üssünüz yok"); el("avC").parentNode.classList.toggle("bad", n > cap && n >= 1);
+    setText(el("avL"), airN((c.airD || 0) * 7)); setText(el("avLx"), `${airN((c.airH || 0) * 7)} düşürdünüz`);
+    let locked = 0;
+    for (const b of el("avT").children) {
+      const id = b.dataset.l, l = LINE[id], best = bestModel(c, id), have = lineStock(c, id), S = c.stock[id]; let m = Math.max(0, best); for (let k = 0; k < S.length; k++) if (S[k] > (S[m] || 0)) m = k;
+      if (best < 0) locked++;
+      const img = b.querySelector("img"), src = techSrc(l.models[m].pic); if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      b.classList.toggle("locked", best < 0);
+      const [role, mod] = b.querySelectorAll("small"); setText(role, AIR_ROLE[id]); setText(mod, best < 0 ? `${TECH.get(l.models[0].tech)?.name || "Araştırma"} araştırılınca açılır` : l.models[m].name);
+      const out = lineOutput(c, id) * prodMul(c) * 7, fac = lineFac(c, id);
+      setHTML(b.querySelector("em"), `<b>${airN(have)}</b>` + (best < 0 ? "" : fac ? `<u>haftada +${num1(out)}</u>` : "<u>üretilmiyor</u>"));
+    }
+    const no = el("avNo"); no.hidden = locked < AIR_IDS.length || n >= 1; if (!no.hidden) setText(no, "Henüz uçağınız yok: araştırmada «Hava kuvvetleri» sekmesinden ilk uçakları açın, sonra Üretim sekmesinde fabrika verin.");
+    // (the armies)
+    const au = el("avAuto"), on = c.airAuto !== false; au.setAttribute("aria-pressed", String(on)); setText(au, on ? "Otomatik · açık" : "Otomatik");
+    const L = [...plans.armies].sort((p, q) => armyNum(p) - armyNum(q)), box = el("avA"), sig = L.map((r) => r.id + "." + armyNum(r)).join(",");
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig; box.innerHTML = "";
+      for (const r of L) {
+        const d = document.createElement("button"); d.dataset.id = r.id; d.style.setProperty("--ac", armyColor(r)); d.title = "Orduyu seç ve uçaklarını ayarla";
+        d.innerHTML = `<i class="em">${armyNum(r)}</i><span class="nm"><b></b><small></small></span><span class="ct">${AIR_IDS.map((id) => `<i style="--lc:${LINE_COLOR[id]}" title="${LINE[id].name}"></i>`).join("")}</span>`;
+        d.addEventListener("click", () => { const x = armyById(r.id); if (!x) return; if (plans.sel !== x.id) selectArmy(x); openAirPop(x); }); box.append(d);
+      }
+    }
+    for (const d of box.children) {
+      const r = armyById(Number(d.dataset.id)); if (!r) continue; const [t, cls] = armyAirText(r), sm = d.querySelector("small");
+      setText(d.querySelector(".nm b"), r.name); setText(sm, t); sm.className = cls;
+      d.querySelectorAll(".ct i").forEach((x, k) => setText(x, airN(r.air?.[AIR_IDS[k]] || 0)));
+    }
+    const free = AIR_IDS.map((id) => [id, airFree(id)]).filter(([, v]) => v >= 1);
+    setText(el("avF"), !L.length ? (n >= 1 ? "Henüz ordunuz yok: savaşta uçaklarınız cephelerinizde kendiliğinden uçar. Ordu kurunca uçaklar ona verilir." : "Henüz ordunuz yok.")
+      : on ? (war ? "Uçaklar her gün cephedeki tümenlere göre dağıtılıyor." : "Barışta uçaklar sınırdaki ordularla bekler; savaşta cepheye göre dağıtılır.")
+      : free.length ? `Hiçbir orduda olmayan: ${free.map(([id, v]) => `${airN(v)} ${AIR_SHORT[id]}`).join(", ")}.` : "Bütün uçaklar ordulara verilmiş.");
+    // (the zones over the player's fronts)
+    const Zs = []; if (war) for (let q = 1; q < AZ.length; q++) { const p = airZ[q] && airSky(q, c.k); if (p && (p.n >= 1 || (p.m >= 1 && airDivs.get(q * 256 + c.k)))) Zs.push([q, p]); }
+    Zs.sort((a, b) => b[1].n + b[1].m - a[1].n - a[1].m); Zs.length = Math.min(Zs.length, 12);
+    const zb = el("avZ"), zs = Zs.map(([q]) => q).join(",") + "|" + war;
+    if (zb.dataset.sig !== zs) {
+      zb.dataset.sig = zs; zb.innerHTML = Zs.length ? "" : `<p class="note">${war ? "Cephelerinizin üstünde uçak yok." : "Barıştasınız. Savaşta her hava bölgesinde göğün kimde olduğu burada ve haritada görünür."}</p>`;
+      for (const [q] of Zs) {
+        const d = document.createElement("button"); d.dataset.q = q; d.title = "Haritada göster"; d.innerHTML = `<b></b><small></small><span class="zb"><i></i></span><em></em>`; d.querySelector("b").textContent = AZ[q].name;
+        d.addEventListener("click", () => flyToCell(airZ[q]?.[0]?.cell ?? AZ[q].c, 5)); zb.append(d);
+      }
+    }
+    Zs.forEach(([q, p], k) => {
+      const d = zb.children[k], [t, cls] = airWord(p.s), sm = d.querySelector("small"); setText(sm, t); sm.className = cls;
+      d.querySelector(".zb i").style.width = `${Math.round((100 * p.own) / Math.max(1e-6, p.own + p.foe))}%`; d.querySelector(".zb").classList.toggle("no", p.own + p.foe < 1); setText(d.querySelector("em"), `${airN(p.n)} bizim · ${airN(p.m)} düşman`);
+    });
+    // (the bases)
+    let lv = 0, ns = 0; for (let st = 1; st <= STATES.length; st++) if (stAir[st] && stateOwner[st] === c.k) { ns++; lv += stAir[st]; }
+    const q = c.cq.filter((x) => x.type === "air").length, gr = Math.round(c.airGround || 0);
+    setText(el("avBx"), (ns ? `${ns} eyalette ${lv} seviye: ${airN(cap)} uçaklık yer.` : "Hava üssünüz yok: uçaklarınız kalkamaz.") + (q ? ` Kuyrukta ${q} seviye.` : "") + (gr >= 1 ? ` ${airN(gr)} uçak cepheye yetişen üste yer bulamadı: cepheye yakın bir eyalete üs kurun.` : ""));
+    el("avBx").classList.toggle("warn", gr >= 1);
+  }
+  // ---- an army's aircraft: a small window over its tools, a slider for each kind
+  let airPop = 0;                                              // (the army's id, 0: shut)
+  function closeAirPop() { if (!airPop) return; airPop = 0; el("airPop").hidden = true; el("airPop").innerHTML = ""; el("toolAir").setAttribute("aria-pressed", "false"); map.triggerRepaint(); }
+  function openAirPop(r) {
+    if (!r || airOff) return; closeSplit(); airPop = r.id; const box = el("airPop");
+    box.innerHTML = `<div class="sp-h"><b></b><small></small><button class="x" title="Kapat (Esc)">×</button></div>
+      <div class="ap-rows">${AIR_IDS.map((id) => `<div class="ap-r" data-l="${id}" style="--lc:${LINE_COLOR[id]}"><img alt=""><span class="nm"><b>${LINE[id].name}</b><small></small></span><button class="btn mn" title="On eksik (Shift: elli)">−</button><input type="range" min="0" step="1" aria-label="${LINE[id].name} sayısı"><button class="btn pl" title="On fazla (Shift: elli)">+</button><span class="n"></span></div>`).join("")}</div>
+      <div class="sp-q"><button class="btn" data-a="all" title="Bütün uçaklar bu orduya; ötekilerden de alınır">Hepsini ver</button><button class="btn" data-a="none">Hepsini al</button><button class="btn" data-a="auto" title="Uçaklar her gün cephedeki tümenlere göre kendiliğinden dağıtılır">Otomatik dağıt</button></div>
+      <div class="sp-f"><small></small></div>`;
+    box.querySelector(".x").addEventListener("click", closeAirPop);
+    const set = (id, v) => { const x = armyById(airPop); if (!x) return; giveAir(x, id, v); renderAirPop(); refreshAir(); renderTools(); map.triggerRepaint(); };
+    for (const d of box.querySelectorAll(".ap-r")) {
+      const id = d.dataset.l, cur = () => armyById(airPop)?.air?.[id] || 0;
+      d.querySelector("input").addEventListener("input", (e) => set(id, Number(e.target.value)));
+      d.querySelector(".mn").addEventListener("click", (e) => set(id, cur() - (e.shiftKey ? 50 : 10))); d.querySelector(".pl").addEventListener("click", (e) => set(id, cur() + (e.shiftKey ? 50 : 10)));
+    }
+    for (const b of box.querySelectorAll(".sp-q button")) b.addEventListener("click", () => {
+      if (b.dataset.a === "auto") { setAirAuto(player.airAuto === false); return; }
+      for (const id of AIR_IDS) set(id, b.dataset.a === "all" ? Infinity : 0);
+    });
+    renderAirPop(); box.hidden = false; el("toolAir").setAttribute("aria-pressed", "true"); map.triggerRepaint();
+  }
+  function renderAirPop() {
+    if (!airPop) return; const r = armyById(airPop), box = el("airPop"); if (!r) { closeAirPop(); return; }
+    const c = player, a = armyAir(r), [t, cls] = armyAirText(r);
+    setText(box.querySelector(".sp-h b"), `${r.name} · uçaklar`); const sm = box.querySelector(".sp-h small"); setText(sm, t); sm.className = cls;
+    for (const d of box.querySelectorAll(".ap-r")) {
+      const id = d.dataset.l, l = LINE[id], tot = Math.floor(lineStock(c, id)), v = Math.min(tot, r.air?.[id] || 0), inp = d.querySelector("input"), S = c.stock[id]; let m = Math.max(0, bestModel(c, id)); for (let k = 0; k < S.length; k++) if (S[k] > S[m]) m = k;
+      const img = d.querySelector("img"), src = techSrc(l.models[m].pic); if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      inp.max = Math.max(1, tot); if (Number(inp.value) !== v || inp._v !== v) { inp.value = v; inp._v = v; }
+      inp.style.setProperty("--p", `${tot ? (100 * v) / tot : 0}%`);
+      const none = tot < 1; d.classList.toggle("off", none); inp.disabled = none; d.querySelector(".mn").disabled = none || v <= 0; d.querySelector(".pl").disabled = none || v >= tot;
+      setText(d.querySelector(".n"), airN(v)); setText(d.querySelector("small"), none ? "elinizde yok" : `${airN(tot)} uçağınız var · ${airN(airFree(id))} boşta`);
+    }
+    box.querySelector('[data-a="auto"]').classList.toggle("on", c.airAuto !== false);
+    const p = a.q ? airSky(a.q, c.k) : null, rd = r.airR ?? 1;
+    setText(box.querySelector(".sp-f small"), (a.has >= 1 && player.wars.size && a.q ? `${airN(a.up)} uçak görevde` + (p?.m >= 1 ? `, karşısında ${airN(p.m)} düşman uçağı` : ", karşısında düşman uçağı yok") + (rd < 0.99 ? ` · yeni yerine alışıyor (%${Math.round(100 * rd)})` : "") + (a.up < a.has * 0.8 ? ". Kalanı üste yer bulamadı: cepheye yakın bir eyalete hava üssü kurun." : ".") : "Uçaklar ordunun cephesinde kendiliğinden savaşır.") + (c.airAuto !== false ? " Şimdi otomatik dağıtılıyor; elle değiştirirseniz otomatik kapanır." : ""));
+  }
+  // (over a front of the player's: how its sky stands, by the cells of it; null without aircraft there)
+  function frontSky(cells, b) {
+    if (!cells?.length) return null; let s = 0, any = false;
+    for (const [q, e] of skyOf(cells, b)) { const p = airZ[q] && airSky(q, player.k); if (p) { any = true; s += p.s * e.w; } }
+    return any ? s : null;
+  }
+  // ---- the zones on the map: green where the sky is the player's, red the enemy's, yellow in dispute; the borders a thin
+  // line; the names of those fought over, with each side's aircraft
+  function drawAirZones(toScreen, w, h, z, V0) {
+    const Z = airGeometry(), V = { ...V0, toScreen, w, h }, pk = player.k, dark = !!LOOK().dark, on = [];
+    uctx.save(); uctx.lineCap = "round"; uctx.lineJoin = "round";
+    for (let q = 1; q < AZ.length; q++) {
+      const p = airZ[q] && player.wars.size ? airSky(q, pk) : null; if (!p) continue; on.push([q, p]);
+      const a = 0.16 + 0.24 * Math.min(1, Math.abs(p.s)); fillZone(V, q, p.s > 0.12 ? `rgba(84, 160, 58, ${a})` : p.s < -0.12 ? `rgba(196, 48, 34, ${a})` : "rgba(222, 178, 52, 0.24)", Z);
+    }
+    strokeLines(V, Z.lines, () => Z.all || (Z.all = linesPath(Z.lines)), [[2.4, dark ? "rgba(8, 10, 8, 0.35)" : "rgba(250, 246, 232, 0.35)"], [1, dark ? "rgba(196, 200, 180, 0.4)" : "rgba(34, 38, 30, 0.5)"]]);
+    for (const [q, p] of on) outlineZone(V, q, [[2, p.s > 0.12 ? "rgba(66, 130, 44, 0.9)" : p.s < -0.12 ? "rgba(170, 40, 28, 0.9)" : "rgba(176, 134, 28, 0.9)"]], Z);
+    uctx.restore();
+    airOver = () => {                                    // (the names over the towns and the divisions: drawn after them)
+    uctx.save(); const boxes = [], T = on.map(([q, p]) => ({ q, p, m: toScreen(...mercOf(Z.lab[q] || AZ[q].c)) })).filter((t) => t.m[0] > -80 && t.m[1] > -30 && t.m[0] < w + 80 && t.m[1] < h + 30).sort((a, b) => b.p.n + b.p.m - a.p.n - a.p.m);
+    uctx.textAlign = "center"; uctx.textBaseline = "middle";
+    for (const { q, p, m: [x, y] } of T) {
+      const [word, cls] = airWord(p.s), t1 = AZ[q].name, t2 = `${word.toLocaleUpperCase("tr")} · ${airN(p.n)} – ${airN(p.m)}`;
+      uctx.font = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; const w1 = uctx.measureText(t1).width; uctx.font = `600 10px ${UNIT_FONT}`; const bw = Math.max(w1, uctx.measureText(t2).width) + 14, bh = 32;
+      const b = [x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2]; if (boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue; boxes.push(b);
+      uctx.fillStyle = "rgba(18, 20, 16, 0.88)"; uctx.beginPath(); uctx.roundRect(b[0], b[1], bw, bh, 2); uctx.fill();
+      uctx.fillStyle = cls === "ok" ? "#7FA562" : cls === "bad" ? "#C2503D" : "#D6A84C"; uctx.fillRect(b[0], b[1], 3, bh);
+      uctx.font = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; uctx.fillStyle = "#EFE8D2"; uctx.fillText(t1, x + 1, y - 7);
+      uctx.font = `600 10px ${UNIT_FONT}`; uctx.fillStyle = cls === "ok" ? "#B7D894" : cls === "bad" ? "#F0A090" : "#E8C880"; uctx.fillText(t2, x + 1, y + 7.5);
+    }
+    uctx.restore();
+    };
+  }
+  let airOver = null;
+  // ---- the aircraft over the front: 3D models made in Blender (tools/planes_blender.py), each kind and its stages seen
+  // from the map's camera at sixteen headings (game/planes.png and .json). Each group flies its rounds over the front its
+  // army holds: fighters in circles, ground-attack aircraft up and down over the line, bombers in long wide turns; one to
+  // three together by their numbers, their shadows on the ground. In the ground's own scale, under the divisions' flags.
+  let PLANES = null; const planeLv = []; const planeImg = new Image(), planeAt = new Map();
+  fetch("game/planes.json", fresh).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j) return;
+    planeImg.onload = () => {
+      // (the sheet whole, at half and at a quarter of its size, each with its shadows: drawn from the nearest one, cheaper
+      // than shrinking the whole sheet every frame and without its shimmer)
+      let from = planeImg, cw = planeImg.naturalWidth, ch = planeImg.naturalHeight;
+      const cvs = (paint) => { const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch; const g = cv.getContext("2d"); g.imageSmoothingQuality = "high"; paint(g); return cv; };
+      for (let l = 0; l < 3; l++) {
+        const lit = cvs((g) => g.drawImage(from, 0, 0, cw, ch)), dark = cvs((g) => { g.drawImage(lit, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#0A0E08"; g.fillRect(0, 0, cw, ch); });
+        planeLv.push({ f: 1 / (1 << l), lit, dark }); from = lit; cw = Math.ceil(cw / 2); ch = Math.ceil(ch / 2);
+      }
+      PLANES = j; if (mapReady) map.triggerRepaint();
+    }; planeImg.src = "game/planes.png";
+  }).catch(() => {});
+  const PLANE_Z = 4.6;                                          // (from this zoom, fading in)
+  const PLANE_SPR = WW1 ? { fig: ["14_fig0", "14_fig0", "14_fig0", "36_fig0"], cas: ["14_cas0", "14_cas0", "36_cas0"], bom: ["14_bom0", "14_bom0", "36_bom0"] }
+    : MODERN ? { fig: ["m_fig0", "m_fig0", "m_fig1", "m_fig1", "m_fig1"], cas: ["m_cas0", "m_cas0", "m_cas1", "m_cas1"], bom: ["m_bom0", "m_bom0", "m_bom0", "m_bom1"] }
+    : { fig: ["36_fig0", "36_fig1", "36_fig2", "36_fig2", "36_fig2"], cas: ["36_cas0", "36_cas1", "36_cas1", "36_cas1"], bom: ["36_bom0", "36_bom1", "36_bom2", "36_bom2"] };
+  // (length in cells; the rounds' half-axes in cells; cells a second; the height the shadow tells, in cells)
+  const PLANE_FLY = { fig: { L: 2.6, a: 4.6, b: 3, v: 2.5, up: 1.1 }, cas: { L: 2.7, a: 4.4, b: 1.5, v: 2.1, up: 0.8 }, bom: { L: 4, a: 7, b: 3, v: 1.7, up: 1.5 } };
+  function drawPlanes(toScreen, w, h, z, ws, dt, depth) {
+    if (!PLANES || airOff || z < PLANE_Z) { if (planeAt.size) planeAt.clear(); return false; }
+    const run = speed > 0 || ffUntil > hours, out = [], seen = new Set(), pad = 12 * CELL_M * ws;
+    for (let k = 1; k < C.length; k++) for (const g of C[k]._airG || NO_UNITS) {
+      if (!g.f || !C[k].alive || !C[k].wars.size) continue;
+      AIR_IDS.forEach((id, n) => {
+        const num = g.f[id]; if (num < 1) return;
+        const key = `${k}:${g.q}:${g.r?.id || 0}:${id}`, F = PLANE_FLY[id], c0 = cellMerc(g.pts?.[(k + g.q + (g.r?.id || 0) + n * 2) % 5] ?? g.cell), hs = Math.imul(k * 7919 + g.q * 104729 + (g.r?.id || 0) * 31 + n * 17, 2654435761) >>> 0;
+        seen.add(key); let p = planeAt.get(key); if (!p) planeAt.set(key, (p = { x: c0[0], y: c0[1], t: (hs % 628) / 100, ph: ((hs >>> 10) % 314) / 100, ox: ((hs >>> 4) % 9) / 2 - 2, oy: ((hs >>> 8) % 7) / 2 - 1.5 }));
+        // (the front moves: so do their rounds, not in a jump)
+        let dx = c0[0] - p.x; dx -= Math.round(dx); const dy = c0[1] - p.y; if (Math.hypot(dx, dy) > 40 * CELL_M) { p.x = c0[0]; p.y = c0[1]; } else if (run) { const e = 1 - Math.exp(-dt * 0.5); p.x += dx * e; p.y += dy * e; }
+        const sp = (t) => Math.hypot(F.a * Math.sin(t), F.b * Math.cos(t)); if (run) p.t = (p.t + (dt * F.v) / sp(p.t)) % (Math.PI * 2);
+        const [sx, sy] = toScreen(p.x, p.y); if (sx < -pad || sy < -pad || sx > w + pad || sy > h + pad) return;
+        const cs = Math.cos(p.ph), sn = Math.sin(p.ph), fl = Math.min(3, 1 + Math.floor(num / 300)), in1 = num < 40 ? 1 : num < 120 ? 2 : 3, spr = PLANE_SPR[id][Math.min(PLANE_SPR[id].length - 1, C[k]._airP?.[id].top || 0)];
+        for (let f = 0; f < fl; f++) {
+          const t = p.t + (f * Math.PI * 2) / fl, ex = F.a * Math.cos(t), ey = F.b * Math.sin(t), tx = -F.a * Math.sin(t), ty = F.b * Math.cos(t), tl = Math.hypot(tx, ty) || 1;
+          const ux = (tx * cs - ty * sn) / tl, uy = (tx * sn + ty * cs) / tl, X = ex * cs - ey * sn + p.ox, Y = ex * sn + ey * cs + p.oy;      // (cells, the map's x to the east, y to the south)
+          for (let m = 0; m < in1; m++) {
+            const back = m ? 0.95 * F.L : 0, side = m === 1 ? 0.75 * F.L : m === 2 ? -0.75 * F.L : 0;
+            out.push([p.x + (X - ux * back - uy * side) * CELL_M, p.y + (Y - uy * back + ux * side) * CELL_M, ux, uy, F, spr]);
+          }
+        }
+      });
+    }
+    if (planeAt.size > seen.size) for (const key of planeAt.keys()) if (!seen.has(key)) planeAt.delete(key);
+    if (!out.length) return false;
+    const al = Math.min(1, (z - PLANE_Z) / 0.35), P = [];
+    for (const [mx, my, ux, uy, F, spr] of out) {
+      const [x, y] = toScreen(mx, my), cell = CELL_M * ws * depth(mx, my), L = Math.min(96, F.L * cell); if (x < -L * 2 || y < -L * 2 || x > w + L * 2 || y > h + L * 2) continue;
+      const [x2, y2] = toScreen(mx + ux * CELL_M, my + uy * CELL_M), hd = groundHeading(x2 - x, y2 - y), n = ((Math.round(hd / (Math.PI / 8)) % 16) + 16) % 16, e = PLANES.sprites[`${spr}_${n}`]; if (!e) continue;
+      P.push({ x, y, k: L / PLANES.ppm, e, turn: -(hd - Math.round(hd / (Math.PI / 8)) * (Math.PI / 8)), up: F.up * (L / F.L) });
+    }
+    // (its own turn in the canvas' own transform, without saving and restoring it for each)
+    const M = uctx.getTransform(), D = window.devicePixelRatio || 1;
+    const put = (q, kind, dx, dy) => {
+      const k = q.k * D, V = planeLv[k > 0.5 ? 0 : k > 0.25 ? 1 : 2], f = V.f, X = q.x + dx, Y = q.y + dy, cs = Math.cos(q.turn), sn = Math.sin(q.turn), e = q.e;
+      uctx.setTransform(M.a * cs + M.c * sn, M.b * cs + M.d * sn, M.c * cs - M.a * sn, M.d * cs - M.b * sn, M.a * X + M.c * Y + M.e, M.b * X + M.d * Y + M.f);
+      uctx.drawImage(V[kind], e[0] * f, e[1] * f, e[2] * f, e[3] * f, -e[4] * q.k, -e[5] * q.k, e[2] * q.k, e[3] * q.k);
+    };
+    const al0 = uctx.globalAlpha; uctx.globalAlpha = 0.26 * al; for (const q of P) put(q, "dark", q.up * 0.75, q.up * 0.55);
+    uctx.globalAlpha = al; P.sort((a, b) => a.y - b.y); for (const q of P) put(q, "lit", 0, -q.up * 0.4); uctx.globalAlpha = al0; uctx.setTransform(M);
+    return run && P.length > 0;
+  }
+
   // ---- battle-plan tools (HOI4: front line Z, offensive line X, fallback line C), drawn by dragging
   const TOOL_TEXT = {
     front: "Cephe hattı: sınır boyunca sürükleyin — ya da sınıra bir kez tıklayın: o ülkeyle bütün sınır.",
@@ -13788,6 +14484,7 @@
   el("toolClear").addEventListener("click", () => { const r = armyById(plans.sel); if (r) clearOrders(r); });
   el("toolDisband").addEventListener("click", () => { const r = armyById(plans.sel); if (r) disbandArmy(r); });
   el("toolSplit").addEventListener("click", () => { const r = armyById(plans.sel); if (r) splitArmyDlg(r); });
+  el("toolAir").addEventListener("click", () => { const r = armyById(plans.sel); if (!r) return; if (airPop === r.id) closeAirPop(); else openAirPop(r); });
   el("toolAuto").addEventListener("click", () => {
     const r = armyById(plans.sel); if (!r) return; r.autoFronts = !r.autoFronts; renderTools();
     info(r.autoFronts ? `${r.name} artık yeni cepheleri de tutar: hiçbir ordunuzun tutmadığı bir cephe açılınca tümenlerinin bir kısmını oraya yeni bir ordu olarak ayırır.` : `${r.name} yeni cepheleri tutmayı bıraktı.`);
@@ -13868,7 +14565,7 @@
   };
   const RETREAT_PACE = 0.7;
   const marchPace = (u) => (u.army && armyById(u.army)?.retreat && !u.manual ? RETREAT_PACE : u.path && u.path.length - u.pi > 16 && railOk(u) ? 3 : 1);
-  const marchKmH = (u, pace = u.pace ?? marchPace(u)) => (MARCH_KM_DAY / 24) * pace * techFx(C[u.k]).march * unitFx(u).spd;
+  const marchKmH = (u, pace = u.pace ?? marchPace(u)) => (MARCH_KM_DAY / 24) * pace * techFx(C[u.k]).march * unitFx(u).spd * airMarch(u);
   const unitCanvas = document.createElement("canvas"); unitCanvas.className = "units";
   map.getCanvasContainer().insertBefore(unitCanvas, map.getCanvas().nextSibling);
   const uctx = unitCanvas.getContext("2d");
@@ -16802,11 +17499,14 @@
     if (player && buildUI.on) drawStateBadges(toScreen, w, h);
     if (player && drag?.kind === "tool" && drag.m.length > 1) drawPreview(toScreen, fw);
     if (player && navView()) drawSeaZones(toScreen, w, h, z, { ws, cm, pm, dpr });
+    if (airView()) drawAirZones(toScreen, w, h, z, { ws, cm, pm, dpr });
+    if (player && !startView && !formShow && drawPlanes(toScreen, w, h, z, ws, dt, depth)) moving = true;
     if (flagAtlas.complete && flagAtlas.naturalWidth && !startView) drawCounters(toScreen, w, h, z, ws, fw, fh, cols, pm ? null : cm, far);
     if (player && drawFleets(toScreen, w, h, z, cols)) moving = true;
     if (railOver) { railOver(); railOver = null; }
     if ((!startView || startView === "ulke") && !formShow) drawCities(toScreen, w, h, z);                     // (over the divisions, which stand in the towns)
     if ((!startView || startView === "ulke") && !formShow) drawCapitals(toScreen, w, h, z);
+    if (airOver) { airOver(); airOver = null; }
     if (player) drawOrders(toScreen, fw);
     if (player && formShow) drawFormTowns(toScreen, w, h);
     if (orderFlash) {                                  // where an order was given: a ring that widens and fades
@@ -17244,7 +17944,7 @@
   }
   function drawStateBadges(toScreen, w, h) {
     stateCenters();
-    const c = player, infra = buildType === "infra", fort = buildType === "fort", naval = buildType === "naval", hub = buildType === "hub", rail = buildType === "rail";
+    const c = player, infra = buildType === "infra", fort = buildType === "fort", naval = buildType === "naval", hub = buildType === "hub", rail = buildType === "rail", air = buildType === "air";
     if (hub || rail) { drawSupplyNet(toScreen, w, h); return; }
     uctx.font = `700 11px ${UNIT_FONT}`; uctx.textAlign = "center"; uctx.textBaseline = "middle"; uctx.globalAlpha = 1;
     for (let st = 1; st <= STATES.length; st++) {
@@ -17252,10 +17952,10 @@
       const atCoast = (naval || buildType === "dock") && stHarb[st] >= 0;   // (a dockyard, a naval base: its badge on the coast, by the state's harbour)
       const [x, y] = atCoast ? toScreen(...cellMerc(stHarb[st])) : toScreen(stCenter.x[st] / stCenter.n[st], stCenter.y[st] / stCenter.n[st]);
       if (x < -30 || y < -30 || x > w + 30 || y > h + 30) continue;
-      const v = infra ? infraOf(st) : fort ? stFort[st] : naval ? navalOf(st) : freeIn(c, st), txt = infra || fort ? `${v}/5` : naval ? (v ? "var" : "–") : String(v);
-      const busy = queuedIn(c, st, infra ? "infra" : fort ? "fort" : naval ? "naval" : "factory"), room = infra || fort ? v < 5 : naval ? v < NAVAL_MAX : v > 0;
+      const v = infra ? infraOf(st) : fort ? stFort[st] : air ? stAir[st] : naval ? navalOf(st) : freeIn(c, st), txt = infra || fort ? `${v}/5` : air ? `${v}/${AIR_MAX}` : naval ? (v ? "var" : "–") : String(v);
+      const busy = queuedIn(c, st, infra ? "infra" : fort ? "fort" : air ? "air" : naval ? "naval" : "factory"), room = infra || fort ? v < 5 : air ? v < AIR_MAX : naval ? v < NAVAL_MAX : v > 0;
       const bw = Math.max(20, uctx.measureText(txt).width + 10), on = st === buildUI.hover;
-      const port = (naval && v) || (buildType === "dock" && stDock[st] > 0);   // (a port, a state with dockyards: shown in blue, not dimmed)
+      const port = (naval && v) || (buildType === "dock" && stDock[st] > 0) || (air && v > 0);   // (a port, a state with dockyards: shown in blue, not dimmed)
       uctx.fillStyle = on ? "#F4E3A1" : port ? "rgba(28, 52, 74, 0.95)" : room ? "rgba(30, 32, 26, 0.92)" : "rgba(30, 32, 26, 0.55)";
       uctx.fillRect(x - bw / 2, y - 8, bw, 16); uctx.lineWidth = 1; uctx.strokeStyle = port ? "#8DB7D6" : room ? "#C8AE6A" : "#55524A"; uctx.strokeRect(x - bw / 2 + 0.5, y - 7.5, bw - 1, 15);
       uctx.fillStyle = on ? "#15160F" : port ? "#DCEBF5" : room ? "#F2ECD8" : "#8B8679"; uctx.fillText(txt, x, y + 0.5);
@@ -17453,6 +18153,8 @@
     cityPts.sort((a, b) => b.pop - a.pop);
     return cityPts;
   }
+  // (the air zones, named as the map writes it by the town of their state that counts the most, else by their biggest)
+  { const top = new Map(); for (const c of cityPoints()) { const i = geoCell(c.lon, c.lat), q = i >= 0 ? azOf[i] : 0; v = q ? c.pop * (stateOf[i] === AZ[q].st ? 1e4 : 1) : 0; if (v > (top.get(q)?.[1] || 0)) top.set(q, [c.name, v]); } for (const [q, [n]] of top) AZ[q].name = n; }
   function capitalLabels() {
     let key = ""; for (let k = 1; k < C.length; k++) { const c = C[k]; if (c.alive && c.capCell >= 0 && ctrl[c.capCell] === k) key += c.capCell + ","; }
     if (key === capKey) return capLabels;
@@ -17642,11 +18344,12 @@
     if (st) { const s = document.createElement("small"); s.textContent = st.vp && st.vp[0] && st.vp[0] !== st.name ? `${st.name} · ${st.vp[0]}` : st.name; tip.append(s); }
     if (o) { const s = document.createElement("small"); s.textContent = `${o.name} toprağı, işgal altında`; tip.append(s); }
     if (ctrl[i] === player.k && player.wars.size) { const s = document.createElement("small"); s.textContent = supplied[i] ? `İkmal %${Math.round(supF(i) * 100)}` + (supF(i) < 0.8 ? " · yakına demiryolu ve ikmal merkezi kurun (Üretim › İnşaat)" : "") : "İkmal yok: kuşatılmış"; tip.append(s); }
+    { const q = azOf[i], p = q && airZ[q] && player.wars.size ? airSky(q, player.k) : null; if (p || (q && airView())) { const s = document.createElement("small"); s.textContent = `Hava bölgesi ${AZ[q].name}: ` + (p ? `${airWord(p.s)[0].toLocaleLowerCase("tr")} · ${airN(p.n)} bizim, ${airN(p.m)} düşman uçağı` : "uçak yok"); tip.append(s); } }
     if (buildUI.on) {
       const stx = stateOf[i], mine = stx && stateOwner[stx] === player.k;
       setBuildHover(mine ? stx : 0);
       if (mine) {
-        const s = document.createElement("small"); s.textContent = `Yapı alanı ${stBuilt[stx]}/${stSlots(stx)} · altyapı ${infraOf(stx)}/5 (hız ×${infraMul(stx).toFixed(1).replace(".", ",")})` + (stCoast[stx] ? ` · deniz üssü ${navalOf(stx) ? "var" : "yok"}` : "") + ` · demiryolu ${stRail[stx] ? "var" : "yok"}` + (stHub[stx] ? ` · ikmal merkezi${hubOn[stx] || !player.wars.size ? "" : hours < hubReady[stx] ? " (onarımda)" : " (demiryolu bağlantısı yok)"}` : ""); tip.append(s);
+        const s = document.createElement("small"); s.textContent = `Yapı alanı ${stBuilt[stx]}/${stSlots(stx)} · altyapı ${infraOf(stx)}/5 (hız ×${infraMul(stx).toFixed(1).replace(".", ",")})` + (stCoast[stx] ? ` · deniz üssü ${navalOf(stx) ? "var" : "yok"}` : "") + (stAir[stx] ? ` · hava üssü ${stAir[stx]}/${AIR_MAX}` : "") + ` · demiryolu ${stRail[stx] ? "var" : "yok"}` + (stHub[stx] ? ` · ikmal merkezi${hubOn[stx] || !player.wars.size ? "" : hours < hubReady[stx] ? " (onarımda)" : " (demiryolu bağlantısı yok)"}` : ""); tip.append(s);
         const rp = buildType === "rail" && !onNetwork(stx) ? railPlanTo(stx) : null;
         const ok = buildType === "rail" ? onNetwork(stx) || !!(rp && rp.fresh.length) : roomFor(player, stx, buildType) > 0, s2 = document.createElement("small"); s2.className = ok ? "go" : "atk";
         if (buildType === "rail") {
@@ -17654,7 +18357,7 @@
           tip.append(s2);
         } else {
         s2.textContent = ok ? `Tık: ${BUILD_NAME[buildType].toLocaleLowerCase("tr")} (~${buildDays(player, stx, buildType)} gün)` + (buildType === "hub" || buildType === "rail" ? "" : " · Shift+tık: 5 tane")
-          : buildType === "infra" ? "Altyapı en üst seviyede" : buildType === "fort" ? "Kale en üst seviyede" : buildType === "naval" ? (stCoast[stx] ? "Deniz üssü var" : "Denize kıyısı yok") : buildType === "hub" ? "İkmal merkezi var" : "Boş yapı alanı yok"; tip.append(s2);
+          : buildType === "infra" ? "Altyapı en üst seviyede" : buildType === "fort" ? "Kale en üst seviyede" : buildType === "air" ? "Hava üssü en üst seviyede" : buildType === "naval" ? (stCoast[stx] ? "Deniz üssü var" : "Denize kıyısı yok") : buildType === "hub" ? "İkmal merkezi var" : "Boş yapı alanı yok"; tip.append(s2);
         }
       }
     }
@@ -18001,6 +18704,7 @@
     }
     el("start").hidden = true;
     for (const id of ["top", "menu", "outliner"]) el(id).hidden = false;
+    airPlan();
     updateDate(); updateHud(); renderFronts(); setSpeed(0);
     if (!silent) info(`${c.name} ile oyuna başladınız. Tümenleriniz emir bekliyor: sağdaki “Yeni ordu” ile ordu kurup haritada cephe hattı çizin. Boşlukla zamanı başlatın.`);
     if (c.capCell >= 0) map.flyTo({ center: toMap(cLon[c.capCell], cLat[c.capCell]), zoom: 4.6, duration: 1500 });
@@ -18055,6 +18759,12 @@
     for (let k = 0; k < n; k++) { const st = t === "dock" ? dockState(c) : bestState(c); if (t === "dock") { if (!st) { countDocks(); return k ? `${k} tersane kuruldu; kıyıda başka boş yapı alanı yok.` : bad(`${c.name}: kıyı eyaletlerinde boş yapı alanı yok.`); } stDock[st]++; stBuilt[st]++; } else { c[t]++; if (st) stBuilt[st]++; } }
     countDocks(); return `${n} ${BUILD_NAME[t].toLocaleLowerCase("tr")} kuruldu.`;
   }
+  function giveBases(c, n) {
+    const cap = c.capCell >= 0 ? stateOf[c.capCell] : 0, own = []; for (let st = 1; st <= STATES.length; st++) if (stateOwner[st] === c.k) own.push(st);
+    own.sort((a, b) => (b === cap) - (a === cap) || stSlots(b) - stSlots(a)); let k = 0;
+    for (const st of own) while (k < n && stAir[st] < AIR_MAX) { stAir[st]++; k++; }
+    return k ? `${k} seviye hava üssü kuruldu.` : bad(`${c.name}: hava üssü kurulacak yer kalmadı.`);
+  }
   function giveShips(c, t, n) {
     const st = mainPort(c); if (!st) bad(`${c.name} ülkesinin limanı yok.`);
     let f = fleets.find((g) => g.k === c.k && g.fresh && g.at === "port" && g.st === st); if (!f) { f = makeFleet(c.k, "Yeni gemiler", {}, st); f.fresh = true; }
@@ -18086,6 +18796,10 @@
     [["tank"], "tank 500 [ülke]", "depoya tank koyar", give(1e7, (c, n) => giveEquip(c, "tank", n)), 500],
     [["kamyon"], "kamyon 1000 [ülke]", "depoya kamyon koyar", give(1e7, (c, n) => giveEquip(c, "truck", n)), 1000],
     [["saglik"], "sağlık 1000 [ülke]", "depoya sağlık ekipmanı koyar", give(1e7, (c, n) => giveEquip(c, "med", n)), 1000],
+    [["avci"], "avcı 100 [ülke]", "avcı uçağı verir", give(1e5, (c, n) => giveEquip(c, "fig", n)), 100],
+    [["taarruz"], "taarruz 100 [ülke]", "taarruz uçağı verir", give(1e5, (c, n) => giveEquip(c, "cas", n)), 100],
+    [["bombardiman"], "bombardıman 50 [ülke]", "bombardıman uçağı verir", give(1e5, (c, n) => giveEquip(c, "bom", n)), 50],
+    [["havaussu", "us"], "havaüssü 2 [ülke]", "başkentine ve büyük şehirlerine hava üssü kurar", give(200, giveBases), 2],
     [["gemi"], `gemi ${shipLow("dd")} 5 [ülke]`, "ana limana gemi verir", (s) => {
       const f = fold(s), t = SHIP_T.filter(shipOpen).sort((a, b) => shipLow(b).length - shipLow(a).length).find((x) => f.includes(fold(shipLow(x)))) || "dd", w = fold(shipLow(t));
       const rest = s.split(/\s+/).filter((x) => !w.split(" ").includes(fold(x))).join(" "), a = cmdArgs(rest, 1), c = needCountry(a.q); return `${c.name}: ${giveShips(c, t, amount(a.n, 200))}`; }],
@@ -18144,12 +18858,12 @@
   // (what a command may have changed, brought up to date at once: the clock may be standing)
   function cmdAfter() {
     updateSlots(); countDocks(); scanFrontier(); supply(); allocate(); occupationIndustry(); replanSoon(); dirty = true;
-    updateNames(true); updateHud(); renderFronts(); updateArmies(true); refreshWar(); map.triggerRepaint();
-    const p = el("side").dataset.p; if (!el("side").hidden) { if (p === "diplomacy") { if (!panelCountry?.alive) panelCountry = player; refreshDiplomacy(); } else if (p === "production" || p === "navy") openPanel(p); }
+    airPlan(); updateNames(true); updateHud(); renderFronts(); updateArmies(true); refreshWar(); map.triggerRepaint();
+    const p = el("side").dataset.p; if (!el("side").hidden) { if (p === "diplomacy") { if (!panelCountry?.alive) panelCountry = player; refreshDiplomacy(); } else if (p === "production" || p === "navy" || p === "air") openPanel(p); }
   }
   function cmdSetTarget(c) { cmdTarget = c === player ? null : c; cmdShow(); }
   const CMD_BTNS = [
-    ["Ordu", [["asker", 100000, (n) => `+${short(n)} insan gücü`], ["tümen", 5, (n) => `+${n} tümen`], ["tüfek", 10000, (n) => `+${short(n)} tüfek`], ["topçu", 200, (n) => `+${short(n)} top`], ["tanksavar", 200, (n) => `+${short(n)} tanksavar`], ["tank", 200, (n) => `+${short(n)} tank`], ["kamyon", 500, (n) => `+${short(n)} kamyon`], [`gemi ${shipLow("cr")}`, 1, (n) => `+${n} ${shipLow("cr")}`], ["düzen", 0, () => "Düzeni doldur"]]],
+    ["Ordu", [["asker", 100000, (n) => `+${short(n)} insan gücü`], ["tümen", 5, (n) => `+${n} tümen`], ["tüfek", 10000, (n) => `+${short(n)} tüfek`], ["topçu", 200, (n) => `+${short(n)} top`], ["tanksavar", 200, (n) => `+${short(n)} tanksavar`], ["tank", 200, (n) => `+${short(n)} tank`], ["avcı", 100, (n) => `+${short(n)} avcı uçağı`], ["taarruz", 100, (n) => `+${short(n)} taarruz uçağı`], ["bombardıman", 50, (n) => `+${short(n)} bombardıman uçağı`], ["kamyon", 500, (n) => `+${short(n)} kamyon`], [`gemi ${shipLow("cr")}`, 1, (n) => `+${n} ${shipLow("cr")}`], ["düzen", 0, () => "Düzeni doldur"]]],
     ["Sanayi ve bilim", [["sivil", 5, (n) => `+${n} sivil fabrika`], ["askerî", 5, (n) => `+${n} askerî fabrika`], ["tersane", 2, (n) => `+${n} tersane`], ["araştırma hepsi", 0, () => "Bütün teknolojiler"]]],
   ];
   function cmdBuild() {
@@ -18854,12 +19568,12 @@
     try {
       const pu = player ? playerUnits() : [];
       const data = { v: 1, hours, cmd: cmdUsed || undefined, player: player?.tag, hist: histMode, diff: difficulty, ended, chron: chronSave(),
-        plans: { next: plans.next, deploy: plans.deploy, reinforce: plans.reinforce || 0, armies: plans.armies.map((r) => ({ id: r.id, num: armyNum(r), name: r.name, front: r.front, offense: r.offense, fallback: r.fallback, attack: r.attack, retreat: !!r.retreat, side: r.side, plan: r.plan, autoFronts: !!r.autoFronts })) },
+        plans: { next: plans.next, deploy: plans.deploy, reinforce: plans.reinforce || 0, armies: plans.armies.map((r) => ({ id: r.id, num: armyNum(r), name: r.name, front: r.front, offense: r.offense, fallback: r.fallback, attack: r.attack, retreat: !!r.retreat, side: r.side, plan: r.plan, autoFronts: !!r.autoFronts, air: r.air, airR: r.airR, airQ: r.airQ })) },
         punits: pu.map((u) => [u.dest, u.army, u.manual ? (u.manual.t === "invade" ? [2, u.manual.id] : [u.manual.t === "attack" ? 1 : 0, u.manual.c]) : 0, Math.round((u.org ?? 1) * 100), u.tpl ?? 0, u.cut || 0]),
         pockets: pocketData(),
         navy: navySave(), invasions: invasions.map((v) => ({ id: v.id, port: v.port, t: v.t, start: v.start, ready: v.ready })), aiInv: aiInvData(), beach: beachheads.map((b) => [C[b.k].tag, b.cells]), ctrl: rl(ctrl), own: rl(own), from: rl(takenFrom), home: rl(homeOf), core: rl(core), fac: rl(facHome),
         cas: [...casPair].flatMap((v, i) => (v > 0 ? [[i, Math.round(v)]] : [])), casBase: casBase && [C[casBase[0]].tag, Math.round(casBase[1]), Math.round(casBase[2])], fired: [...fired], flags: flags_,
-        goals: [...warGoals.entries()], stBuilt: [...stBuilt], stInfra: [...stInfra], stFort: [...stFort], stFortDmg: [...stFortDmg].map((v) => Math.round(v * 100) / 100), stNaval: [...stNaval], stHub: [...stHub], stRail: [...stRail], railFrom: [...railFrom], railLines: railLines.map((l) => [C[l.k].tag, l.cells]), railTrack: railTrackList.filter((i) => railTrack[i]), hubReady: [...hubReady], hubHolder: [...hubHolder], warPlans: [...warPlans].map(([k, h]) => [C[k].tag, h]), goalReady: [...goalReady].map(([k, h]) => [C[k].tag, h]), tension,
+        goals: [...warGoals.entries()], stBuilt: [...stBuilt], stInfra: [...stInfra], stFort: [...stFort], stFortDmg: [...stFortDmg].map((v) => Math.round(v * 100) / 100), stNaval: [...stNaval], stAir: [...stAir], stHub: [...stHub], stRail: [...stRail], railFrom: [...railFrom], railLines: railLines.map((l) => [C[l.k].tag, l.cells]), railTrack: railTrackList.filter((i) => railTrack[i]), hubReady: [...hubReady], hubHolder: [...hubHolder], warPlans: [...warPlans].map(([k, h]) => [C[k].tag, h]), goalReady: [...goalReady].map(([k, h]) => [C[k].tag, h]), tension,
         aiPlans: [...aiPlans].map(([k, p]) => [C[k].tag, C[p.t].tag, p.ready, p.crisis]), truces: [...truces].filter(([, h]) => h > hours).map(([key, h]) => [C[(key / 256) | 0].tag, C[key % 256].tag, h]), warSince: [...warSince].map(([key, w]) => [C[(key / 256) | 0].tag, C[key % 256].tag, w.h, w.s ?? null, w.prev ?? null, w.at ?? null, w.atk ? C[w.atk].tag : null]),
         factions: [...factionInfo].map(([f, i]) => [f, C[i.leader].tag, i.ideo, i.rgb, i.askedAt || 0]),
         rel: { mod: [...opMod].map(([key, m]) => [C[(key / 256) | 0].tag, C[key % 256].tag, m]), imp: [...opImp].map(([k, v]) => [C[k].tag, v]), improving: [...improving].map((k) => C[k].tag),
@@ -18869,7 +19583,7 @@
         dipAt: C.slice(1).flatMap((c) => (c._dipAt > hours || c._askAt > hours || c._offerAt > hours ? [[c.tag, c._dipAt || 0, c._askAt || 0, c._offerAt || 0]] : [])), log: logItems.slice(0, 50), cards: dipCards.map((x) => [C[x.k].tag, x.title, x.text, x.pic, x.when]),
         countries: C.slice(1).map((c) => ({ tag: c.tag, troops: c.troops, manpower: c.manpower, civ: c.civ, mil: c.mil, cq: c.cq, tq: c.tq, qid: c.qid, equipment: c.equipment, tanks: c.tanks,
           tech: [...c.tech], rs: c.rs.map((x) => (x ? [x.id, x.p] : 0)), rp: c.rp, aiDoc: c.aiDoc ?? null,
-          lines: c.lines, autoLines: c.autoLines || undefined, lineOwe: c.lineOwe || undefined, lineE: c.lineE, lineM: c.lineM, stock: c.stock, rifS: c.rifS, eqS: c.eqS,
+          lines: c.lines, autoLines: c.autoLines || undefined, lineOwe: c.lineOwe || undefined, lineE: c.lineE, lineM: c.lineM, stock: c.stock, rifS: c.rifS, eqS: c.eqS, airL: c.airL || undefined, airK: c.airK || undefined, airD: c.airD || undefined, airH: c.airH || undefined, airAuto: c.airAuto === false ? false : undefined,
           tpls: c.tpls, tplNext: c.tplNext, medOn: !!c._medOn, atOn: !!c._atOn, nq: c.nq || [],
           tplUnits: c === player ? null : (() => { const m = {}; for (const u of armies.get(c.k)?.units || []) if (!u.dying) m[u.tpl ?? 0] = (m[u.tpl ?? 0] || 0) + 1; return m; })(),
           divs: c.divs, divs0: c.divs0, rifles: c.rifles, threat: c.threat || 0, train: c.train, cutTotal: c.cutTotal, patron: c.patron || 0,
@@ -18943,10 +19657,10 @@
       c.rs = (s.rs || []).map((x) => (x && TECH.has(x[0]) ? { id: x[0], p: x[1] } : null)); c.rp = s.rp || {}; c.aiDoc = s.aiDoc ?? null; c.rsBase = researchBase(c); recomputeTech(c);
       while (c.rs.length > c.tfx.slots) { const x = c.rs.pop(); if (x) c.rp[x.id] = x.p; }   // (a save from before the slots by country)
       if (s.lines && s.stock) {
-        c.lines = { art: 0, at: 0, tank: 0, truck: 0, med: 0, ...s.lines }; c.lineE = { ...Object.fromEntries(LINES.map((l) => [l.id, 1])), ...s.lineE };
+        c.lines = { ...Object.fromEntries(LINE_IDS.map((id) => [id, 0])), ...s.lines }; c.lineE = { ...Object.fromEntries(LINES.map((l) => [l.id, 1])), ...s.lineE };
         c.lineM = Object.fromEntries(LINES.map((l) => [l.id, s.lineM?.[l.id] ?? bestModel(c, l.id)]));
         c.stock = Object.fromEntries(LINE_IDS.map((id) => [id, LINE[id].models.map((m, n) => s.stock[id]?.[n] || 0)]));
-        c.rifS = s.rifS ?? 1; c.eqS = s.eqS ?? 1; c.autoLines = !!s.autoLines; c.lineOwe = s.lineOwe || null; refreshPower(c);
+        c.rifS = s.rifS ?? 1; c.eqS = s.eqS ?? 1; c.autoLines = !!s.autoLines; c.lineOwe = s.lineOwe || null; c.airL = s.airL || null; c.airK = s.airK || 0; c.airD = s.airD || 0; c.airH = s.airH || 0; c.airAuto = s.airAuto !== false; refreshPower(c);
       } else { c.rifS = c.eqS = 1; initLines(c); }        // (a save from before the production lines)
       // (the division templates; the AI's counters get theirs back as they are made again)
       if (Array.isArray(s.tpls) && s.tpls.length) { c.tpls = s.tpls.map(fixTpl).filter((t) => t.cols.length); c.tplNext = s.tplNext ?? Math.max(...c.tpls.map((t) => t.id)) + 1; }
@@ -18966,6 +19680,7 @@
     stFort.fill(0); stFortDmg.fill(0); fortHit.fill(-1e9); fortHitS.fill(0);
     if (data.stFort && sameStates) { stFort.set(data.stFort.slice(0, stFort.length)); if (data.stFortDmg) stFortDmg.set(data.stFortDmg.slice(0, stFortDmg.length)); }
     if (data.stNaval && sameStates) stNaval.set(data.stNaval.slice(0, stNaval.length).map((v) => (v > 0 ? 1 : 0)));
+    if (data.stAir && sameStates) stAir.set(data.stAir.slice(0, stAir.length));
     if (data.stHub && sameStates) { stHub.set(data.stHub.slice(0, stHub.length)); stRail.set(data.stRail.slice(0, stRail.length)); hubReady.set(data.hubReady.slice(0, hubReady.length)); hubHolder.set(data.hubHolder.slice(0, hubHolder.length)); if (data.railFrom) railFrom.set(data.railFrom.slice(0, railFrom.length)); }
     railLines.length = 0; for (const [t, cells] of data.railLines || []) if (T(t)) railLines.push({ k: T(t).k, cells, disp: null });
     for (const i of railTrackList) railTrack[i] = 0; railTrackList = []; railPlanned.fill(0);
@@ -19044,7 +19759,9 @@
     player = pc; ended = data.ended || null; chronLoad(data.chron);
     start(pc, true, !!(data.plans && data.punits));
     info(shift ? `Eski kayıt yeni haritaya aktarıldı: ${dateText(hours)}.` : `Kayıt yüklendi: ${dateText(hours)}.`);
+    if (!data.stAir) airOldSave();
     updateArmies(true); updateNames(true);
+    airPlan();
     return true;
   }
 
@@ -19126,6 +19843,9 @@
       out.supplyOnCountries = C.filter((c, k) => k && supplyOn[k]).map((c) => c.tag).join(","); return out; },
     // (tests: n of the player's divisions put on its side's ground nearest a place; the supply of the ground there)
     placeNear: (n, lon, lat, army = 0) => { const c0 = geoCell(lon, lat); const us = playerUnits().filter((u) => !u.dying && !u.sea && (!army || u.army === army)).slice(0, n); for (const u of us) { const to = nearestBy(c0, (i) => friendP[ctrl[i]] === 1 && (flags[i] & 1) !== 0, (j) => (flags[j] & 1) !== 0, 4000); if (to >= 0) { placeUnit(u, to); u.manual = null; } } retargetPlayer(); computeDensity(); return us.map((u) => u.id); },
+    air: { get off() { return airOff; }, set off(v) { airOff = v; airPlan(); }, stAir, AZ, azOf, FX: AIR_FX, plan: airPlan, daily: airDaily, battles: airBattles, need: (t) => Object.fromEntries(AIR_IDS.map((id) => [id, airNeed(T(t), id)])), cap: (t) => airCap(T(t)), planes: (t) => Object.fromEntries(AIR_IDS.map((id) => [id, T(t).stock[id].map(Math.round)])),
+      zone: (q) => airZ[q]?.map((e) => ({ ...e, k: C[e.k].tag })) || null, pair: (q, b, a) => airPair(q, T(b).k, T(a).k), sky: (q, t) => airSky(q, T(t).k), zoneAt: (lon, lat) => azOf[geoCell(lon, lat)], active: () => airZ.flatMap((Z, q) => (Z ? [[AZ[q].name, ...Z.map((e) => `${C[e.k].tag} ${Math.round(e.nf)}/${Math.round(e.nc)}/${Math.round(e.nb)} F${Math.round(e.F)}`)]] : [])),
+      sum: () => { const o = {}; for (const c of C.slice(1)) if (c.alive && airPlanes(c) >= 1) o[c.tag] = { n: AIR_IDS.map((id) => Math.round(lineStock(c, id))), cap: airCap(c), ground: Math.round(c.airGround || 0), lost: Math.round(AIR_IDS.reduce((a, id) => a + (c.airL?.[id] || 0), 0)), kill: Math.round(c.airK || 0), fac: AIR_IDS.map((id) => lineFac(c, id)), mil: milOf(c), divs: c.divs }; return o; } },
     supAt: (lon, lat) => { const i = geoCell(lon, lat); return { tag: C[ctrl[i]]?.tag, sup: supplied[i], dist: supDist[i], f: +supF(i).toFixed(2), mul: supMul[ctrl[i]], rough: rough[i], pDens: Math.round(playerDens[i]), eDens: Math.round(enemyDens[i]) }; },
     frontClick: (id, lon, lat) => { selectArmy(armyById(id)); tool = { type: "front", id, pts: [] }; const m = toMap(lon, lat); finishTool({ len: 0, ll: [{ lng: m[0], lat: m[1] }] }); const r = armyById(id); return r.front ? [C[ctrl[r.front.a]].tag, r.cells.length] : null; },
     saveProbe: async () => { const t0 = performance.now(), d = saveData(), t1 = performance.now(); const sizes = {}; for (const [k, v] of Object.entries(d)) sizes[k] = (JSON.stringify(v) || "").length; const t2 = performance.now(); const str = await packSave(d), t3 = performance.now(); return { saveData: Math.round(t1 - t0), stringify: Math.round(t2 - t1), pack: Math.round(t3 - t2), packed: str.length, sizes, cells: N, str }; },
