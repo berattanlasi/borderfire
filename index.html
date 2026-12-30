@@ -53,6 +53,7 @@
   #map { position: fixed; inset: 0; background: #DAE3F1; }
   button { font: inherit; color: inherit; }
   button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .maplibregl-canvas:focus, .maplibregl-canvas:focus-visible { outline: none; }  /* (clicked, then a key such as Space: the browser drew a white frame around the whole screen) */
   .maplibregl-ctrl-attrib, .maplibregl-ctrl-logo { display: none !important; }
 
   /* ---- top bar */
@@ -2470,11 +2471,14 @@
   let mapReady = false;
   // ================================================================ snow
   // The winter on the map, as HOI4's: snow lies on the ground where and when it does (the share of each month's days with
-  // snow on the ground, seen by NASA's satellite: game/snow.webp, build_snow.py), comes and goes from week to week, and
+  // snow on the ground, seen by NASA's satellite: game/snow.webp, build_snow.py), comes and goes day by day, and
   // whitens the trees and the roofs; close in, it snows where a snowstorm passes. Only a look: no rule of the game
   // changes. On in every scenario, turned off in the settings. (Added 29 December 2026, at the player's wish.)
-  // - snowAt (GLSL) and at (here) are the same: a place's cover by the date, against a noise whose picture changes every
-  //   nine days, so that at 40 % four tenths of the land is white, elsewhere each week; ragged at the edges.
+  // - snowAt (GLSL) and at (here) are the same: a place's cover by the date, against a noise that stays where it is, so that at
+  //   40 % four tenths of the land is white, and the snow melts back and comes again patch by patch in the same shape;
+  //   ragged at the edges. (Until 30 December 2026 the noise changed every nine days, its fine part from one hour to
+  //   the next: the snow jumped, and went on melting in another shape. The months were joined by straight lines, too,
+  //   so the melting changed its pace at the middle of each.)
   // - The ground: over the countries' colours, under their borders and the relief, so the mountains show; the seas cover it.
   // - The flakes: in a box of air that moves with the camera, only while it snows somewhere in view. While the camera moves
   //   they are drawn by the map, as its last layer: one picture, in step with the ground. While it rests, on a canvas of
@@ -2489,35 +2493,34 @@
     const LOWT = [225, 96];
     st.shown = () => st.ok && st.on && st.ready && !endPaint;
     const GLSL = `
-      uniform sampler2D u_snowA, u_snowN; uniform vec4 u_snowT, u_snowW, u_snowD; uniform vec2 u_snowE;
+      uniform sampler2D u_snowA, u_snowN; uniform vec4 u_snowT; uniform vec3 u_snowW; uniform vec2 u_snowD; uniform vec2 u_snowE;
       float snowTile(vec2 uv, float m) { return textureLod(u_snowA, (vec2(mod(m, 4.0), floor(m / 4.0 + 0.01)) + clamp(uv, u_snowE, 1.0 - u_snowE)) / vec2(4.0, 3.0), 0.0).r; }
       float snowCover(vec2 p) {                                 // (the share of days with snow there, at this date)
         float lat = degrees((atan(exp(3.14159265 * (1.0 - 2.0 * p.y) / 1.25)) - 0.78539816) / 0.4);
         vec2 uv = vec2(fract(p.x), (${TOP}.0 - lat) / ${SPAN});
         if (uv.y > 1.0) return 1.0;
-        return mix(snowTile(uv, u_snowT.x), snowTile(uv, u_snowT.y), u_snowT.z);
+        return snowTile(uv, u_snowT.x) * u_snowW.x + snowTile(uv, u_snowT.y) * u_snowW.y + snowTile(uv, u_snowT.z) * u_snowW.z;
       }
       float snowOn(vec2 p, float c, float fine) {
         p.x = fract(p.x);
-        float n = mix(textureLod(u_snowN, p * 14.0 + u_snowW.xy, 0.0).r, textureLod(u_snowN, p * 14.0 + u_snowW.zw, 0.0).r, u_snowD.x) * 0.72 + textureLod(u_snowN, p * 61.0 + u_snowW.yx, 0.0).g * 0.28;
+        float n = textureLod(u_snowN, p * 14.0 + vec2(0.31, 0.67), 0.0).r * 0.72 + textureLod(u_snowN, p * 61.0 + vec2(0.67, 0.31), 0.0).g * 0.28;
         return smoothstep(-0.17, 0.17, c * 1.3 - 0.12 - ((n - 0.5) * 1.25 + 0.5) + fine) * smoothstep(0.0, 0.08, c) * u_snowT.w;
       }
       float snowFall(vec2 p, float c) {                         // (the snowstorms, drifting east)
         p.x = fract(p.x);
-        return smoothstep(0.5, 0.8, textureLod(u_snowN, p * 9.0 - vec2(u_snowD.y, u_snowD.z), 0.0).b) * smoothstep(0.1, 0.4, c) * u_snowT.w;
+        return smoothstep(0.5, 0.8, textureLod(u_snowN, p * 9.0 - u_snowD, 0.0).b) * smoothstep(0.1, 0.4, c) * u_snowT.w;
       }`;
     const NAMES = ["u_snowA", "u_snowN", "u_snowT", "u_snowW", "u_snowD", "u_snowE"];
-    // The date: the two months it lies between (each month's value at its middle), and the weather's picture.
+    // The date: its month and those either side, each with its weight (a smooth curve through the year, whose pace never
+    // changes at once), and the storms' way.
     function when() {
-      const d = new Date(T0 + hours * 3600e3), y = d.getUTCFullYear(), m = d.getUTCMonth(), len = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-      const x = m + (d.getUTCDate() - 1 + d.getUTCHours() / 24) / len - 0.5, m0 = Math.floor(x), f = x - m0;
-      const day = T0 / 864e5 + hours / 24, w = day / 9, w0 = Math.floor(w), g = w - w0;
-      return { m0: (m0 + 12) % 12, m1: (m0 + 13) % 12, f, a: [hash01(w0, 71), hash01(w0, 72)], b: [hash01(w0 + 1, 71), hash01(w0 + 1, 72)], s: g * g * (3 - 2 * g), east: (day / 16) % 1, north: 0.5 + 0.12 * Math.sin(day / 11) };
+      const ms = T0 + hours * 3600e3, d = new Date(ms), y = d.getUTCFullYear(), m = d.getUTCMonth(), m0 = Date.UTC(y, m, 1), t = (ms - m0) / (Date.UTC(y, m + 1, 1) - m0), day = ms / 864e5;
+      return { m: [(m + 11) % 12, m, (m + 1) % 12], w: [0.5 * (1 - t) * (1 - t), 0.5 + t * (1 - t), 0.5 * t * t], east: (day / 16) % 1, north: 0.5 + 0.12 * Math.sin(day / 11) };
     }
     st.uniforms = (gl, L, texel, on = 1) => {
       const w = when();
       gl.uniform1i(L.u_snowA, UA); gl.uniform1i(L.u_snowN, UN);
-      gl.uniform4f(L.u_snowT, w.m0, w.m1, w.f, on); gl.uniform4f(L.u_snowW, ...w.a, ...w.b); gl.uniform4f(L.u_snowD, w.s, w.east, w.north, 0); gl.uniform2f(L.u_snowE, 0.5 / texel[0], 0.5 / texel[1]);
+      gl.uniform4f(L.u_snowT, ...w.m, on); gl.uniform3f(L.u_snowW, ...w.w); gl.uniform2f(L.u_snowD, w.east, w.north); gl.uniform2f(L.u_snowE, 0.5 / texel[0], 0.5 / texel[1]);
     };
     function textures(gl, atlas) {
       const make = (unit, wrap, mip, fill) => {
@@ -2561,8 +2564,8 @@
     function atMerc(mx, my, w = when()) {
       const x = ((mx % 1) + 1) % 1, lat = millerLat(Math.PI * (1 - 2 * my)), v = (TOP - lat) / SPAN;
       const tile = (m) => { const px = Math.min(LOWT[0] - 1, Math.floor(x * LOWT[0])), py = Math.max(0, Math.min(LOWT[1] - 1, Math.floor(v * LOWT[1]))); return low[((Math.floor(m / 4) * LOWT[1] + py) * LOWT[0] * 4 + (m % 4) * LOWT[0] + px) * 4] / 255; };
-      const c = v > 1 ? 1 : tile(w.m0) * (1 - w.f) + tile(w.m1) * w.f;
-      const n = (tex(x * 14 + w.a[0], my * 14 + w.a[1], 0) * (1 - w.s) + tex(x * 14 + w.b[0], my * 14 + w.b[1], 0) * w.s) * 0.72 + tex(x * 61 + w.a[1], my * 61 + w.a[0], 1) * 0.28;
+      const c = v > 1 ? 1 : tile(w.m[0]) * w.w[0] + tile(w.m[1]) * w.w[1] + tile(w.m[2]) * w.w[2];
+      const n = tex(x * 14 + 0.31, my * 14 + 0.67, 0) * 0.72 + tex(x * 61 + 0.67, my * 61 + 0.31, 1) * 0.28;
       return { cover: c, ground: step01(-0.17, 0.17, c * 1.3 - 0.12 - ((n - 0.5) * 1.25 + 0.5)) * step01(0, 0.08, c), fall: step01(0.5, 0.8, tex(x * 9 - w.east, my * 9 - w.north, 2)) * step01(0.1, 0.4, c) };
     }
     st.at = (lon, lat) => { if (!st.ready) return null; const m = maplibregl.MercatorCoordinate.fromLngLat(toMap(lon, lat)); return atMerc(m.x, m.y); };
