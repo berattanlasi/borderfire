@@ -7635,7 +7635,7 @@
     return n > 0 ? { n, s: s / n, r: (r / n) * techFx(c).range, top } : { n: 0, s: 0, r: 0, top: 0 };
   }
   // ---- who flies where. A group: { k, q (zone), cell (the front there), fig, cas, bom, rdy, r (the player's army) }
-  let airZ = AZ.map(() => null), airPairs = new Map(), airDrags = new Map(), airDivs = new Map();
+  let airStamp = 0, airZ = AZ.map(() => null), airPairs = new Map(), airDrags = new Map(), airDivs = new Map();
   const airKm = new Map(), airDist = (st, fs) => { const key = st * 4096 + fs; let d = airKm.get(key); if (d === undefined) airKm.set(key, (d = hubCell[st] < 0 || hubCell[fs] < 0 ? 1e9 : km(hubCell[st], hubCell[fs]))); return d; };
   const airEff = (d, R) => (R <= 0 || d >= R ? 0 : d <= R / 2 ? 1 : 2 * (1 - d / R));
   // (the zones over a line of cells facing b: a battle is fought under the sky of the ground attacked, so half of each
@@ -7705,7 +7705,7 @@
   }
   // The day's flights: groups made, based, put into the zones. (Also at the start and after loading, without its losses.)
   function airPlan() {
-    airZ = AZ.map(() => null); airPairs.clear(); airDrags.clear(); airDivs.clear(); raids = []; homeZ.clear(); radarSee();
+    airStamp++; airZ = AZ.map(() => null); airPairs.clear(); airDrags.clear(); airDivs.clear(); raids = []; homeZ.clear(); radarSee();
     for (const c of C) if (c) { c._airG = []; c.airGround = 0; }
     if (airOff) return;
     for (const [k, a] of armies) for (const u of a.units) if (!u.dying && !u.sea) { const q = azOf[u.cell]; if (q) airDivs.set(q * 256 + k, (airDivs.get(q * 256 + k) || 0) + (a.w || 1)); }
@@ -14515,9 +14515,10 @@
   }
   let airOver = null;
   // ---- the aircraft over the front: 3D models made in Blender (tools/planes_blender.py), each kind and its stages seen
-  // from the map's camera at sixteen headings (game/planes.png and .json). Each group flies its rounds over the front its
-  // army holds: fighters in circles, ground-attack aircraft up and down over the line, bombers in long wide turns; one to
-  // three together by their numbers, their shadows on the ground. In the ground's own scale, under the divisions' flags.
+  // from the map's camera at thirty-two headings (game/planes.png and .json). They fly as aircraft do, straight and in wide
+  // turns: the bombers and ground-attack aircraft take off from their base, go over their target and home again to land;
+  // the fighters patrol up and down the front their army holds, or go beside the bombers they guard. One to three together
+  // by their numbers, up to three such flights, their shadows on the ground. In the ground's own scale, under the divisions' flags.
   let PLANES = null; const planeLv = []; const planeImg = new Image(), planeAt = new Map();
   fetch("game/planes.json", fresh).then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j) return;
@@ -14537,50 +14538,116 @@
   const PLANE_SPR = WW1 ? { fig: ["14_fig0", "14_fig0", "14_fig0", "36_fig0"], cas: ["14_cas0", "14_cas0", "36_cas0"], bom: ["14_bom0", "14_bom0", "36_bom0"] }
     : MODERN ? { fig: ["m_fig0", "m_fig0", "m_fig1", "m_fig1", "m_fig1"], cas: ["m_cas0", "m_cas0", "m_cas1", "m_cas1"], bom: ["m_bom0", "m_bom0", "m_bom0", "m_bom1"] }
     : { fig: ["36_fig0", "36_fig1", "36_fig2", "36_fig2", "36_fig2"], cas: ["36_cas0", "36_cas1", "36_cas1", "36_cas1"], bom: ["36_bom0", "36_bom1", "36_bom2", "36_bom2"] };
-  // (length in cells; the rounds' half-axes in cells; cells a second; the height the shadow tells, in cells)
-  const PLANE_FLY = { fig: { L: 2.6, a: 4.6, b: 3, v: 2.5, up: 1.1 }, cas: { L: 2.7, a: 4.4, b: 1.5, v: 2.1, up: 0.8 }, bom: { L: 4, a: 7, b: 3, v: 1.7, up: 1.5 } };
-  function drawPlanes(toScreen, w, h, z, ws, dt, depth) {
-    if (!PLANES || airOff || z < PLANE_Z) { if (planeAt.size) planeAt.clear(); return false; }
-    const run = speed > 0 || ffUntil > hours, out = [], seen = new Set(), pad = 12 * CELL_M * ws;
-    for (let k = 1; k < C.length; k++) for (const g of C[k]._airG || NO_UNITS) {
-      if (!g.f || !C[k].alive || !C[k].wars.size) continue;
-      AIR_IDS.forEach((id, n) => {
-        const num = g.f[id]; if (num < 1) return;
-        const key = `${k}:${g.q}:${g.r?.id || 0}:${id}`, F = PLANE_FLY[id], c0 = cellMerc(g.pts?.[(k + g.q + (g.r?.id || 0) + n * 2) % 5] ?? g.cell), hs = Math.imul(k * 7919 + g.q * 104729 + (g.r?.id || 0) * 31 + n * 17, 2654435761) >>> 0;
-        seen.add(key); let p = planeAt.get(key); if (!p) planeAt.set(key, (p = { x: c0[0], y: c0[1], t: (hs % 628) / 100, ph: ((hs >>> 10) % 314) / 100, ox: ((hs >>> 4) % 9) / 2 - 2, oy: ((hs >>> 8) % 7) / 2 - 1.5 }));
-        // (the front moves: so do their rounds, not in a jump)
-        let dx = c0[0] - p.x; dx -= Math.round(dx); const dy = c0[1] - p.y; if (Math.hypot(dx, dy) > 40 * CELL_M) { p.x = c0[0]; p.y = c0[1]; } else if (run) { const e = 1 - Math.exp(-dt * 0.5); p.x += dx * e; p.y += dy * e; }
-        const sp = (t) => Math.hypot(F.a * Math.sin(t), F.b * Math.cos(t)); if (run) p.t = (p.t + (dt * F.v) / sp(p.t)) % (Math.PI * 2);
-        const [sx, sy] = toScreen(p.x, p.y); if (sx < -pad || sy < -pad || sx > w + pad || sy > h + pad) return;
-        const cs = Math.cos(p.ph), sn = Math.sin(p.ph), fl = Math.min(3, 1 + Math.floor(num / 300)), in1 = num < 40 ? 1 : num < 120 ? 2 : 3, spr = PLANE_SPR[id][Math.min(PLANE_SPR[id].length - 1, C[k]._airP?.[id].top || 0)];
+  // (length, cells a second, the tightest turn's radius, the height the shadow tells: all in cells. Until 30 December 2026
+  // they were 2.6 to 4 cells long, as big as a town, and went round in rings hardly wider than themselves.)
+  const PLANE_FLY = { fig: { L: 1.05, v: 1.45, R: 2.3, up: 0.75 }, cas: { L: 1.1, v: 1.25, R: 2.2, up: 0.6 }, bom: { L: 1.6, v: 1.1, R: 3.2, up: 0.95 } }, PLANE_FAR = 26, WC = 360 / G.cellDeg;
+  PLANE_FLY.esc = { ...PLANE_FLY.fig, v: PLANE_FLY.bom.v, R: PLANE_FLY.bom.R };
+  const planeDx = (a, b) => { const d = b - a; return d - Math.round(d / WC) * WC; }, planeErr = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2));
+  let planeStamp = -1, planeHour = 0;
+  // Where a flight goes next, by its group's orders of the day: p.s its field (or, from a base far away, the point
+  // PLANE_FAR cells off where it comes into sight), p.e the ends of its patrol, or the one place it flies to.
+  function planeOrders(p) {
+    const g = p.g, at = (i) => { const m = cellMerc(i); return [m[0] / CELL_M, m[1] / CELL_M]; }, bc = g.base && hubCell[g.base] >= 0 ? hubCell[g.base] : g.cell, num = p.num, pts = g.pts?.length ? g.pts : [g.cell], jx = ((p.seed >>> 6) % 9) / 2.5 - 1.6, jy = ((p.seed >>> 11) % 9) / 2.5 - 1.6;
+    p.in1 = num < 30 ? 1 : num < 90 ? 2 : 3;
+    if (p.patrol) {
+      // (along the front its army holds: between the two of its points farthest apart, 9 to 18 cells of it; a city: across it)
+      const P = pts.map(at); let A = P[0], B = P[0], far = 0; for (const a of P) for (const b of P) { const d = Math.hypot(planeDx(a[0], b[0]), b[1] - a[1]); if (d > far) { far = d; A = a; B = b; } }
+      let dx = planeDx(A[0], B[0]), dy = B[1] - A[1]; const bs = at(bc), hx = planeDx(A[0] + dx / 2, bs[0]), hy = bs[1] - A[1] - dy / 2, hd = Math.max(1, Math.hypot(hx, hy)), own = g.home ? 0 : 3, cx = A[0] + dx / 2 + jx + (own * hx) / hd, cy = A[1] + dy / 2 + jy + (own * hy) / hd;      // (a little to its own side)
+      if (far < 1) { const h = (p.seed % 628) / 100; dx = Math.cos(h); dy = Math.sin(h); far = 1; }
+      // (several flights share the front out between them, a stretch each)
+      const part = far / p.fl, half = Math.max(4.5, Math.min(9, part / 2)), mid = ((p.f + 0.5) / p.fl - 0.5) * Math.max(far, 9 * (p.fl - 1)), ux = dx / far, uy = dy / far; p.e = [[cx + ux * (mid - half), cy + uy * (mid - half)], [cx + ux * (mid + half), cy + uy * (mid + half)]];
+    } else {
+      // (close support to the line itself, the bombers at the front some way behind it)
+      // (and never both to one place: each kind starts at another of the points, and swings a little to the side along the line)
+      const T = at(pts[(p.k * 3 + p.f * 2 + (p.id === "cas" ? 0 : 2) + p.n) % pts.length]), bs = at(bc), hx = planeDx(bs[0], T[0]), hy = T[1] - bs[1], hd = Math.max(1, Math.hypot(hx, hy)), on = g.raid ? 0 : p.id === "bom" ? 4 : 1; w = g.raid ? 0 : (p.id === "bom" ? 1.6 : -1.6) * p.side0; p.e = [[T[0] + jx + (on * hx - w * hy) / hd, T[1] + jy + (on * hy + w * hx) / hd]];
+    }
+    const S = at(bc), T = p.e[0]; let dx = planeDx(T[0], S[0]), dy = S[1] - T[1], d = Math.hypot(dx, dy); if (d < 0.5) { const h = (p.seed % 628) / 100; dx = Math.cos(h); dy = Math.sin(h); d = 1; }
+    const D = p.patrol ? Math.min(PLANE_FAR, d) : Math.max(6, Math.min(PLANE_FAR, d)); p.s = [T[0] + (dx * D) / d, T[1] + (dy * D) / d];
+  }
+  function planeOff(p) { planeOrders(p); const T = p.e[0]; p.x = p.s[0]; p.y = p.s[1]; p.h = Math.atan2(T[1] - p.y, planeDx(p.x, T[0])); p.w = 0; p.to = 0; p.min = 1e9; p.age = 0; }
+  // (one step: towards its point no tighter than it can turn, the turn itself begun and ended gently)
+  function planeStep(p, dt) {
+    const F = p.F; if (p.wait > 0) { p.wait -= dt; if (p.wait <= 0) { if (p.gone) return false; planeOff(p); } return true; }
+    p.age += dt; const T = p.to < 0 ? p.s : p.e[p.to], dx = planeDx(p.x, T[0]), dy = T[1] - p.y, d = Math.hypot(dx, dy), er = planeErr(Math.atan2(dy, dx) - p.h); p.min = Math.min(p.min, d);
+    if (p.to < 0 ? d < 0.3 : d < 0.7 || (p.min < F.R && d > p.min + 0.4)) {
+      p.min = 1e9; if (p.to < 0) { if (p.gone) return false; p.n++; p.wait = 1.5 + ((p.seed >>> 3) % 30) / 10; return true; }
+      if (p.gone || !p.patrol) p.to = -1; else { p.to = 1 - p.to; planeOrders(p); }
+      return true;
+    }
+    const top = F.v / F.R, near = Math.abs(er) > 0.25 && d < 2 * F.R * Math.sin(Math.min(Math.PI / 2, Math.abs(er))), want = near ? 0 : Math.abs(er) > 2.5 ? p.side0 * top : Math.max(-top, Math.min(top, er * 1.3));
+    p.w += (want - p.w) * Math.min(1, dt * 2.2); p.h += p.w * dt; p.x += Math.cos(p.h) * F.v * dt; p.y += Math.sin(p.h) * F.v * dt;
+    return true;
+  }
+  // (what is drawn of a country's groups at the front: a short front lying in two air zones, or held by two armies, has two
+  // groups flying to the very same places. They are drawn as one, no more flights of a kind than its length has room for.)
+  function planeGroups(c) {
+    const out = [], fr = [];
+    for (const g of c._airG || NO_UNITS) {
+      if (!g.f) continue; if (g.raid || g.home || !g.pts?.length) { out.push({ g, f: g.f, max: 3 }); continue; }
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const a = cellMerc(g.pts[0])[0] / CELL_M; for (const i of g.pts) { const m = cellMerc(i), x = planeDx(a, m[0] / CELL_M), y = m[1] / CELL_M; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      fr.push({ g, x: a + (x0 + x1) / 2, y: (y0 + y1) / 2, len: Math.hypot(x1 - x0, y1 - y0) });
+    }
+    fr.sort((a, b) => a.g.q - b.g.q || (a.g.r?.id || 0) - (b.g.r?.id || 0)); const lead = [];
+    for (const e of fr) {
+      const o = lead.find((o) => Math.hypot(planeDx(o.x, e.x), o.y - e.y) < Math.max(6, (o.len + e.len) / 4));
+      if (o) { for (const id of AIR_IDS) o.f[id] += e.g.f[id] || 0; } else { lead.push(e); out.push(Object.assign(e, { f: { ...e.g.f }, max: Math.max(1, Math.min(3, Math.round(e.len / 11))) })); }
+    }
+    return out;
+  }
+  // (the flights of the day's plan: a new one takes off, one no longer wanted flies home and lands. first: all of them on their way)
+  function planeSync(first) {
+    const seen = new Set();
+    for (let k = 1; k < C.length; k++) if (C[k].alive && C[k].wars.size && C[k]._airG?.length) for (const { g, f: F, max } of planeGroups(C[k])) {
+      for (const id of AIR_IDS) {
+        const num = F[id]; if (!(num >= 1)) continue; const fl = Math.min(max, 1 + Math.floor(num / 250)), esc = id === "fig" && g.raid;
         for (let f = 0; f < fl; f++) {
-          const t = p.t + (f * Math.PI * 2) / fl, ex = F.a * Math.cos(t), ey = F.b * Math.sin(t), tx = -F.a * Math.sin(t), ty = F.b * Math.cos(t), tl = Math.hypot(tx, ty) || 1;
-          const ux = (tx * cs - ty * sn) / tl, uy = (tx * sn + ty * cs) / tl, X = ex * cs - ey * sn + p.ox, Y = ex * sn + ey * cs + p.oy;      // (cells, the map's x to the east, y to the south)
-          for (let m = 0; m < in1; m++) {
-            const back = m ? 0.95 * F.L : 0, side = m === 1 ? 0.75 * F.L : m === 2 ? -0.75 * F.L : 0;
-            out.push([p.x + (X - ux * back - uy * side) * CELL_M, p.y + (Y - uy * back + ux * side) * CELL_M, ux, uy, F, spr]);
-          }
+          const key = `${k}:${g.raid ? "R" : g.home ? "H" : "F"}:${g.q}:${g.r?.id || 0}:${id}:${f}`; seen.add(key); let p = planeAt.get(key); if (p) { p.g = g; p.num = num; p.fl = fl; p.gone = false; continue; }
+          const seed = Math.imul(k * 7919 + g.q * 104729 + (g.r?.id || 0) * 31 + (id === "cas" ? 17 : id === "bom" || esc ? 34 : 0) + (g.raid ? 5 : 0) + f * 613, 2654435761) >>> 0;
+          p = { k, id, g, num, f, fl, seed, F: esc ? PLANE_FLY.esc : PLANE_FLY[id], patrol: id === "fig" && !esc, side0: seed & 8 ? 1 : -1, off: esc ? 2.3 : 0, n: 0, wait: 0, gone: false }; planeOff(p); planeAt.set(key, p);
+          if (!first) { p.wait = 0.3 + f * 4 + (seed % 20) / 10; continue; }
+          const u = ((seed % 997) / 997 + f / fl) % 1, back = p.patrol ? u >= 0.5 : u >= 0.5, a = p.patrol ? p.e[0] : p.s, b = p.patrol ? p.e[1] : p.e[0], v = back ? 2 - 2 * u : 2 * u, dx = planeDx(a[0], b[0]), dy = b[1] - a[1];
+          p.x = a[0] + dx * v; p.y = a[1] + dy * v; p.h = Math.atan2(dy, dx) + (back ? Math.PI : 0); p.to = p.patrol ? (back ? 0 : 1) : back ? -1 : 0; p.age = 9;
         }
-      });
+      }
     }
-    if (planeAt.size > seen.size) for (const key of planeAt.keys()) if (!seen.has(key)) planeAt.delete(key);
-    if (!out.length) return false;
+    for (const [key, p] of planeAt) if (!seen.has(key)) { if (p.wait > 0) planeAt.delete(key); else if (!p.gone) { p.gone = true; p.to = -1; p.min = 1e9; } }
+  }
+  let planeN = 0;
+  function drawPlanes(toScreen, w, h, z, ws, dt, depth) {
+    if (!PLANES || airOff || z < PLANE_Z) { if (planeAt.size) planeAt.clear(); planeStamp = -1; return false; }
+    if (hours < planeHour) { planeAt.clear(); planeStamp = -1; } planeHour = hours;      // (another game loaded)
+    if (planeStamp !== airStamp) { planeSync(planeStamp < 0); planeStamp = airStamp; }
+    if (!planeAt.size) return false; planeN ||= PLANES.sprites["36_fig0_16"] ? 32 : 16;
+    const run = speed > 0 || ffUntil > hours, out = [], pad = 4 * CELL_M * ws, STEP = (Math.PI * 2) / planeN;
+    if (run) { const n = dt > 0.05 ? 3 : 1, s = Math.min(0.2, dt) / n; for (const [key, p] of planeAt) for (let q = 0; q < n; q++) if (!planeStep(p, s)) { planeAt.delete(key); break; } }
+    for (const p of planeAt.values()) {
+      if (p.wait > 0) continue; const [sx, sy] = toScreen(p.x * CELL_M, p.y * CELL_M); if (sx < -pad || sy < -pad || sx > w + pad || sy > h + pad) continue;
+      const F = p.F, ds = Math.hypot(planeDx(p.s[0], p.x), p.y - p.s[1]), land = p.to < 0 || !p.patrol ? ds : 9, al = Math.max(0, Math.min(1, (land - 0.3) / 0.9, p.patrol ? p.age / 1.2 : 1)), up = Math.min(1, land / 4, p.patrol ? p.age / 3 : 1); if (al <= 0.02) continue;
+      const ka = p.w / F.v, spr = PLANE_SPR[p.id][Math.min(PLANE_SPR[p.id].length - 1, C[p.k]._airP?.[p.id].top || 0)];
+      for (let m = 0; m < p.in1; m++) {
+        // (its fellows behind it on the same bend, a little to each side)
+        const b = m ? 1.05 * F.L : 0, th = ka * b, side = p.off + (m === 1 ? 0.95 * F.L : m === 2 ? -0.95 * F.L : 0), bx = Math.abs(th) < 1e-3 ? -b : -Math.sin(th) / ka, by = Math.abs(th) < 1e-3 ? 0 : (1 - Math.cos(th)) / ka, c0 = Math.cos(p.h), s0 = Math.sin(p.h), hd = p.h - th, c1 = Math.cos(hd), s1 = Math.sin(hd);
+        out.push([(p.x + bx * c0 - by * s0 - s1 * side) * CELL_M, (p.y + bx * s0 + by * c0 + c1 * side) * CELL_M, c1, s1, F, spr, al, up, 1 - 0.2 * Math.min(1, Math.abs(p.w) / (F.v / F.R))]);
+      }
+    }
+    if (!out.length) return run && planeAt.size > 0;
     const al = Math.min(1, (z - PLANE_Z) / 0.35), P = [];
-    for (const [mx, my, ux, uy, F, spr] of out) {
-      const [x, y] = toScreen(mx, my), cell = CELL_M * ws * depth(mx, my), L = Math.min(96, F.L * cell); if (x < -L * 2 || y < -L * 2 || x > w + L * 2 || y > h + L * 2) continue;
-      const [x2, y2] = toScreen(mx + ux * CELL_M, my + uy * CELL_M), hd = groundHeading(x2 - x, y2 - y), n = ((Math.round(hd / (Math.PI / 8)) % 16) + 16) % 16, e = PLANES.sprites[`${spr}_${n}`]; if (!e) continue;
-      P.push({ x, y, k: L / PLANES.ppm, e, turn: -(hd - Math.round(hd / (Math.PI / 8)) * (Math.PI / 8)), up: F.up * (L / F.L) });
+    for (const [mx, my, ux, uy, F, spr, a, up, roll] of out) {
+      const [x, y] = toScreen(mx, my), cell = CELL_M * ws * depth(mx, my), L = F.L * cell; if (x < -L * 2 || y < -L * 2 || x > w + L * 2 || y > h + L * 2) continue;
+      const [x2, y2] = toScreen(mx + ux * CELL_M, my + uy * CELL_M), hd = groundHeading(x2 - x, y2 - y), n0 = Math.round(hd / STEP), e = PLANES.sprites[`${spr}_${((n0 % planeN) + planeN) % planeN}`]; if (!e) continue;
+      P.push({ x, y, k: L / PLANES.ppm, e, turn: -(hd - n0 * STEP), up: F.up * up * cell, al: a, roll, dir: Math.atan2(y2 - y, x2 - x) });
     }
-    // (its own turn in the canvas' own transform, without saving and restoring it for each)
+    // (its own turn in the canvas' own transform, without saving and restoring it for each; banking in a turn, its wings look shorter)
     const M = uctx.getTransform(), D = window.devicePixelRatio || 1;
     const put = (q, kind, dx, dy) => {
       const k = q.k * D, V = planeLv[k > 0.5 ? 0 : k > 0.25 ? 1 : 2], f = V.f, X = q.x + dx, Y = q.y + dy, cs = Math.cos(q.turn), sn = Math.sin(q.turn), e = q.e;
-      uctx.setTransform(M.a * cs + M.c * sn, M.b * cs + M.d * sn, M.c * cs - M.a * sn, M.d * cs - M.b * sn, M.a * X + M.c * Y + M.e, M.b * X + M.d * Y + M.f);
+      const cd = Math.cos(q.dir), sd = Math.sin(q.dir), r = q.roll, s1 = cd * cd + r * sd * sd, s2 = (1 - r) * cd * sd, s3 = sd * sd + r * cd * cd, a = s1 * cs + s2 * sn, b = s2 * cs + s3 * sn, c = s2 * cs - s1 * sn, d = s3 * cs - s2 * sn;
+      uctx.setTransform(M.a * a + M.c * b, M.b * a + M.d * b, M.a * c + M.c * d, M.b * c + M.d * d, M.a * X + M.c * Y + M.e, M.b * X + M.d * Y + M.f);
       uctx.drawImage(V[kind], e[0] * f, e[1] * f, e[2] * f, e[3] * f, -e[4] * q.k, -e[5] * q.k, e[2] * q.k, e[3] * q.k);
     };
-    const al0 = uctx.globalAlpha; uctx.globalAlpha = 0.26 * al; for (const q of P) put(q, "dark", q.up * 0.75, q.up * 0.55);
-    uctx.globalAlpha = al; P.sort((a, b) => a.y - b.y); for (const q of P) put(q, "lit", 0, -q.up * 0.4); uctx.globalAlpha = al0; uctx.setTransform(M);
-    return run && P.length > 0;
+    const al0 = uctx.globalAlpha; for (const q of P) { uctx.globalAlpha = 0.28 * al * q.al; put(q, "dark", q.up * 0.75, q.up * 0.55); }
+    P.sort((a, b) => a.y - b.y); for (const q of P) { uctx.globalAlpha = al * q.al; put(q, "lit", 0, -q.up * 0.4); } uctx.globalAlpha = al0; uctx.setTransform(M);
+    return run;
   }
 
   // ---- battle-plan tools (HOI4: front line Z, offensive line X, fallback line C), drawn by dragging
@@ -20214,6 +20281,7 @@
     // (tests: n of the player's divisions put on its side's ground nearest a place; the supply of the ground there)
     placeNear: (n, lon, lat, army = 0) => { const c0 = geoCell(lon, lat); const us = playerUnits().filter((u) => !u.dying && !u.sea && (!army || u.army === army)).slice(0, n); for (const u of us) { const to = nearestBy(c0, (i) => friendP[ctrl[i]] === 1 && (flags[i] & 1) !== 0, (j) => (flags[j] & 1) !== 0, 4000); if (to >= 0) { placeUnit(u, to); u.manual = null; } } retargetPlayer(); computeDensity(); return us.map((u) => u.id); },
     raid: { get off() { return raidOff; }, set off(v) { raidOff = v; airPlan(); }, FX: RAID, stAA, stRad, stBmb, stCut, stCutB, stAirD, stRaid, stJam, list: () => raids.map((r) => ({ ...r, k: C[r.k].tag, sts: r.sts.map(stTown), of: C[stateOwner[r.sts[0]]]?.tag })), home: () => [...homeZ].map(([q, H]) => [AZ[q].name, ...H.map((e) => `${C[e.k].tag} ${Math.round(e.nf)}`)]),
+      planes: () => [...planeAt].map(([key, p]) => [key, p.x, p.y, p.h, p.w, p.wait > 0 ? 1 : 0, p.to, p.F.v]), fly: PLANE_FLY, scr: (x, y) => { const q = map.project(new maplibregl.MercatorCoordinate(x * CELL_M, y * CELL_M).toLngLat()); return [q.x, q.y]; },
       see: (q, t) => radarOver(q, T(t).k), task: (t, v) => setAirTask(t, v), aim: (kind, foe) => { const M = (player.airM ||= { home: 0, bom: 0, esc: 0 }); M.kind = kind; M.foe = foe ? T(foe).k : 0; player._raid = null; airPlan(); }, mend: bombsMend, day: raidBattles, sup: (t, u) => { const c = T(t), f = c.fronts.get(T(u).k); return f ? frontSup(f, c.k) : null; }, aaOf: (t) => aaOf(T(t)), stateId: (name) => STATES.findIndex((s) => s.name === name || s.vp?.[0] === name) + 1, builtOf: (st) => stBuilt[st], look: (st, z = 7) => map.jumpTo({ center: toMap(cLon[hubCell[st]], cLat[hubCell[st]]), zoom: z }),
       sum: (t) => { const c = T(t); return { out: +(c.bOut || 0).toFixed(2), loss: +(c.bLoss || 0).toFixed(3), in: +(c.raidIn || 0).toFixed(1), did: +(c.raidF || 0).toFixed(1), T: c._airT && { home: Math.round(c._airT.home), bom: Math.round(c._airT.bom), esc: Math.round(c._airT.esc) }, civ: civOf(c), mil: milOf(c), aa: [...stAA].reduce((a, v, st) => a + (stateOwner[st] === c.k ? v : 0), 0), rad: [...stRad].reduce((a, v, st) => a + (stateOwner[st] === c.k ? v : 0), 0) }; } },
     air: { get off() { return airOff; }, set off(v) { airOff = v; airPlan(); }, stAir, AZ, azOf, FX: AIR_FX, plan: airPlan, daily: airDaily, battles: airBattles, need: (t) => Object.fromEntries(AIR_IDS.map((id) => [id, airNeed(T(t), id)])), cap: (t) => airCap(T(t)), planes: (t) => Object.fromEntries(AIR_IDS.map((id) => [id, T(t).stock[id].map(Math.round)])),
