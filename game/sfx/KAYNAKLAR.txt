@@ -10,6 +10,12 @@ amb_near.mp3, amb_far.mp3   Kendi içinde dönen 32 saniyelik savaş ortam sesle
     Kullanılan silahlar (yakın ve orta mesafe kayıtları): Mosin-Nagant, Arisaka, Springfield M1917, SKS, Winchester 1894
     (tüfekler); PPŞ, Carl Gustav M45, AK-47 (otomatik).
 
+  Atom bombası (nuke.mp3): oyun için bilgisayarda üretildi (alçalan bir pes vuruş, süzülmüş gürültüden uzun gümbürtü); kayıt değil,
+    lisans gerekmez.
+
+  Nükleer füze (missile.mp3 kalkış, airburst.mp3 havada düşürülme): oyun için bilgisayarda üretildi (süzülmüş gürültü, pes vuruş); kayıt
+    değil, lisans gerekmez.
+
   Top ve patlama sesleri (amb_*'deki toplar, art2.mp3, art3.mp3: savaş haberi penceresinde):
     B-Roll- Dutch recon forces sharpen gunnery skills in Senegal during African Lion 2025 (961880), ABD ordusu, kamu malı.
     https://commons.wikimedia.org/wiki/File:B-Roll-_Dutch_recon_forces_sharpen_gunnery_skills_in_Senegal_during_African_Lion_2025_(961880).webm

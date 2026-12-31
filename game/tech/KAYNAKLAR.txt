@@ -2,6 +2,7 @@ Araştırma resimleri: Wikimedia Commons'taki fotoğraflar (kamu malı ya da CC 
 Her senaryonun resimleri tek bir atlas dosyasında (10 sütun, her resim 240×132 piksel; sıra, oyundaki TECH_SKEL sırası).
 Ekipman fotoğraflarının arka planı otomatik olarak ayrıldı (rembg, isnet-general-use); hepsi kırpıldı, küçültüldü ve boyandı
 (değiştirilmiş eserler; CC BY-SA olanlar aynı lisansla paylaşılır).
+Uçakların, uçaksavarların, radarların, atom bombasının ve nükleer füzelerin resimleri (*_air.webp) Blender ile oyun için çizildi; fotoğraf değil.
 
 ==============================================================================
 1914 senaryosu (game/tech/1914.webp)
