@@ -8059,7 +8059,11 @@
       e.gs.push(g); e.nf += g.f.fig; e.nc += g.f.cas; e.nb += g.f.bom; e.F += g.e.fig * P.fig.s * a * (1 + RAID.radF * radarOver(g.q, g.k)); e.G += (g.e.cas * P.cas.s + 0.6 * g.e.bom * P.bom.s) * a;
     }
     // (the player's bombers are guarded by his fighters that hold the sky there, as HOI4's; over the sea by those near its coast)
-    for (const r of raids) if (r.gs) { if (r.sea) { const [f] = seaFighters(r.cell, (k) => k === r.k); if (f) { r.nf = f[1]; r.F = f[2]; } } else { const e = airZ[r.q]?.find((x) => x.k === r.k); if (e) { r.nf = e.nf; r.F = e.F; r.fs = e; } } }
+    // (several raids there at once share them by their bombers: until 1 January 2027 each had them all, and they fought once for each)
+    for (const r of raids) if (r.gs) {
+      if (r.sea) { const [f] = seaFighters(r.cell, (k) => k === r.k), w = seaPart(r, (x) => x.gs && x.k === r.k), gs = seaZ.filter((e) => e.k === r.k && km(e.cell, r.cell) < 900).flatMap((e) => e.gs); if (f) { r.nf = f[1] * w; r.F = f[2] * w; } if (gs.length) r.fs = { gs }; }
+      else { const e = airZ[r.q]?.find((x) => x.k === r.k); if (e) { let n = 0; for (const x of raids) if (x.gs && !x.sea && x.q === r.q && x.k === r.k) n += x.nb; const w = n > 0 ? r.nb / n : 1; r.nf = e.nf * w; r.F = e.F * w; r.fs = e; } }
+    }
   }
   // ---- what it does to the battles
   // Over zone q, b attacking a: { s: b's superiority (-1 to 1), atk, def: the multipliers of the two sides' strength }, or null.
@@ -8269,6 +8273,9 @@
     for (const e of seaZ) { if (!(e.F > 0) || !who(e.k)) continue; const ef = Math.max(0, Math.min(1, 1 - (km(e.cell, cell) - 400) / 500)); if (ef <= 0.02) continue; let o = by.get(e.k); if (!o) { by.set(e.k, (o = [e.k, 0, 0])); out.push(o); } o[1] += e.nf * ef; o[2] += e.F * ef; }      // (sent over that sea or the next)
     return out;
   }
+  // (a raid's share of the fighters by its bombers, among all the raids on ships within 600 km of it that who(raid) picks)
+  const seaAt = (r) => (r.sea.cv ? r.sea.cv.cell : fleetCell(r.sea.f));
+  function seaPart(r, who) { const at = seaAt(r); let n = r.nb; if (at < 0) return 1; for (const x of raids) if (x !== r && x.sea && who(x)) { const i = seaAt(x); if (i >= 0 && km(i, at) < 600) n += x.nb; } return n > 0 ? r.nb / n : 1; }
   // (a sea battle's sky: from -1, side B's, to 1, side A's)
   function seaSky(cell, a, b) {
     if (airOff || seaAirOff || cell < 0) return 0; let fa = 0, fb = 0;
@@ -8307,10 +8314,10 @@
     if (!c.wars.has(k) || (cv ? !us.length : !fleets.includes(f) || !shipsN(f))) { crash(); return; }
     const cell = cv ? cv.cell : fleetCell(f), port = f?.at === "port" ? f.st : 0, z = nearZone(cell);
     const seen = port ? 1 : Math.min(0.95, (cv ? SEA.findCv : f.n.ss === shipsN(f) ? SEA.findSs : SEA.find) + SEA.rad * seaRadar(cell, c.k)); if (Math.random() > seen) { crash(); return; }
-    const D = seaFighters(cell, (x) => c.wars.has(x) && navFriend(x, k)).map(([x, n, F]) => [x, n, F * (RAID.blind + (1 - RAID.blind) * seaRadar(cell, x))]), I = D.reduce((a, x) => a + x[2], 0);
+    const D = seaFighters(cell, (x) => c.wars.has(x) && navFriend(x, k)).map(([x, n, F]) => { const w = seaPart(r, (o) => C[o.k].wars.has(x)); return [x, n * w, F * w * (RAID.blind + (1 - RAID.blind) * seaRadar(cell, x))]; }), I = D.reduce((a, x) => a + x[2], 0);
     const P = c._airP, a = techFx(c).air, qb = Math.max(0.5, (P?.bom.s || 1) * a), qf = Math.max(0.5, (P?.fig.s || 1) * a), cover = I > 0 ? Math.min(1, r.F / I) : 1, free = I * (1 - 0.7 * cover);
     let A = 0; if (f) A = flakOf(f) * (port ? 0.6 : 1) + 8 * (port ? stAA[port] * techFx(C[stateOwner[port]] || C[k]).aa : 0); else for (const g of fleets) if (g.at !== "port" && navFriend(g.k, k) && fleetZone(g) === z) A += 0.5 * flakOf(g);
-    const shot = lose(Math.min(0.1 * r.nb, (RAID.hit * free) / qb)), aaN = lose((r.nb * SEA.aa * A) / (A + 40)), esc = airLose(c, "fig", Math.min(0.05 * r.nf, (RAID.dog * I * cover) / qf)); crash();
+    const shot = lose(Math.min(0.1 * r.nb, (RAID.hit * free) / qb)), aaN = lose((r.nb * SEA.aa * A) / (A + 40)), esc = airLose(c, "fig", Math.min(0.05 * r.nf, (RAID.dog * I * cover) / qf), r.fs); crash();
     if (I > 0) for (const [x, n, v] of D) {
       const d = C[x], w = v / I, qd = Math.max(0.5, (d._airP?.fig.s || 1) * techFx(d).air), got = (shot + esc) * w; d.airK = (d.airK || 0) + got; d._airHit += got;
       const lost = airLose(d, "fig", Math.min(0.05 * n, ((RAID.gun * r.B + RAID.dog * r.F) * w) / qd)); c.airK = (c.airK || 0) + lost; c._airHit += lost;
@@ -8365,9 +8372,10 @@
       const was = stCutB[st]; stCutB[st] = stHub[st] && (stCut[st] >= 0.5 || (was && stCut[st] > 0.25)) ? 1 : 0;
       if (was !== stCutB[st] && o === player?.k) info(stCutB[st] ? `${STATES[st - 1].name} ikmal merkezi bombalandı: demiryolu onarılana kadar ordularınızı beslemez.` : `${STATES[st - 1].name} ikmal merkezinin demiryolu onarıldı.`);
     }
-    for (let st = 1; st <= STATES.length; st++) { let v = 0; const o = stateOwner[st]; if (o) for (const t of stNb[st]) if (stCut[t] > v && stateOwner[t] === o) v = stCut[t]; stJam[st] = Math.max(stCut[st], 0.6 * v); }
-    bombsApply();
+    jamSee(); bombsApply();
   }
+  // (how far each state's supply roads are broken: its own, and part of its neighbours' of the same country; also after loading)
+  function jamSee() { for (let st = 1; st <= STATES.length; st++) { let v = 0; const o = stateOwner[st]; if (o) for (const t of stNb[st]) if (stCut[t] > v && stateOwner[t] === o) v = stCut[t]; stJam[st] = Math.max(stCut[st], 0.6 * v); } }
   // ---- the AI against bombers: guns by its factories, those bombed first; radar where it sees the most of them
   const foeAir = (c) => { let n = 0; for (const w of c.wars) { const x = C[w]; n += lineStock(x, "cas") + 0.6 * lineStock(x, "bom") + 0.4 * lineStock(x, "fig"); } return n / Math.max(1, c.divs * 4); };
   function aiAirDefence(c) {
@@ -8510,7 +8518,7 @@
   // ---- what a strike needs: [[met, what, how it stands, what to do about it]]
   function atomSky(q, k) {
     let own = 0, foe = 0; const add = (e, F) => { if (C[k].wars.has(e.k)) foe += F; else if (navFriend(e.k, k)) own += F; };
-    for (const e of airZ[q] || NO_UNITS) add(e, e.F); for (const e of homeZ.get(q) || NO_UNITS) add(e, e.F); for (const r of raids) if (r.q === q && r.k !== undefined) add(r, r.F || 0);
+    for (const e of airZ[q] || NO_UNITS) add(e, e.F); for (const e of homeZ.get(q) || NO_UNITS) add(e, e.F); for (const r of raids) if (r.q === q && r.k !== undefined && !r.gs) add(r, r.F || 0);      // (the player's: his fighters over the zone, counted above)
     return foe < 1 ? 1 : own / (own + foe);
   }
   function atomBase(c, st) { let best = 0, bd = Infinity; for (let s = 1; s <= STATES.length; s++) { if (stAir[s] - stAirD[s] < 0.5 || hubCell[s] < 0 || !stateOwner[s] || !navFriend(c.k, stateOwner[s])) continue; const d = airDist(s, st); if (d < bd) { bd = d; best = s; } } return [best, bd]; }
@@ -8525,10 +8533,10 @@
   }
   function atomCheck(c, st, num) {
     if (MODERN) return misCheck(c, st, num);
-    const L = [], q = stAz[st], [from, d] = atomBase(c, st), R = atomRange(c), n = Math.floor(c.stock?.bom[BOM3] || 0), s = atomSky(q, c.k), foe = C[stateOwner[st]], pc = Math.round(100 * s);
+    const L = [], q = stAz[st], [from, d] = atomBase(c, st), R = atomRange(c), n = Math.floor(c.stock?.bom[BOM3] || 0), s = atomSky(q, c.k), foe = C[stateOwner[st]], pc = Math.floor(100 * s + 1e-6);
     L.push([c.nukes >= 1, "Bomba", c.nukes >= 1 ? `${c.nukes} hazır` : "yok", "Reaktörünüz bombayı bitirince hazır olur."]);
     L.push([n >= 1, "Uçak", n >= 1 ? `${fmt.format(n)} stratejik bombardıman uçağı` : "stratejik bombardıman uçağı yok", "Üretim'de bombardıman hattını «Stratejik bombardıman uçağı» modeline geçirin."]);
-    L.push([from > 0 && d <= R, "Menzil", from ? `${fmt.format(Math.round(d / 10) * 10)} km (en çok ${fmt.format(Math.round(R / 10) * 10)})` : "hava üssü yok", "Hedefe daha yakın bir hava üssü kurun ya da ele geçirin."]);
+    L.push([from > 0 && d <= R, "Menzil", from ? `${fmt.format(Math.ceil(d))} km (en çok ${fmt.format(Math.floor(R))})` : "hava üssü yok", "Hedefe daha yakın bir hava üssü kurun ya da ele geçirin."]);
     L.push([s >= ATOM.sky, "Gökyüzü", `%${pc} sizin (en az %${100 * ATOM.sky})`, `${AZ[q]?.name || "Hedef"} bölgesine avcı uçağı gönderin: avcıları seçip oraya sağ tıklayın.`]);
     return { ok: !!foe && c.wars.has(foe.k) && L.every((x) => x[0]), L, from };
   }
@@ -8826,7 +8834,7 @@
     const box = el("atomPop"); if (box.hidden || !box.firstChild) return; if (!player?.wars.has(stateOwner[st])) { atomBack(); return; } const o = C[stateOwner[st]], K = atomCheck(player, st), d = atomTargets().D.get(st) || 0, b = stBuilt[st];
     setPic(box.querySelector("img"), techSrc("nuk3")); setText(box.querySelector("strong"), stTown(st)); setText(box.querySelector("small"), `${o.name} · ${[b ? `${b} fabrika` : "", d >= 1 ? `${Math.round(d)} tümen` : "", stNuk[st] ? (MODERN ? "füze silosu" : "nükleer reaktör") : ""].filter(Boolean).join(" · ") || "boş eyalet"}`);
     setText(box.querySelector(".ax"), `${b ? "Fabrikaların neredeyse tamamı durur, " : ""}yollar ve hava üssü yok olur${d >= 1 ? ", oradaki tümenler askerinin yarısından çoğunu kaybeder" : ""}. Bölge bir yıl radyasyonlu kalır. Dünya size tepki gösterir.`.replace(/^./, (x) => x.toLocaleUpperCase("tr")));
-    { const cell = nukeTown(st); let n = 0; for (const u of armies.get(player.k)?.units || NO_UNITS) if (!u.dying && !u.sea && km(u.cell, cell) < 90) n++; const aw = box.querySelector(".aw"); aw.hidden = !n; if (n) setText(aw, `Dikkat: ${n} tümeniniz çok yakında, onlar da ağır kayıp verir.`); if (MODERN) { const m = o.nukes || 0, t = [n ? aw.textContent : "", m ? `${o.name} elindeki ${m} nükleer füzeyle hemen karşılık verir.` : ""].filter(Boolean).join(" "); aw.hidden = !t; setText(aw, t); misPop(box, st, K); } }
+    { const cell = nukeTown(st); let n = 0; for (const u of armies.get(player.k)?.units || NO_UNITS) if (!u.dying && !u.sea && km(u.cell, cell) < 90) n++; const aw = box.querySelector(".aw"); aw.hidden = !n; if (n) setText(aw, `Dikkat: ${n} tümeniniz çok yakında, onlar da ağır kayıp verir.`); if (MODERN) { const m = atomStock(o), t = [n ? aw.textContent : "", m ? `${o.name} fırlatmaya hazır ${m} nükleer füzesiyle hemen karşılık verir.` : ""].filter(Boolean).join(" "); aw.hidden = !t; setText(aw, t); misPop(box, st, K); } }
     const sig = K.L.map((x) => x[0] + x[2]).join("|"), ul = box.querySelector("ul"); if (ul.dataset.sig !== sig) { ul.dataset.sig = sig; ul.innerHTML = ""; for (const [ok, a, t, fix] of K.L) { const li = document.createElement("li"); li.className = ok ? "ok" : "no"; li.innerHTML = "<i></i><span><b></b><em></em></span>"; li.querySelector("b").textContent = a; li.querySelector("em").textContent = t; if (!ok) { const s = document.createElement("small"); s.textContent = fix; li.querySelector("span").append(s); } ul.append(li); } }
     box.querySelector(".ab button").disabled = !(MODERN ? misCheck(player, st, misN) : K).ok;
   }
@@ -21817,7 +21825,7 @@
     const HOUSE = /tamamlandı|inşaatı iptal|orduya katıldı|İnsan gücü tükeniyor|askere alma yasası|kuşatıldı: ikmal|kuşatmada yok edildi|tümeni yok edildi|yurda döndü|propagandası başladı|Propaganda durduruldu|tümeni kalmadı|geri çekilme hattına|saldırıya geçti|taarruz hattına ulaştı|Deniz çıkarması|Çıkarma (tümenleri|konvoyu)|oyuna başladınız|Kayıt yüklendi|kayıt yeni haritaya|ikmal merkezi ele geçirildi/;
     logItems.length = 0; logItems.push(...(data.log || []).filter((l) => !HOUSE.test(l.text)));
     lastDay = Math.floor((hours - DAY_AT) / 24); last6h = Math.floor(hours / 6);
-    fullPaint = true; resetCellTex(); rebuildBorder(); recomputeEffPop(); scanFrontier(); supply(); allocate(); updateSlots(); dirty = true;
+    fullPaint = true; resetCellTex(); rebuildBorder(); recomputeEffPop(); scanFrontier(); supply(); allocate(); updateSlots(); jamSee(); dirty = true;
     if (atomLate) { atomLate = false; atomStart(); }      // (a save of 2026 from before the missiles: the start's)
     if (MODERN) misResume();
     occupationIndustry();
