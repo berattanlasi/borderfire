@@ -478,6 +478,11 @@
   .wingp .wb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; } .wingp .wb .btn { padding: 5px 6px; letter-spacing: 0; text-transform: none; } .wingp .wb select { padding: 5px 2px; } .wingp select { width: 100%; min-width: 0; padding: 5px 6px; background: var(--s-0); color: var(--ink); border: 1px solid var(--line-hi); font: inherit; font-size: var(--fs-sm); }
   .wingp .btn { padding: 5px 8px; font-size: var(--fs-xs); white-space: nowrap; } .wingp .ws { display: grid; grid-template-columns: 26px 78px 26px; align-items: center; gap: 6px; } .wingp .ws b { text-align: center; font-size: var(--fs-sm); } .wingp .ws .btn { padding: 0; height: 24px; font-size: 15px; }
   .wingp .wx { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 0 8px 8px; }
+  .navp header { grid-template-columns: 46px minmax(0, 1fr) 24px; } .navp header .shp { width: 46px; height: 19px; color: var(--gold); } .navp > .note { margin: 0; padding: 8px 10px 4px; } .navp .wx { padding-top: 4px; }
+  .navp .sps { display: grid; gap: 4px; padding: 4px 8px; } .navp .sps:empty { display: none; } .navp .sps > div { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 2px 6px; padding: 2px 4px 2px 8px; background: var(--s-2); border: 1px solid var(--line); border-radius: var(--r); }
+  .navp .sps b { font: 600 var(--fs-sm) var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .navp .sps .ws { grid-template-columns: 22px 58px 22px; gap: 3px; } .navp .sps .ws .btn { height: 22px; } .navp .sps i { font: 500 var(--fs-xs) var(--font-mono); text-align: center; color: var(--gold); } .navp .sps .x { width: 20px; height: 22px; font-size: 16px; }
+  .navp { display: flex; flex-direction: column; overflow: hidden; max-height: calc(100vh - var(--trayh, 0px) - var(--alerth, 0px) - 92px); min-height: 190px; } .navp .sps { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
+  .navp .sps em { grid-column: 1 / -1; font-size: var(--fs-xs); font-style: normal; color: var(--ink-2); } .navp .sps em { color: var(--ok-hi); } .navp .sps em.warn { color: var(--warn); } .navp .sps em:empty { display: none; }
   @media (max-width: 820px) { .wingp { left: 8px; bottom: auto; top: 64px; max-height: 36vh; } }
   .airpop .ap-w { display: grid; gap: 3px; max-height: min(260px, 34vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; } .ap-w em { font-style: normal; font-size: var(--fs-xs); color: var(--muted); } .ap-w button[aria-pressed="true"] em { color: var(--gold); }
   @media (max-width: 1260px) { .tray .tools { flex-wrap: wrap; justify-content: center; } .tray .tools .tool { min-height: 44px; } .tray .tools .tid { min-height: 44px; min-width: 120px !important; } .tray .tools .exec { flex: 1 0 96px; } }
@@ -487,8 +492,8 @@
   .fl .flh { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .fl .flh .flk .shp { width: 38px; height: 16px; color: var(--ink-2); }
   .fl.on .flh .flk .shp { color: var(--gold); }
-  .fl .flh b { font: 600 var(--fs-lg) var(--font-head); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .fl .fst { margin-left: auto; font-style: normal; font-size: var(--fs-xs); padding: 2px 7px; border-radius: var(--r); border: 1px solid var(--line-hi); background: var(--s-2); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
+  .fl .flh b { font: 600 var(--fs-lg) var(--font-head); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; max-width: 55%; }
+  .fl .fst { min-width: 0; margin-left: auto; font-style: normal; font-size: var(--fs-xs); padding: 2px 7px; border-radius: var(--r); border: 1px solid var(--line-hi); background: var(--s-2); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
   .fl .fst.rep { color: var(--warn); border-color: rgba(214, 168, 76, 0.45); background: rgba(214, 168, 76, 0.08); }
   .fl .fst.sea { color: var(--ok-hi); border-color: rgba(127, 165, 98, 0.5); background: var(--ok-lo); }
   .fl .fst.move { color: #A9C4DA; border-color: rgba(125, 157, 184, 0.5); background: rgba(125, 157, 184, 0.1); }
@@ -506,6 +511,7 @@
   .fl .flb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
   .fl .flb .btn { font-size: var(--fs-xs); padding: 4px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fl .flb .btn[aria-pressed="true"] { background: var(--brass); border-color: var(--brass-hi); color: var(--brass-ink); }
+  .fl .flb .btn.all { grid-column: 1 / -1; padding: 6px 2px; color: var(--gold); border-color: var(--brass-hi); } .fl .flb .btn.all[aria-pressed="true"] { color: var(--brass-ink); }
   .fl .flb .btn:disabled { opacity: 0.4; cursor: default; }
   .htip .sth { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   .htip .sth .shp { width: 62px; height: 26px; color: var(--ink); }
@@ -1642,6 +1648,7 @@
   <p class="hint">Sağ tık kendi toprağınıza: oraya yürür ve bekler · düşman toprağına: saldırır, hedefe varınca ordusunun planına döner · H: emri bırak, plana dön · Shift+sürükle: kutuyla seç · Çift tık: bütün ordusu</p>
 </aside>
 <aside class="wingp" id="wingp" hidden aria-label="Seçili filolar"></aside>
+<aside class="wingp navp" id="navp" hidden aria-label="Filoyu denizlere dağıt"></aside>
 <div class="tray" id="tray" hidden>
   <div class="hintbar" id="hintbar" hidden><span id="hintText"></span><button class="btn gold" id="hintGo" hidden>Çıkarmayı başlat</button><button class="btn" id="hintCancel">Vazgeç · Esc</button></div>
   <div class="splitpop" id="splitPop" hidden role="dialog" aria-label="Cephelere dağıt"></div>
@@ -9773,6 +9780,7 @@
     if (e.code === "KeyY") toggleResearch();
     if (splitState && (e.code === "Enter" || e.code === "NumpadEnter")) { e.preventDefault(); sendSplit(); return; }
     if (splitState && e.code === "Escape") { e.preventDefault(); closeSplit(); return; }
+    if (spreadOf() && (e.code === "Enter" || e.code === "NumpadEnter")) { e.preventDefault(); sendSpread(); return; }
     if (airPop && e.code === "Escape") { e.preventDefault(); closeAirPop(); return; }
     if (tool?.type === "invade" && (e.code === "Enter" || e.code === "NumpadEnter")) { e.preventDefault(); startInvasions(); return; }
     if (tool?.type === "invade" && e.code === "Backspace" && tool.pts.length) { e.preventDefault(); tool.pts.pop(); invHint(); map.triggerRepaint(); return; }
@@ -9782,7 +9790,7 @@
     if (e.code === "Escape" && formShow) { showForm(null); return; }
     if (e.code === "Escape") {
       if (drag) { drag = null; el("selbox").hidden = true; map.triggerRepaint(); }
-      else if (tool) cancelTool(); else if (buildUI.on && dropStart()) { /* (the railway's start let go) */ } else if (dropWings()) { /* (the chosen wings let go) */ } else if (navSel) selectFleet(null); else if (liveSel().size || plans.sel) clearSel(); else closePanel();
+      else if (tool) cancelTool(); else if (buildUI.on && dropStart()) { /* (the railway's start let go) */ } else if (dropWings()) { /* (the chosen wings let go) */ } else if (endSpread()) { /* (the seas picked let go) */ } else if (navSel) selectFleet(null); else if (liveSel().size || plans.sel) clearSel(); else closePanel();
     }
     // Battle plans of the selected army (HOI4's keys), and the map moved with W A S D or the arrows.
     const TOOLKEYS = { KeyZ: "front", KeyX: "offense", KeyC: "fallback", KeyV: "invade" };
@@ -10408,7 +10416,7 @@
     if (tipAt) showTip(tipAt);
     const p = el("side").dataset.p;
     if (p === "production" && !el("side").hidden) refreshProduction();
-    if (p === "navy" && !el("side").hidden) refreshNavy();
+    if (p === "navy" && !el("side").hidden) refreshNavy(); if (spread) { spreadOf(); renderSpread(); }
     if (p === "air" && !el("side").hidden) refreshAir();
     if (p === "diplomacy" && !el("side").hidden && panelCountry) refreshDiplomacy();
   }
@@ -10453,7 +10461,7 @@
     side.dataset.p = p; side.hidden = false;
     for (const b of el("menu").children) b.setAttribute("aria-pressed", String(b.dataset.p === p));
     body.innerHTML = ""; side.classList.remove("wide");
-    if (p !== "production") setBuildMode(false);
+    if (p !== "production") setBuildMode(false); if (p !== "navy") endSpread();
     const title = { diplomacy: ["diplo", "Diplomasi"], production: ["prod", "Üretim"], navy: ["navy", "Donanma"], air: ["air", "Hava kuvvetleri"], news: ["news", "Haberler"], game: ["game", "Oyun"] }[p];
     el("sideTitle").innerHTML = `<svg class="ic"><use href="#i-${title[0]}"/></svg>${title[1]}`;
     if (p === "diplomacy") { panelCountry = country || panelCountry || player; buildDiplomacy(); }
@@ -13781,9 +13789,41 @@
     if (f.at !== "port" || shipsN(f) < 2) return null;
     const half = noShips(); for (const t of SHIP_T) half[t] = Math.floor(f.n[t] / 2);
     if (!SHIP_T.some((t) => half[t])) { const t = SHIP_T.find((x) => f.n[x] > 0); half[t] = 1; }
-    const g = makeFleet(f.k, `${f.name} (2)`, half, f.st);
-    for (const t of SHIP_T) { const sh = f.n[t] ? half[t] / f.n[t] : 0; g.hp[t] = f.hp[t] * sh; f.hp[t] -= g.hp[t]; f.n[t] -= half[t]; }
+    return splitOff(f, half);
+  }
+  // (some of a fleet's ships made a fleet of their own where it is, in port, at sea or under way, with their share of its damage)
+  function splitOff(f, n) {
+    const base = f.name.replace(/( \(\d+\))+$/, ""), used = new Set(fleets.filter((x) => x.k === f.k).map((x) => x.name)); let m = 2; while (used.has(`${base} (${m})`)) m++;
+    const g = makeFleet(f.k, `${base} (${m})`, n, f.st), was = hpAll(f);
+    for (const t of SHIP_T) { const sh = f.n[t] ? g.n[t] / f.n[t] : 0; g.hp[t] = f.hp[t] * sh; f.hp[t] -= g.hp[t]; f.n[t] -= g.n[t]; }
+    for (const p of ["at", "z", "i", "P", "leg", "prog", "cz", "task", "hd", "hitAt", "hitN"]) if (f[p] !== undefined) g[p] = f[p]; g.goal = f.goal && { ...f.goal };
+    // (in a battle: what each brought to it, or half a fleet gone would count as lost and send both home)
+    for (const b of battles.values()) if (b.hp0?.has(f) && was > 0) { const h = b.hp0.get(f), r = hpAll(g) / was; b.hp0.set(g, h * r); b.hp0.set(f, h * (1 - r)); }
     return g;
+  }
+  // One fleet over several seas (31 December 2026, at the player's wish: a gathered navy had to be split by hand again and
+  // again to hold them; as HOI4's fleet given several regions). Each sea's share: the player's (w, 1 to 5), up to three
+  // times as much where the enemy's fleets are. Every kind of ship is shared out by it, the ones left over, the heaviest
+  // first, to the sea shortest of fire. L: [{ z, w }]; gives each { z, n: ships by kind, ships, foe }.
+  function seaShares(f, L) {
+    if (!L.length) return [];
+    const even = fireF(f) / Math.max(1, L.length), out_ = L.map(({ z, w }) => { const foe = foeFire(z, f.k); return { z, w: w * (1 + Math.min(2, foe / Math.max(1e-6, even))), foe, n: noShips(), fire: 0, ships: 0 }; });
+    const all = out_.reduce((a, s) => a + s.w, 0), left = noShips(), give = (s, t, q) => { s.n[t] += q; s.ships += q; s.fire += q * (f.hp[t] / Math.max(1e-6, f.n[t] * SHIP[t].hp)) * SHIP[t].atk; };
+    for (const t of SHIP_T) { left[t] = f.n[t]; for (const s of out_) { const q = Math.floor((f.n[t] * s.w) / all + 1e-9); if (q) { give(s, t, q); left[t] -= q; } } }
+    for (const t of ["cap", "cv", "cr", "ss", "dd"]) for (; left[t] > 0; left[t]--) give(out_.reduce((a, s) => (!s.ships !== !a.ships ? !s.ships : s.fire / s.w < a.fire / a.w - 1e-9) ? s : a), t, 1);
+    return out_;
+  }
+  // (sent there: the fleet itself takes the strongest share; false if it is too small. Gives [fleet, sea] of each)
+  function spreadFleet(f, L) {
+    if (!L.length || shipsN(f) < L.length) return null;
+    const S = seaShares(f, L).sort((a, b) => b.fire - a.fire); if (S.some((s) => !s.ships)) return null;
+    const parts = S.slice(1).map((s) => [splitOff(f, s.n), s.z]); parts.unshift([f, S[0].z]);
+    const went = [];
+    for (const [g, z] of parts) {
+      if (!sendFleet(g, { z })) { if (g !== f) mergeInto(f, g); continue; }      // (no way there: with the rest)
+      g.task = z; g.fresh = false; g.retreat = false; g.joinTo = 0; g.freeAt = hours + 24; went.push([g, z]);
+    }
+    return went;
   }
   // ---- the scenario's navies: [capital ships, cruisers, destroyers, submarines, carriers, dockyards]
   const NAVY0 = {
@@ -14096,8 +14136,60 @@
     if (f.k !== player?.k) { toast(`${C[f.k].name} · ${f.name}: ${shipsText(f.n)} · güç %${Math.round(strength(f) * 100)}${f.at === "port" ? ` · ${stPortName(f.st)} limanında` : ` · ${ZN[fleetZone(f)]?.name || "denizde"}`}.`); return; }
     clearSel(); navSel = f.id; f.fresh = false;
     if (el("side").dataset.p !== "navy" || el("side").hidden) openPanel("navy"); else refreshNavy();
-    toast(`${f.name} seçildi: gideceği denize sağ tıklayın (kendi limanınıza sağ tık: o limana gider). Esc: bırak.`);
+    toast(`${f.name} seçildi: gideceği denize sağ tıklayın. Birden çok denize bölmek için Shift basılıyken sağ tıklayın ya da «Denizlere dağıt» deyin.`);
     map.triggerRepaint();
+  }
+  // Several seas for the chosen fleet: picked on the map one by one (the panel's button, or Shift + right click), a card
+  // with each sea's share, sent by its button or Enter.
+  let spread = null;                                          // { id: the fleet's, L: [{ z, w }], S: Map(z -> its share) }
+  const spreadOf = () => { if (spread && (spread.id !== navSel || !fleetById(spread.id))) endSpread(); return spread; };
+  function startSpread(f) { spread = { id: f.id, L: [], S: new Map() }; renderSpread(); map.triggerRepaint(); }
+  function endSpread() { if (!spread) return false; spread = null; renderSpread(); if (player) refreshNavy(); map.triggerRepaint(); return true; }
+  function pickSea(cell) {
+    const f = fleetById(navSel); if (!f) return;
+    if (!spreadOf()) startSpread(f);
+    const z = cell >= 0 ? zoneOf[cell] : 0, L = spread.L, at = L.findIndex((x) => x.z === z);
+    if (!z) toast("Bir denize tıklayın.");
+    else if (at >= 0) L.splice(at, 1);
+    else if (L.length >= shipsN(f)) toast(`${f.name} filosunda ${shipsN(f)} gemi var: daha çok denize bölünemez.`);
+    else if (!zoneRoute(f.k, nearZone(fleetCell(f)), z)) toast(`${f.name} ${ZN[z].name} bölgesine gidemiyor: deniz yolu yok ya da bir boğaz kapalı.`);
+    else L.push({ z, w: 1 });
+    renderSpread(); refreshNavy(); map.triggerRepaint();
+  }
+  function sendSpread() {
+    const s = spreadOf(), f = s && fleetById(s.id); if (!f) return;
+    if (!s.L.length) { toast("Önce haritada denizleri seçin."); return; }
+    const went = spreadFleet(f, s.L.slice(0, shipsN(f))); if (!went?.length) { toast(`${f.name} gönderilemedi.`); return; }
+    spread = null; renderSpread(); refreshNavy(); map.triggerRepaint();
+    toast(went.length > 1 ? `${went.length} filo yola çıktı: ${went.map(([g, z]) => `${ZN[z].name} ${shipsN(g)} gemi`).join(", ")}. Yeniden toplamak için bir filoda «Birleştir» deyin.` : `${f.name} ${ZN[went[0][1]].name} bölgesine gidiyor; orada kalıp denizi tutacak.`);
+  }
+  function renderSpread() {
+    const box = el("navp"), s = player && !endOn ? spread : null, f = s && fleetById(s.id);
+    if (!f) { box.hidden = true; box.dataset.sig = ""; return; }
+    const S = seaShares(f, s.L), sig = f.id + "|" + s.L.map((x) => x.z).join(); s.S = new Map(S.map((x) => [x.z, x]));
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig;
+      box.innerHTML = `<header><span>${shipSvg(fleetKind(f.n))}</span><div><strong>Denizlere dağıt</strong><small></small></div><button class="x" title="Vazgeç (Esc)" aria-label="Vazgeç">×</button></header>
+        <p class="note">Tutulacak denizlere haritada tek tek tıklayın; yeniden tıklamak denizi çıkarır.</p>
+        <div class="sps">${s.L.map(({ z }) => `<div data-z="${z}"><b>${ZN[z].name}</b><span class="ws"><button class="btn" data-a="less" title="Bu denize daha az gemi" aria-label="Azalt">−</button><i></i><button class="btn" data-a="more" title="Bu denize daha çok gemi" aria-label="Artır">+</button></span><button class="x" data-a="del" title="Bu denizi çıkar" aria-label="Çıkar">×</button><em></em></div>`).join("")}</div>
+        <div class="wx"><button class="btn primary" data-a="go">Gönder (Enter)</button><button class="btn" data-a="none">Temizle</button></div>`;
+      box.querySelector("header .x").addEventListener("click", endSpread);
+      box.querySelector('[data-a="go"]').addEventListener("click", sendSpread);
+      box.querySelector('[data-a="none"]').addEventListener("click", () => { spread.L = []; renderSpread(); map.triggerRepaint(); });
+      for (const d of box.querySelectorAll(".sps > div")) for (const b of d.querySelectorAll("button")) b.addEventListener("click", () => {
+        const x = spread.L.find((q) => q.z === Number(d.dataset.z)), a = b.dataset.a; if (!x) return;
+        if (a === "del") spread.L.splice(spread.L.indexOf(x), 1); else x.w = Math.max(1, Math.min(5, x.w + (a === "more" ? 1 : -1)));
+        renderSpread(); map.triggerRepaint();
+      });
+    }
+    setText(box.querySelector("header small"), `${f.name} · ${shipsN(f)} gemi${s.L.length ? ` · ${s.L.length} deniz` : ""}`);
+    for (const d of box.querySelectorAll(".sps > div")) {
+      const z = Number(d.dataset.z), x = s.S.get(z), q = s.L.find((y) => y.z === z), weak = x.foe > 0 && x.fire < x.foe;
+      setText(d.querySelector("i"), `${x.ships} gemi`); if (d.title !== shipsText(x.n)) d.title = shipsText(x.n);
+      setText(d.querySelector("em"), x.foe > 0 ? (weak ? "Düşman donanması burada daha güçlü" : "Burada düşman donanması var, gücünüz yetiyor") : ""); d.querySelector("em").className = weak ? "warn" : "";
+      d.querySelector('[data-a="less"]').disabled = q.w <= 1; d.querySelector('[data-a="more"]').disabled = q.w >= 5 || s.L.length < 2;
+    }
+    box.querySelector('[data-a="go"]').disabled = box.querySelector('[data-a="none"]').disabled = !s.L.length; box.hidden = false;
   }
   function orderFleetAt(cell) {
     const f = fleetById(navSel); if (!f || cell < 0) return false;
@@ -14266,7 +14358,7 @@
   function drawSeaZones(toScreen, w, h, z, V0) {
     zoneBoxes.length = 0;
     const Z = zoneGeometry(), V = { ...V0, toScreen, w, h }, pk = player.k, atWar = player.wars.size > 0, dark = !!LOOK().dark;
-    const selF = navSel ? fleetById(navSel) : null, task = selF?.task || 0;
+    const selF = navSel ? fleetById(navSel) : null, picks = spreadOf()?.S, task = picks ? 0 : selF?.task || 0;
     // (the lines' colour by the sea's own: a dark look may keep the light sea, as both looks do since 2 December 2026)
     const sh = /^#([0-9a-f]{6})$/i.exec(LOOK().sea || ""), sv = sh ? parseInt(sh[1], 16) : 0xDAE3F1, seaDark = ((sv >> 16) * 0.3 + ((sv >> 8) & 255) * 0.59 + (sv & 255) * 0.11) < 128;
     uctx.save(); uctx.lineCap = "round"; uctx.lineJoin = "round";
@@ -14281,12 +14373,14 @@
       else if (mine) fillZone(V, q, "rgba(96, 150, 70, 0.1)");
     }
     if (task && task !== navHover) fillZone(V, task, "rgba(204, 160, 60, 0.12)");
+    if (picks) for (const q of picks.keys()) if (q !== navHover) fillZone(V, q, "rgba(214, 164, 52, 0.24)");
     if (navHover) fillZone(V, navHover, selF ? "rgba(255, 206, 90, 0.26)" : "rgba(255, 220, 130, 0.2)");
     uctx.globalAlpha = 1;
     // (the borders)
     // (one thin line: until 3 December 2026 a light edge under a dark line, 3 px in all, made bands across the sea)
     strokeLines(V, Z.lines, () => Z.all || (Z.all = linesPath(Z.lines)), [[1, seaDark ? "rgba(178, 208, 232, 0.6)" : "rgba(44, 78, 112, 0.6)"]]);
     if (task && task !== navHover) outlineZone(V, task, [[1.2, "rgba(190, 150, 60, 0.75)"]]);
+    if (picks) for (const q of picks.keys()) outlineZone(V, q, [[2, "rgba(176, 128, 28, 0.95)"]]);
     for (const q of battles.keys()) outlineZone(V, q, [[1.3, "rgba(200, 60, 44, 0.8)"]]);
     if (navHover) outlineZone(V, navHover, [[1.5, selF ? "rgba(176, 128, 28, 0.95)" : "rgba(150, 118, 50, 0.8)"]]);
     // (the names: the zone under the mouse first, then battles and tags, then the rest where there is room)
@@ -14294,19 +14388,21 @@
     for (let q = 1; q < ZN.length; q++) {
       const [x, y] = toScreen(...mercOf(Z.lab[q] || ZN[q].c)); if (x < -80 || y < -30 || x > w + 80 || y > h + 30) continue;
       const [e, mine] = ctl.get(q), tags = [];
+      const pick = picks?.get(q); if (pick) tags.push([`${pick.ships} GEMİ`, "#8A6A1E", "#FFF6DC"]);
       if (battles.has(q)) tags.push(["MUHAREBE", "#B23A2C", "#FFF1EA"]);
       if (e > 0) tags.push([`DÜŞMAN %${Math.round(e * 100)}`, e > SEA_HOLD ? "#8E2F24" : e > 0.4 ? "#A8742A" : "#4A4F44", "#FFF4E6"]);
       else if (mine) tags.push(["BİZDE", "#3F6A2E", "#F0FBE6"]);
-      items.push({ q, x, y, tags, pr: q === navHover ? 0 : q === task ? 1 : tags.length ? 2 : 3 });
+      items.push({ q, x, y, tags, pr: q === navHover ? 0 : q === task || pick ? 1 : tags.length ? 2 : 3 });
     }
     items.sort((a, b) => a.pr - b.pr);
     uctx.textAlign = "center"; uctx.textBaseline = "middle";
     for (const it of items) {
-      const { q, x, y, tags } = it, hot = q === navHover, name = ZN[q].name;
+      const { q, x, tags } = it, hot = q === navHover, name = ZN[q].name; let y = it.y;
       uctx.font = `italic ${hot ? 600 : 500} ${hot ? fs + 1.5 : fs}px "Barlow Semi Condensed", "Arial Narrow", sans-serif`;
       if ("letterSpacing" in uctx) uctx.letterSpacing = "0.6px";
-      const nw = uctx.measureText(name).width + 8, box = [x - nw / 2, y - fs * 0.65, x + nw / 2, y + fs * 0.65 + (tags.length ? 18 : 0)];
-      if (it.pr > 0 && zoneBoxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) { if ("letterSpacing" in uctx) uctx.letterSpacing = "0px"; continue; }
+      const nw = uctx.measureText(name).width + 8, box = [x - nw / 2, y - fs * 0.65, x + nw / 2, y + fs * 0.65 + (tags.length ? 18 : 0)], full = () => zoneBoxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+      if (picks?.has(q)) for (const d of [-14, -14, -14, 70, 14, 14]) { if (!full()) break; y += d; box[1] += d; box[3] += d; }      // (a sea picked for the fleet: its name moved aside, not left out)
+      if (it.pr > 0 && full()) { if ("letterSpacing" in uctx) uctx.letterSpacing = "0px"; continue; }
       uctx.lineWidth = 3; uctx.strokeStyle = dark ? "rgba(10, 14, 18, 0.75)" : "rgba(232, 240, 246, 0.8)"; uctx.strokeText(name, x, y);
       uctx.fillStyle = hot ? (dark ? "#F0D48A" : "#5A3F08") : dark ? "rgba(196, 216, 232, 0.9)" : "rgba(36, 62, 86, 0.9)"; uctx.fillText(name, x, y);
       if ("letterSpacing" in uctx) uctx.letterSpacing = "0px";
@@ -14571,8 +14667,8 @@
         <p class="note">Tıkla: sıraya koy · Shift+tık: 5 tane. Bir gemide en çok ${SHIP_DOCKS} tersane çalışır.</p>
         <div class="nq" id="nq"></div></div>
       <p class="note" id="nAir" hidden></p>
-      <div class="sec"><p class="h">Filolar</p><p class="note">Filoyu seçin, sonra gideceği denize sağ tıklayın.</p><div class="fls" id="nFl"></div></div>
-      <details class="help"><summary>Donanma nasıl işler?</summary><p>Filoyu seçin (listeden ya da haritadaki işaretine tıklayarak), sonra gideceği denize sağ tıklayın: o deniz bölgesine gider ve orada kalıp denizi tutar. Kendi limanınıza sağ tık: filo o limana gider. Limandaki filo her gün onarılır. Aynı bölgedeki düşman filolarıyla her gün savaşır; yolda bir düşman filosuna yaklaşınca durup onunla çarpışır (yeni bir emir onu çarpışmadan çıkarır). Ağır hasar alan (gemilerinin gücü yarıya inen ya da muharebeye getirdiğinin yarısını kaybeden) ya da çok güçlü bir düşmanla karşılaşan filo onarım için limana döner. Bir bölgede düşman donanmasının payı %40'ı geçerse oradan geçen konvoylar (çıkarma ve deniz nakli) tümen kaybeder; çıkarma, hedefinin denizinde düşman payı %${Math.round(SEA_HOLD * 100)}'i geçiyorsa denize açılmaz. Denizaltıları ancak muhripler bulabilir. Düşman bombardıman uçakları üslerinden yetiştikleri denizlerde ve limanlarda gemilerinize saldırır: kruvazör ve muhripler onları düşürür, yakındaki ülke savunması avcıları uzak tutar. Kıyıya yakın bir deniz muharebesinde göğü tutan taraf %${Math.round(SEA.sky * 100)}'ye kadar daha güçlü ateş eder. Tersaneyi Üretim → İnşaat'tan kıyı eyaletlerinize kurarsınız.</p></details>`;
+      <div class="sec"><p class="h">Filolar</p><p class="note">Filoyu seçin, sonra gideceği denize sağ tıklayın. Shift + sağ tıkla birkaç deniz seçerseniz filo aralarında bölünür.</p><div class="fls" id="nFl"></div></div>
+      <details class="help"><summary>Donanma nasıl işler?</summary><p>Filoyu seçin (listeden ya da haritadaki işaretine tıklayarak), sonra gideceği denize sağ tıklayın: o deniz bölgesine gider ve orada kalıp denizi tutar. Birkaç denizi birden tutmak için «Denizlere dağıt» deyin (ya da Shift basılıyken sağ tıklayın), haritada denizleri seçin, Gönder'e basın: gemiler türlerine göre dengeli bölünür, düşman donanması olan denize daha çok gemi gider, bir denizin payını + ve − ile değiştirebilirsiniz. Kendi limanınıza sağ tık: filo o limana gider. Limandaki filo her gün onarılır. Aynı bölgedeki düşman filolarıyla her gün savaşır; yolda bir düşman filosuna yaklaşınca durup onunla çarpışır (yeni bir emir onu çarpışmadan çıkarır). Ağır hasar alan (gemilerinin gücü yarıya inen ya da muharebeye getirdiğinin yarısını kaybeden) ya da çok güçlü bir düşmanla karşılaşan filo onarım için limana döner. Bir bölgede düşman donanmasının payı %40'ı geçerse oradan geçen konvoylar (çıkarma ve deniz nakli) tümen kaybeder; çıkarma, hedefinin denizinde düşman payı %${Math.round(SEA_HOLD * 100)}'i geçiyorsa denize açılmaz. Denizaltıları ancak muhripler bulabilir. Düşman bombardıman uçakları üslerinden yetiştikleri denizlerde ve limanlarda gemilerinize saldırır: kruvazör ve muhripler onları düşürür, yakındaki ülke savunması avcıları uzak tutar. Kıyıya yakın bir deniz muharebesinde göğü tutan taraf %${Math.round(SEA.sky * 100)}'ye kadar daha güçlü ateş eder. Tersaneyi Üretim → İnşaat'tan kıyı eyaletlerinize kurarsınız.</p></details>`;
     for (const b of body.querySelectorAll("#nBld button")) b.addEventListener("click", (e) => {
       const n = e.shiftKey ? 5 : 1; for (let k = 0; k < n; k++) player.nq.push({ id: ++player.qid, t: b.dataset.t, p: 0 });
       if (!dockCount[player.k]) toast("Tersaneniz yok: gemi sırada bekleyecek. Üretim → İnşaat'tan bir kıyı eyaletinize tersane kurun.");
@@ -14636,7 +14732,7 @@
         const d = document.createElement("div"); d.className = "fl" + (f.id === navSel ? " on" : ""); d.dataset.id = f.id;
         d.innerHTML = `<div class="flh"><span class="flk"></span><b></b><em class="fst"></em></div><div class="flc"></div>
           <div class="flg"><div class="bar2"><i></i></div><small></small></div><div class="flt"></div>
-          <div class="flb"><button class="btn" data-a="sel">Seç</button><button class="btn" data-a="go">Göster</button><button class="btn" data-a="home">Limana</button><button class="btn" data-a="split">Böl</button><button class="btn" data-a="merge" title="Bütün filolarınızı bu filoda topla: aynı yerdekiler hemen birleşir, ötekiler buraya gelip birleşir">Birleştir</button><button class="btn" data-a="newhere" title="Yeni yapılan gemiler bu filoya katılsın">Yeni gemiler</button></div>`;
+          <div class="flb">${f.id === navSel ? '<button class="btn all" data-a="spread" title="Haritada birkaç deniz seçin: filo bölünüp her birine bir parçası gider (Shift + sağ tık da aynısını yapar)">Denizlere dağıt…</button>' : ""}<button class="btn" data-a="sel">Seç</button><button class="btn" data-a="go">Göster</button><button class="btn" data-a="home">Limana</button><button class="btn" data-a="split">Böl</button><button class="btn" data-a="merge" title="Bütün filolarınızı bu filoda topla: aynı yerdekiler hemen birleşir, ötekiler buraya gelip birleşir">Birleştir</button><button class="btn" data-a="newhere" title="Yeni yapılan gemiler bu filoya katılsın">Yeni gemiler</button></div>`;
         d.querySelector("b").textContent = f.name;
         d.addEventListener("click", (e) => {
           const a = e.target.closest("button")?.dataset.a;
@@ -14647,6 +14743,7 @@
             const on = !f.newHere; for (const x of mine) x.newHere = false; f.newHere = on;
             toast(on ? `Yeni yapılan gemiler ${f.name} filosuna katılacak.` : `Yeni gemiler artık ${stPortName(mainPort(player))} limanında yeni bir filo olarak bekleyecek.`);
           }
+          if (a === "spread") { if (!endSpread()) startSpread(f); }
           if (a === "split") { const g = splitFleet(f); if (!g) toast("Bölmek için filo limanda olmalı ve en az iki gemisi olmalı."); }
           if (a === "merge") {
             let now = 0, go = 0; const no = [];
@@ -14677,6 +14774,7 @@
       const gs = `Güç %${Math.round(s * 100)}`, gl = d.querySelector(".flg small"); if (gl.textContent !== gs) gl.textContent = gs;
       const tx = [f.task ? `Görevi: ${ZN[f.task].name} bölgesini tutmak` : "", hours - (f.hitAt ?? -1e9) < 96 ? "Düşman uçaklarının saldırısı altında" : ""].filter(Boolean).join(" · "); const t = d.querySelector(".flt"); if (t.textContent !== tx) t.textContent = tx;
       d.querySelector('[data-a="sel"]').setAttribute("aria-pressed", String(f.id === navSel));
+      const sp = d.querySelector('[data-a="spread"]'); if (sp) { sp.setAttribute("aria-pressed", String(spread?.id === f.id)); sp.disabled = shipsN(f) < 2; }
       d.querySelector('[data-a="split"]').disabled = !(f.at === "port" && shipsN(f) >= 2);
       d.querySelector('[data-a="merge"]').disabled = mine.length < 2;
       d.querySelector('[data-a="newhere"]').setAttribute("aria-pressed", String(!!f.newHere));
@@ -19478,6 +19576,7 @@
       if (cmdTake) { if (stateOf[i]) cmdRun("al " + STATES[stateOf[i] - 1].name); } else cmdSetTarget(C[ctrl[i]]);
       return;
     }
+    if (player && spreadOf()) { pickSea(i); return; }
     if (player && buildUI.on && i >= 0 && ctrl[i]) { queueBuild(stateOf[i], e.originalEvent.shiftKey ? 5 : 1); return; }
     // (building, a click just off the coast, as on a port city's name or a naval base's water: the player's nearest land
     // within two cells; until 27 November 2026 it fell through and selected the divisions standing there instead)
@@ -19565,7 +19664,7 @@
     if (tool) { cancelTool(); return; }
     if (buildUI.on && buildType === "rail" && dropStart()) return;
     if (airSel.size) { const [x, y] = evPoint(e), ll = map.unproject([x, y]), st = baseHitAt(x, y); if (st) wingBase(st); else wingOrder(cellAt(ll.lng, fromMapLat(ll.lat))); return; }
-    if (navSel) { const [x, y] = evPoint(e), ll = map.unproject([x, y]); orderFleetAt(cellAt(ll.lng, fromMapLat(ll.lat))); return; }
+    if (navSel) { const [x, y] = evPoint(e), ll = map.unproject([x, y]), c = cellAt(ll.lng, fromMapLat(ll.lat)); if (spreadOf() || e.shiftKey || e.ctrlKey) pickSea(c); else orderFleetAt(c); return; }
     if (!liveSel().size) return;
     const [x, y] = evPoint(e), ll = map.unproject([x, y]);
     orderAt(cellAt(ll.lng, fromMapLat(ll.lat)));
@@ -21012,6 +21111,7 @@
       initMs: () => navyInitMs, zones: () => ZN.length - 1, unreached: () => SEA_ZONES.length - (ZN.length - 1), zoneAt: (lon, lat) => ZN[nearZone(geoCell(lon, lat))]?.name || null,
       fleets: (tag) => fleets.filter((f) => !tag || f.k === T(tag).k).map((f) => ({ id: f.id, k: C[f.k].tag, name: f.name, n: { ...f.n }, s: +strength(f).toFixed(2), at: f.at, z: ZN[fleetZone(f)]?.name || null, port: stPortName(f.st), task: ZN[f.task]?.name || null, retreat: f.retreat })),
       send: (id, name) => sendFleet(fleetById(id), { z: zoneByName(name) }), task: (id, name) => { const f = fleetById(id); f.task = zoneByName(name); return sendFleet(f, { z: f.task }); },
+      shares: (id, L) => seaShares(fleetById(id), L.map(([n, w = 1]) => ({ z: zoneByName(n), w }))).map((s) => [ZN[s.z].name, s.ships, { ...s.n }, +s.fire.toFixed(1), +s.foe.toFixed(1)]), spread: (id, L) => (spreadFleet(fleetById(id), L.map(([n, w = 1]) => ({ z: zoneByName(n), w }))) || []).map(([f, z]) => [f.id, f.name, ZN[z].name, shipsN(f)]), join: (id, to) => joinFleet(fleetById(id), fleetById(to)), hp: (id) => hpAll(fleetById(id)), picks: () => spread && spread.L.map((x) => [ZN[x.z].name, x.w]),
       control: (name, tag) => seaControl(zoneByName(name), T(tag).k), docks: (tag) => dockCount[T(tag).k], queue: (tag) => T(tag).nq.map((q) => q.t + ":" + Math.round(q.p)),
       battles: () => [...battles].map(([z]) => ZN[z].name), nb: (name) => [...ZN[zoneByName(name)].nb.keys()].map((z) => ZN[z].name),
       route: (tag, a, b) => (zoneRoute(T(tag).k, zoneByName(a), zoneByName(b)) || []).map((z) => ZN[z].name),
