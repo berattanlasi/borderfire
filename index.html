@@ -454,7 +454,7 @@
   .avt > div:hover { border-color: var(--gold); border-left-color: var(--lc); } .avt > div:has(.avk1[aria-pressed="true"]) { background: linear-gradient(90deg, var(--brass-tint), transparent 70%), var(--s-4); border-color: var(--gold); border-left-color: var(--lc); }
   .avau { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 9px; align-items: start; padding: 8px 9px; background: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; } .avau input { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--brass-hi); } .avau span { display: grid; gap: 1px; } .avau b { font: 600 var(--fs-sm) var(--font-ui); } .avau small { font-size: var(--fs-xs); color: var(--muted); line-height: 1.35; }
   .avf { display: grid; } .avf > summary { display: flex; align-items: center; gap: 8px; padding: 8px 9px; list-style: none; cursor: pointer; font: 600 var(--fs-sm) var(--font-head); letter-spacing: 0.05em; color: var(--ink-2); background: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); } .avf > summary::-webkit-details-marker { display: none; } .avf > summary::before { content: "▸"; color: var(--brass); } .avf[open] > summary::before { content: "▾"; } .avf > summary:hover { color: var(--gold); border-color: var(--gold); } .avf > summary em { margin-left: auto; font: 500 var(--fs-xs) var(--font-mono); font-style: normal; color: var(--muted); }
-  .side[data-p="air"] .avf[open] > *:not(summary) { margin-top: 8px; } .avb3 { display: flex; gap: 4px; } .avb3 .btn { padding: 5px 6px; font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  .side[data-p="air"] .avf[open] > *:not(summary) { margin-top: 8px; }
   .wingp .wpt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px 8px 0; } .wingp .wpt[hidden] { display: none; } .wingp .wpt button { padding: 5px 4px; font: 500 var(--fs-sm) var(--font-ui); color: var(--ink-2); background: var(--s-2); border: 1px solid var(--line-hi); border-radius: var(--r); cursor: pointer; } .wingp .wpt button[aria-pressed="true"] { background: var(--brass); border-color: var(--brass-hi); color: var(--brass-ink); }
   .wingp .wm button small { display: block; margin-top: 1px; font: 400 var(--fs-xs) var(--font-ui); color: var(--muted); } .wingp > .note { margin: 0; padding: 6px 10px 8px; font-size: var(--fs-xs); } .wingp .wmo { margin: 0 8px 8px; } .wingp .wmo dl { padding: 8px 2px; } .wingp .wmo .wx { padding: 0; } .wingp .wmo .wz { font-weight: 500; }
   .avt > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px; padding: 0 7px 0 0; background: var(--s-3); border: 1px solid var(--line); border-left: 3px solid var(--lc); border-radius: var(--r); box-shadow: var(--bevel); }
@@ -476,8 +476,8 @@
   .avw small.ok, .ap-w small.ok { color: var(--ok-hi); } .avw small.warn, .ap-w small.warn { color: var(--warn); } .avw small.bad, .ap-w small.bad { color: var(--bad-hi); }
   .avw .ct { display: grid; gap: 3px; width: 38px; text-align: right; } .avw .ct b { font: 500 var(--fs-sm) var(--font-mono); font-variant-numeric: tabular-nums; } .avw .ct i { height: 3px; background: var(--s-1); } .avw .ct u { display: block; height: 100%; background: var(--ok); } .avw .ct.low u { background: var(--warn); }
   .avb { display: grid; gap: 2px; } .avb:empty { display: none; }
-  .avb button { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 8px; font: inherit; font-size: var(--fs-sm); text-align: left; color: var(--text); background: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; } .avb button:hover { border-color: var(--gold); }
-  .avb b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .avb i { height: 5px; background: var(--s-1); } .avb u { display: block; height: 100%; background: var(--ok); } .avb .full u { background: var(--bad); } .avb em { font: 500 var(--fs-xs) var(--font-mono); font-style: normal; color: var(--ink-2); }
+  .avb { max-height: 318px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; } .avb button { display: grid; grid-template-columns: minmax(0, 1fr) 74px; align-items: center; gap: 1px 10px; padding: 5px 9px 6px; font: inherit; text-align: left; color: var(--text); background: var(--s-3); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; } .avb button:hover { border-color: var(--gold); } .avb button[aria-pressed="true"] { background: linear-gradient(90deg, var(--brass-tint), transparent 70%), var(--s-4); border-color: var(--gold); }
+  .avb b { font: 600 var(--fs-sm) var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .avb em { font: 500 var(--fs-xs) var(--font-mono); font-style: normal; text-align: right; color: var(--ink-2); } .avb i { height: 4px; background: var(--s-1); } .avb u { display: block; height: 100%; background: var(--ok); } .avb .full u { background: var(--bad); } .avb small { font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .avb .j { grid-column: 1 / -1; color: var(--muted); } .avb .j.ok { color: var(--ok-hi); } .avb .j.warn { color: var(--warn); } .avb .j.bad { color: var(--bad-hi); }
   .wingp { position: fixed; left: 470px; bottom: calc(var(--trayh, 0px) + 16px); z-index: 5; width: 316px; max-height: calc(100vh - var(--trayh, 0px) - 84px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; background: var(--tex), var(--s-1); border: 1px solid var(--rim); border-radius: var(--r); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); } .wingp[hidden] { display: none; }
   .wingp header { display: grid; grid-template-columns: 62px minmax(0, 1fr) 24px; align-items: center; gap: 9px; padding: 7px 8px; background: var(--s-3); border-bottom: 1px solid var(--rim); }
   .wingp header img { width: 62px; height: 36px; object-fit: contain; background: radial-gradient(ellipse at 50% 60%, #4B5444, #23281F); border-radius: 2px; } .wingp header div { display: grid; min-width: 0; line-height: 1.25; }
@@ -497,7 +497,10 @@
   .navp .sps b { font: 600 var(--fs-sm) var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .navp .sps .ws { grid-template-columns: 22px 58px 22px; gap: 3px; } .navp .sps .ws .btn { height: 22px; } .navp .sps i { font: 500 var(--fs-xs) var(--font-mono); text-align: center; color: var(--gold); } .navp .sps .x { width: 20px; height: 22px; font-size: 16px; }
   .navp { display: flex; flex-direction: column; overflow: hidden; max-height: calc(100vh - var(--trayh, 0px) - var(--alerth, 0px) - 92px); min-height: 190px; } .navp .sps { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; }
   .navp .sps em { grid-column: 1 / -1; font-size: var(--fs-xs); font-style: normal; color: var(--ink-2); } .navp .sps em { color: var(--ok-hi); } .navp .sps em.warn { color: var(--warn); } .navp .sps em:empty { display: none; }
-  #wingp { position: static; width: auto; max-height: none; overflow: visible; box-shadow: none; border-color: var(--gold); } #wingp header[hidden] { display: none; }
+  .side[data-p="air"] #sideBody { grid-auto-rows: max-content; } .side[data-p="air"] #avT > div { padding-top: 5px; padding-bottom: 5px; } .side[data-p="air"] #avT .avk1 { padding-top: 1px; padding-bottom: 1px; } .side[data-p="air"] .avh { margin: 2px 0 -2px; } .avg { display: grid; gap: 4px; } .avg .btn { padding: 5px 8px; font-size: var(--fs-xs); white-space: nowrap; letter-spacing: 0.02em; } .avkd { grid-template-columns: 1fr 1fr 1.3fr; margin: 0; } .avkd button { font-size: var(--fs-sm); padding: 7px 2px; } .avkd button:disabled { opacity: 0.45; cursor: default; }
+  .avtk .tk { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 10px; padding: 9px 10px 2px; } .avtk .tk input { width: 100%; margin: 0; accent-color: var(--gold); } .avtk .tk output { font: 600 17px var(--font-mono); color: var(--gold); text-align: right; } .avtk .tq { grid-template-columns: repeat(4, 1fr); } .wingp .wpt button:disabled { opacity: 0.4; cursor: default; }
+  .wingp .tb { display: grid; gap: 3px; padding: 0 8px 8px; } .tb button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 5px 9px 6px; text-align: left; font: inherit; color: var(--text); background: var(--s-3); border: 1px solid var(--line-hi); border-left: 3px solid var(--ok); border-radius: var(--r); cursor: pointer; } .tb button:hover { border-color: var(--gold); background: var(--s-4); } .tb b { font: 600 var(--fs-sm) var(--font-ui); } .tb em { grid-row: 1 / 3; grid-column: 2; align-self: center; font: 500 var(--fs-xs) var(--font-mono); color: var(--ink-2); } .tb small { font-size: var(--fs-xs); color: var(--muted); } .tb small:empty { display: none; } .tb small.ok { color: var(--ok-hi); } .tb small.warn { color: var(--warn); } .tb small.bad { color: var(--bad-hi); } .wingp .wmv b { color: var(--gold); font-weight: 600; } .wingp .wx { padding-top: 2px; } .wingp .wkd { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; padding-top: 4px; }
+  #wingp, #avTk { position: static; width: auto; max-height: none; overflow: visible; box-shadow: none; border-color: var(--gold); } #wingp header[hidden] { display: none; }
   @media (max-width: 820px) { .wingp { left: 8px; bottom: auto; top: 64px; max-height: 36vh; } }
   .airpop .ap-w { display: grid; gap: 3px; max-height: min(260px, 34vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-hi) transparent; } .ap-w em { font-style: normal; font-size: var(--fs-xs); color: var(--muted); } .ap-w button[aria-pressed="true"] em { color: var(--gold); }
   @media (max-width: 1260px) { .tray .tools { flex-wrap: wrap; justify-content: center; } .tray .tools .tool { min-height: 44px; } .tray .tools .tid { min-height: 44px; min-width: 120px !important; } .tray .tools .exec { flex: 1 0 96px; } }
@@ -7803,7 +7806,11 @@
   // no front and one whose order has had nothing to do for three days fly by themselves (plans.airAuto; "the wings by
   // themselves" below) and move to the best base; new aircraft make up wings of their own; bombers and ground-attack
   // aircraft sent to a sea go after the ships there or in the seas next to it, fighters hold the sky over it.)
-  const WING = { size: 100, max: 1000, fill: 0.15, kmDay: 900, move: 0.5, turn: 0.6, spots: 24 };
+  // (1 January 2027, at the player's wish: what the factories make waits in the depot, the stock in no wing. The player
+  // says how many he wants of a kind, then a base (airTake, airDeploy); the wing fights from there, within its range only:
+  // orders no longer move it. w.fix: its base is his choice; without an order it flies itself where that base reaches, and
+  // only once nothing has been within reach for three days (w.away) does it move to a better one.)
+  const WING = { size: 100, max: 1000, fill: 0.15, kmDay: 900, move: 0.5, turn: 0.6, spots: 24, near: 0.08 };
   const WING_MIS = { fig: ["sup", "int", "nav"], cas: ["cas", "nav"], bom: ["cas", "nav", "fac", "rail", "air"] }, WING_RAID = { fac: 1, rail: 1, air: 1 };
   const wings = () => plans.wings || wingsStart(), wingById = (id) => wings().find((w) => w.id === id) || null, wingsOf = (r) => wings().filter((w) => w.army === r.id);
   const airOf = (r) => { const a = { fig: 0, cas: 0, bom: 0 }; for (const w of wingsOf(r)) a[w.t] += w.n; return a; };
@@ -7880,16 +7887,14 @@
       w.lostW = 0.86 * (w.lostW || 0) + (w.lost || 0); w.lost = 0; w.rdy = Math.min(1, w.rdy + 0.1);
       const r = wingArmy(w); if (w.army && !r) { w.army = 0; w.z = w.q || 0; } w.none = w._no ? Math.min(99, (w.none || 0) + 1) : 0;
       if (!baseOpen(w.st)) { const was = w.st, st = bestBase(w.t, w.n, r ? null : w.z ? wingPlaces(w.z, w.m) : hubCell[was] >= 0 ? [hubCell[was]] : null, w); w.st = st; w.until = st ? hours + 24 : 0; w.rdy = Math.min(w.rdy, WING.move); if (was) lostB.add(was); }
-      const j = w._j; if (j && !w.fix && !j.none && w.until <= hours) wingRebase(w, r && j.src === "army" ? armySky(r, by.get(r.id)).flatMap((x) => x[3]) : wingPlaces(j.z, j.m));
+      const j = w._j; w.away = w._away ? Math.min(99, (w.away || 0) + 1) : 0;
+      if (j && (!w.fix || (j.src === "auto" && w.away >= 3)) && !j.none && w.until <= hours && wingRebase(w, r && j.src === "army" ? armySky(r, by.get(r.id)).flatMap((x) => x[3]) : wingPlaces(j.z, j.m)) && w.fix) { w.away = 0; info(`${wingName(w)}: üssünün menzilinde iş kalmadı, ${stTown(w.st)} üssüne geçiyor.`); }
     }
     for (const st of lostB) info(`${stTown(st)} hava üssü elden çıktı: oradaki filolar en yakın üsse çekildi.`);
     for (const t of AIR_IDS) {
       let free = wingFree(t); for (const w of wings().filter((w) => w.t === t && w.n < w.want).sort((a, b) => a.n / a.want - b.n / b.want)) {
         const d = Math.min(free, w.want - w.n, Math.max(4, w.want * WING.fill)); if (d <= 0.01) break; w.rdy = (w.rdy * w.n + 0.5 * d) / (w.n + d); w.n += d; free -= d;
       }
-      // (what the reserve has over and above that: a new wing, or once there are a dozen of the kind the smallest made bigger)
-      const W = wings().filter((w) => w.t === t), over = wingFree(t) - W.reduce((a, w) => a + Math.max(0, w.want - w.n), 0) - Math.min(60, 0.05 * wingSum(t));
-      if (airAuto() && over >= WING.size) { if (W.length < 12) { const st = bestBase(t, WING.size, null); if (st) wingMake(t, WING.size, st); } else { const w = W.reduce((a, b) => (b.want < a.want ? b : a)); if (w.want < WING.max) w.want += 50; } }
     }
   }
   // (to the base that serves some places best, if its own serves them badly)
@@ -7907,7 +7912,7 @@
   function jobOpts(t) {
     let L = jobOpt.get(t); if (L) return L; jobOpt.set(t, (L = [])); const c = player, P = c?._airP, R = P ? P[t].r : 0; if (!c?.wars.size || airOff || !(R > 0)) return L;
     if (!jobOpt.size || !jobBases.length) { jobBases = []; for (let st = 1; st <= STATES.length; st++) if (baseOpen(st) && baseCap(st) >= 20) jobBases.push(st); }
-    const add = (g, z, m, v, pts, cell, o) => { if (!(v > 0) || !pts?.length || !z) return; const S = pts.length > 8 ? pts.filter((_, n) => n % Math.ceil(pts.length / 8) === 0) : pts; let ef = 0; for (const st of jobBases) { ef = Math.max(ef, reachOf(st, S, R)); if (ef > 0.99) break; } if (ef >= 0.08) L.push({ g, z, m, v: v * ef, ef, cell, ...o }); };
+    const add = (g, z, m, v, pts, cell, o) => { if (!(v > 0) || !pts?.length || !z) return; const S = pts.length > 8 ? pts.filter((_, n) => n % Math.ceil(pts.length / 8) === 0) : pts; let ef = 0; for (const st of jobBases) { ef = Math.max(ef, reachOf(st, S, R)); if (ef > 0.99) break; } if (ef >= 0.08) L.push({ g, z, m, v: v * ef, ef, cell, pts: S, ...o }); };
     for (const [q, f] of airFr) add(f.own ? "fr" : "al", q, t === "fig" ? "sup" : "cas", f.w, f.pts, f.cell);
     const S = raidOff || seaAirOff ? [] : seaTargets(c, P, airReach), byZ = new Map(); for (const s of S) { const z = nearZone(s.cell), e = byZ.get(z), n = s.sea.f ? shipsN(s.sea.f) : 0; if (e) { e.v += s.v; e.ships += n; } else byZ.set(z, { v: s.v, cell: s.cell, ships: n, cv: !s.sea.f }); }
     if (t === "fig") {
@@ -7938,11 +7943,13 @@
   function wingAuto(L) {
     for (const t of ["bom", "cas", "fig"]) {
       const A = L.filter((w) => w.t === t).sort((a, b) => a.id - b.id); if (!A.length) continue;
-      const set = wings().filter((w) => w.t === t && w._j && !w._j.none), J = jobShare(t, A.reduce((a, w) => a + w.n, 0) + set.reduce((a, w) => a + w.n, 0)), at = (z, m) => J.find((j) => j.o.z === z && j.o.m === m), rest = [];
+      const set = wings().filter((w) => w.t === t && w._j && !w._j.none), J = jobShare(t, A.reduce((a, w) => a + w.n, 0) + set.reduce((a, w) => a + w.n, 0)), at = (z, m) => J.find((j) => j.o.z === z && j.o.m === m), rest = [], R = wingRange(t), got = new Map();
+      const from = (w, o) => { const key = w.st + o.m + o.z; let e = got.get(key); if (e === undefined) got.set(key, (e = reachOf(w.st, o.pts, R))); return e; };
+      for (const w of A) { w._tied = !!w.fix && !(w.away >= 3); w._away = !!w.fix && J.length > 0 && !J.some((j) => from(w, j.o) >= WING.near); }
       for (const w of set) { const j = at(w._j.z, w._j.m); if (j) j.have += w.n; }
-      for (const w of A) { const j = w.az && at(w.az, w.am); if (j && (!j.have || j.have + w.n / 2 <= j.want * 1.4)) { j.have += w.n; continue; } rest.push(w); }
+      for (const w of A) { const j = w.az && at(w.az, w.am); if (j && (!j.have || j.have + w.n / 2 <= j.want * 1.4) && !(w._tied && from(w, j.o) < WING.near)) { j.have += w.n; continue; } rest.push(w); }
       for (const w of rest) {
-        let best = null, bv = -Infinity; for (const j of J) { const d = j.want - j.have, v = d * (d > 0 ? 0.6 + 0.4 * reachOf(w.st, [j.o.cell], wingRange(t)) : 1); if (v > bv) { bv = v; best = j; } }
+        let best = null, bv = -Infinity; for (const j of J) { const ef = w._tied ? from(w, j.o) : 0; if (w._tied && ef < WING.near) continue; const d = j.want - j.have, v = d * (d > 0 ? (w._tied ? ef : 0.6 + 0.4 * reachOf(w.st, [j.o.cell], R)) : 1); if (v > bv) { bv = v; best = j; } }
         if (!best) { w.az = 0; w.am = ""; continue; }
         if (w.az && w.az !== best.o.z) w.rdy = Math.min(w.rdy, WING.turn); w.az = best.o.z; w.am = best.o.m; best.have += w.n;
       }
@@ -7978,7 +7985,7 @@
       const S = zoneSpots(z), pts = f?.pts || [0.1, 0.3, 0.5, 0.7, 0.9].map((x) => S[Math.floor(S.length * x)] ?? AZ[z].c); return g({ q: z, cell: f?.cell ?? AZ[z].c, pts: m === "int" ? null : pts, ef: wingReach(w, z, m), home: m === "int" });
     };
     for (const w of wings()) {
-      w._j = null; w._no = false; if (w.n < 0.5 || !baseOpen(w.st)) continue; const r = wingArmy(w);
+      w._j = null; w._no = w._away = false; if (w.n < 0.5 || !baseOpen(w.st)) continue; const r = wingArmy(w);
       if (r) {
         const sky = armySky(r, by.get(r.id)), main = sky.length ? sky.reduce((x, y) => (y[1] > x[1] ? y : x))[0] : 0;
         if (main) {
@@ -7987,7 +7994,7 @@
           continue;
         }
       } else if (w.z && w.m) {
-        w._j = { src: "order", z: w.z, m: w.m }; if (fly(w, w.z, w.m)) continue;
+        w._j = { src: "order", z: w.z, m: w.m }; if (wingReach(w) >= 0.03 && fly(w, w.z, w.m)) continue;
         w._no = w._j.none = true; if (!airAuto() || !(w.none >= 3)) continue;
       }
       if (airAuto()) auto.push(w);
@@ -10796,10 +10803,11 @@
     if (player?.alive) { const v = Math.round(100 * (player.bLoss || 0)); if (v < 2) alertSeen.delete("bombed"); else if (v >= 5 && !alertSeen.has("bombed")) bombed = v; }
     if (player?.alive && player.wars.size && !airOff) {
       const n = airPlanes(player), once = (v, key, min) => { if (v < min) { alertSeen.delete(key); return 0; } return alertSeen.has(key) ? 0 : v; }; airNo = player.airGround || 0;
-      airIdle = once(airAuto() ? 0 : wings().filter((w) => w.n >= 10 && wingIdle(w)).length, "airIdle", 1); airOut = once(wings().filter((w) => w.n >= 10 && w._j && !w._j.none && w.until <= hours && wingReach(w, w._j.z, w._j.m) < 0.02 && w._j.src === "order").length, "airOut", 1);
-      airRes = airAuto() ? 0 : once(AIR_IDS.reduce((a, t) => a + (wingFree(t) >= WING.size ? wingFree(t) : 0), 0), "airRes", WING.size);
+      airIdle = once(airAuto() ? 0 : wings().filter((w) => w.n >= 10 && wingIdle(w)).length, "airIdle", 1); airOut = once(wings().filter((w) => w.n >= 10 && w.z && !w.army && w.until <= hours && wingReach(w) < 0.03).length, "airOut", 1);
       if (airNo < Math.max(30, n * 0.2)) { airNo = 0; alertSeen.delete("airNo"); } else if (alertSeen.has("airNo")) airNo = 0;
     }
+    // (the depot, in peace too: a hundred of a kind wait for a base)
+    if (player?.alive && !airOff && plans.wings) { const v = AIR_IDS.reduce((a, t) => a + (wingFree(t) >= WING.size ? wingFree(t) : 0), 0); if (v < 1) alertSeen.delete("airRes"); else if (!alertSeen.has("airRes")) airRes = v; }
     const nuke = !MODERN && player?.alive && atomOn && player.nukes >= 1 && player.wars.size && !alertSeen.has("nuke") ? player.nukes : 0;
     const sig = nuke + "|" + founds.join() + "|" + player?.ideo + "|" + list.map(([c, p]) => `${c.k}:${Math.max(0, Math.ceil((p.ready - hours) / 24))}`).join(",") + `|r${canTech ? idle : 0}|f${facs}|` + opens.map((o) => o.key + o.km).join(",") + "|m" + ups.map((l) => l.id + bestModel(player, l.id)).join(",") + "|d" + cards.map((x) => x.id).join(",") + ":" + dipCards.length + "|s" + lowSup.map((x) => x.b + ":" + Math.round(x.v / 10)).join(",") + `|a${airIdle}:${airOut}:${Math.round(airRes / 50)}:${Math.round(airNo / 20)}:${bombed}`;
     if (box.dataset.sig === sig) return;
@@ -10816,7 +10824,7 @@
       b.addEventListener("click", () => { openPanel("diplomacy", player); el("sideBody").querySelector(".formsec")?.scrollIntoView({ block: "start" }); });
       box.append(b);
     }
-    for (const [n, key, head, text] of [[airIdle, "airIdle", "filo görevsiz", "Hava panelinde türü seçip haritada hedefe tıklayın"], [airOut, "airOut", "filo menzil dışında", "Görev yerine daha yakın bir üsse taşıyın"], [airRes, "airRes", "uçak yedekte bekliyor", "Hava panelinden yeni filo kurun"], [airNo, "airNo", "uçak kalkamıyor", "Üsleri dolu: başka üsse taşıyın ya da üssü büyütün"], [bombed, "bombed", "", `Oraya önleme görevinde avcı filosu gönderin, ${AA_WORD} ve radar kurun`]]) {
+    for (const [n, key, head, text] of [[airIdle, "airIdle", "filo görevsiz", "Hava panelinde üssü seçip haritada hedefe tıklayın"], [airOut, "airOut", "filo menzil dışında", "Hava panelinden daha yakın bir üsse taşıyın"], [airRes, "airRes", "uçak depoda bekliyor", "Hava panelinden bir üsse gönderin"], [airNo, "airNo", "uçak kalkamıyor", "Üsleri dolu: başka üsse taşıyın ya da üssü büyütün"], [bombed, "bombed", "", `Oraya önleme görevinde avcı filosu gönderin, ${AA_WORD} ve radar kurun`]]) {
       if (n < 1) continue;
       const b = document.createElement("button"); b.className = key === "bombed" ? "" : "info"; b.title = "Hava panelini aç (I)"; b.innerHTML = `<svg class="ic"><use href="#i-air"/></svg><span><b></b><small></small></span>`;
       b.querySelector("b").textContent = key === "bombed" ? `Fabrikalarınızın %${n} kadarı bombalardan duruyor` : `${airN(n)} ${head}`; b.querySelector("small").textContent = text;
@@ -14760,7 +14768,62 @@
   // cells, for its fill; a point well inside it for its name. (Until 3 December 2026 the borders were the cells' stairs,
   // drawn faint: the player could hardly see where a zone ended.)
   let zoneGeo = null, airGeo = null;
-  const zoneGeometry = () => zoneGeo || (zoneGeo = zoneShapes(zoneOf, ZN)), airGeometry = () => airGeo || (airGeo = zoneShapes(azOf, AZ));
+  const zoneGeometry = () => zoneGeo || (zoneGeo = zoneShapes(zoneOf, ZN)), airGeometry = () => airGeo || (airGeo = airShapes());
+  // The air zones' shapes (1 January 2027: until then the cells themselves, their stairs along every coast, the player
+  // finding them badly drawn). A zone is the sky over its land and a little way out over the sea: its cells carried some
+  // way off the coast, the small jags of its edges taken away, then drawn as closed, rounded outlines.
+  function airShapes() {
+    const L = Uint8Array.from(azOf), from = new Uint8Array(N); let Q = [];
+    for (let y = 1, i = W; y < H - 1; y++) for (let x = 0; x < W; x++, i++) if (L[i] && !(L[x ? i - 1 : i + W - 1] && L[x < W - 1 ? i + 1 : i - W + 1] && L[i - W] && L[i + W])) Q.push(i);
+    // (ten cells out over the sea, then seven back from the open sea: narrow waters and the gaps between islands stay closed)
+    const grow = (A, D, Q, back) => {
+      for (let d = 1; d <= D; d++) {
+        const nx = [], put = (j, v) => { if (j < 0 || j >= N) return; if (back ? A[j] && !azOf[j] : !A[j]) { A[j] = v; nx.push(j); } };
+        for (const i of Q) { const x = i % W, v = A[i], l = x ? i - 1 : i + W - 1, g = x < W - 1 ? i + 1 : i - W + 1; put(l, v); put(g, v); put(i - W, v); put(i + W, v); if (d % 2 === 0) { put(l - W, v); put(l + W, v); put(g - W, v); put(g + W, v); } } Q = nx;
+      }
+      return Q;
+    };
+    Q = grow(L, 10, Q, false); { const o = []; for (const i of Q) { const x = i % W; for (const j of [x ? i - 1 : i + W - 1, x < W - 1 ? i + 1 : i - W + 1, i - W, i + W]) if (j >= 0 && j < N && !L[j]) o.push(j); } grow(L, 7, o, true); }
+    // (each cell on an edge goes to the zone most of the nine round it belong to: twice)
+    for (let t = 0; t < 2; t++) {
+      from.set(L); for (let y = 1, i = W; y < H - 1; y++) for (let x = 0; x < W; x++, i++) {
+        const a = from[i], l = x ? i - 1 : i + W - 1, g = x < W - 1 ? i + 1 : i - W + 1; if (from[l] === a && from[g] === a && from[i - W] === a && from[i + W] === a) continue;
+        let b = a, n = 0; for (const j of [l, g, i - W, i + W]) { const v = from[j]; let m = 0; for (const k of [i, l, g, i - W, i + W, l - W, l + W, g - W, g + W]) if (from[k] === v) m++; if (m > n) { n = m; b = v; } } if (n >= 5) L[i] = b;
+      }
+    }
+    const S = zoneShapes(L, AZ, true); S.rings = AZ.map(() => null); return S;
+  }
+  // A zone's outline as rings: its border lines put end to end: [{ L (a line), rev (from its end), s (so far east or west) }]
+  function zoneRings(Z, q) {
+    if (Z.rings[q]) return Z.rings[q]; const left = Z.lines.filter((L) => L.a === q || L.b === q), out = [], at = (L, e) => (e ? L.P[L.P.length - 2] : L.P[0]);
+    while (left.length) {
+      const L0 = left.pop(), ring = [{ L: L0, rev: false, s: 0 }]; let end = L0.k1, x = at(L0, 1);
+      while (end !== L0.k0) { const n = left.findIndex((L) => L.k0 === end || L.k1 === end); if (n < 0) break; const L = left.splice(n, 1)[0], rev = L.k0 !== end, s = Math.round(x - at(L, rev ? 1 : 0)); ring.push({ L, rev, s }); x = at(L, rev ? 0 : 1) + s; end = rev ? L.k0 : L.k1; }
+      out.push(ring);
+    }
+    return (Z.rings[q] = out);
+  }
+  // (the path of a zone's rings on the screen, its lines in no more points than the zoom needs; false if all of it is off it)
+  function ringPath(V, q, Z) {
+    const { ws, cm, w, h, pm, toScreen } = V, m = 30; let any = false; uctx.beginPath();
+    for (const ring of zoneRings(Z, q)) {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const { L, s } of ring) { x0 = Math.min(x0, L.bb[0] + s); x1 = Math.max(x1, L.bb[2] + s); y0 = Math.min(y0, L.bb[1]); y1 = Math.max(y1, L.bb[3]); }
+      for (let c = -1; c <= 1; c++) {
+        const ox = (c - cm.x) * ws + w / 2, oy = h / 2 - cm.y * ws; if (pm ? c !== Math.round(cm.x - (x0 + x1) / 2) : x0 * ws + ox > w + m || x1 * ws + ox < -m || y0 * ws + oy > h + m || y1 * ws + oy < -m) continue; any = true; let first = true;
+        for (const { L, rev, s } of ring) {
+          const pc = linePieces(L, ws); for (let a = 0; a < pc.length; a++) { const P = pc[rev ? pc.length - 1 - a : a].P; for (let b = 0; b < P.length; b += 2) { const k = rev ? P.length - 2 - b : b, [X, Y] = pm ? toScreen(P[k] + s, P[k + 1]) : [(P[k] + s) * ws + ox, P[k + 1] * ws + oy]; if (first) { uctx.moveTo(X, Y); first = false; } else uctx.lineTo(X, Y); } }
+        }
+        uctx.closePath();
+      }
+    }
+    return any;
+  }
+  // (one zone: a light wash, its colour gathering towards the edge as a soft band inside it, then the edge itself. rgb: "r, g, b")
+  function paintZone(V, q, Z, rgb, k, edge) {
+    if (!ringPath(V, q, Z)) return; uctx.fillStyle = `rgba(${rgb}, ${0.16 * k})`; uctx.fill("evenodd"); uctx.save(); uctx.clip("evenodd");
+    for (const [lw, a] of V.pm ? [[22, 0.16]] : [[44, 0.07], [30, 0.09], [18, 0.12], [9, 0.16]]) { uctx.lineWidth = lw; uctx.strokeStyle = `rgba(${rgb}, ${a * k})`; uctx.stroke(); }
+    uctx.restore(); if (edge) for (const [lw, c] of edge) { uctx.lineWidth = lw; uctx.strokeStyle = c; uctx.stroke(); }
+  }
   const simplify = (P, tol) => {                       // (a line in fewer points, Douglas–Peucker, the ends kept)
     const keep = new Uint8Array(P.length / 2); keep[0] = keep[keep.length - 1] = 1; const st = [[0, keep.length - 1]];
     while (st.length) {
@@ -14771,7 +14834,7 @@
     }
     const out = []; for (let k = 0; k < keep.length; k++) if (keep[k]) out.push(P[k * 2], P[k * 2 + 1]); return out;
   };
-  function zoneShapes(zoneOf, ZN) {
+  function zoneShapes(zoneOf, ZN, coast = false) {        // (coast: its edges against no zone at all too)
     const cd = G.cellDeg, lon0 = cLon[0] - cd / 2;
     const cornerY = (k) => (k <= 0 ? rowMercY[0] - (rowMercY[1] - rowMercY[0]) / 2 : k >= H ? rowMercY[H - 1] + (rowMercY[H - 1] - rowMercY[H - 2]) / 2 : (rowMercY[k - 1] + rowMercY[k]) / 2);
     const mercY = (yf) => { const k = Math.floor(yf), t = yf - k; return t ? cornerY(k) + (cornerY(k + 1) - cornerY(k)) * t : cornerY(k); };
@@ -14781,9 +14844,9 @@
     const addE = (a, b, p) => { const e = ea.length; ea.push(a); eb.push(b); ep.push(p); for (const n of [a, b]) { const l = nodeE.get(n); if (l) l.push(e); else nodeE.set(n, [e]); } };
     const key = (x, y) => y * W + (x % W);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const i = y * W + x, a = zoneOf[i]; if (!a) continue;
-      const b = zoneOf[y * W + ((x + 1) % W)]; if (b && b !== a) addE(key(x + 1, y), key(x + 1, y + 1), Math.min(a, b) * 256 + Math.max(a, b));
-      if (y + 1 < H) { const d = zoneOf[i + W]; if (d && d !== a) addE(key(x, y + 1), key(x + 1, y + 1), Math.min(a, d) * 256 + Math.max(a, d)); }
+      const i = y * W + x, a = zoneOf[i]; if (!a && !coast) continue;
+      const b = zoneOf[y * W + ((x + 1) % W)]; if ((b || coast) && b !== a) addE(key(x + 1, y), key(x + 1, y + 1), Math.min(a, b) * 256 + Math.max(a, b));
+      if (y + 1 < H) { const d = zoneOf[i + W]; if ((d || coast) && d !== a) addE(key(x, y + 1), key(x + 1, y + 1), Math.min(a, d) * 256 + Math.max(a, d)); }
     }
     const used = new Uint8Array(ea.length), lines = [];
     const walk = (pts, last) => {
@@ -14806,20 +14869,25 @@
       for (const k of pts) { let x = k % W; const y = (k / W) | 0; if (px != null) x += W * Math.round((px - x) / W); G2.push(x, y); px = x; }
       if (G2.length > 4) {                             // (through the edges' middles: the stairs become slopes)
         const M = [G2[0], G2[1]]; for (let k = 0; k + 3 < G2.length; k += 2) M.push((G2[k] + G2[k + 2]) / 2, (G2[k + 1] + G2[k + 3]) / 2); M.push(G2[G2.length - 2], G2[G2.length - 1]);
-        G2 = chaikin(chaikin(simplify(M, 0.45)));
+        G2 = chaikin(chaikin(simplify(M, coast ? 0.8 : 0.45))); if (coast) G2 = chaikin(G2);
       }
       const P = new Float32Array(G2.length); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (let k = 0; k < G2.length; k += 2) { const X = mercX(G2[k]), Y = mercY(G2[k + 1]); P[k] = X; P[k + 1] = Y; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
-      lines.push({ a: (ep[e] / 256) | 0, b: ep[e] % 256, P, bb: [x0, y0, x1, y1] });
+      lines.push({ a: (ep[e] / 256) | 0, b: ep[e] % 256, P, bb: [x0, y0, x1, y1], k0: pts[0], k1: pts[pts.length - 1] });
     }
     // (each zone's rows of cells, and a point for its name: the cell of it farthest from its edges, near its middle)
     const runs = ZN.map(() => []);
     for (let y = 0; y < H; y++) { let x = 0; while (x < W) { const q = zoneOf[y * W + x]; if (!q) { x++; continue; } let e = x; while (e + 1 < W && zoneOf[y * W + e + 1] === q) e++; runs[q].push(x, e + 1, y); x = e + 1; } }
     const dist = new Int16Array(N).fill(-1), Q = new Int32Array(N); let qt = 0;   // (each cell's steps from its zone's edge)
-    const step = (X, Y, dx, dy) => { const y2 = Y + dy; return y2 < 0 || y2 >= H ? -1 : y2 * W + ((X + dx + W) % W); };
-    const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    for (let i = 0; i < N; i++) { const q = zoneOf[i]; if (!q) continue; const X = i % W, Y = (i / W) | 0; if (D4.some(([dx, dy]) => { const j = step(X, Y, dx, dy); return j < 0 || zoneOf[j] !== q; })) { dist[i] = 0; Q[qt++] = i; } }
-    for (let hq = 0; hq < qt; hq++) { const i = Q[hq], X = i % W, Y = (i / W) | 0; for (const [dx, dy] of D4) { const j = step(X, Y, dx, dy); if (j >= 0 && dist[j] < 0 && zoneOf[j] === zoneOf[i]) { dist[j] = dist[i] + 1; Q[qt++] = j; } } }
+    // (plain loops: near four million cells, twice as fast as with a call for each neighbour)
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+      const q = zoneOf[i]; if (!q) continue;
+      if (y === 0 || y === H - 1 || zoneOf[i - W] !== q || zoneOf[i + W] !== q || zoneOf[x ? i - 1 : i + W - 1] !== q || zoneOf[x < W - 1 ? i + 1 : i - W + 1] !== q) { dist[i] = 0; Q[qt++] = i; }
+    }
+    for (let hq = 0; hq < qt; hq++) {
+      const i = Q[hq], x = i % W, q = zoneOf[i], d = dist[i] + 1; let j = x ? i - 1 : i + W - 1; if (dist[j] < 0 && zoneOf[j] === q) { dist[j] = d; Q[qt++] = j; }
+      j = x < W - 1 ? i + 1 : i - W + 1; if (dist[j] < 0 && zoneOf[j] === q) { dist[j] = d; Q[qt++] = j; } j = i - W; if (j >= 0 && dist[j] < 0 && zoneOf[j] === q) { dist[j] = d; Q[qt++] = j; } j = i + W; if (j < N && dist[j] < 0 && zoneOf[j] === q) { dist[j] = d; Q[qt++] = j; }
+    }
     const lab = ZN.map((zn) => (zn ? zn.c : 0)), lv = ZN.map(() => -Infinity);
     for (let i = 0; i < N; i++) {
       const q = zoneOf[i]; if (!q) continue; const c = ZN[q].c; let dx = Math.abs((i % W) - (c % W)); dx = Math.min(dx, W - dx);
@@ -15412,9 +15480,10 @@
     if (!w.st) return ["Üssü yok: hava üssü kurun", "bad"];
     const r = wingArmy(w), war = player.wars.size > 0, j = w._j, go = w.until > hours ? ` · ${stTown(w.st)} üssüne geçiyor, ${Math.max(1, Math.ceil((w.until - hours) / 24))} gün` : "";
     if (!war) return [(r ? `${r.name} ile, barışta bekliyor` : wingIdle(w) ? "Barışta: üssünde bekliyor" : `${misOf(w.t, w.m)[0]} · ${wingZone(w)} · savaşta uçar`) + go, ""];
-    if (!j) return airAuto() ? ["Menzilinde iş yok, bekliyor" + go, "warn"] : [r ? `${r.name} cephede değil` : "Görev bekliyor", "warn"];
+    if (!j) return airAuto() ? [`${stTown(w.st)} üssünün menzilinde iş yok${go}`, "warn"] : [r ? `${r.name} cephede değil` : "Görev bekliyor", "warn"];
     const z = `${misOf(w.t, j.m)[0]} · ${placeName(j.z, j.m)}`, own = j.src === "army" ? `${r.name} ile · ${placeName(j.z, j.m)}` : j.src === "auto" ? (r ? `${r.name} cephede değil, şimdilik ${z}` : wingIdle(w) ? `Kendi uçuyor: ${z}` : `${wingZone(w)} bölgesinde iş kalmadı, şimdilik ${z}`) : z;
     if (go) return [own + go, ""];
+    if (j.none && j.src === "order" && wingReach(w) < 0.03) return [`${own} · üssünün menzili dışında`, "bad"];
     if (j.none) return [`${own} · ${j.m === "nav" ? "düşman gemisi bekliyor" : j.m === "cas" || j.m === "sup" ? "orada savaşan yok" : "orada hedef kalmadı"}`, "warn"];
     const g = (player._airG || []).filter((g) => g.wing === w), ef = g.length ? g.reduce((a, x) => Math.max(a, x.ef), 0) : 0;
     if (ef < 0.02) return [`${own} · menzil dışında`, "bad"];
@@ -15424,35 +15493,46 @@
   // ---- choosing and ordering wings
   // (Made simple on 31 December 2026, the player having found it too much in a war: a kind of aircraft chosen as a whole by
   // one click, or half or a quarter of it (airKind_, airPart), then a click on a target's plate on the map or a right click
-  // on any place: what they do there follows from the place, their base is found for them. The wings one by one, their
-  // bases and sizes stay under "Ayrıntılar" (airMore).)
+  // on any place: what they do there follows from the place, their base's range decides who can. The wings one by one
+  // and their sizes stay under "Ayrıntılar" (airMore).)
   const airSel = new Set(), airKinds = new Set(); let airPart = 1, airMore = false, airTab = "all", airHover = 0, airHoverSea = 0;
+  // (airAt: the base whose aircraft are chosen, 0 for all; airTake: { t, n } wanted from the depot, a base to be picked for
+  // them; airMove: a new base to be picked for the chosen ones; airWant: where they are to go once there; airTip: the base advised)
+  let airAt = 0, airTake = null, airMove = false, airWant = null, airTip = 0, airBaseHov = 0;
+  const basePick = () => !!airTake || (airMove && airSel.size > 0);
   const wingSel = () => wings().filter((w) => airSel.has(w.id));
   function selectWings(ids, add = false) {
-    if (sel.size || plans.sel) clearSel(); if (navSel) navSel = 0; if (!add) airSel.clear(); airKinds.clear();
+    if (sel.size || plans.sel) clearSel(); if (navSel) navSel = 0; if (!add) airSel.clear(); airKinds.clear(); airAt = 0; airTake = airWant = null; airMove = false; airTip = 0;
     for (const id of ids) if (add && ids.length === 1 && airSel.has(id)) airSel.delete(id); else airSel.add(id);
     airShow();
   }
-  function dropWings() { if (!airSel.size) return false; airSel.clear(); airKinds.clear(); airPart = 1; airHover = airHoverSea = 0; airShow(); return true; }
+  function dropWings() {
+    if (airTake || airMove) { airTake = airWant = null; airMove = false; airTip = airBaseHov = 0; airShow(); return true; }
+    if (!airSel.size) return false; airSel.clear(); airKinds.clear(); airPart = 1; airAt = 0; airHover = airHoverSea = 0; airShow(); return true; }
   const airShow = () => { refreshAir(); renderWingCard(); if (player) renderAlerts(); map.triggerRepaint(); };
   // (a whole kind chosen or let go; with Ctrl or Shift, beside the others)
   function selectKind(t, add = false) {
-    const K = new Set(airKinds), on = K.has(t); if (!add) K.clear(); if (on && (add || airKinds.size === 1)) K.delete(t); else K.add(t);
-    if (!on && !wings().some((w) => w.t === t)) { toast(`Hiç ${AIR_SHORT[t]} uçağınız yok: Üretim'de bu hatta fabrika verin.`); return; }
-    if (!K.size) { dropWings(); return; } if (!add) airPart = 1; pickKinds(K);
+    const K = new Set(airKinds), on = K.has(t); if (!add) K.clear(); if (on && !airAt && (add || airKinds.size === 1)) K.delete(t); else K.add(t);
+    if (!wings().some((w) => w.t === t)) { toast(wingFree(t) >= 10 ? `Üslerde ${AIR_SHORT[t]} uçağınız yok: önce depodan bir üsse gönderin.` : `Hiç ${AIR_SHORT[t]} uçağınız yok: Üretim'de bu hatta fabrika verin.`); return; }
+    airTake = airWant = null; airMove = false; if (!K.size) { dropWings(); return; } if (!add) airPart = 1; pickKinds(K);
+  }
+  // (the aircraft of one base, all kinds there; the same base again: let go)
+  function selectBase(st) {
+    const K = new Set(wings().filter((w) => w.st === st && w.n >= 0.5).map((w) => w.t)); if (!K.size) { toast(`${stTown(st)} üssünde uçağınız yok: depodan gönderebilirsiniz.`); return; }
+    if (airAt === st && airSel.size) { dropWings(); return; } airPart = 1; pickKinds(K, st);
   }
   // (of each kind chosen the share asked for: those without an order first; a single wing is cut in two for it)
-  function pickKinds(K) {
-    atomAimSet(false); if (sel.size || plans.sel) clearSel(); if (navSel) navSel = 0; airSel.clear(); airKinds.clear(); for (const t of K) airKinds.add(t);
+  function pickKinds(K, at = 0) {
+    airAt = at; airTake = airWant = null; airMove = false; airTip = 0; atomAimSet(false); if (sel.size || plans.sel) clearSel(); if (navSel) navSel = 0; airSel.clear(); airKinds.clear(); for (const t of K) airKinds.add(t);
     for (const t of K) {
-      const W = wings().filter((w) => w.t === t).sort((a, b) => wingIdle(b) - wingIdle(a) || !!a.army - !!b.army || b.n - a.n), all = W.reduce((a, w) => a + w.n, 0); let left = all * airPart;
+      const W = wings().filter((w) => w.t === t && (!at || w.st === at)).sort((a, b) => wingIdle(b) - wingIdle(a) || !!a.army - !!b.army || b.n - a.n), all = W.reduce((a, w) => a + w.n, 0); let left = all * airPart;
       if (airPart === 1) { for (const w of W) airSel.add(w.id); continue; }
-      for (const w of W) { if (left < 5) break; if (w.n > left * 1.5 && left >= 10 && w.n - left >= 10) { const x = wingCut(w, Math.round(left)); airSel.add(x.id); left = 0; } else { airSel.add(w.id); left -= w.n; } }
+      for (const w of W) { if (left < 5) break; if (left >= 10 && w.n - left >= 10) { const x = wingCut(w, Math.round(left)); airSel.add(x.id); left = 0; } else { airSel.add(w.id); left -= w.n; } }
     }
     airShow(); el("wingp")?.scrollIntoView({ block: "nearest" });
   }
   function wingCut(w, n) { const want = Math.max(10, Math.round((w.want * n) / w.n / 10) * 10), x = wingMake(w.t, n, w.st, { want, z: w.z, m: w.m, army: w.army, az: w.az, am: w.am, fix: w.fix, rdy: w.rdy, until: w.until }); x._j = w._j; w.n -= n; w.want = Math.max(10, w.want - want); return x; }
-  function wingSend(w, z, m) { w.none = 0; if (z === w.z && m === w.m && !w.army) return; if (!(w._j?.z === z && (w._j.m === "nav") === (m === "nav"))) w.rdy = Math.min(w.rdy, WING.turn); w.army = 0; w.z = z; w.m = m; w.fix = 0; }
+  function wingSend(w, z, m) { w.none = 0; if (z === w.z && m === w.m && !w.army) return; if (!(w._j?.z === z && (w._j.m === "nav") === (m === "nav"))) w.rdy = Math.min(w.rdy, WING.turn); w.army = 0; w.z = z; w.m = m; w.fix = 1; }
   // What a wing would do in a zone (s: a sea's): "" for nothing.
   function wingGuess(w, z, s) {
     if (s) return "nav"; const war = player.wars.size > 0, f = airFr.get(z), foe = AZ[z].sts.some((st) => stateOwner[st] && (war ? player.wars.has(stateOwner[st]) : !navFriend(player.k, stateOwner[st])));
@@ -15460,11 +15540,9 @@
     if (!war) return foe ? "fac" : "cas"; if (WING_RAID[w.m] && !w.army && raidSts(z, w.m).length) return w.m; if (f?.own) return "cas";
     const k = foe ? ["fac", "rail", "air"].map((k, n) => [raidVal(z, k) * [1, 0.7, 0.35][n], k]).sort((a, b) => b[0] - a[0])[0] : null; return k?.[0] > 0 ? k[1] : f ? "cas" : "";
   }
-  // (one wing sent to work somewhere, from the base that serves it best: how well it will reach; 0, and it is not sent, if none does)
+  // (one wing sent to work somewhere, from the base it is on: how well it reaches; 0, and it is not sent, if it does not)
   function wingPlace(w, z, m) {
-    const P = wingPlaces(z, m), R = wingRange(w.t), now = reachOf(w.st, P, R); let st = w.st, ef = now;
-    if (now < 0.7) { const b = bestBase(w.t, w.n, P, w), e = b ? reachOf(b, P, R) : 0; if (e > now + 0.1) { st = b; ef = e; } }
-    if (ef < 0.05) return 0; wingSend(w, z, m); if (st !== w.st) wingMove(w, st); return ef;
+    const ef = wingReach(w, z, m); if (ef < 0.05) return 0; wingSend(w, z, m); return ef;
   }
   const kindsText = (L) => AIR_IDS.map((t) => [t, L.reduce((a, w) => a + (w.t === t ? w.n : 0), 0)]).filter((x) => x[1] >= 0.5).map(([t, n]) => `${airN(n)} ${AIR_SHORT[t]}`).join(", ");
   const shipsAt = (z) => fleets.reduce((a, f) => a + (player.wars.has(f.k) && nearZone(fleetCell(f)) === z ? shipsN(f) : 0), 0);
@@ -15472,10 +15550,16 @@
   function wingGo(z, s, m0 = "") {
     const L = wingSel(); if (!L.length || !z) return false; const went = [], far = [], none = [], name = s ? ZN[z].name : AZ[z].name;
     for (const w of L) { const m = m0 && WING_MIS[w.t].includes(m0) ? m0 : wingGuess(w, z, s); if (!m) none.push(w); else if (wingPlace(w, z, m)) went.push(w); else far.push(w); }
-    if (!went.length) { toast(far.length ? `${name} çok uzak: hiçbir üssünüzden yetişemiyorlar. Oraya yakın bir hava üssü kurun.` : `${name}: orada vuracak düşman yok. Cepheye, düşman toprağına ya da denize gönderin.`); return true; }
+    if (!went.length && far.length) {
+      // (out of their base's range: the base that would do is shown, and they go on from there by themselves)
+      const w = far[0], m = m0 && WING_MIS[w.t].includes(m0) ? m0 : wingGuess(w, z, s), P = wingPlaces(z, m), st = bestBase(w.t, w.n, P, w), near = st ? reachOf(st, P, wingRange(w.t)) : 0;
+      if (near < 0.05) { toast(`${name} çok uzak: hiçbir üssünüzden yetişemiyorlar. Oraya yakın bir hava üssü kurun.`); return true; }
+      airMove = true; airTip = st; airWant = { z, s, m0 }; toast(`${name}, ${w.st ? stTown(w.st) + " üssünün" : "üslerinin"} menzili dışında. ${stTown(st)} üssünden yetişirler: haritada oraya tıklayın, geçince görevlerine başlarlar.`); airShow(); return true;
+    }
+    if (!went.length) { toast( `${name}: orada vuracak düşman yok. Cepheye, düşman toprağına ya da denize gönderin.`); return true; }
     airPlan(); orderFlash = { t0: performance.now(), m: mercOf(s ? ZN[z].c : airFr.get(z)?.cell ?? AZ[z].c), atk: false };
     const mv = went.filter((w) => w.until > hours), n = s && went.some((w) => w.t !== "fig") ? shipsAt(z) : -1, what = [...new Set(went.map((w) => w.t === "fig" && w.m === "nav" ? "gemilerinizi ve bombardımanlarınızı koruyacaklar" : misOf(w.t, w.m)[0].toLocaleLowerCase("tr")))].join(", ");
-    toast(`${kindsText(went)} → ${name}: ${n > 0 ? `${n} düşman gemisine saldıracaklar` : n === 0 ? "şimdi düşman gemisi yok; gelince ve yan denizlere uğrayınca vururlar" : what}.` + (!player.wars.size ? " Savaş çıkınca uçarlar." : mv.length ? ` ${stTown(mv[0].st)}${new Set(mv.map((w) => w.st)).size > 1 ? " ve başka üslere" : " üssüne"} geçiyorlar, ${Math.max(...mv.map((w) => Math.ceil((w.until - hours) / 24)))} gün.` : "") + (far.length ? ` ${kindsText(far)} yetişemiyor.` : none.length ? ` ${kindsText(none)} için orada iş yok.` : ""));
+    toast(`${kindsText(went)} → ${name}: ${n > 0 ? `${n} düşman gemisine saldıracaklar` : n === 0 ? "şimdi düşman gemisi yok; gelince ve yan denizlere uğrayınca vururlar" : what}.` + (!player.wars.size ? " Savaş çıkınca uçarlar." : mv.length ? ` Üslerine ${Math.max(...mv.map((w) => Math.ceil((w.until - hours) / 24)))} gün sonra varıp başlarlar.` : "") + (far.length ? ` ${kindsText(far)} üssünden oraya yetişemiyor.` : none.length ? ` ${kindsText(none)} için orada iş yok.` : ""));
     airShow(); return true;
   }
   function wingOrder(cell) { if (cell < 0) return false; const q = azOf[cell], s = q ? 0 : zoneOf[cell] || nearZone(cell); return wingGo(q || s, !q); }
@@ -15484,33 +15568,56 @@
     const L = wingSel().filter((w) => WING_MIS[w.t].includes(m)); if (!L.length) return; if (!player.wars.size) { toast("Barıştasınız: savaş çıkınca kendileri uçar. İsterseniz haritada bir yere sağ tıklayıp önceden yerleştirin."); return; }
     const went = [], O = new Map(); for (const t of AIR_IDS) if (L.some((w) => w.t === t)) O.set(t, jobOpts(t).filter((o) => o.m === m).sort((a, b) => b.v - a.v).slice(0, m === "sup" || m === "cas" ? 8 : 3).map((o) => ({ o, have: 0 })));
     for (const w of L) {
-      const J = O.get(w.t), here = !w.army && w.z && J.find((j) => j.o.z === w.z); let best = here || null; if (!best) for (const j of J) if (!best || j.o.v / (1 + j.have / 150) > best.o.v / (1 + best.have / 150)) best = j;
+      const J = O.get(w.t), here = !w.army && w.z && J.find((j) => j.o.z === w.z); const val = (j) => (j.o.v * reachOf(w.st, j.o.pts, wingRange(w.t))) / (1 + j.have / 150); let best = here && val(here) > 0 ? here : null; if (!best) for (const j of J) if (val(j) > (best ? val(best) : 0)) best = j;
       if (best && wingPlace(w, best.o.z, m)) { best.have += w.n; went.push(w); }
     }
-    if (!went.length) { toast({ sup: "Menzilinizde bir cephe yok.", cas: "Menzilinizde savaşan tümeniniz yok.", int: "Koruyacak bölge bulunamadı.", nav: "Menzilinizde düşman gemisi yok.", fac: "Menzilinizde düşman fabrikası yok.", rail: "Menzilinizde cepheye yakın düşman ikmal yolu yok.", air: "Menzilinizde düşman hava üssü yok." }[m]); return; }
+    if (!went.length) { toast({ sup: "Üslerinin menzilinde cephe yok.", cas: "Üslerinin menzilinde savaşan tümeniniz yok.", int: "Üslerinin menzilinde koruyacak bölge yok.", nav: "Üslerinin menzilinde düşman gemisi yok.", fac: "Üslerinin menzilinde düşman fabrikası yok.", rail: "Üslerinin menzilinde düşman ikmal yolu yok.", air: "Üslerinin menzilinde düşman hava üssü yok." }[m] + " «Üs değiştir» ile yaklaştırın."); return; }
     airPlan(); const zs = [...new Set(went.map((w) => wingZone(w)))]; toast(`${kindsText(went)} → ${misOf(went[0].t, m)[0].toLocaleLowerCase("tr")}: ${zs.slice(0, 3).join(", ")}${zs.length > 3 ? "…" : ""}.`); airShow();
   }
   // (under the mouse: what a click there would do with them)
   function wingTip(tip, q, s, at = null) {
     const L = wingSel().slice(0, 30), x = document.createElement("small"), hit = at && targetHitAt(at.x, at.y), st = at && !hit ? baseHitAt(at.x, at.y) : 0; if (!L.length || (!q && !s && !st && !hit)) return;
-    if (st) { x.textContent = `Tık: ${stTown(st)} üssüne taşı · ${Math.max(0, Math.round(baseRoom(st)))} yer`; x.className = "go"; tip.append(x); return; }
+    if (st) { x.textContent = airMove ? `Tık: ${stTown(st)} üssüne taşı · ${Math.max(0, Math.round(baseRoom(st)))} boş yer` : `Tık: ${stTown(st)} üssündeki uçakları seç`; x.className = "go"; tip.append(x); return; } if (airMove) return;
     const z = hit ? hit.z : q || s, sea = hit ? hit.m === "nav" : !q, m = [...new Set(L.map((w) => (hit && WING_MIS[w.t].includes(hit.m) ? hit.m : wingGuess(w, z, sea))).filter(Boolean).map((m, n) => misOf(L[n]?.t === "fig" && L.every((w) => w.t === "fig") ? "fig" : "bom", m)[0].toLocaleLowerCase("tr")))];
     x.textContent = m.length ? `${hit ? "Tık" : "Sağ tık"}: buraya gönder (${m.join(", ")})` : "Burada onlara iş yok"; x.className = m.length ? "go" : "atk"; tip.append(x);
   }
   function wingBase(st) {
-    if (!baseOpen(st)) return; const L = wingSel().filter((w) => w.st !== st); if (!L.length) return; const need = L.reduce((a, w) => a + w.n, 0), room = baseRoom(st); for (const w of L) { wingMove(w, st); w.fix = 1; }
-    airPlan(); airShow(); toast(`${L.length > 1 ? `${L.length} filo` : wingName(L[0])} ${stTown(st)} üssüne taşınıyor${need > room + 1 ? "; üste hepsine yer yok, bir kısmı kalkamayacak" : ""}.`);
+    if (!baseOpen(st)) return; const L = wingSel().filter((w) => w.st !== st), want = airWant; airMove = false; airWant = null; airTip = airBaseHov = 0; if (!L.length) { airShow(); return; } const need = L.reduce((a, w) => a + w.n, 0), room = baseRoom(st); for (const w of L) { wingMove(w, st); w.fix = 1; w.away = 0; }
+    if (airAt) airAt = st; airPlan(); airShow(); const d = Math.max(...L.map((w) => Math.ceil((w.until - hours) / 24)));
+    if (want && wingGo(want.z, want.s, want.m0)) return; toast(`${L.length > 1 ? `${L.length} filo` : wingName(L[0])} ${stTown(st)} üssüne taşınıyor, ${d} gün${need > room + 1 ? "; üste hepsine yer yok, bir kısmı kalkamayacak" : ""}.`);
+  }
+  // ---- out of the depot: a kind and a number, then a base. (the bases a wing of them could go to: [{ st, room, ef (its reach
+  // to the player's fronts, null in peace) }], the best first)
+  function airBases(t, n) {
+    const P = player.wars.size ? [...airFr.values()].filter((f) => f.own).flatMap((f) => f.pts) : [], R = wingRange(t) || (bestModel(player, t) >= 0 ? LINE[t].models[bestModel(player, t)].range * techFx(player).range : 0), O = [];
+    for (let st = 1; st <= STATES.length; st++) {
+      if (!baseOpen(st) || baseCap(st) < 1) continue; const room = Math.max(0, baseRoom(st)); let ef = P.length ? 0 : null; if (P.length) { let m = 0; for (const i of P) { const e = airEff(km(hubCell[st], i), R); m += e; ef = Math.max(ef, e); } ef = 0.6 * ef + (0.4 * m) / P.length; }
+      const d = player.capCell >= 0 ? km(hubCell[st], player.capCell) : 0; O.push({ st, room, ef, d, v: (ef === null ? 1 / (1 + d / 600) : ef + 0.001) * (0.02 + Math.min(1, room / Math.max(1, n))) * (stateOwner[st] === player.k ? 1 : 0.9) });
+    }
+    return O.sort((a, b) => b.v - a.v);
+  }
+  function airTakeSet(t) {
+    const free = Math.floor(wingFree(t)); if (airTake?.t === t) { airTake = null; airBaseHov = 0; airShow(); return; }
+    if (free < 10) { toast(free < 1 ? `Depoda ${AIR_SHORT[t]} uçağı yok: üretildikçe buraya gelir.` : `Depoda yalnız ${free} uçak var: en az 10 uçak gönderilebilir.`); return; }
+    atomAimSet(false); if (sel.size || plans.sel) clearSel(); if (navSel) navSel = 0; airSel.clear(); airKinds.clear(); airAt = 0; airMove = false; airWant = null; airTake = { t, n: Math.min(free, Math.max(10, Math.min(WING.size, Math.floor(free / 10) * 10))) }; airShow(); el("avTk")?.scrollIntoView({ block: "nearest" });
+  }
+  // (sent to a base: a wing of their own there, in a day; more than its room stay in the depot)
+  function airDeploy(st) {
+    if (!airTake || !baseOpen(st)) return null; const { t } = airTake, free = Math.floor(wingFree(t)), want = Math.min(airTake.n, free), room = Math.floor(Math.max(0, baseRoom(st))), n = Math.min(want, room);
+    if (want < 10) { airTake = null; airShow(); return null; } if (n < 10) { toast(`${stTown(st)} üssü dolu: yeri olan bir üs seçin ya da bu üssü büyütün.`); return null; }
+    const made = []; for (let left = n, k = Math.ceil(n / WING.max); k > 0; k--) { const m = Math.round(left / k); made.push(wingMake(t, m, st, { fix: 1, until: hours + 24 })); left -= m; }
+    airTake = null; airBaseHov = 0; airPlan(); selectWings(made.map((w) => w.id)); renderAlerts();
+    toast(`${airN(n)} ${AIR_SHORT[t]} uçağı ${stTown(st)} üssüne gidiyor, yarın hazır.${n < want ? ` Üste yer kalmadı: ${airN(want - n)} uçak depoda kaldı.` : ""} ${!player.wars.size ? "Savaş çıkınca menzilindeki düşmana uçarlar." : airAuto() ? "Menzildeki bir hedefe tıklayın; tıklamazsanız menzilinde iş neredeyse oraya uçarlar." : "Menzildeki bir hedefe tıklayın."}`); return made[0];
+  }
+  // (a click on the map while a base is to be picked: a plate, or anywhere in a state with a base)
+  function basePickAt(x, y, cell) {
+    const st = baseHitAt(x, y) || (cell >= 0 && baseOpen(stateOf[cell]) ? stateOf[cell] : 0); if (!st) { toast("Orada hava üssünüz yok: levhası olan üslerden birine tıklayın."); return; }
+    if (airTake) airDeploy(st); else wingBase(st);
   }
   // (the best base for what each of the chosen wings is to do)
   function wingBestBase() {
-    let n = 0; for (const w of wingSel()) { const r = wingArmy(w), P = r ? armySky(r, unitArmies().get(r.id)).flatMap((x) => x[3]) : w._j ? wingPlaces(w._j.z, w._j.m) : w.z ? wingPlaces(w.z, w.m) : [...airFr.values()].filter((f) => f.own).flatMap((f) => f.pts), st = bestBase(w.t, w.n, P, w); w.fix = 0; if (st && st !== w.st && wingMove(w, st)) n++; }
-    airPlan(); airShow(); toast(n ? `${n > 1 ? `${n} filo` : "Filo"} daha uygun bir üsse taşınıyor.` : "Zaten en uygun üste.");
-  }
-  function wingNew(t, all = false) {
-    const free = Math.floor(wingFree(t)); if (free < 10) { toast(`Yedekte ${AIR_SHORT[t]} uçağı yok: üretim hattı yeni uçak yapınca filo kurabilirsiniz.`); return; }
-    const near = wingSel()[0], P = player.wars.size ? [...airFr.values()].filter((f) => f.own).flatMap((f) => f.pts) : null, made = [];
-    for (let left = free; left >= 10;) { const n = Math.min(left, WING.size), st = near && baseRoom(near.st) >= n ? near.st : bestBase(t, n, P); if (!st) { toast("Hava üssünüz yok: önce bir hava üssü kurun."); break; } made.push(wingMake(t, n, st, { want: WING.size }).id); left -= n; if (!all) break; }
-    if (made.length) { airPlan(); airTab = airTab === t ? t : "all"; selectWings(made); }
+    let n = 0; for (const w of wingSel()) { const r = wingArmy(w), P = r ? armySky(r, unitArmies().get(r.id)).flatMap((x) => x[3]) : w._j ? wingPlaces(w._j.z, w._j.m) : w.z ? wingPlaces(w.z, w.m) : [...airFr.values()].filter((f) => f.own).flatMap((f) => f.pts), st = bestBase(w.t, w.n, P, w); if (st && st !== w.st && wingMove(w, st)) n++; }
+    airMove = false; airWant = null; if (airAt) airAt = 0; airPlan(); airShow(); toast(n ? `${n > 1 ? `${n} filo` : "Filo"} daha uygun bir üsse taşınıyor.` : "Zaten en uygun üste.");
   }
   function wingSize(d) { for (const w of wingSel()) { w.want = Math.max(10, Math.min(WING.max, w.want + d)); if (w.n > w.want) w.n = w.want; } airPlan(); airShow(); }
   function wingSplit() { const L = wingSel().filter((w) => w.n >= 20); if (!L.length) return; for (const w of L) airSel.add(wingCut(w, Math.floor(w.n / 2)).id); airPlan(); airShow(); }
@@ -15520,9 +15627,9 @@
       if (far) { a.until = Math.max(a.until, hours + 24); a.rdy = Math.min(a.rdy, WING.move); } }
     airPlan(); airShow();
   }
-  function wingDisband() { const n = wingSel().reduce((a, w) => a + w.n, 0); plans.wings = plans.wings.filter((w) => !airSel.has(w.id)); airSel.clear(); airPlan(); airShow(); toast(`${airN(n)} uçak yedeğe döndü.`); }
-  function wingToArmy(L, r) { for (const w of L) { if (w.army === (r?.id || 0)) continue; w.army = r?.id || 0; w.z = 0; w.m = r ? (w.t === "fig" ? "sup" : "cas") : ""; w.rdy = Math.min(w.rdy, WING.turn); } airPlan(); airShow(); renderAirPop(); renderTools(); }
-  function wingFree_() { const L = wingSel(); for (const w of L) { w.army = w.z = w.none = w.fix = 0; w.m = ""; } airPlan(); airShow(); toast(airAuto() ? `${kindsText(L)} artık kendi kendine uçuyor: nerede iş varsa oraya gider.` : `${kindsText(L)} üssünde bekliyor.`); }
+  function wingDisband() { const n = wingSel().reduce((a, w) => a + w.n, 0); plans.wings = plans.wings.filter((w) => !airSel.has(w.id)); airSel.clear(); airPlan(); airShow(); airAt = 0; toast(`${airN(n)} uçak depoya döndü.`); }
+  function wingToArmy(L, r) { for (const w of L) { if (w.army === (r?.id || 0)) continue; w.army = r?.id || 0; if (r) w.fix = 0; w.z = 0; w.m = r ? (w.t === "fig" ? "sup" : "cas") : ""; w.rdy = Math.min(w.rdy, WING.turn); } airPlan(); airShow(); renderAirPop(); renderTools(); }
+  function wingFree_() { const L = wingSel(); for (const w of L) { w.army = w.z = w.none = 0; w.m = ""; } airPlan(); airShow(); toast(airAuto() ? `${kindsText(L)} artık kendi uçuyor: üslerinin menzilinde iş neredeyse oraya giderler.` : `${kindsText(L)} üssünde bekliyor.`); }
   function setAirAuto(on) { plans.airAuto = on; for (const w of wings()) if (!on) { w.az = 0; w.am = ""; } airPlan(); airShow(); }
   // ---- the panel
   const wingPic = (t) => { const S = player.stock[t], l = LINE[t]; let m = Math.max(0, bestModel(player, t)); for (let k = 0; k < S.length; k++) if (S[k] > (S[m] || 0)) m = k; return [techSrc(l.models[m].pic), l.models[m].name]; };
@@ -15531,32 +15638,38 @@
     const body = el("sideBody");
     if (airOff) { body.innerHTML = '<p class="note">Bu dünyada uçak yok.</p>'; return; }
     body.innerHTML = `<div class="stats">
-        <div class="stat"><small>Uçak</small><b id="avN"></b><em id="avNx"></em></div>
-        <div class="stat"><small>Yedekte</small><b id="avC"></b><em id="avCx"></em></div>
+        <div class="stat"><small>Depoda</small><b id="avC"></b><em id="avCx"></em></div>
+        <div class="stat"><small>Üslerde</small><b id="avN"></b><em id="avNx"></em></div>
         <div class="stat"><small>Son hafta kayıp</small><b id="avL"></b><em id="avLx"></em></div>
       </div>
-      <p class="avhow"><b>1</b> Aşağıdan uçak türünü seçin <b>2</b> Haritada bir hedef levhasına tıklayın ya da istediğiniz yere sağ tıklayın</p>
-      <div class="avt" id="avT">${AIR_IDS.map((id) => `<div data-l="${id}" style="--lc:${LINE_COLOR[id]}"><button class="avk1" aria-pressed="false" title="Bütün ${AIR_SHORT[id]} uçaklarını seç (Ctrl: ötekilerin yanına ekle)"><img alt=""><span class="avx"><b>${LINE[id].name}<i class="avm"></i></b><small class="avj"></small><small class="avr"></small></span></button><button class="btn avn" title="Üretim hattını aç">Üret</button></div>`).join("")}</div>
+      <p class="avhow"><b>1</b> Depodan uçak alın <b>2</b> Haritada üssünü seçin <b>3</b> Menzilindeki hedefe tıklayın</p>
+      <p class="h avh">Depo</p>
+      <div class="avt" id="avT">${AIR_IDS.map((id) => `<div data-l="${id}" style="--lc:${LINE_COLOR[id]}"><button class="avk1" aria-pressed="false" title="Depodan ${AIR_SHORT[id]} uçağı alıp bir üsse gönder"><img alt=""><span class="avx"><b>${LINE[id].name}<i class="avm"></i></b><small class="avj"></small><small class="avr"></small></span></button><span class="avg"><button class="btn primary avs">Gönder</button><button class="btn avn" title="Üretim hattını aç">Üret</button></span></div>`).join("")}</div>
+      <div class="wingp avtk" id="avTk" hidden role="group" aria-label="Depodan üsse"></div>
       <div class="avt" id="avNk" hidden><div style="--lc:#D9962E"><button class="avk1" aria-pressed="false" title="${MODERN ? "Nükleer füzeler" : "Atom bombası"}"><img alt=""><span class="avx"><b>${MODERN ? "Nükleer füzeler" : "Atom bombası"}<i class="avm"></i></b><small class="avj"></small><small class="avr"></small></span></button><button class="btn avn"></button></div></div>
+      <p class="h avh">Üslerdeki uçaklar</p>
+      <div class="avk avkd" id="avKd" role="group" aria-label="Bir türün hepsini seç">${AIR_IDS.map((id) => `<button data-k="${id}" title="Bütün üslerdeki ${AIR_SHORT[id]} uçaklarını seç (Ctrl: ötekilerin yanına ekle)"></button>`).join("")}</div>
       <div class="wingp" id="wingp" hidden role="group" aria-label="Seçili uçaklar"></div>
-      <label class="avau"><input type="checkbox" id="avAu"><span><b>Emir vermediklerim kendi uçsun</b><small>Cepheye, düşman gemilerine, fabrikalara kendileri gider. Siz emir verince o emri yaparlar.</small></span></label>
+      <div class="avb" id="avBl"></div><p class="note" id="avBx"></p>
+      <label class="avau"><input type="checkbox" id="avAu"><span><b>Emir vermediklerim kendi uçsun</b><small>Üslerinin menzilinde iş neredeyse oraya giderler. Siz emir verince o emri yaparlar.</small></span></label>
       <p class="note" id="avNo" hidden></p>
       <div class="sec" id="avZs"><p class="h">Cephelerin göğü</p><div class="avz" id="avZ"></div></div>
       <div class="avd" id="avD"></div>
-      <details class="avf" id="avFo"><summary>Filolar tek tek <em id="avFn"></em></summary><div class="secH"><span class="avb3">${AIR_IDS.map((id) => `<button class="btn" data-n="${id}" title="Yedekten 100 uçaklık yeni bir filo kurar (Shift: bütün yedek, yüzer yüzer)"></button>`).join("")}</span><button class="btn" id="avAll" title="Listedeki bütün filoları seçer">Hepsini seç</button></div>
+      <details class="avf" id="avFo"><summary>Filolar tek tek <em id="avFn"></em></summary><div class="secH"><span></span><button class="btn" id="avAll" title="Listedeki bütün filoları seçer">Hepsini seç</button></div>
         <div class="avk avtabs" id="avTab" role="group" aria-label="Listede hangi filolar"><button data-k="all">Hepsi</button><button data-k="idle">Emirsiz</button><button data-k="fig">Avcı</button><button data-k="cas">Taarruz</button><button data-k="bom">Bomba</button></div>
         <div class="avw" id="avW"></div><p class="note" id="avF"></p></details>
-      <details class="avf" id="avBo"><summary>Üsler ve hava savunması</summary><div class="sec"><div class="secH"><p class="h">Hava üsleri</p><button class="btn" id="avB">Üs kur</button></div><div class="avb" id="avBl"></div><p class="note" id="avBx"></p></div>
+      <details class="avf" id="avBo"><summary>Üs ve hava savunması kur</summary><div class="sec"><div class="secH"><p class="h">Hava üsleri</p><button class="btn" id="avB">Üs kur</button></div><p class="note" id="avBy"></p></div>
       <div class="sec"><div class="secH"><p class="h">Hava savunması</p><span class="avb2"><button class="btn" id="avAa" title="${BUILD_NAME.aa} kur">${MODERN ? "Hava savunma" : "Uçaksavar"}</button><button class="btn" id="avRd" title="${WW1 ? "Dinleme istasyonu" : "Radar"} kur">${WW1 ? "Dinleme" : "Radar"}</button></span></div><p class="note" id="avDf"></p></div></details>
       <details class="help"><summary>Hava kuvvetleri nasıl işler?</summary>
-        <p><b>Hiç karışmasanız da uçarlar.</b> Emir vermediğiniz uçaklar cephelerinize, düşman gemilerine ve fabrikalarına kendileri dağılır, uygun üsse kendileri geçer. Fabrikadan çıkan uçaklar da kayıpları tamamlar, artanı yeni filo olur.</p>
-        <p><b>Emir vermek.</b> Bir türe tıklayın; karttan «Yarısı» ya da «Çeyreği» derseniz yalnız o kadarı gider. Sonra haritada bir hedef levhasına tıklayın ya da istediğiniz yere sağ tıklayın. Cephede tümenlere yardım ederler, düşman toprağında fabrikaları bombalarlar, denizde gemileri vururlar. Karttaki görev düğmesine basarsanız o iş için en iyi yeri kendileri bulur. «Kendi uçsun» emri kaldırır.</p>
+        <p><b>Depo.</b> Fabrikadan çıkan her uçak depoda bekler. «Gönder» deyin, kaç tane istediğinizi seçin, sonra haritada bir hava üssüne tıklayın: ertesi gün orada hazır olurlar. Üsteki uçakların kaybı depodan kendiliğinden tamamlanır.</p>
+        <p><b>Üs ve menzil.</b> Uçaklar yalnız bulundukları üssün menzilinde savaşır. Haritadaki sarı çemberin içi menzildir; içteki ince çembere kadar tam güçle, oradan dışa doğru azalan güçle vururlar. Cephe uzaklaşınca üssü seçip «Üs değiştir» deyin, ilerideki bir üssü seçin. Orada üs yoksa kurun ya da ele geçirin.</p>
+        <p><b>Emir vermek.</b> Haritada ya da listede bir üsse tıklayın: oradaki uçaklar seçilir («Yarısı» derseniz yalnız yarısı). Sonra menzildeki bir hedef levhasına tıklayın ya da istediğiniz yere sağ tıklayın. Cephede tümenlere yardım ederler, düşman toprağında fabrikaları bombalarlar, denizde gemileri vururlar. Emir vermezseniz menzillerindeki işe kendileri giderler; menzilde üç gün hiç iş çıkmazsa daha yakın bir üsse geçerler.</p>
         <p><b>Gemilere karşı</b> bombardıman ve taarruz uçakları gider; seçtiğiniz denizde gemi kalmazsa yandaki denizlerde ararlar. Aynı denize avcı da gönderirseniz onları korur.</p>
         <p><b>Neye yarar?</b> Bir bölgede hangi tarafın avcıları güçlüyse gök onundur. Düşmanın göğü altında savaşan tümenler %${Math.round(100 * AIR_FX.def)}'e kadar daha zayıf saldırır ve savunur, %${Math.round(100 * AIR_FX.spd)}'a kadar daha yavaş ilerler. Cephe desteği kendi tümenlerinizin gücünü %${Math.round(100 * AIR_FX.cas)}'e kadar artırır; göğü düşman tutuyorsa çoğu boşa gider.</p>
-        <p><b>Menzil.</b> Uçaklar ancak yakındaki bir hava üssünden yetişir: cephe ilerledikçe yeni üs kurun ya da ele geçirin.</p>${atomOn && MODERN ? `<p><b>Nükleer füzeler</b> silolarda durur (Üretim › İnşaat). Karttan «Hedef seç» deyin, haritada düşman şehrine tıklayın, kaç füze gideceğini seçip fırlatın. Hedefteki hava savunma sistemi 3. seviyede 1, 4. seviyede 2, 5. seviyede 3 füzeyi havada vurur; kaç füze gerektiği hedefin kartında yazar. Vurulan ülkenin nükleer füzesi varsa hemen karşılık verir. Size füze atılırsa oyun durur, karşılık verip vermeyeceğinizi sorar. Şehirlerinizi 3. seviye ve üstü hava savunma sistemiyle koruyun. Düşman silolarını uçaklarla bombalarsanız onarılana kadar füze fırlatamazlar.</p>` : atomOn ? `<p><b>Atom bombası</b> üç adımdır. Araştırın (Hava kuvvetleri sekmesinin son satırı), Üretim › İnşaat'tan nükleer reaktör kurun, bomba hazır olunca karttan hedef seçin. Hedef menzilde olmalı, stratejik bombardıman uçağınız bulunmalı ve oradaki göğün en az %${100 * ATOM.sky}'ı sizin olmalı. Eyaletteki fabrikalar, yollar ve hava üssü durur, tümenler askerinin yarısından çoğunu kaybeder, bölge bir yıl radyasyonlu kalır. Vurulan ülke daha erken teslim olur ama tek bomba savaşı bitirmez; dünya da size tepki gösterir. Büyük güçler de geç yıllarda bomba yapabilir ve size atabilir: kendi bombanız olması onları caydırır.</p>` : ""}</details>`;
-    for (const d of body.querySelectorAll("#avT > div")) { const id = d.dataset.l; d.querySelector(".avk1").addEventListener("click", (e) => selectKind(id, e.ctrlKey || e.metaKey || e.shiftKey)); d.querySelector(".avn").addEventListener("click", () => { prodTab = "prod"; openPanel("production"); el("plines")?.querySelector(`[data-l="${id}"]`)?.scrollIntoView({ block: "center" }); }); }
+        ${atomOn && MODERN ? `<p><b>Nükleer füzeler</b> silolarda durur (Üretim › İnşaat). Karttan «Hedef seç» deyin, haritada düşman şehrine tıklayın, kaç füze gideceğini seçip fırlatın. Hedefteki hava savunma sistemi 3. seviyede 1, 4. seviyede 2, 5. seviyede 3 füzeyi havada vurur; kaç füze gerektiği hedefin kartında yazar. Vurulan ülkenin nükleer füzesi varsa hemen karşılık verir. Size füze atılırsa oyun durur, karşılık verip vermeyeceğinizi sorar. Şehirlerinizi 3. seviye ve üstü hava savunma sistemiyle koruyun. Düşman silolarını uçaklarla bombalarsanız onarılana kadar füze fırlatamazlar.</p>` : atomOn ? `<p><b>Atom bombası</b> üç adımdır. Araştırın (Hava kuvvetleri sekmesinin son satırı), Üretim › İnşaat'tan nükleer reaktör kurun, bomba hazır olunca karttan hedef seçin. Hedef menzilde olmalı, stratejik bombardıman uçağınız bulunmalı ve oradaki göğün en az %${100 * ATOM.sky}'ı sizin olmalı. Eyaletteki fabrikalar, yollar ve hava üssü durur, tümenler askerinin yarısından çoğunu kaybeder, bölge bir yıl radyasyonlu kalır. Vurulan ülke daha erken teslim olur ama tek bomba savaşı bitirmez; dünya da size tepki gösterir. Büyük güçler de geç yıllarda bomba yapabilir ve size atabilir: kendi bombanız olması onları caydırır.</p>` : ""}</details>`;
+    for (const d of body.querySelectorAll("#avT > div")) { const id = d.dataset.l; for (const b of d.querySelectorAll(".avk1, .avs")) b.addEventListener("click", () => airTakeSet(id)); d.querySelector(".avn").addEventListener("click", () => { prodTab = "prod"; openPanel("production"); el("plines")?.querySelector(`[data-l="${id}"]`)?.scrollIntoView({ block: "center" }); }); }
     for (const b of body.querySelectorAll("#avNk button")) b.addEventListener("click", atomClick);
-    for (const b of body.querySelectorAll(".avb3 button")) b.addEventListener("click", (e) => wingNew(b.dataset.n, e.shiftKey));
+    for (const b of el("avKd").children) b.addEventListener("click", (e) => selectKind(b.dataset.k, e.ctrlKey || e.metaKey || e.shiftKey));
     el("avAu").addEventListener("change", (e) => setAirAuto(e.target.checked));
     for (const id of ["avFo", "avBo"]) { el(id).open = !!airFold[id]; el(id).addEventListener("toggle", () => { airFold[id] = el(id).open; }); }
     for (const [b, t] of [["avB", "air"], ["avAa", "aa"], ["avRd", "rad"]]) el(b).addEventListener("click", () => { buildType = t; prodTab = "build"; openPanel("production"); });
@@ -15569,19 +15682,16 @@
   function refreshAir() {
     if (!player || el("side").dataset.p !== "air" || el("side").hidden || !el("avN")) return;
     const c = player, n = airPlanes(c), up = (c._airG || []).reduce((t, g) => t + airSum(g.f), 0), cap = airCap(c), war = c.wars.size > 0, res = AIR_IDS.reduce((a, t) => a + wingFree(t), 0);
-    setText(el("avN"), airN(n)); setText(el("avNx"), war ? `${airN(up)} havada` : "barışta");
-    setText(el("avC"), airN(res)); setText(el("avCx"), AIR_IDS.some((t) => wingFree(t) >= 10) ? "filo kurulabilir" : res >= 1 ? "filoya yetmez" : "boş");
+    setText(el("avN"), airN(n - res)); setText(el("avNx"), war ? `${airN(up)} havada` : "barışta");
+    setText(el("avC"), airN(res)); setText(el("avCx"), AIR_IDS.some((t) => wingFree(t) >= 10) ? "gönderilebilir" : "boş");
     setText(el("avL"), airN((c.airD || 0) * 7)); setText(el("avLx"), `${airN((c.airH || 0) * 7)} düşürdünüz`);
     let locked = 0;
     for (const d of el("avT").children) {
       const id = d.dataset.l, l = LINE[id], best = bestModel(c, id), have = lineStock(c, id), free = Math.floor(wingFree(id)), [src, name] = wingPic(id); if (best < 0) locked++;
       setPic(d.querySelector("img"), src); d.classList.toggle("locked", best < 0); const out = lineOutput(c, id) * prodMul(c) * 7, W = wings().filter((w) => w.t === id);
-      setText(d.querySelector(".avm"), best < 0 && have < 1 ? "" : airN(have)); d.querySelector(".avk1").setAttribute("aria-pressed", String(airKinds.has(id)));
-      // (what they are at, by the numbers: the two sorts of work most of them do)
-      const at = new Map(); let rest = 0; for (const w of W) if (war && w._j && !w._j.none) { const k = misOf(id, w._j.m)[0]; at.set(k, (at.get(k) || 0) + w.n); } else rest += w.n;
-      const T2 = [...at].sort((a, b) => b[1] - a[1]), sm = d.querySelector(".avj"); setText(sm, best < 0 && have < 1 ? `${TECH.get(l.models[0].tech)?.name || "Araştırma"} araştırılınca açılır` : have < 1 ? "Hiç yok" : !war ? "Barışta bekliyor" : T2.slice(0, 2).map(([k, v]) => `${k} ${airN(v)}`).concat(rest >= 10 ? [`boşta ${airN(rest)}`] : []).join(" · ") || "Hepsi yedekte"); sm.className = "avj " + (war && have >= 10 && !T2.length ? "warn" : "");
-      setText(d.querySelector(".avr"), best < 0 && have < 1 ? "" : `${lineFac(c, id) ? `haftada +${num1(out)}` : "üretilmiyor"}${free >= 1 ? ` · yedekte ${airN(free)}` : ""}`);
-      const nb = el("sideBody").querySelector(`.avb3 [data-n="${id}"]`); nb.disabled = free < 10; setText(nb, `+ ${{ fig: "Avcı", cas: "Taarruz", bom: "Bomba" }[id]}`);
+      const at = W.reduce((a, w) => a + w.n, 0), closed = best < 0 && have < 1, sm = d.querySelector(".avj"); setText(d.querySelector(".avm"), closed ? "" : airN(free)); d.querySelector(".avk1").setAttribute("aria-pressed", String(airTake?.t === id)); d.querySelector(".avs").disabled = free < 10;
+      setText(sm, closed ? `${TECH.get(l.models[0].tech)?.name || "Araştırma"} araştırılınca açılır` : at >= 1 ? `Üslerde ${airN(at)}` : "Üslerde yok"); setText(d.querySelector(".avr"), closed ? "" : lineFac(c, id) ? `haftada +${num1(out)}` : "üretilmiyor");
+      const kd = el("avKd").querySelector(`[data-k="${id}"]`); setText(kd, `${{ fig: "Avcı", cas: "Taarruz", bom: "Bombardıman" }[id]} ${airN(at)}`); kd.disabled = at < 1; kd.setAttribute("aria-pressed", String(!airAt && airKinds.has(id)));
     }
     refreshAtom(); el("avAu").checked = airAuto(); setText(el("avFn"), String(wings().length || ""));
     const no = el("avNo"); no.hidden = locked < AIR_IDS.length || n >= 1; if (!no.hidden) setText(no, "Henüz uçağınız yok: araştırmada «Hava kuvvetleri» sekmesinden ilk uçakları açın, sonra Üretim sekmesinde fabrika verin.");
@@ -15604,7 +15714,7 @@
       const w = wingById(Number(d.dataset.id)); if (!w) continue; const [t, cls] = wingSay(w), sm = d.querySelector("small"); d.setAttribute("aria-pressed", String(airSel.has(w.id))); setPic(d.querySelector("img"), pics[w.t]);
       setText(d.querySelector(".nm b"), wingName(w)); setText(sm, t); sm.className = cls; setText(d.querySelector(".ct b"), airN(w.n)); d.querySelector(".ct").title = `${airN(w.n)} / ${airN(w.want)} uçak`; d.querySelector("u").style.width = `${Math.min(100, Math.round((100 * w.n) / w.want))}%`; d.querySelector(".ct").classList.toggle("low", w.n < w.want * 0.6);
     }
-    setText(el("avF"), !wings().length ? (n >= 10 ? "Uçaklarınız yedekte bekliyor: yukarıdan filo kurun." : "Henüz filonuz yok.") : !L.length ? (airTab === "idle" ? "Bütün filoların görevi var." : "Bu türden filonuz yok.") : airSel.size ? "Haritada bir hedefe tıklayın ya da bir yere sağ tıklayın." : "Emir vermek için bir filo seçin.");
+    setText(el("avF"), !wings().length ? (n >= 10 ? "Uçaklarınız depoda bekliyor: yukarıdan bir üsse gönderin." : "Henüz filonuz yok.") : !L.length ? (airTab === "idle" ? "Bütün filoların görevi var." : "Bu türden filonuz yok.") : airSel.size ? "Haritada bir hedefe tıklayın ya da bir yere sağ tıklayın." : "Emir vermek için bir filo seçin.");
     // (the zones over the player's fronts)
     const Zs = []; if (war) for (let q = 1; q < AZ.length; q++) { const p = airZ[q] && airSky(q, c.k); if (p && (p.n >= 1 || (p.m >= 1 && airDivs.get(q * 256 + c.k)))) Zs.push([q, p]); }
     Zs.sort((a, b) => b[1].n + b[1].m - a[1].n - a[1].m); Zs.length = Math.min(Zs.length, 12);
@@ -15626,42 +15736,74 @@
     { let na = 0, la = 0, nr = 0, seen = 0, all = 0; for (let st = 1; st <= STATES.length; st++) if (stateOwner[st] === c.k) { if (stAA[st]) { na++; la += stAA[st]; } if (stRad[st]) nr++; if (stBuilt[st]) { all += stBuilt[st]; seen += stBuilt[st] * radarOver(stAz[st], c.k); } }
       const can = c.tech?.has("rdr1"); setText(el("avDf"), (na ? `${na} eyalette ${AA_WORD} var (toplam ${la} seviye).` : `Hiçbir eyalette ${AA_WORD} yok.`) + (c.raidIn >= 1 ? ` Günde ~${airN(c.raidIn)} düşman bombardıman uçağı geliyor.` : "") + (c.aaK >= 0.15 ? ` ${MODERN ? "Hava savunma" : "Uçaksavarlar"} haftada ~${airN(c.aaK * 7)} uçak düşürüyor.` : "") + (nr ? ` ${nr} ${RAD_WORD} fabrikalarınızın çevresini %${Math.round((100 * seen) / Math.max(1, all))} oranında ${WW1 ? "dinliyor" : "gözlüyor"}.` : can ? ` ${WW1 ? "Dinleme istasyonunuz" : "Radarınız"} yok: avcılarınız gelenlere yarı güçle yetişir.` : ` ${WW1 ? "Dinleme istasyonu" : "Radar"} için «${TECH.get("rdr1").name}» araştırılmalı.`)); el("avRd").disabled = !can; }
     // (the bases with wings on them, the fullest first; then all of them in a line)
-    const at = new Map(); for (const w of wings()) if (w.st) at.set(w.st, (at.get(w.st) || 0) + w.n); const B = [...at].sort((a, b) => b[1] - a[1]).slice(0, 10), bb = el("avBl"), bs = B.map((x) => x[0]).join(",");
-    if (bb.dataset.sig !== bs) { bb.dataset.sig = bs; bb.innerHTML = ""; for (const [st] of B) { const d = document.createElement("button"); d.title = "Oradaki filoları seç ve haritada göster"; d.innerHTML = "<b></b><i><u></u></i><em></em>"; d.querySelector("b").textContent = stTown(st); d.addEventListener("click", () => { airTab = "all"; airMore = true; selectWings(wings().filter((w) => w.st === st).map((w) => w.id)); flyToCell(hubCell[st], 5); }); bb.append(d); } }
-    B.forEach(([st, k], i) => { const d = bb.children[i], room = Math.max(0, baseCap(st) - airUse[st]); d.querySelector("u").style.width = `${Math.min(100, Math.round((100 * k) / Math.max(1, room)))}%`; d.classList.toggle("full", k > room + 1); setText(d.querySelector("em"), `${airN(k)} / ${airN(room)}`); });
+    const at = new Map(); for (const w of wings()) if (w.st && w.n >= 0.5) { const e = at.get(w.st) || { n: 0, L: [] }; e.n += w.n; e.L.push(w); at.set(w.st, e); }
+    const B = [...at].sort((a, b) => b[1].n - a[1].n), bb = el("avBl"), bs = B.map((x) => x[0]).sort((a, b) => a - b).join(",");
+    if (bb.dataset.sig !== bs) { bb.dataset.sig = bs; bb.innerHTML = ""; for (const [st] of B) { const d = document.createElement("button"); d.dataset.st = st; d.title = "Oradaki uçakları seç (çift tık: haritada göster)"; d.innerHTML = '<b></b><em></em><small class="k"></small><i><u></u></i><small class="j"></small>'; d.querySelector("b").textContent = stTown(st); d.addEventListener("click", () => selectBase(st)); d.addEventListener("dblclick", () => { if (airAt !== st) selectBase(st); flyToCell(hubCell[st], 5); }); bb.append(d); } }
+    for (const d of bb.children) {
+      const st = Number(d.dataset.st), e = at.get(st); if (!e) continue; const room = Math.max(0, baseCap(st) - airUse[st]), J = new Map(); for (const w of e.L) { const [t, k] = baseSay(w); const j = J.get(t); if (j) j[0] += w.n; else J.set(t, [w.n, k]); } const [say, [, cls]] = [...J].sort((a, b) => (b[1][1] === "bad") - (a[1][1] === "bad") || b[1][0] - a[1][0])[0];
+      d.setAttribute("aria-pressed", String(airAt === st)); d.querySelector("u").style.width = `${Math.min(100, Math.round((100 * e.n) / Math.max(1, room)))}%`; d.classList.toggle("full", e.n > room + 1); setText(d.querySelector("em"), `${airN(e.n)}/${airN(room)}`); setText(d.querySelector(".k"), kindsText(e.L)); const j = d.querySelector(".j"); setText(j, say); j.className = "j " + cls;
+    }
     let lv = 0, ns = 0; for (let st = 1; st <= STATES.length; st++) if (stAir[st] && stateOwner[st] === c.k) { ns++; lv += stAir[st]; }
     const q = c.cq.filter((x) => x.type === "air").length, gr = Math.round(c.airGround || 0);
-    setText(el("avBx"), (ns ? `${ns} eyalette toplam ${airN(cap)} uçaklık yer.` : "Hava üssünüz yok: uçaklarınız kalkamaz.") + (q ? ` Kuyrukta ${q} seviye.` : "") + (gr >= 1 ? ` ${airN(gr)} uçak dolu üslerden kalkamıyor: başka üsse taşıyın ya da üssü büyütün.` : ""));
-    el("avBx").classList.toggle("warn", gr >= 1); renderWingCard();
+    setText(el("avBy"), (ns ? `${ns} eyalette toplam ${airN(cap)} uçaklık yer.` : "Hava üssünüz yok: uçaklarınız kalkamaz.") + (q ? ` Kuyrukta ${q} seviye.` : ""));
+    setText(el("avBx"), (!at.size ? (ns ? "Hiçbir üste uçağınız yok." : "Hava üssünüz yok: önce bir üs kurun.") : "") + (gr >= 1 ? ` ${airN(gr)} uçak dolu üslerden kalkamıyor: başka üsse taşıyın ya da üssü büyütün.` : ""));
+    el("avBx").hidden = !el("avBx").textContent; el("avBx").classList.toggle("warn", gr >= 1); renderTake(); renderWingCard();
+  }
+  // (a wing's work in a few words, for its base's row)
+  function baseSay(w) {
+    if (w.until > hours) return [`yolda, ${Math.max(1, Math.ceil((w.until - hours) / 24))} gün`, ""]; const r = wingArmy(w), j = w._j; if (!player.wars.size) return ["barışta bekliyor", ""];
+    if (w.z && !r && wingReach(w) < 0.03) return [`${wingZone(w)} menzil dışında`, "bad"]; if (!j) return [airAuto() ? "menzilinde iş yok" : "emir bekliyor", "warn"]; return [`${misOf(w.t, j.m)[0]} · ${placeName(j.z, j.m)}`, j.none ? "warn" : "ok"];
+  }
+  // (bases to choose by button as well as on the map: their town, room and how well they serve the front)
+  function baseButtons(box, t, n) {
+    const L = airBases(t, n).filter((b) => b.room >= 10); if (airTip) L.sort((a, b) => (b.st === airTip) - (a.st === airTip)); L.length = Math.min(L.length, 4); const sig = L.map((b) => b.st).join();
+    if (box.dataset.sig !== sig) { box.dataset.sig = sig; box.innerHTML = L.length ? "" : '<p class="note">Yeri olan hava üssünüz yok: bir üs kurun ya da büyütün.</p>'; for (const b of L) { const d = document.createElement("button"); d.innerHTML = "<b></b><small></small><em></em>"; d.querySelector("b").textContent = stTown(b.st); d.addEventListener("click", () => { if (airTake) airDeploy(b.st); else wingBase(b.st); }); d.addEventListener("mouseenter", () => { airBaseHov = b.st; map.triggerRepaint(); }); d.addEventListener("mouseleave", () => { airBaseHov = 0; map.triggerRepaint(); }); box.append(d); } }
+    L.forEach((b, k) => { const d = box.children[k], sm = d.querySelector("small"); setText(sm, b.ef === null ? (stateOwner[b.st] === player.k ? "" : C[stateOwner[b.st]].name) : b.st === airTip ? "hedefe yetişir" : b.ef >= 0.6 ? "cepheye tam yetişir" : b.ef >= 0.25 ? "cepheye kısmen yetişir" : b.ef > 0.03 ? "cepheye zor yetişir" : "cephe menzil dışında"); sm.className = b.ef === null || b.st === airTip || b.ef >= 0.6 ? "ok" : b.ef >= 0.25 ? "warn" : "bad"; setText(d.querySelector("em"), `${airN(b.room)} yer`); });
+  }
+  // ---- out of the depot: how many, and where to
+  function renderTake() {
+    const box = el("avTk"); if (!box) return; if (airTake && wingFree(airTake.t) < 10) airTake = null; if (!airTake) { box.hidden = true; box.dataset.sig = ""; return; }
+    const { t } = airTake, free = Math.floor(wingFree(t)); airTake.n = Math.max(10, Math.min(airTake.n, free));
+    if (box.dataset.sig !== t) {
+      box.dataset.sig = t; box.innerHTML = `<header><img alt=""><div><strong>Kaç ${AIR_SHORT[t]} uçağı?</strong><small></small></div><button class="x" title="Vazgeç (Esc)" aria-label="Vazgeç">×</button></header>
+        <div class="tk"><input type="range" min="10" step="10" aria-label="Uçak sayısı"><output></output></div><div class="wpt tq">${[50, 100, 250].map((k) => `<button data-q="${k}">${k}</button>`).join("")}<button data-q="all">Hepsi</button></div>
+        <p class="note">Şimdi haritada bir üsse tıklayın ya da buradan seçin:</p><div class="tb"></div>`;
+      const set = (n) => { airTake.n = Math.max(10, Math.min(Math.floor(wingFree(t)), n)); renderTake(); map.triggerRepaint(); }, R = box.querySelector("input"); R.addEventListener("input", () => set(Number(R.value) >= Number(R.max) ? 1e9 : Number(R.value)));
+      for (const b of box.querySelectorAll(".tq button")) b.addEventListener("click", () => set(b.dataset.q === "all" ? 1e9 : Number(b.dataset.q))); box.querySelector(".x").addEventListener("click", dropWings);
+    }
+    setPic(box.querySelector("img"), wingPic(t)[0]); setText(box.querySelector("header small"), `Depoda ${airN(free)} · menzili ${airN(wingRange(t))} km`); const R = box.querySelector("input"); R.max = String(Math.max(10, Math.ceil(free / 10) * 10)); R.value = String(airTake.n); setText(box.querySelector("output"), airN(airTake.n));
+    for (const b of box.querySelectorAll(".tq button")) { const k = b.dataset.q === "all" ? free : Number(b.dataset.q); b.disabled = k > free; b.setAttribute("aria-pressed", String(k === airTake.n)); } baseButtons(box.querySelector(".tb"), t, airTake.n); box.hidden = false;
   }
   // ---- the chosen wings' card, in the panel under the kinds (beside it, it hid the very sea to click on): their missions, base, army and size
   function renderWingCard() {
     const box = el("wingp"), L = player && airView() && el("side").dataset.p === "air" && !el("side").hidden ? wingSel() : []; for (const id of airSel) if (!L.some((w) => w.id === id)) airSel.delete(id);
     if (!box) return; if (!L.length) { box.hidden = true; box.dataset.sig = ""; return; }
-    const T = AIR_IDS.filter((t) => L.some((w) => w.t === t)), one = L.length === 1 ? L[0] : null, mis = [...new Set(T.flatMap((t) => WING_MIS[t]))].sort((a, b) => Object.keys(MIS).indexOf(a) - Object.keys(MIS).indexOf(b)), sig = T.join() + "|" + (one ? 1 : 2) + airAuto();
+    const T = AIR_IDS.filter((t) => L.some((w) => w.t === t)), one = L.length === 1 ? L[0] : null, mis = [...new Set(T.flatMap((t) => WING_MIS[t]))].sort((a, b) => Object.keys(MIS).indexOf(a) - Object.keys(MIS).indexOf(b)), here0 = airAt && L.some((w) => w.st !== airAt) ? (airAt = 0) : 0, here = airAt ? AIR_IDS.filter((t) => wings().some((w) => w.st === airAt && w.t === t && w.n >= 0.5)) : [], sig = T.join() + "|" + (one ? 1 : 2) + airAuto() + airAt + here.join() + airMove;
     if (box.dataset.sig !== sig) {
       box.dataset.sig = sig;
       box.innerHTML = `<header><img alt=""><div><strong></strong><small></small></div><button class="x" title="Seçimi bırak (Esc)" aria-label="Seçimi bırak">×</button></header>
         <div class="wpt" role="group" aria-label="Kaçı"><button data-p="1">Hepsi</button><button data-p="0.5">Yarısı</button><button data-p="0.25">Çeyreği</button></div>
-        <div class="wm" role="group" aria-label="Görev">${mis.map((m) => { const x = misOf(T.length === 1 ? T[0] : "bom", m); return `<button data-m="${m}" title="${x[2]}">${x[0]}<small>${x[1]}</small></button>`; }).join("")}<button data-a="idle" title="Emirlerini kaldırır">${airAuto() ? "Kendi uçsun<small>Nerede iş varsa oraya gider</small>" : "Beklesin<small>Üssünde durur</small>"}</button></div>
-        <p class="note">Görev düğmesi: en iyi yeri kendileri bulur. Yeri siz seçecekseniz haritada hedefe tıklayın ya da sağ tıklayın.</p>
-        <details class="avf wmo"${airMore ? " open" : ""}><summary>Ayrıntılar: üs, ordu, büyüklük</summary><dl><dt>Şimdi</dt><dd class="wz"></dd><dt>Kapsama</dt><dd class="wr"><i><u></u></i><b></b></dd><dt>Hazırlık</dt><dd class="wy" title="Yeni üsse ya da bölgeye geçen filo birkaç günde alışır"><i><u></u></i><b></b></dd>
-        <dt>Üs</dt><dd class="wb"><select aria-label="Üs"></select><button class="btn" data-a="best" title="Görev yerine en yakın, yeri olan üsse taşır">En uygun</button></dd>
+        ${here.length > 1 ? `<div class="wpt wkd" role="group" aria-label="Üsteki türler">${here.map((t) => `<button data-t="${t}" title="Ctrl: ötekilerin yanına ekle">${{ fig: "Avcı", cas: "Taarruz", bom: "Bombardıman" }[t]}</button>`).join("")}</div>` : ""}
+        ${airMove ? `<p class="note wmv"><b>Yeni üssü seçin:</b> haritada bir üsse tıklayın ya da buradan seçin.</p><div class="tb"></div><div class="wx"><button class="btn" data-a="stay">Vazgeç</button></div>` : `<div class="wm" role="group" aria-label="Görev">${mis.map((m) => { const x = misOf(T.length === 1 ? T[0] : "bom", m); return `<button data-m="${m}" title="${x[2]}">${x[0]}<small>${x[1]}</small></button>`; }).join("")}<button data-a="idle" title="Emirlerini kaldırır">${airAuto() ? "Kendi uçsun<small>Menzilinde iş neredeyse oraya</small>" : "Beklesin<small>Üssünde durur</small>"}</button></div>
+        <p class="note">Yeri siz seçecekseniz haritada sarı çemberin içindeki bir hedefe tıklayın ya da sağ tıklayın.</p>
+        <div class="wx"><button class="btn" data-a="move">Üs değiştir</button><button class="btn" data-a="best" title="Görev yerine en yakın, yeri olan üsse taşır">En uygun üsse</button><button class="btn" data-a="gone" title="Uçaklar depoya döner">Depoya çek</button></div>
+        <details class="avf wmo"${airMore ? " open" : ""}><summary>Ayrıntılar: ordu, büyüklük</summary><dl><dt>Şimdi</dt><dd class="wz"></dd><dt>Kapsama</dt><dd class="wr"><i><u></u></i><b></b></dd><dt>Hazırlık</dt><dd class="wy" title="Yeni üsse ya da bölgeye geçen filo birkaç günde alışır"><i><u></u></i><b></b></dd>
         <dt>Ordu</dt><dd><select class="wa" aria-label="Bağlı olduğu ordu"></select></dd>
-        <dt>Büyüklük</dt><dd class="ws"><button class="btn" data-a="less" title="On eksik (Shift: elli)" aria-label="Küçült">−</button><b></b><button class="btn" data-a="more" title="On fazla (Shift: elli): eksiği yedekten tamamlanır" aria-label="Büyüt">+</button></dd></dl>
-        <div class="wx"><button class="btn" data-a="split">Böl</button>${one ? "" : '<button class="btn" data-a="join" title="Aynı türden seçili filoları birleştirir">Birleştir</button>'}<button class="btn" data-a="gone" title="Filoyu dağıtır, uçaklar yedeğe döner">Dağıt</button></div></details>`;
-      box.querySelector(".wmo").addEventListener("toggle", (e) => { airMore = e.target.open; map.triggerRepaint(); });
-      for (const b of box.querySelectorAll(".wpt button")) b.addEventListener("click", () => { airPart = Number(b.dataset.p); pickKinds(new Set(airKinds)); });
+        <dt>Büyüklük</dt><dd class="ws"><button class="btn" data-a="less" title="On eksik (Shift: elli)" aria-label="Küçült">−</button><b></b><button class="btn" data-a="more" title="On fazla (Shift: elli): eksiği depodan tamamlanır" aria-label="Büyüt">+</button></dd></dl>
+        <div class="wx"><button class="btn" data-a="split">Böl</button>${one ? "" : '<button class="btn" data-a="join" title="Aynı türden seçili filoları birleştirir">Birleştir</button>'}</div></details>`}`;
+      box.querySelector(".wmo")?.addEventListener("toggle", (e) => { airMore = e.target.open; });
+      for (const b of box.querySelectorAll("[data-p]")) b.addEventListener("click", () => { airPart = Number(b.dataset.p); pickKinds(new Set(airKinds), airAt); });
+      for (const b of box.querySelectorAll("[data-t]")) b.addEventListener("click", (e) => { const t = b.dataset.t, K = new Set(airKinds); if (e.ctrlKey || e.metaKey || e.shiftKey) { if (K.has(t) && K.size > 1) K.delete(t); else K.add(t); } else if (K.size === 1 && K.has(t)) for (const x of here) K.add(x); else { K.clear(); K.add(t); } airPart = 1; pickKinds(K, airAt); });
       box.querySelector(".x").addEventListener("click", dropWings);
       for (const b of box.querySelectorAll(".wm [data-m]")) b.addEventListener("click", () => wingMission(b.dataset.m));
-      const DO = { best: wingBestBase, split: wingSplit, join: wingJoin, idle: wingFree_, gone: wingDisband, less: (e) => wingSize(e.shiftKey ? -50 : -10), more: (e) => wingSize(e.shiftKey ? 50 : 10) };
+      const DO = { move: () => { airMove = true; airWant = null; airTip = 0; airShow(); }, stay: dropWings, best: wingBestBase, split: wingSplit, join: wingJoin, idle: wingFree_, gone: wingDisband, less: (e) => wingSize(e.shiftKey ? -50 : -10), more: (e) => wingSize(e.shiftKey ? 50 : 10) };
       for (const b of box.querySelectorAll("[data-a]")) b.addEventListener("click", (e) => DO[b.dataset.a](e));
-      box.querySelector(".wb select").addEventListener("change", (e) => { wingBase(Number(e.target.value)); e.target.blur(); });
-      box.querySelector(".wa").addEventListener("change", (e) => { wingToArmy(wingSel(), armyById(Number(e.target.value))); e.target.blur(); });
+      box.querySelector(".wa")?.addEventListener("change", (e) => { wingToArmy(wingSel(), armyById(Number(e.target.value))); e.target.blur(); });
     }
     const n = L.reduce((a, w) => a + w.n, 0), want = L.reduce((a, w) => a + w.want, 0), same = (f) => (L.every((w) => f(w) === f(L[0])) ? f(L[0]) : null), war = player.wars.size > 0;
-    box.querySelector("header").hidden = airKinds.size > 0; setPic(box.querySelector("img"), wingPic(T[0])[0]); setText(box.querySelector("strong"), one && !airKinds.size ? wingName(one) : airKinds.size ? `${airPart === 1 ? "Bütün" : airPart === 0.5 ? "Yarısı:" : "Çeyreği:"} ${T.map((t) => AIR_SHORT[t]).join(" ve ")} uçakları` : `${L.length} filo`); const lost = L.reduce((a, w) => a + (w.lostW || 0), 0);
-    setText(box.querySelector("header small"), `${kindsText(L)}${lost >= 0.5 ? ` · son hafta kayıp ${airN(lost)}` : ""}`); box.querySelector(".wpt").hidden = !airKinds.size; for (const b of box.querySelectorAll(".wpt button")) b.setAttribute("aria-pressed", String(Number(b.dataset.p) === airPart));
+    box.querySelector("header").hidden = airKinds.size > 0 && !airAt && !airMove; setPic(box.querySelector("img"), wingPic(T[0])[0]); setText(box.querySelector("strong"), airAt ? `${stTown(airAt)} üssü` : one && !airKinds.size ? wingName(one) : airKinds.size ? `${airPart === 1 ? "Bütün" : airPart === 0.5 ? "Yarısı:" : "Çeyreği:"} ${T.map((t) => AIR_SHORT[t]).join(" ve ")} uçakları` : `${L.length} filo`); const lost = L.reduce((a, w) => a + (w.lostW || 0), 0);
+    setText(box.querySelector("header small"), `${kindsText(L)}${T.length === 1 ? ` · menzil ${airN(wingRange(T[0]))} km` : ""}${lost >= 0.5 ? ` · son hafta kayıp ${airN(lost)}` : ""}`); box.querySelector(".wpt").hidden = !airKinds.size; for (const b of box.querySelectorAll("[data-p]")) b.setAttribute("aria-pressed", String(Number(b.dataset.p) === airPart)); for (const b of box.querySelectorAll("[data-t]")) b.setAttribute("aria-pressed", String(airKinds.has(b.dataset.t)));
+    if (airMove) { const t = T.reduce((a, b) => (L.reduce((n, w) => n + (w.t === b ? w.n : 0), 0) > L.reduce((n, w) => n + (w.t === a ? w.n : 0), 0) ? b : a)); baseButtons(box.querySelector(".tb"), t, n); box.hidden = false; return; }
     // (lit: what they are ordered to do; dashed: what they do by themselves)
     for (const b of box.querySelectorAll(".wm [data-m]")) { const k = L.filter((w) => w.m === b.dataset.m && w.z && !w.army).length, a = L.some((w) => w._j?.m === b.dataset.m && !w._j.none); b.setAttribute("aria-pressed", String(k > 0)); b.classList.toggle("some", (k > 0 && k < L.length) || (!k && a)); }
     { const b = box.querySelector('[data-a="idle"]'), k = L.filter(wingIdle).length; b.setAttribute("aria-pressed", String(k > 0)); b.classList.toggle("some", k > 0 && k < L.length); }
@@ -15670,13 +15812,6 @@
     const R = L.filter((w) => w.army || w.z || w._j).map((w) => { const g = (player._airG || []).filter((g) => g.wing === w); return g.length ? g.reduce((a, x) => a + x.ef * x[w.t], 0) / Math.max(1e-6, g.reduce((a, x) => a + x[w.t], 0)) : w.z ? wingReach(w) : 0; }), ef = R.length ? R.reduce((a, b) => a + b, 0) / R.length : null, wr = box.querySelector(".wr");
     wr.querySelector("u").style.width = `${Math.round(100 * (ef || 0))}%`; setText(wr.querySelector("b"), ef === null ? "–" : `%${Math.round(100 * ef)}`); wr.className = "wr " + (ef === null ? "" : ef < 0.05 ? "bad" : ef < 0.4 ? "warn" : "ok");
     wr.title = "Üssün görev yerine ne kadar yetiştiği: menzilin yarısına kadar tam"; const ry = L.reduce((a, w) => a + w.rdy, 0) / L.length, wy = box.querySelector(".wy"); wy.querySelector("u").style.width = `${Math.round(100 * ry)}%`; setText(wy.querySelector("b"), L.some((w) => w.until > hours) ? "yolda" : `%${Math.round(100 * ry)}`); wy.classList.toggle("warn", ry < 0.75);
-    // (the bases by what they would do for the first of them, the one it is on always there)
-    const w0 = L[0], r0 = wingArmy(w0), P = r0 ? (player._airG || []).filter((g) => g.wing === w0).flatMap((g) => g.pts) : w0.z ? wingPlaces(w0.z, w0.m) : null, rg = wingRange(w0.t), bs = box.querySelector(".wb select"), cur = same((w) => w.st);
-    if (document.activeElement !== bs) {
-      const O = []; for (let st = 1; st <= STATES.length; st++) if (baseOpen(st)) O.push([st, P?.length ? reachOf(st, P, rg) : 0, baseRoom(st), P?.length ? km(hubCell[st], P[P.length >> 1]) : player.capCell >= 0 ? km(hubCell[st], player.capCell) : 0]); O.sort((a, b) => b[1] - a[1] || a[3] - b[3]);
-      const top = O.slice(0, 14); if (cur && !top.some((x) => x[0] === cur)) { const x = O.find((x) => x[0] === cur); if (x) top.unshift(x); }
-      const html = (cur ? "" : '<option value="0">farklı üslerde</option>') + top.map(([st, e, room]) => `<option value="${st}">${stTown(st)}${P?.length ? ` · %${Math.round(100 * e)}` : ""} · ${room >= 1 ? `${airN(room)} boş` : "dolu"}</option>`).join(""); if (bs._h !== html) { bs._h = html; bs.innerHTML = html; } bs.value = String(cur || 0);
-    }
     const as = box.querySelector(".wa"); if (document.activeElement !== as) { const ar = same((w) => w.army), html = (ar === null ? '<option value="-1">farklı</option>' : "") + '<option value="0">bağlı değil</option>' + [...plans.armies].sort((p, q) => armyNum(p) - armyNum(q)).map((r) => `<option value="${r.id}">${r.name.replace(/[<&]/g, "")}</option>`).join(""); if (as._h !== html) { as._h = html; as.innerHTML = html; } as.value = String(ar ?? -1); }
     setText(box.querySelector(".ws b"), one ? `${airN(n)} / ${airN(want)}` : `${airN(want)}`); box.querySelector('[data-a="split"]').disabled = !L.some((w) => w.n >= 20); const jn = box.querySelector('[data-a="join"]'); if (jn) jn.disabled = !AIR_IDS.some((t) => L.filter((w) => w.t === t).length > 1);
     box.hidden = false;
@@ -15698,7 +15833,7 @@
     setText(box.querySelector(".sp-h b"), `${r.name} · filolar`); const sm = box.querySelector(".sp-h small"); setText(sm, t); sm.className = cls;
     const L = [...wings()].sort((p, q) => (q.army === r.id) - (p.army === r.id) || wingIdle(q) - wingIdle(p) || AIR_IDS.indexOf(p.t) - AIR_IDS.indexOf(q.t) || p.num - q.num), sig = L.map((w) => w.id).join();
     if (list.dataset.sig !== sig) {
-      list.dataset.sig = sig; list.innerHTML = L.length ? "" : `<p class="note">Filonuz yok: Hava panelinden (I) kurun.</p>`;
+      list.dataset.sig = sig; list.innerHTML = L.length ? "" : `<p class="note">Üslerde uçağınız yok: Hava panelinden (I) depodaki uçakları bir üsse gönderin.</p>`;
       for (const w of L) { const b = document.createElement("button"); b.dataset.id = w.id; b.style.setProperty("--lc", LINE_COLOR[w.t]); b.innerHTML = '<img alt=""><span class="nm"><b></b><small></small></span><em></em>'; b.addEventListener("click", () => { const x = wingById(w.id), y = armyById(airPop); if (x && y) wingToArmy([x], x.army === y.id ? null : y); }); list.append(b); }
     }
     for (const b of list.querySelectorAll("button")) { const w = wingById(Number(b.dataset.id)); if (!w) continue; const on = w.army === r.id, [s, k] = wingSay(w), x = b.querySelector("small"); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Ordudan ayır" : "Bu orduya bağla"; setPic(b.querySelector("img"), wingPic(w.t)[0]); setText(b.querySelector(".nm b"), `${wingName(w)} · ${airN(w.n)}`); setText(x, s); x.className = k; setText(b.querySelector("em"), on ? "bağlı" : "bağla"); }
@@ -15720,35 +15855,49 @@
     for (let a = 0; a <= 96; a++) { const t = (a / 96) * Math.PI * 2, lat = Math.max(-84, Math.min(84, la + (R * Math.cos(t)) / 110.57)), lon = lo + (R * Math.sin(t)) / (111.32 * Math.max(0.08, Math.cos((((la + lat) / 2) * Math.PI) / 180))), m = maplibregl.MercatorCoordinate.fromLngLat(toMap(lon, lat)); P.push([m.x, m.y]); }
     if (ringOf.size > 60) ringOf.clear(); ringOf.set(key, P); return P;
   }
-  function drawWingReach(toScreen, w, h, V, Z) {
-    const L = wingSel(); if (!L.length) return; const span = V.ws / 2, seen = new Set();
-    for (const x of L) { const j = x._j || x; if (j.z) seen.add((j.m === "nav" ? "s" : "") + j.z); }
-    const zone = (V, k, col, lines) => { const nav = k[0] === "s", q = Number(nav ? k.slice(1) : k), G = nav ? zoneGeometry() : Z; fillZone(V, q, col, G); outlineZone(V, q, lines, G); }, hov = airHover ? String(airHover) : airHoverSea ? "s" + airHoverSea : "";
-    if (seen.size || hov) zonePicture("airSel", V, [...seen].join() + "/" + hov, (V) => {
-      for (const k of seen) zone(V, k, "rgba(222, 184, 84, 0.2)", [[3.4, "rgba(20, 18, 10, 0.5)"], [1.8, "rgba(240, 206, 110, 0.95)"]]);
-      if (hov) zone(V, hov, "rgba(255, 226, 140, 0.22)", [[2, "rgba(255, 232, 160, 0.9)"]]);
+  // The range (1 January 2027: what the player asked the aircraft to fight by): from the base of each chosen aircraft, or the
+  // one under the mouse while a base is picked, a ring to the end of it and a fine one to where they still fly at full
+  // strength; all that lies outside is darkened.
+  function rangesOf(L) {
+    const R = new Map(), put = (st, t) => { const r = wingRange(t); if (st && r > 0 && hubCell[st] >= 0) R.set(st + t, [st, r]); }; if (basePick()) { const T = airTake ? [airTake.t] : [...new Set(L.map((w) => w.t))]; for (const t of T) put(airBaseHov || airTip, t); if (airBaseHov || airTip) return [...R.values()]; }
+    for (const x of L) put(x.st, x.t); return [...R.values()].sort((a, b) => b[1] - a[1]);
+  }
+  function drawRange(V0, L) {
+    const R = rangesOf(L); if (!R.length) return;
+    zonePicture("airRange", V0, R.join("|"), (V) => {
+      const { w, h, ws, toScreen } = V, flat = V.pm ? toScreen : (mx, my) => { let dx = mx - V.cm.x; dx -= Math.round(dx); return [dx * ws + w / 2, (my - V.cm.y) * ws + h / 2]; }, path = ([st, r], k = 1) => { const c = mercOf(hubCell[st])[0]; for (let o = -1; o <= 1; o++) { if (V.pm && o) continue; let first = true; const [cx] = flat(c, 0.5); for (const [mx, my] of airRing(st, r * k)) { let [x, y] = flat(mx, my); if (V.pm) { /* (as it comes) */ } else x = cx + (mx - c - Math.round(mx - c)) * ws + o * ws; if (first) { uctx.moveTo(x, y); first = false; } else uctx.lineTo(x, y); } uctx.closePath(); } };
+      // (the dark outside: as a picture of its own, the ranges cut out of it)
+      if (!V.pm) { const cv = (drawRange.cv ||= document.createElement("canvas")), f = 0.5; cv.width = Math.ceil(w * f); cv.height = Math.ceil(h * f); const was = uctx; uctx = cv.getContext("2d"); try { uctx.setTransform(f, 0, 0, f, 0, 0); uctx.fillStyle = "rgba(12, 14, 20, 0.34)"; uctx.fillRect(0, 0, w, h); uctx.globalCompositeOperation = "destination-out"; uctx.fillStyle = "#000"; for (const e of R) { uctx.beginPath(); path(e); uctx.fill(); } } finally { uctx = was; } uctx.drawImage(cv, 0, 0, w, h); }
+      R.slice(0, 8).forEach((e) => { uctx.beginPath(); path(e, 0.5); uctx.setLineDash([2, 6]); uctx.lineWidth = 1.4; uctx.strokeStyle = "rgba(250, 232, 176, 0.75)"; uctx.stroke(); uctx.setLineDash([]); uctx.beginPath(); path(e); for (const [lw, c] of [[7, "rgba(242, 206, 110, 0.16)"], [3.6, "rgba(18, 16, 8, 0.55)"], [1.8, "#F2CE6E"]]) { uctx.lineWidth = lw; uctx.strokeStyle = c; uctx.stroke(); } });
     });
-    const ring = (P, dash, lw, col, fill) => {
-      uctx.beginPath(); let px = null; for (const [mx, my] of P) { const [x, y] = toScreen(mx, my); if (px === null || Math.abs(x - px) > span) uctx.moveTo(x, y); else uctx.lineTo(x, y); px = x; }
-      if (fill) { uctx.fillStyle = fill; uctx.fill(); } uctx.setLineDash(dash); uctx.lineWidth = lw + 2; uctx.strokeStyle = "rgba(16, 16, 10, 0.4)"; uctx.stroke(); uctx.lineWidth = lw; uctx.strokeStyle = col; uctx.stroke(); uctx.setLineDash([]);
-    };
-    const rings = new Set(); if (airMore) for (const x of L) { if (!x.st) continue; const key = x.st + x.t; if (rings.has(key) || rings.size >= 6) continue; rings.add(key); const R = wingRange(x.t); if (R > 0) { ring(airRing(x.st, R), [9, 7], 1.3, "rgba(240, 214, 140, 0.85)", null); ring(airRing(x.st, R / 2), [], 1.6, "rgba(246, 224, 150, 0.95)", rings.size < 3 ? "rgba(246, 224, 150, 0.06)" : null); } }
+  }
+  function drawWingReach(toScreen, w, h, V, Z) {
+    const L = wingSel(), span = V.ws / 2, seen = new Set(); drawRange(V, L);
+    for (const x of L) { const j = x._j || x; if (j.z) seen.add((j.m === "nav" ? "s" : "") + j.z); }
+    const hov = airHover ? String(airHover) : airHoverSea ? "s" + airHoverSea : "", zone = (V, k, big) => { if (k[0] !== "s") { paintZone(V, Number(k), Z, "236, 190, 84", big ? 1.25 : 0.8, [[big ? 4 : 3, "rgba(20, 18, 10, 0.55)"], [big ? 2 : 1.3, big ? "#F2D27C" : "rgba(246, 222, 150, 0.9)"]]); return; } const q = Number(k.slice(1)), G = zoneGeometry(); fillZone(V, q, `rgba(236, 190, 84, ${big ? 0.2 : 0.12})`, G); outlineZone(V, q, [[big ? 4 : 3, "rgba(20, 18, 10, 0.5)"], [big ? 2 : 1.3, "#F2D27C"]], G); };
+    if (seen.size || hov) zonePicture("airSel", V, [...seen].join() + "/" + hov, (V) => { for (const k of seen) zone(V, k, true); if (hov && !seen.has(hov)) zone(V, hov, false); });
     const ways = new Set(); for (const x of L) {
       const j = x._j || (x.z ? x : null), to = (player._airG || []).find((g) => g.wing === x)?.cell ?? (j ? (j.m === "nav" ? ZN[j.z].c : airFr.get(j.z)?.cell ?? AZ[j.z].c) : -1); if (!(to >= 0) || !x.st) continue; const key = x.st + ":" + to; if (ways.has(key)) continue; ways.add(key);
       const [ax, ay] = toScreen(...mercOf(hubCell[x.st])), [bx, by] = toScreen(...mercOf(to)), d = Math.hypot(bx - ax, by - ay); if (d < 14 || Math.abs(bx - ax) > span) continue; const nx = -(by - ay) / d, ny = (bx - ax) / d, s = (bx >= ax ? -1 : 1) * d * 0.13, cx = (ax + bx) / 2 + nx * s, cy = (ay + by) / 2 + ny * s, an = Math.atan2(by - cy, bx - cx);
       for (const [lw, col] of [[4.4, "rgba(16, 16, 10, 0.55)"], [2.2, "#F0CE6E"]]) { uctx.lineWidth = lw; uctx.strokeStyle = col; uctx.beginPath(); uctx.moveTo(ax, ay); uctx.quadraticCurveTo(cx, cy, bx, by); uctx.moveTo(bx - 10 * Math.cos(an - 0.45), by - 10 * Math.sin(an - 0.45)); uctx.lineTo(bx, by); uctx.lineTo(bx - 10 * Math.cos(an + 0.45), by - 10 * Math.sin(an + 0.45)); uctx.stroke(); }
     }
   }
-  // (the bases to choose from, as plates over their towns: how full; those the wings are on in gold)
+  // (the player's air bases as plates over their towns: those with his aircraft, and how many; while a base is to be picked
+  // all of them, by the room they have. A click on one chooses its aircraft, or sends the picked ones there.)
+  const AIR_GLYPH = new Path2D("M0 -6.5C.9 -6.5 1.1 -5 1.1 -3.6V-1.6L6.4 1.4V2.8L1.1 1.3V4L2.7 5.2V6.2L0 5.5L-2.7 6.2V5.2L-1.1 4V1.3L-6.4 2.8V1.4L-1.1 -1.6V-3.6C-1.1 -5 -.9 -6.5 0 -6.5Z");
   function drawBasePlates(toScreen, w, h, boxes) {
-    baseHits.length = 0; const L = wingSel(); if (!L.length || !airMore) return; const on = new Set(L.map((x) => x.st)), P = [];
-    for (let st = 1; st <= STATES.length; st++) { if (!baseOpen(st)) continue; const [x, y] = toScreen(...mercOf(hubCell[st])); if (x < -40 || y < -20 || x > w + 40 || y > h + 20) continue; P.push({ st, x, y, on: on.has(st), cap: Math.max(0, baseCap(st) - airUse[st]), n: baseWings(st) }); }
-    P.sort((a, b) => b.on - a.on || b.cap - a.cap); uctx.save(); uctx.textAlign = "center"; uctx.textBaseline = "middle";
+    baseHits.length = 0; const pick = basePick(), L = wingSel(), on = new Set(airTake ? [] : L.map((x) => x.st)), need = airTake ? airTake.n : L.reduce((a, x) => a + x.n, 0), P = [], n = new Map(), busy = new Map();
+    for (const x of wings()) if (x.st && x.n >= 0.5) { n.set(x.st, (n.get(x.st) || 0) + x.n); if (x._j && !x._j.none) busy.set(x.st, 1); }
+    for (let st = 1; st <= STATES.length; st++) { if ((!pick && !n.has(st)) || !baseOpen(st)) continue; const [x, y] = toScreen(...mercOf(hubCell[st])); if (x < -50 || y < -20 || x > w + 50 || y > h + 30) continue; P.push({ st, x, y, on: on.has(st), tip: pick && st === airTip, cap: Math.max(0, baseCap(st) - airUse[st]), n: n.get(st) || 0, room: pick ? Math.max(0, baseRoom(st)) : 0 }); }
+    if (pick) { const B = airBases(airTake ? airTake.t : (L[0] || { t: "fig" }).t, need), at = new Map(B.map((b, k) => [b.st, k])); for (const p of P) p.r = p.room < 10 ? 999 : at.get(p.st) ?? 999; }
+    P.sort((a, b) => b.tip - a.tip || b.on - a.on || (pick ? a.r - b.r : b.n - a.n)); uctx.save(); uctx.textAlign = "left"; uctx.textBaseline = "middle"; const f1 = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`, f2 = `600 10px ${UNIT_FONT}`;
     for (const p of P) {
-      const t1 = stTown(p.st), t2 = `${airN(p.n)}/${airN(p.cap)}`; uctx.font = `600 11px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; const w1 = uctx.measureText(t1).width; uctx.font = `600 10px ${UNIT_FONT}`; const w2 = uctx.measureText(t2).width, bw = w1 + w2 + 20, b = [p.x - bw / 2, p.y - 25, p.x + bw / 2, p.y - 8];
-      if (boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue; boxes.push(b); baseHits.push({ st: p.st, x0: b[0], y0: b[1], x1: b[2], y1: p.y });
-      const full = p.n >= p.cap - 1; uctx.fillStyle = p.on ? "#E2BC5C" : "rgba(24, 28, 20, 0.92)"; uctx.strokeStyle = p.on ? "#FFF0C0" : full ? "#B0503E" : "#8FA36C"; uctx.lineWidth = 1; uctx.beginPath(); uctx.moveTo(p.x - 4, b[3]); uctx.lineTo(p.x, p.y - 2); uctx.lineTo(p.x + 4, b[3]); uctx.fill(); uctx.beginPath(); uctx.roundRect(b[0], b[1], bw, 17, 2); uctx.fill(); uctx.stroke();
-      uctx.font = `600 11px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; uctx.fillStyle = p.on ? "#1B1A10" : "#EFE8D2"; uctx.fillText(t1, b[0] + 7 + w1 / 2, p.y - 16); uctx.font = `600 10px ${UNIT_FONT}`; uctx.fillStyle = p.on ? "#3A3210" : full ? "#F0A090" : "#B7D894"; uctx.fillText(t2, b[2] - 6 - w2 / 2, p.y - 16);
+      const t1 = stTown(p.st), t2 = pick ? (p.room >= 1 ? `${airN(p.room)} yer` : "dolu") : airN(p.n); uctx.font = f1; const w1 = uctx.measureText(t1).width; uctx.font = f2; const w2 = uctx.measureText(t2).width, bw = w1 + w2 + 36, bh = 20; let b = null, under = false; for (const dy of [-30, -50, 12]) { const q = [p.x - bw / 2, p.y + dy, p.x + bw / 2, p.y + dy + bh]; if (!boxes.some((o) => q[0] < o[2] + 2 && q[2] > o[0] - 2 && q[1] < o[3] + 2 && q[3] > o[1] - 2)) { b = q; under = dy > 0; break; } }
+      if (!b) continue; boxes.push(b); baseHits.push({ st: p.st, x0: b[0], y0: b[1], x1: b[2], y1: under ? b[3] : p.y });
+      const gold = pick ? p.tip || p.st === airBaseHov : p.on, full = pick ? p.room < 10 : p.n > p.cap + 1, part = pick && !full && p.room < need, rim = gold ? "#FFF0C0" : full ? "#B0503E" : part ? "#C9A24A" : pick ? "#7FA562" : p.st === airBaseHov ? "#F2CE6E" : "#8A8468";
+      uctx.fillStyle = gold ? "#E2BC5C" : "rgba(22, 25, 19, 0.94)"; uctx.strokeStyle = rim; uctx.lineWidth = 1.2; uctx.beginPath(); uctx.moveTo(b[0] + 2, b[1]); uctx.lineTo(b[2] - 2, b[1]); uctx.lineTo(b[2], b[1] + 2); uctx.lineTo(b[2], b[3]); if (!under) { uctx.lineTo(p.x + 5, b[3]); uctx.lineTo(p.x, p.y - 3); uctx.lineTo(p.x - 5, b[3]); } uctx.lineTo(b[0], b[3]); uctx.lineTo(b[0], b[1] + 2); uctx.closePath(); uctx.fill(); uctx.stroke();
+      uctx.fillStyle = gold ? "rgba(74, 52, 8, 0.18)" : "rgba(226, 188, 92, 0.16)"; uctx.fillRect(b[0] + 1, b[1] + 1, 19, bh - 2); uctx.save(); uctx.translate(b[0] + 10.5, b[1] + bh / 2); uctx.scale(0.98, 0.98); uctx.fillStyle = gold ? "#3A2C06" : busy.has(p.st) || pick ? "#F0CE6E" : "#A39C82"; uctx.fill(AIR_GLYPH); uctx.restore();
+      uctx.font = f1; uctx.fillStyle = gold ? "#1B1A10" : "#EFE8D2"; uctx.fillText(t1, b[0] + 24, b[1] + bh / 2 + 0.5); uctx.font = f2; uctx.fillStyle = gold ? "#3A3210" : full ? "#F0A090" : part ? "#E8C880" : "#B7D894"; uctx.fillText(t2, b[2] - 7 - w2, b[1] + bh / 2 + 0.5);
     }
     uctx.restore();
   }
@@ -15757,53 +15906,54 @@
   const targetHits = [], targetHitAt = (x, y) => targetHits.find((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) || null;
   let targetL = null, targetKey = "";
   function airTargets() {
-    const T = AIR_IDS.filter((t) => wingSel().some((w) => w.t === t)), key = airStamp + T.join(); if (targetL && targetKey === key) return targetL; targetKey = key; const by = new Map(), n = {};
+    const T = AIR_IDS.filter((t) => wingSel().some((w) => w.t === t)), key = airStamp + T.join() + [...new Set(wingSel().map((w) => w.st + w.t))].join(); if (targetL && targetKey === key) return targetL; targetKey = key; const by = new Map(), n = {};
     for (const t of T) for (const o of [...jobOpts(t)].sort((a, b) => b.v - a.v)) {
       const id = (o.m === "nav" ? "s" : "") + o.z, was = by.get(id); if (o.g === "sea" && t === "fig" && !was && !o.own && !o.ships) continue; if (was) { if (o.ships) was.ships = o.ships; continue; }
       const c = t + o.g; if ((n[c] = (n[c] || 0) + 1) > { fr: 9, al: 3, int: 3, sea: 6, raid: 5 }[o.g]) continue; by.set(id, { ...o, t });
     }
     const text = (o) => (o.g === "sea" ? (o.ships ? `${o.ships} düşman gemisi` : o.cv ? "Düşman konvoyu" : "Denizi koru") : o.g === "fr" ? "Cepheniz" : o.g === "al" ? "Müttefik cephesi" : o.g === "int" ? "Yurdu koru" : o.m === "fac" ? "Fabrikaları bombala" : o.m === "rail" ? "İkmal yollarını vur" : "Hava üssünü vur");
-    return (targetL = [...by.values()].map((o) => ({ ...o, name: placeName(o.z, o.m), text: text(o) })));
+    const B = [...new Map(wingSel().map((w) => [w.st + w.t, w])).values()], far = (o) => !B.some((w) => WING_MIS[w.t].includes(w.t === "fig" && o.m === "cas" ? "sup" : o.m) && wingReach(w, o.z, w.t === "fig" && o.m === "cas" ? "sup" : o.m) >= 0.05);
+    return (targetL = [...by.values()].map((o) => ({ ...o, name: placeName(o.z, o.m), text: text(o), far: far(o) })).sort((a, b) => a.far - b.far));
   }
   function drawTargets(toScreen, w, h, boxes) {
-    targetHits.length = 0; if (!airSel.size || !player.wars.size) return; const L = wingSel(), at = new Set(L.map((x) => (x._j ? (x._j.m === "nav" ? "s" : "") + x._j.z : ""))), P = [];
+    targetHits.length = 0; if (!airSel.size || !player.wars.size || basePick()) return; const L = wingSel(), at = new Set(L.map((x) => (x._j ? (x._j.m === "nav" ? "s" : "") + x._j.z : ""))), P = [];
     for (const o of airTargets()) { const [x, y] = toScreen(...mercOf(o.cell)); if (x > -60 && y > -30 && x < w + 60 && y < h + 40) P.push([o, x, y]); }
     uctx.save(); uctx.textAlign = "center"; uctx.textBaseline = "middle";
     for (const [o, x, y0] of P) {
-      const f1 = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`, f2 = `600 10.5px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; uctx.font = f1; const w1 = uctx.measureText(o.text).width; uctx.font = f2; const bw = Math.max(w1, uctx.measureText(o.name).width) + 34, bh = 34; let b = null;
+      const f1 = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`, f2 = `600 10.5px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; uctx.font = f1; const w1 = uctx.measureText(o.text).width; uctx.font = f2; const sub = o.far ? `${o.name} · menzil dışı` : o.name, bw = Math.max(w1, uctx.measureText(sub).width) + 34, bh = 34; let b = null; uctx.globalAlpha = o.far ? 0.6 : 1;
       for (const dy of [-26, 24, -64, 62]) { const q = [x - bw / 2, y0 + dy - bh / 2, x + bw / 2, y0 + dy + bh / 2]; if (!boxes.some((p) => q[0] < p[2] && q[2] > p[0] && q[1] < p[3] && q[3] > p[1])) { b = q; break; } }
       if (!b) continue; boxes.push(b); targetHits.push({ x0: b[0], y0: b[1], x1: b[2], y1: b[3], z: o.z, m: o.m });
       const on = at.has((o.m === "nav" ? "s" : "") + o.z), red = o.g === "sea" ? !!(o.ships || o.cv) : o.g === "raid", cy = (b[1] + b[3]) / 2;
       uctx.fillStyle = on ? "#E2BC5C" : "rgba(22, 24, 18, 0.94)"; uctx.strokeStyle = on ? "#FFF0C0" : "#C9A24A"; uctx.lineWidth = 1.2; uctx.beginPath(); uctx.roundRect(b[0], b[1], bw, bh, 2); uctx.fill(); uctx.stroke();
       // (a bombsight before the words: red on the enemy, green on one's own)
       const cx = b[0] + 13; uctx.strokeStyle = on ? "#4A3A08" : red ? "#E0705A" : "#9CC47A"; uctx.lineWidth = 1.4; uctx.beginPath(); uctx.arc(cx, cy, 5.5, 0, Math.PI * 2); uctx.moveTo(cx - 8, cy); uctx.lineTo(cx - 2.5, cy); uctx.moveTo(cx + 2.5, cy); uctx.lineTo(cx + 8, cy); uctx.moveTo(cx, cy - 8); uctx.lineTo(cx, cy - 2.5); uctx.moveTo(cx, cy + 2.5); uctx.lineTo(cx, cy + 8); uctx.stroke();
-      const tx = b[0] + 24 + (bw - 30) / 2; uctx.font = f1; uctx.fillStyle = on ? "#1B1A10" : "#F3E3B4"; uctx.fillText(o.text, tx, cy - 7); uctx.font = f2; uctx.fillStyle = on ? "#3A3210" : "#C9C4AE"; uctx.fillText(o.name, tx, cy + 8);
+      const tx = b[0] + 24 + (bw - 30) / 2; uctx.font = f1; uctx.fillStyle = on ? "#1B1A10" : "#F3E3B4"; uctx.fillText(o.text, tx, cy - 7); uctx.font = f2; uctx.fillStyle = on ? "#3A3210" : o.far ? "#E0A898" : "#C9C4AE"; uctx.fillText(sub, tx, cy + 8);
     }
     uctx.restore();
   }
-  // ---- the zones on the map: green where the sky is the player's, red the enemy's, yellow in dispute; the borders a thin
-  // line; the names of those fought over, with each side's aircraft
+  // ---- the zones on the map: their edges fine brass lines, those fought over washed in green where the sky is the
+  // player's, red the enemy's, amber in dispute, the stronger the surer; each with its name and the two sides' aircraft
   function drawAirZones(toScreen, w, h, z, V0) {
-    const Z = airGeometry(), V = { ...V0, toScreen, w, h }, pk = player.k, dark = !!LOOK().dark, on = [];
+    const Z = airGeometry(), V = { ...V0, toScreen, w, h, z }, pk = player.k, on = [];
     uctx.save(); uctx.lineCap = "round"; uctx.lineJoin = "round";
     for (let q = 1; q < AZ.length; q++) { const p = airZ[q] && player.wars.size ? airSky(q, pk) : null; if (p) on.push([q, p]); }
-    zonePicture("air", V, `${+dark}|${on.map(([q, p]) => `${q}:${p.s.toFixed(2)}`)}`, (V) => {
-      for (const [q, p] of on) { const a = 0.16 + 0.24 * Math.min(1, Math.abs(p.s)); fillZone(V, q, p.s > 0.12 ? `rgba(84, 160, 58, ${a})` : p.s < -0.12 ? `rgba(196, 48, 34, ${a})` : "rgba(222, 178, 52, 0.24)", Z); }
-      strokeLines(V, Z.lines, [[2.4, dark ? "rgba(8, 10, 8, 0.35)" : "rgba(250, 246, 232, 0.35)"], [1, dark ? "rgba(196, 200, 180, 0.4)" : "rgba(34, 38, 30, 0.5)"]]);
-      for (const [q, p] of on) outlineZone(V, q, [[2, p.s > 0.12 ? "rgba(66, 130, 44, 0.9)" : p.s < -0.12 ? "rgba(170, 40, 28, 0.9)" : "rgba(176, 134, 28, 0.9)"]], Z);
+    zonePicture("air", V, on.map(([q, p]) => `${q}:${p.s.toFixed(2)}`).join(), (V) => {
+      // (from far off only the borders between two zones, and fainter: the coasts would be a tangle of lines)
+      const f = Math.max(0.35, Math.min(1, (V.z - 1.8) / 2)), Ls = V.z < 3.3 ? (Z.inner ||= Z.lines.filter((L) => L.a)) : Z.lines; strokeLines(V, Ls, [[1.6 + 1.6 * f, `rgba(16, 18, 12, ${0.34 * f})`], [0.7 + 0.4 * f, `rgba(224, 196, 124, ${0.62 * f})`]]);
+      for (const [q, p] of on) { const k = 0.75 + 0.7 * Math.min(1, Math.abs(p.s)), [rgb, c] = p.s > 0.12 ? ["92, 158, 62", "#9CC47A"] : p.s < -0.12 ? ["200, 56, 40", "#E0705A"] : ["224, 168, 52", "#E8C060"]; paintZone(V, q, Z, rgb, k, [[3.6, "rgba(14, 16, 10, 0.5)"], [1.5, c]]); }
     });
     drawWingReach(toScreen, w, h, V, Z); uctx.restore();
     airOver = () => {                                    // (the names over the towns and the divisions: drawn after them)
     uctx.save(); const boxes = [], T = on.map(([q, p]) => ({ q, p, m: toScreen(...mercOf(Z.lab[q] || AZ[q].c)) })).filter((t) => t.m[0] > -80 && t.m[1] > -30 && t.m[0] < w + 80 && t.m[1] < h + 30).sort((a, b) => b.p.n + b.p.m - a.p.n - a.p.m);
-    drawAtomTargets(toScreen, w, h, boxes); drawBasePlates(toScreen, w, h, boxes); drawTargets(toScreen, w, h, boxes); uctx.textAlign = "center"; uctx.textBaseline = "middle";
+    drawAtomTargets(toScreen, w, h, boxes); if (!atomAim) { if (basePick()) drawBasePlates(toScreen, w, h, boxes); else { drawTargets(toScreen, w, h, boxes); drawBasePlates(toScreen, w, h, boxes); } } uctx.textAlign = "center"; uctx.textBaseline = "middle";
     for (const { q, p, m: [x, y] } of T) {
-      const [word, cls] = airWord(p.s), t1 = AZ[q].name, t2 = `${word.toLocaleUpperCase("tr")} · ${airN(p.n)} – ${airN(p.m)}`;
-      uctx.font = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; const w1 = uctx.measureText(t1).width; uctx.font = `600 10px ${UNIT_FONT}`; const bw = Math.max(w1, uctx.measureText(t2).width) + 14, bh = 32;
-      const b = [x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2]; if (boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue; boxes.push(b);
-      uctx.fillStyle = "rgba(18, 20, 16, 0.88)"; uctx.beginPath(); uctx.roundRect(b[0], b[1], bw, bh, 2); uctx.fill();
-      uctx.fillStyle = cls === "ok" ? "#7FA562" : cls === "bad" ? "#C2503D" : "#D6A84C"; uctx.fillRect(b[0], b[1], 3, bh);
-      uctx.font = `600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; uctx.fillStyle = "#EFE8D2"; uctx.fillText(t1, x + 1, y - 7);
-      uctx.font = `600 10px ${UNIT_FONT}`; uctx.fillStyle = cls === "ok" ? "#B7D894" : cls === "bad" ? "#F0A090" : "#E8C880"; uctx.fillText(t2, x + 1, y + 7.5);
+      // (the name, and under it a bar shared by the two sides' strength, each side's aircraft at its end)
+      const [, cls] = airWord(p.s), t1 = AZ[q].name, tn = airN(p.n), tm = airN(p.m), f1 = `600 12.5px "Barlow Semi Condensed", "Arial Narrow", sans-serif`, f2 = `600 10px ${UNIT_FONT}`; uctx.font = f1; const w1 = uctx.measureText(t1).width; uctx.font = f2; const wn = uctx.measureText(tn).width, wm = uctx.measureText(tm).width, bw = Math.max(w1 + 20, wn + wm + 66), bh = 35, b = [x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2];
+      if (boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue; boxes.push(b); const c = cls === "ok" ? "#8DB56C" : cls === "bad" ? "#D2604B" : "#DDB050";
+      uctx.fillStyle = "rgba(18, 21, 16, 0.92)"; uctx.strokeStyle = "rgba(12, 13, 9, 0.9)"; uctx.lineWidth = 1; uctx.beginPath(); uctx.rect(b[0], b[1], bw, bh); uctx.fill(); uctx.stroke(); uctx.fillStyle = c; uctx.fillRect(b[0], b[1], bw, 2);
+      uctx.font = f1; uctx.textAlign = "center"; uctx.fillStyle = "#EFE8D2"; uctx.fillText(t1, x, y - 5.5);
+      const x0 = b[0] + 8 + wn + 5, x1 = b[2] - 8 - wm - 5, k = p.own + p.foe > 0 ? p.own / (p.own + p.foe) : 0.5, xm = x0 + (x1 - x0) * k, yb = y + 7; uctx.fillStyle = "#0E100B"; uctx.fillRect(x0 - 1, yb, x1 - x0 + 2, 6); uctx.fillStyle = p.own + p.foe > 0 ? "#7FA562" : "#4A4C40"; uctx.fillRect(x0, yb + 1, xm - x0, 4); uctx.fillStyle = p.own + p.foe > 0 ? "#C2503D" : "#4A4C40"; uctx.fillRect(xm, yb + 1, x1 - xm, 4);
+      uctx.font = f2; uctx.textAlign = "left"; uctx.fillStyle = "#B7D894"; uctx.fillText(tn, b[0] + 8, yb + 3.5); uctx.textAlign = "right"; uctx.fillStyle = "#F0A090"; uctx.fillText(tm, b[2] - 8, yb + 3.5);
     }
     uctx.restore();
     };
@@ -20377,7 +20527,8 @@
   map.on("mousemove", (e) => {
     const i = cellAt(e.lngLat.lng, fromMapLat(e.lngLat.lat)), tip = el("tip");
     if (player && !tool && !drag) map.getCanvas().style.cursor = pickAt(e.point.x, e.point.y) ? "pointer" : "";
-    { const q = airSel.size && i >= 0 && !drag ? azOf[i] : 0, s = airSel.size && i >= 0 && !drag && !q ? zoneOf[i] : 0; if (q !== airHover || s !== airHoverSea) { airHover = q; airHoverSea = s; map.triggerRepaint(); }
+    if (airView() && !drag) { const b = baseHitAt(e.point.x, e.point.y) || (basePick() && i >= 0 && baseOpen(stateOf[i]) ? stateOf[i] : 0); if (b !== airBaseHov) { airBaseHov = b; map.triggerRepaint(); } if (b) map.getCanvas().style.cursor = "pointer"; } else airBaseHov = 0;
+    { const q = airView() && !basePick() && i >= 0 && !drag ? azOf[i] : 0, s = airSel.size && !basePick() && i >= 0 && !drag && !q ? zoneOf[i] : 0; if (q !== airHover || s !== airHoverSea) { airHover = q; airHoverSea = s; map.triggerRepaint(); }
       if (s) { tip.innerHTML = ""; tip.append(ZN[s].name); wingTip(tip, 0, s); tip.style.left = e.originalEvent.clientX + 14 + "px"; tip.style.top = e.originalEvent.clientY + 14 + "px"; tip.hidden = false; return; } }
     if (i < 0 || !ctrl[i] || !player || drag) { tip.hidden = true; return; }
     const c = C[ctrl[i]], o = own[i] && own[i] !== ctrl[i] ? C[own[i]] : null;
@@ -20437,7 +20588,8 @@
       for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const j = (y0 + dy) * W + x0 + dx; if (j >= 0 && j < N && ctrl[j] === player.k && stateOf[j] && dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = j; } }
       if (best >= 0) { queueBuild(stateOf[best], e.originalEvent.shiftKey ? 5 : 1); return; }
     }
-    if (player && airSel.size && airView()) { const t = targetHitAt(e.point.x, e.point.y); if (t) { wingGo(t.z, t.m === "nav", t.m); return; } const st = baseHitAt(e.point.x, e.point.y); if (st) { wingBase(st); return; } }
+    if (player && airView() && basePick()) { basePickAt(e.point.x, e.point.y, i); return; }
+    if (player && airView()) { const t = airSel.size ? targetHitAt(e.point.x, e.point.y) : null; if (t) { wingGo(t.z, t.m === "nav", t.m); return; } const st = baseHitAt(e.point.x, e.point.y); if (st) { selectBase(st); return; } }
     if (player) { const fh = fleetHitAt(e.point.x, e.point.y); if (fh) { selectFleet(fh); return; } if (navSel) { navSel = 0; refreshNavy(); map.triggerRepaint(); } }
     if (player) {
       const hit = pickAt(e.point.x, e.point.y);
@@ -20516,9 +20668,10 @@
     if (tool) { cancelTool(); return; }
     if (atomAim) { const [x, y] = evPoint(e), ll = map.unproject([x, y]), c = cellAt(ll.lng, fromMapLat(ll.lat)); atomPick(atomHitAt(x, y) || (c >= 0 ? stateOf[c] : 0), e.clientX, e.clientY); return; }
     if (buildUI.on && buildType === "rail" && dropStart()) return;
+    if (airView() && basePick()) { dropWings(); return; }
     if (airSel.size) { const [x, y] = evPoint(e), ll = map.unproject([x, y]), t = targetHitAt(x, y), f = fleetHitAt(x, y); if (t) wingGo(t.z, t.m === "nav", t.m); else if (f && player.wars.has(f.k)) wingGo(nearZone(fleetCell(f)), true, "nav"); else wingOrder(cellAt(ll.lng, fromMapLat(ll.lat))); return; }
     if (navSel) { const [x, y] = evPoint(e), ll = map.unproject([x, y]), c = cellAt(ll.lng, fromMapLat(ll.lat)); if (spreadOf() || e.shiftKey || e.ctrlKey) pickSea(c); else orderFleetAt(c); return; }
-    if (!liveSel().size) { if (airView() && wings().length) toast("Önce soldan bir uçak türü seçin, sonra buraya sağ tıklayın."); return; }
+    if (!liveSel().size) { if (airView() && wings().length) toast("Önce haritada ya da soldan bir hava üssü seçin, sonra buraya sağ tıklayın."); return; }
     const [x, y] = evPoint(e), ll = map.unproject([x, y]);
     orderAt(cellAt(ll.lng, fromMapLat(ll.lat)));
   });
@@ -21961,7 +22114,7 @@
       see: (q, t) => radarOver(q, T(t).k), mend: bombsMend, day: raidBattles, sup: (t, u) => { const c = T(t), f = c.fronts.get(T(u).k); return f ? frontSup(f, c.k) : null; }, aaOf: (t) => aaOf(T(t)), stateId: (name) => STATES.findIndex((s) => s.name === name || s.vp?.[0] === name) + 1, builtOf: (st) => stBuilt[st], look: (st, z = 7) => map.jumpTo({ center: toMap(cLon[hubCell[st]], cLat[hubCell[st]]), zoom: z }),
       sum: (t) => { const c = T(t); return { out: +(c.bOut || 0).toFixed(2), loss: +(c.bLoss || 0).toFixed(3), in: +(c.raidIn || 0).toFixed(1), did: +(c.raidF || 0).toFixed(1), T: c._airT && { home: Math.round(c._airT.home), bom: Math.round(c._airT.bom), esc: Math.round(c._airT.esc) }, civ: civOf(c), mil: milOf(c), aa: [...stAA].reduce((a, v, st) => a + (stateOwner[st] === c.k ? v : 0), 0), rad: [...stRad].reduce((a, v, st) => a + (stateOwner[st] === c.k ? v : 0), 0) }; } },
     wings: { list: () => wings().map((w) => ({ id: w.id, name: wingName(w), t: w.t, n: +w.n.toFixed(2), want: w.want, base: stTown(w.st), st: w.st, zone: wingZone(w), z: w.z, m: w.m, army: w.army, rdy: +w.rdy.toFixed(2), until: w.until > hours ? w.until - hours : 0, say: wingSay(w)[0], reach: +wingReach(w).toFixed(2), room: w.room ?? 1, lostW: +(w.lostW || 0).toFixed(1) })), free: () => AIR_IDS.map((t) => +wingFree(t).toFixed(2)), WING,
-      make: (t, n, st) => { const w = wingMake(t, n, st || bestBase(t, n, null)); airPlan(); return w.id; }, order: (id, z, m) => { const w = wingById(id); wingSend(w, z, m); airPlan(); return wingSay(w)[0]; }, base: (id, st) => { const r = wingMove(wingById(id), st); airPlan(); return r; }, army: (ids, a) => wingToArmy(ids.map(wingById), armyById(a)), best: (id, z = 0, m = "") => { const w = wingById(id); return bestBase(w.t, w.n, z ? wingPlaces(z, m) : null, w); }, arrive: () => { for (const w of wings()) { w.until = 0; w.rdy = 1; } airPlan(); },
+      take: (t, n, st) => { airTake = { t, n }; const w = airDeploy(st); return w ? w.id : 0; }, bases: (t, n) => airBases(t, n).map((b) => ({ ...b, name: stTown(b.st) })), atBase: (st) => selectBase(st), state: () => ({ take: airTake, move: airMove, want: airWant, tip: airTip, at: airAt }), make: (t, n, st) => { const w = wingMake(t, n, st || bestBase(t, n, null)); airPlan(); return w.id; }, order: (id, z, m) => { const w = wingById(id); wingSend(w, z, m); airPlan(); return wingSay(w)[0]; }, base: (id, st) => { const r = wingMove(wingById(id), st); airPlan(); return r; }, army: (ids, a) => wingToArmy(ids.map(wingById), armyById(a)), best: (id, z = 0, m = "") => { const w = wingById(id); return bestBase(w.t, w.n, z ? wingPlaces(z, m) : null, w); }, arrive: () => { for (const w of wings()) { w.until = 0; w.rdy = 1; } airPlan(); },
       kind: (t, part = 1) => { airPart = part; pickKinds(new Set([].concat(t))); return [...airSel]; }, go: (z, s, m) => wingGo(z, s, m), mission: (m) => wingMission(m), auto: (v) => { if (v !== undefined) setAirAuto(v); return airAuto(); }, opts: (t) => jobOpts(t).map((o) => ({ g: o.g, m: o.m, z: placeName(o.z, o.m), v: +o.v.toFixed(2), ef: +o.ef.toFixed(2), ships: o.ships })), jobs: () => wings().map((w) => [w.id, w.t, Math.round(w.n), stTown(w.st), w._j ? [w._j.src, w._j.m, placeName(w._j.z, w._j.m), !!w._j.none] : null, wingSay(w)[0]]), targets: () => targetHits.map((h) => ({ ...h, name: placeName(h.z, h.m) })),
       select: (ids) => selectWings(ids), selected: () => [...airSel], rightAt: (lon, lat) => wingOrder(geoCell(lon, lat)), fronts: () => [...airFr].map(([q, f]) => [q, AZ[q].name, f.own]), reach: (id, z, m, st) => wingReach(wingById(id), z, m, st), room: (st) => baseRoom(st), cap: (st) => baseCap(st), plates: () => baseHits.map((b) => ({ ...b, name: stTown(b.st) })), fromOld: (M) => wingsFromOld(M), start: () => { plans.wings = null; airPlan(); }, seaZones: () => ZN.map((z) => z?.name), groups: () => (player._airG || []).map((g) => ({ w: g.wing?.id, q: g.q, up: +airSum(g.f).toFixed(2), e: +airSum(g.e).toFixed(2), ef: +g.ef.toFixed(2), raid: g.raid?.kind || "", home: !!g.home })) },
     // (tests: the bomb; show only draws a cloud)
