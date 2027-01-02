@@ -1178,9 +1178,9 @@
 
   .army { pointer-events: none; white-space: nowrap; color: var(--ink); font-family: var(--font-ui); font-weight: 600; font-variant-numeric: tabular-nums;
           text-shadow: 0 0 1px rgba(20, 16, 12, 0.95), 0 0 2px rgba(20, 16, 12, 0.7); }
-  /* (a country's name: laid out once at 32px and only scaled by layoutNames; its shadows in em, so they scale with it) */
-  .cname { pointer-events: none; white-space: nowrap; }
-  .cname > span { display: block; font-size: 32px; transform-origin: 50% 50%; font-family: var(--font-head); font-weight: 500; text-transform: var(--caps, uppercase);
+  /* (a country's name: how drawNames writes it on the map's canvas; read from one hidden element at 32px, its shadows in em) */
+  .cname { position: absolute; visibility: hidden; pointer-events: none; white-space: nowrap; }
+  .cname > span { display: block; font-size: 32px; font-family: var(--font-head); font-weight: 500; text-transform: var(--caps, uppercase);
            color: rgba(20, 18, 14, 0.62); letter-spacing: var(--trk, 0.22em); text-shadow: 0 0 0.43em rgba(255, 255, 255, 0.25); }
   body.look-dark .cname > span { color: rgba(238, 233, 220, 0.86); text-shadow: 0 0.07em 0.14em rgba(0, 0, 0, 0.9), 0 0 0.5em rgba(0, 0, 0, 0.55); }
   .target { pointer-events: none; width: 22px; height: 22px; border: 3px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); }
@@ -1314,7 +1314,6 @@
   body[data-start] .mapmode { display: none; }
   body[data-start="ulke"] .mapmode { display: flex; right: auto; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9; }
   body[data-start="ulke"] .mapmode [data-m="bloc"] { display: none; }
-  body[data-start]:not([data-start="ulke"]) .cname { visibility: hidden; }
   body[data-start]:not([data-start="ulke"]) .tip { display: none; }
 
   /* the main menu */
@@ -1430,8 +1429,8 @@
   .formbar p { margin: 0; display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: var(--fs-sm); } .formbar p i { width: 14px; height: 14px; border: 1px solid var(--brass); background: #4DA84D; } .formbar p i.miss { margin-left: 6px; background: repeating-linear-gradient(135deg, #BD3326 0 3px, #F06B52 3px 6px); }
   /* (with a panel open the notices start beside it; with aircraft chosen the news lets the map be aimed at) */
   @media (min-width: 1000px) { body:has(.side:not([hidden])) .alerts { left: calc(50% + 77px); max-width: calc(100% - 790px); } body:has(.side:not([hidden])) .alerts .dcard { max-width: 362px; } }
-  body:has(#wingp:not([hidden])) .alerts .dcard, body:has(#wingp:not([hidden])) .alerts .dmore { display: none; } body:has(#wingp:not([hidden])) .cname { opacity: 0.3; }
-  body.form-shown .alerts { display: none; } body.form-shown .cname { opacity: 0.4; }
+  body:has(#wingp:not([hidden])) .alerts .dcard, body:has(#wingp:not([hidden])) .alerts .dmore { display: none; }
+  body.form-shown .alerts { display: none; }
   @media (max-width: 1100px) { .cmdp { left: auto; right: 8px; } .formbar { left: 50%; } }
   .loading { display: grid; place-items: end center; background: rgb(12, 13, 11) center center / cover no-repeat; }
   .loading::before { content: ""; position: absolute; inset: 72% 0 0; background: linear-gradient(transparent, rgba(8, 9, 7, 0.7) 60%, rgba(8, 9, 7, 0.95)); }
@@ -1497,7 +1496,7 @@
      The last enemy gone, the map alone fills the screen between two black bars; then three pages: the day's newspaper
      (each scenario's own print), the ending by ideology, and the war's film with its reckoning. */
   body.ending > :not(#map):not(#ending):not(script):not(style):not(svg) { visibility: hidden !important; }
-  body.ending .units, body.ending .cname { display: none; }
+  body.ending .units { display: none; }
   .endg { position: fixed; inset: 0; z-index: 40; color: var(--ink); --glow: 176, 146, 79; --accent: var(--brass-hi); --veil: rgba(9, 10, 8, 0.965); }
   .endg[data-ideo="dem"] { --glow: 96, 142, 204; --accent: #B9D2F0; }
   .endg[data-ideo="kom"] { --glow: 178, 52, 40; --accent: #F0B49A; }
@@ -2817,7 +2816,7 @@
       map.setPaintProperty("terrain", "raster-brightness-max", L.terrainB); map.setPaintProperty("terrain-detail", "raster-brightness-max", L.terrainB * dT);
       // Alliance mode: soft coasts on the world map, as on the reference (crisper when zoomed in).
       map.setPaintProperty("coast", "line-opacity", m === "country" ? 0.9 : ["interpolate", ["linear"], ["zoom"], 2, 0.3, 4, 0.6, 6, 0.85]);
-      layoutNames();
+      map.triggerRepaint();
     }
     fullPaint = true; dirty = true;
   }
@@ -8028,21 +8027,41 @@
   const AIR_MAX = 10, AIR_PER = 200, stAir = new Uint8Array(STATES.length + 1);
   const AIR_FX = { def: 0.35, spd: 0.3, cas: 0.25, casDiv: 8, hit: 0.008, flak: 0.003, crash: 0.001, aaCas: 0.5, aaSky: 0.35, aaFlak: 2 };
   const airRoom = (c, st) => Math.max(0, AIR_MAX - stAir[st] - queuedIn(c, st, "air"));
-  // ---- the zones: HOI4's strategic regions, by the states in them; each named by its biggest town
-  const AZ = [null], azOf = new Uint8Array(N), stAz = new Uint8Array(STATES.length + 1);
+  // ---- the zones: HOI4's strategic regions, by the states in them, put together anew by
+  // tools/air_zones.py so that each is one piece and of a fair shape (2 January 2027); each named by its biggest town
+  const AZ = [null], azOf = new Uint16Array(N), stAz = new Uint16Array(STATES.length + 1);
   {
-    const zOf = new Map(), ix = new Map(); for (const [z, ids] of Object.entries(AIR_DATA.zones)) for (const id of ids) zOf.set(id, z);
+    const zOf = new Map(), ix = new Map(); for (const [z, ids] of Object.entries(AIR_DATA.az || AIR_DATA.zones)) for (const id of ids) zOf.set(id, z);
     for (let st = 1; st <= STATES.length; st++) {
-      const z = zOf.get(STATES[st - 1].id) ?? "0"; if (!ix.has(z) && AZ.length < 256) { ix.set(z, AZ.length); AZ.push({ id: z, st: 0, vp: -1, cells: 0, km2: 0, sts: [], c: 0, name: "" }); }
+      const z = zOf.get(STATES[st - 1].id) ?? "0"; if (!ix.has(z) && AZ.length < 1000) { ix.set(z, AZ.length); AZ.push({ id: z, st: 0, vp: -1, cells: 0, km2: 0, sts: [], c: 0, name: "" }); }
       const q = ix.get(z) || 1, a = AZ[q], vp = STATES[st - 1].vp?.[1] || 0; stAz[st] = q; a.sts.push(st); if (vp > a.vp) { a.vp = vp; a.st = st; }
     }
     const sx = new Float64Array(AZ.length), sy = new Float64Array(AZ.length), bd = new Float64Array(AZ.length).fill(Infinity), x0 = new Int32Array(AZ.length).fill(-1);
     // (a zone over the date line: its cells counted from its first one)
     const X = (i, q) => { let x = i % W; if (x0[q] < 0) x0[q] = x; const d = x - x0[q]; return d > W / 2 ? x - W : d < -W / 2 ? x + W : x; };
-    for (const i of landIdx) { const q = stAz[stateOf[i]]; if (!stateOf[i] || !q) continue; azOf[i] = q; const a = AZ[q], k = cellKm(i); a.cells++; a.km2 += k * k; sx[q] += X(i, q); sy[q] += (i / W) | 0; }
+    for (const i of landIdx) if (stateOf[i]) azOf[i] = stAz[stateOf[i]];
+    // (the bits a state has apart from the rest of its zone: to the zone they lie in, an island to the land nearest to it,
+    // so that a zone lights up as one piece; those far out at sea stay)
+    {
+      const id = new Int32Array(N), P = [null], Q = new Int32Array(N), big = new Int32Array(AZ.length), side = (i) => { const x = i % W; return [x ? i - 1 : i + W - 1, x < W - 1 ? i + 1 : i - W + 1, i - W, i + W]; };
+      for (const i0 of landIdx) {
+        const q = azOf[i0]; if (!q || id[i0]) continue; const n = P.length; let h = 0, t = 0; Q[t++] = i0; id[i0] = n;
+        while (h < t) { const i = Q[h++], x = i % W; for (let d = 0; d < 4; d++) { const j = d === 0 ? (x ? i - 1 : i + W - 1) : d === 1 ? (x < W - 1 ? i + 1 : i - W + 1) : d === 2 ? i - W : i + W; if (j >= 0 && j < N && !id[j] && azOf[j] === q) { id[j] = n; Q[t++] = j; } } }
+        P.push({ q, n: t, L: t <= 700 ? Q.slice(0, t) : null }); if (t > (P[big[q]]?.n || 0)) big[q] = n;
+      }
+      for (let n = 1; n < P.length; n++) {
+        const { q, L } = P[n]; if (!L || big[q] === n) continue; const by = new Map(), seen = new Set(L); let F = [...L];
+        for (const i of L) for (const j of side(i)) if (j >= 0 && j < N && azOf[j] && azOf[j] !== q) by.set(azOf[j], (by.get(azOf[j]) || 0) + 1);
+        for (let d = 0; d < 10 && !by.size; d++) { const F2 = []; for (const i of F) for (const j of side(i)) if (j >= 0 && j < N && !seen.has(j)) { seen.add(j); F2.push(j); if (azOf[j]) by.set(azOf[j], (by.get(azOf[j]) || 0) + 1); } F = F2; }
+        const to = [...by].sort((a, b) => b[1] - a[1])[0]?.[0]; if (to && !by.has(q)) for (const i of L) azOf[i] = to;
+      }
+    }
+    for (const i of landIdx) { const q = azOf[i]; if (!q) continue; const a = AZ[q], k = cellKm(i); a.cells++; a.km2 += k * k; sx[q] += X(i, q); sy[q] += (i / W) | 0; }
     for (const i of landIdx) { const q = azOf[i]; if (!q) continue; const d = (X(i, q) - sx[q] / AZ[q].cells) ** 2 + (((i / W) | 0) - sy[q] / AZ[q].cells) ** 2; if (d < bd[q]) { bd[q] = d; AZ[q].c = i; } }
     for (const a of AZ) if (a) { const S = STATES[a.st - 1] || STATES[a.sts[0] - 1]; a.name = (S?.vp?.[1] > 0 && S.vp[0]) || S?.name || ""; a.need = 40 + a.km2 / 2500; }      // (need: aircraft for a full hold of its sky)
   }
+  // (a save from before 2 January 2027 names HOI4's regions: the zone its biggest town is in now)
+  const azOld = (z) => { const ids = new Set(AIR_DATA.zones[z]); let b = 0, v = -1; for (let st = 1; st <= STATES.length; st++) if (ids.has(STATES[st - 1].id)) { const x = STATES[st - 1].vp?.[1] || 0; if (x > v) { v = x; b = st; } } return b ? stAz[b] : 0; };
   // ---- the start: HOI4's air bases of 1936 (2026 too, but every country has one), its aircraft; none in 1910
   for (let st = 1; st <= STATES.length; st++) { const S = STATES[st - 1]; stAir[st] = WW1 ? (/city|metropolis|megalopolis/.test(S.category) && (S.vp?.[1] || 0) >= 5 ? 1 : 0) : AIR_DATA.base[S.id] || 0; }
   const stAir0 = stAir.slice();
@@ -10330,7 +10349,7 @@
   function foundCountry(c, id) {
     const was = c.name; c.form = id; (c.formed ||= []).includes(id) || c.formed.push(id); formLook(c); formCores(c); occupationIndustry();
     raiseTension(3); if (c === player) addThreat(4);
-    updateNames(true); layoutNames(); ownStamp = 0;
+    updateNames(true); ownStamp = 0;
     news(`${c.name} kuruldu`, c === player ? `${was} artık ${c.name}. Bu ülkenin tarihî topraklarındaki eyaletleriniz öz toprağınız oldu: insan gücünü ve fabrikalarını tam veriyor. Oralarda sonradan alacağınız yerler de barıştan sonra öz toprağınız olur.`
       : `${was}, bu ülkenin tarihî şehirlerini topladı ve ${c.name} adını aldı. Yeni devletin tarihî topraklarında gözü var.`, "Yeni ülke", c.capCell);
     updateHud(); if (panelCountry && el("side").dataset.p === "diplomacy" && !el("side").hidden) refreshDiplomacy();
@@ -15095,7 +15114,7 @@
   // finding them badly drawn). A zone is the sky over its land and a little way out over the sea: its cells carried some
   // way off the coast, the small jags of its edges taken away, then drawn as closed, rounded outlines.
   function airShapes() {
-    const L = Uint8Array.from(azOf), from = new Uint8Array(N); let Q = [];
+    const L = Uint16Array.from(azOf), from = new Uint16Array(N); let Q = [];
     for (let y = 1, i = W; y < H - 1; y++) for (let x = 0; x < W; x++, i++) if (L[i] && !(L[x ? i - 1 : i + W - 1] && L[x < W - 1 ? i + 1 : i - W + 1] && L[i - W] && L[i + W])) Q.push(i);
     // (ten cells out over the sea, then seven back from the open sea: narrow waters and the gaps between islands stay closed)
     const grow = (A, D, Q, back) => {
@@ -15130,6 +15149,7 @@
     const { ws, cm, w, h, pm, toScreen } = V, m = 30; let any = false; uctx.beginPath();
     for (const ring of zoneRings(Z, q)) {
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const { L, s } of ring) { x0 = Math.min(x0, L.bb[0] + s); x1 = Math.max(x1, L.bb[2] + s); y0 = Math.min(y0, L.bb[1]); y1 = Math.max(y1, L.bb[3]); }
+      if (pm && Math.round(x0 - cm.x) !== Math.round(x1 - cm.x)) continue;          // (on the far side of the world: see strokeLines)
       for (let c = -1; c <= 1; c++) {
         const ox = (c - cm.x) * ws + w / 2, oy = h / 2 - cm.y * ws; if (pm ? c !== Math.round(cm.x - (x0 + x1) / 2) : x0 * ws + ox > w + m || x1 * ws + ox < -m || y0 * ws + oy > h + m || y1 * ws + oy < -m) continue; any = true; let first = true;
         for (const { L, rev, s } of ring) {
@@ -15167,8 +15187,8 @@
     const key = (x, y) => y * W + (x % W);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x, a = zoneOf[i]; if (!a && !coast) continue;
-      const b = zoneOf[y * W + ((x + 1) % W)]; if ((b || coast) && b !== a) addE(key(x + 1, y), key(x + 1, y + 1), Math.min(a, b) * 256 + Math.max(a, b));
-      if (y + 1 < H) { const d = zoneOf[i + W]; if ((d || coast) && d !== a) addE(key(x, y + 1), key(x + 1, y + 1), Math.min(a, d) * 256 + Math.max(a, d)); }
+      const b = zoneOf[y * W + ((x + 1) % W)]; if ((b || coast) && b !== a) addE(key(x + 1, y), key(x + 1, y + 1), Math.min(a, b) * 1024 + Math.max(a, b));
+      if (y + 1 < H) { const d = zoneOf[i + W]; if ((d || coast) && d !== a) addE(key(x, y + 1), key(x + 1, y + 1), Math.min(a, d) * 1024 + Math.max(a, d)); }
     }
     const used = new Uint8Array(ea.length), lines = [];
     const walk = (pts, last) => {
@@ -15195,7 +15215,7 @@
       }
       const P = new Float32Array(G2.length); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (let k = 0; k < G2.length; k += 2) { const X = mercX(G2[k]), Y = mercY(G2[k + 1]); P[k] = X; P[k + 1] = Y; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
-      lines.push({ a: (ep[e] / 256) | 0, b: ep[e] % 256, P, bb: [x0, y0, x1, y1], k0: pts[0], k1: pts[pts.length - 1] });
+      lines.push({ a: (ep[e] / 1024) | 0, b: ep[e] % 1024, P, bb: [x0, y0, x1, y1], k0: pts[0], k1: pts[pts.length - 1] });
     }
     // (each zone's rows of cells, and a point for its name: the cell of it farthest from its edges, near its middle)
     const runs = ZN.map(() => []);
@@ -15243,7 +15263,10 @@
   function strokeLines(V, list, styles) {             // (styles: [width in pixels, colour], under one another)
     const { ws, cm, w, h, pm, toScreen } = V, m = 8; uctx.beginPath();
     if (pm) {
+      // (not those across the far side of the world: each point comes in from the side nearer to it, and the piece was
+      // drawn as a line right over the screen; until 2 January 2027)
       for (const L of list) for (const p of linePieces(L, ws)) {
+        if (Math.round(p.x0 - cm.x) !== Math.round(p.x1 - cm.x)) continue;
         const [ax, ay] = toScreen(p.x0, p.y0), [bx, by] = toScreen(p.x1, p.y1), [cx, cy] = toScreen(p.x0, p.y1), [dx, dy] = toScreen(p.x1, p.y0);
         if (Math.max(ax, bx, cx, dx) < -m || Math.min(ax, bx, cx, dx) > w + m || Math.max(ay, by, cy, dy) < -m || Math.min(ay, by, cy, dy) > h + m) continue;
         const P = p.P; let [x, y] = toScreen(P[0], P[1]); uctx.moveTo(x, y); for (let k = 2; k < P.length; k += 2) { [x, y] = toScreen(P[k], P[k + 1]); uctx.lineTo(x, y); }
@@ -15509,7 +15532,7 @@
       const sel = f.id === navSel, V = fleetWay(f), D = V.at[f.leg] + f.prog + (f.still ? 0 : (hourPart() * fleetSpeed(f)) / 24), pts = [toScreen(...wayAt(V, D))], n = V.S.length, st = Math.max(1, Math.round(5 / ((WAY_KM * ws) / kmMerc(V.Y[0]))));
       let k = 0; while (k < n && V.S[k] <= D) k++; for (; k < n - 1; k += st) pts.push(toScreen(V.X[k], V.Y[k])); pts.push(toScreen(V.X[n - 1], V.Y[n - 1]));
       if (pts.length < 2) continue;
-      uctx.beginPath(); uctx.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) uctx.lineTo(pts[k][0], pts[k][1]);
+      uctx.beginPath(); uctx.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) if (Math.abs(pts[k][0] - pts[k - 1][0]) > ws / 2) uctx.moveTo(pts[k][0], pts[k][1]); else uctx.lineTo(pts[k][0], pts[k][1]);      // (over the far side of the world: on from the other edge)
       uctx.setLineDash([]); uctx.lineWidth = sel ? 5 : 3.5; uctx.strokeStyle = "rgba(14, 16, 12, 0.45)"; uctx.stroke();
       uctx.setLineDash(sel ? [9, 6] : [5, 6]); uctx.lineWidth = sel ? 2.4 : 1.6; uctx.strokeStyle = f.retreat ? "rgba(224, 128, 110, 0.9)" : sel ? "#DCC17E" : "rgba(220, 205, 160, 0.65)"; uctx.stroke();
       uctx.setLineDash([]);
@@ -19775,6 +19798,7 @@
         uctx.beginPath(); uctx.arc(x, y, 5 + 16 * f, 0, Math.PI * 2); uctx.stroke(); uctx.globalAlpha = 1; moving = true;
       }
     }
+    drawNames(toScreen, w, h, z, ws);
     unitsMoving = moving;
   }
   const DARK = "rgba(16, 15, 10, 0.9)";
@@ -20797,7 +20821,7 @@
       let m = nameMarkers.get(k);
       // The ground around the capital (a flood over the country's own cells from there), only for a country whose
       // ground or capital changed since the last time.
-      if (c.alive && c.capCell >= 0 && ctrl[c.capCell] === k && !nameDirty[k] && m && m.cap === c.capCell) { if (m.e.textContent !== c.name) { m.e.textContent = c.name; changed = true; } continue; }
+      if (c.alive && c.capCell >= 0 && ctrl[c.capCell] === k && !nameDirty[k] && m && m.cap === c.capCell) { if (m.name !== c.name) { m.name = c.name; changed = true; } continue; }
       nameDirty[k] = 0;
       let sx = 0, sy = 0, n = 0;
       if (c.alive && c.capCell >= 0 && ctrl[c.capCell] === k) {
@@ -20805,43 +20829,71 @@
         nameComp[c.capCell] = st; queue[tail++] = c.capCell;
         while (head < tail) { const i = queue[head++]; sx += cLon[i]; sy += cLat[i]; n++; for (const d of NB) { const j = i + d; if (j >= 0 && j < N && nameComp[j] !== st && ctrl[j] === k) { nameComp[j] = st; queue[tail++] = j; } } }
       }
-      if (!c.alive || n < 40 * CELL_AREA) { if (m) { m.box.remove(); nameMarkers.delete(k); changed = true; } continue; }
-      if (!m) { const box = document.createElement("div"); box.className = "maplibregl-marker cname"; const e = box.appendChild(document.createElement("span")); m = { e, box, lon: 1e9, lat: 1e9 }; map.getCanvasContainer().append(box); nameMarkers.set(k, m); }
-      if (m.e.textContent !== c.name) m.e.textContent = c.name;
+      if (!c.alive || n < 40 * CELL_AREA) { if (nameMarkers.delete(k)) changed = true; continue; }
+      if (!m) nameMarkers.set(k, (m = { lon: 1e9, lat: 1e9, sp: [] }));
+      m.name = c.name;
       m.cells = n; m.cap = c.capCell; changed = true;
       const lon = sx / n, lat = sy / n;
-      if (Math.abs(lon - m.lon) + Math.abs(lat - m.lat) > 0.2) { m.lon = lon; m.lat = lat; m.at = toMap(lon, lat); }   // (moved enough to see)
+      if (Math.abs(lon - m.lon) + Math.abs(lat - m.lat) > 0.2) { m.lon = lon; m.lat = lat; m.at = maplibregl.MercatorCoordinate.fromLngLat(toMap(lon, lat)); }   // (moved enough to see)
     }
-    if (changed) layoutNames();
+    if (changed) map.triggerRepaint();
   }
   // Names scale with the country's size on screen; a name that would not fit inside its country is
   // hidden until the map is zoomed in far enough (so the world view stays readable).
-  // (the size by a scale of the name laid out once at 32px, not by its font size: a new font size had the browser shape
-  // every name's letters and lay the page out again at each step of a zoom; until 17 December 2026 over half of a
-  // zoom's time, 21 frames a second in the modern world with its 200 countries)
-  // (placed here and not by the map's own markers, which moved every country's name every frame, hidden or far off the
-  // screen too: only those shown and near the screen are touched. Until 29 December 2026.)
-  function layoutNames(ev) {
-    if (!viewW) readView();
-    const z = map.getZoom(), cellPx = (G.cellDeg * 512 * 2 ** z) / 360, mid = map.getCenter().lng, still = ev?.type === "moveend" || !map.isMoving();      // grid cells are square in Web Mercator
-    const cap = Math.max(9, Math.min(32, 9 + 6 * (z - 1.9)));                   // small on the world map
-    for (const m of nameMarkers.values()) {
-      const extent = Math.sqrt(m.cells) * cellPx, name = m.e.firstChild?.data || "";
-      const size = Math.max(8, Math.min(cap, extent * 0.1));
-      const width = size * 0.75 * name.length;
-      const disp = width < extent * 1.6 && !(mapMode === "bloc" && z < 3) ? "" : "none";
-      if (m.disp !== disp) { m.disp = disp; m.box.style.display = disp; m.out = false; }       // (only what changed: no restyling every name)
-      if (disp) continue;
-      const lng = Array.isArray(m.at) ? m.at[0] : m.at.lng, lat = Array.isArray(m.at) ? m.at[1] : m.at.lat;
-      const p = map.project([lng - 360 * Math.round((lng - mid) / 360), lat]), mw = width + 60, out = p.x < -mw || p.x > viewW + mw || p.y < -90 || p.y > viewH + 90;
-      if (out && m.out) continue;                                               // (off the screen, and moved off it already)
-      m.out = out;
-      const sc = `scale(${(size / 32).toFixed(3)})`, tr = `translate(-50%, -50%) translate(${still ? Math.round(p.x) : p.x.toFixed(2)}px, ${still ? Math.round(p.y) : p.y.toFixed(2)}px)`;
-      if (m.sc !== sc) { m.sc = sc; m.e.style.transform = sc; }
-      if (m.tr !== tr) { m.tr = tr; m.box.style.transform = tr; }
-    }
+  // (written on the divisions' canvas, last, from small pictures of each name: while the map zooms, a picture of the next
+  // size up drawn smaller, and once it stands still one of the exact size on whole pixels. Until 2 January 2027 every name
+  // was an element of the page; a zoom changed their sizes, so the browser painted two dozen of them anew every frame,
+  // a third of the graphics process' time, most in the modern world with its 200 countries.)
+  const NAME_STEPS = [8, 11.4, 16, 22.6, 32];
+  let nameLook = null, nameProbe = null, nameVer = 0;
+  function nameStyle() {
+    const key = document.body.dataset.ui + "|" + document.body.classList.contains("look-dark") + "|" + (viewW <= 820) + "|" + nameVer + "|" + (devicePixelRatio || 1);
+    if (nameLook?.key === key) return nameLook;
+    if (!nameProbe) { nameProbe = document.createElement("div"); nameProbe.className = "cname"; nameProbe.append(document.createElement("span")); document.body.append(nameProbe); }
+    const q = getComputedStyle(nameProbe.firstChild), sh = [];
+    for (const m of q.textShadow.matchAll(/(rgba?\([^)]*\)|#\w+)\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)) sh.push([m[1], +m[2], +m[3], +m[4]]);
+    return (nameLook = { key, font: `${q.fontWeight} 32px ${q.fontFamily}`, color: q.color, ls: parseFloat(q.letterSpacing) || 0, up: q.textTransform === "uppercase", sh });
   }
-  map.on("move", layoutNames); map.on("moveend", layoutNames); map.on("resize", layoutNames);
+  document.fonts?.addEventListener?.("loadingdone", () => { nameVer++; map.triggerRepaint(); });
+  document.fonts?.ready?.then(() => { nameVer++; map.triggerRepaint(); });
+  function nameSprite(name, size, S) {
+    const dpr = devicePixelRatio || 1, f = (size / 32) * dpr, cv = document.createElement("canvas"); let g = cv.getContext("2d");
+    const text = S.up ? name.toLocaleUpperCase("tr") : name, set = () => { g.font = S.font; g.letterSpacing = S.ls + "px"; g.textBaseline = "alphabetic"; };
+    set(); const t = g.measureText(text), tw = t.width, up = t.fontBoundingBoxAscent, hh = up + t.fontBoundingBoxDescent, pad = S.sh.reduce((a, q) => Math.max(a, q[3] + Math.abs(q[1]) + Math.abs(q[2])), 2);
+    cv.width = Math.ceil((tw + 2 * pad) * f); cv.height = Math.ceil((hh + 2 * pad) * f); set();
+    const ox = (cv.width / f - tw) / 2, oy = (cv.height / f - hh) / 2 + up, far = cv.width + 50;
+    g.setTransform(f, 0, 0, f, 0, 0); g.fillStyle = "#000";
+    for (let k = S.sh.length - 1; k >= 0; k--) { const [c, x, y, b] = S.sh[k]; g.shadowColor = c; g.shadowBlur = b * f; g.shadowOffsetX = x * f + far; g.shadowOffsetY = y * f; g.fillText(text, ox - far / f, oy); }      // (the shadow alone: its letters off the picture)
+    g.shadowColor = "transparent"; g.fillStyle = S.color; g.fillText(text, ox, oy);
+    return { cv, size, w: cv.width / dpr, h: cv.height / dpr };
+  }
+  function drawNames(toScreen, w, h, z, ws) {
+    if (startView && startView !== "ulke") return;
+    const S = nameStyle(), dpr = devicePixelRatio || 1, cellPx = (G.cellDeg * ws) / 360, still = !map.isMoving();      // grid cells are square in Web Mercator
+    const cap = Math.max(9, Math.min(32, 9 + 6 * (z - 1.9)));                   // small on the world map
+    let make = 4, later = false;                                                // (pictures made in a frame: a few, the rest in the next ones)
+    const was = uctx.globalAlpha; uctx.globalAlpha = el("wingp")?.hidden === false ? 0.3 : formShow ? 0.4 : 1;
+    for (const m of nameMarkers.values()) {
+      const extent = Math.sqrt(m.cells) * cellPx, size = Math.max(8, Math.min(cap, extent * 0.1)), width = size * 0.75 * m.name.length;
+      if (width >= extent * 1.6 || (mapMode === "bloc" && z < 3)) continue;
+      const [x, y] = toScreen(m.at.x, m.at.y), mw = width / 2 + 60;
+      if (x < -mw || x > w + mw || y < -60 || y > h + 60) continue;
+      if (m.key !== S.key || m.of !== m.name) { m.key = S.key; m.of = m.name; m.sp = []; }
+      let sp = m.sp.find((q) => Math.abs(q.size - size) < 0.004);
+      if (!sp) {
+        const want = still ? size : NAME_STEPS.find((q) => q >= size - 0.01) || 32;
+        sp = m.sp.find((q) => q.size === want);
+        if (!sp && (make > 0 || !m.sp.length)) { make--; m.sp.unshift((sp = nameSprite(m.name, want, S))); if (m.sp.length > 3) m.sp.pop(); }
+        if (!sp) { later = true; sp = m.sp.reduce((a, q) => (Math.abs(q.size - want) < Math.abs(a.size - want) ? q : a)); }
+      }
+      const k = size / sp.size, sw = sp.w * k, sh = sp.h * k; let px = x - sw / 2, py = y - sh / 2;
+      if (still && sp.size === size) { px = Math.round(px * dpr) / dpr; py = Math.round(py * dpr) / dpr; }
+      uctx.drawImage(sp.cv, px, py, sw, sh);
+    }
+    uctx.globalAlpha = was;
+    if (later) map.triggerRepaint();
+  }
+  map.on("moveend", () => map.triggerRepaint());
 
   // ---- tooltip, clicks and the mouse on the map
   // Left click: a counter selects its divisions (Shift adds), an army badge its army, elsewhere the country's
@@ -22311,7 +22363,7 @@
     pocketSaved = !shift && data.pockets ? new Map(data.pockets.filter(([t]) => T(t)).map(([t, l]) => [T(t).k, l])) : null;
     const pc = T(data.player);
     if (data.plans && data.punits) {
-      const wz = (z, m) => (!z ? 0 : m === "nav" ? Math.max(0, zoneByName(z)) : Math.max(0, AZ.findIndex((a) => a?.id === z)));
+      const wz = (z, m) => (!z ? 0 : m === "nav" ? Math.max(0, zoneByName(z)) : Math.max(0, AZ.findIndex((a) => a?.id === z)) || azOld(z));
       plans.airAuto = data.plans.airAuto !== false; plans.wings = Array.isArray(data.plans.wings) ? data.plans.wings.filter((w) => LINE[w.t] && w.n >= 0).map(({ a, ...w }) => ({ ...w, z: wz(w.z, w.m), az: a ? wz(a[0], a[1]) : 0, am: a ? a[1] : "" })) : []; plans.wnext = Math.max(data.plans.wnext || 0, 0, ...plans.wings.map((w) => w.id));
       plans.next = data.plans.next; plans.deploy = data.plans.deploy; plans.sel = 0; plans.reinforce = data.plans.reinforce || 0;
       plans.armies = data.plans.armies.map((r) => ({ fallback: null, retreat: false, ...r, num: r.num ?? (parseInt(r.name) || r.id), planUsed: r.plan, cells: [], chains: [], fbCells: [], geo: null }));
